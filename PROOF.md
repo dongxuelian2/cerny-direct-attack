@@ -54784,3 +54784,134 @@ irreducible `E_2` with `gamma > 0.90019465...`, `delta > 0.3308/gamma`, and
 | Kari coordinate products (`d>=2`) | Outside residual classes | Boolean congruence lattice (`rt=50` at `n=36`) |
 | Nonbijective uniform cutoff family | Outside residual classes | All odd `h>=3`; two pair atoms (`cutoff=h+1`) |
 | Nonuniform odd-tail short-return cutoff | Outside residual classes | All odd `t>=3`; cross-fibre twin atom |
+
+
+<a id="direct-attack-e2-corank-prefix"></a>
+## Corank Prefixes, Rank-Two Cubic Collapses, and a Uniform Sub-Shitov Bound
+
+This section continues after `#direct-attack-rv26-structural-reductions` (`deb593a`) and executes via `py run.py script scripts/direct_attack/check_e2_corank_prefix.py`. Let $\lambda_k$ denote the minimum word length reaching corank at least $k$, with $\operatorname{rt}(A)=\lambda_{n-1}$. Keep the Stage 1–2 notation for strongly connected simple automata $\mathcal E_2$ of former rank two with local group $C_2$: active pair count $P=|\Lambda|$, pair density $\gamma=P/\binom{n}{2}$, radical annihilator $T=V\operatorname{Jac}(R)$, radical dimension $h=\dim T$, head dimension $d=n-1-h$, and minimum rank-two singleton count $k_{\min}$. Define Shitov's 2019 benchmark constant
+$$
+S=\frac{7}{48}+\frac{15625}{798768}=\frac{8257}{49923}=0.165394707850089\ldots .
+$$
+
+<a id="direct-attack-e2-corank-prefix--refutation-and-fast-sweeps"></a>
+### Refutation of the unrestricted linear-corank prefix conjecture and fast bounded-alphabet sweeps
+
+Three explicit $\mathcal E_2$ families require $\frac12\varepsilon^2 n^2 + O(n)$ letters for corank $\lceil\varepsilon n\rceil$, including at $\gamma=1$ and at $h=1$ with $1-\gamma=O(n^{-2})$.
+
+1. **Irreducible adjacent-transposition path families ($\gamma=1$, $h=0$, $k_{\min}=1$).** Let $Q=\{0,\ldots,n-1\}$, take all adjacent transpositions on $Q$, and take one unit fold $b$ fixing all states outside its source.
+   - With $b(0)=1$, the exact corank profile is $\lambda_0=0$ and $\lambda_k=\frac{k(k+3)}{2}-1$ for $1\le k\le n-1$. Endow the hole set $Q\setminus X$ with weight equal to the sum of its labels. Each swap changes the weight by at most $1$; a productive $b$ adds hole $0$ with zero weight change, while a neutral $b$ moves hole $0$ backwards or leaves $X$ unchanged. The first step reaching corank $k$ is a productive $b$ whose holes include $0$ and exclude $1$, forcing at least $k$ productive folds and total hole weight at least $2+\cdots+k$. Equality maintains $\{0,2,\ldots,j\}$ at corank $j$ by shifting $\{2,\ldots,j\}$ right by one ($j-1$ descending swaps), moving hole $0$ to $2$ (two swaps), and applying $b$.
+   - With $b(n-1)=0$ (`averaging/n`), reversed hole weights $n-1-i$ yield exact $\lambda_k=\binom{k+1}{2}$ for $0\le k\le n-1$, realized by keeping $0$ occupied and sliding all $j$ holes immediately left of $n-1$ before each productive $b$.
+   - Because adjacent swaps generate $\mathrm{Sym}(Q)$, the group on the augmentation module is irreducible and conjugacy produces every unit fold, pair, pair swap, and singleton rank-two fibre, giving $(h,\gamma,k_{\min})=(0,1,1)$.
+
+2. **Reducible Rystsov $h=1$ lift ($\gamma=1-2/\binom{n}{2}$, $h=1$, $k_{\min}=1$).** For $m=n-4\ge 2$, partition $Q=S_0\sqcup O$ with $S_0=\{0,1,2,3\}$ and $O=\{o_1,\ldots,o_m\}$. Permutations act independently as the dihedral group on $S_0$ (via Stage 2's two generators) and $\mathrm{Sym}(O)$ (adjacent swaps), while $b$ maps $\{0,1\}\mapsto 0$, $\{2,3\}\mapsto o_1$, $o_1\mapsto 1$, and fixes $O\setminus\{o_1\}$. Its exact profile is $\lambda_0=0$, $\lambda_1=\lambda_2=1$, and
+   $$
+   \lambda_k = 2 + \binom{k-2}{2}, \qquad 3\le k\le n-1.
+   $$
+   Measure exterior hole weight by summing the indices of holes in $O$. Every letter increases this weight by at most $1$. The first $b$ preserves $O$, and any word containing at least one $b$ leaves at most two points inside $S_0$. For $k\ge 3$, consider the first step crossing corank $k$, from preimage $X'$ to $X=X'b$.
+   - If $|X\cap S_0|=2$, then $O\setminus X$ holds at least $k-2$ holes, forcing cost at least $1+\binom{k-1}{2}$.
+   - If $|X\cap S_0|=1$, then $|O\setminus X|\ge k-3$, and no positive exterior weight increment occurred on the final $b$: whenever $o_1\in X'$ without an edge entering $o_1$ from $S_0$, a second point from $\{0,1\}$ would be needed to lose rank (making two inside outputs), whereas if $o_1$ arrived from $\{2,3\}$ without losing rank elsewhere, total weight would remain unchanged or drop; checking explicitly shows $o_1\in X'$ without loss forces an inside merge, while $o_1\notin X'$ yields zero new exterior holes on the last step.
+   - If $X\subseteq O$ (zero inside outputs), every point of $\{0,1\}$ is absent from $X'$ (mapping to $0\in S_0$) and $o_1\notin X'$ (mapping to $1\in S_0$). Because $b$ is injective on $O\setminus\{o_1\}$ and $|X'|>|X|$, $X'\cap\{2,3\}$ is nonempty, forcing $o_1\in X$. Hence $X'\cap O=X\setminus\{o_1\}$ has cardinality at most $n-k-1=m+3-k$, so at least $k-3$ exterior holes already existed in $X'$ prior to the final $b$.
+   Charging the initial and terminal $b$'s separately from at least $\binom{k-2}{2}$ exterior increments proves the lower bound. Equality uses $bb$ at $k=3$, and for $k\ge 4$ walks $o_1,\ldots,o_{k-3}$ successively into $o_1$ before applying $b$ while preserving a safe $S_0$ pair, finishing with one final $b$. Moreover, the alternating vector on $S_0$ gives $h=1$, every inside diagonal pair is absent from rank-two images so $P=\binom{n}{2}-2$, and $o_1\mapsto 1$ immediately before closing realizes a singleton rank-two fibre ($k_{\min}=1$).
+
+Every fixed $0<\varepsilon<1$ in all three families gives $\lambda_{\lceil\varepsilon n\rceil}=\frac12\varepsilon^2 n^2+O(n)$, because each non-fold increments the additive exterior hole weight by at most $1$. By contrast, bounded-alphabet and permutation-cycle mechanisms compress holes in parallel:
+
+- **Černý exact interior prefix ($\mathcal C_n$).** For $a:i\mapsto i+1\pmod n$ and $b(n-1)=0$, $\lambda_k=3k-2$ for $1\le k\le \lceil n/2\rceil$, uniquely realized by $b(a^2 b)^{k-1}$ with holes $\{n-1,1,3,\ldots,2k-3\}$. Through $k\le\lfloor n/2\rfloor$, all nonsingleton fibres are doubletons (zero fibre excess $\Delta=0$); at $k=\lceil n/2\rceil$ for odd $n$, one tripleton appears ($\Delta=1$).
+- **Full-cycle + singular letter.** If $a$ is an $n$-cycle and $b$ collapses at least one pair, then among $a^0,\ldots,a^{2r}$ at corank $r<\lceil n/2\rceil$ at most $2r$ shifts put a chosen merged pair endpoint into a hole, yielding $\lambda_k\le k^2$ for $1\le k\le\lceil n/2\rceil$ (or $k+Lk(k-1)$ for a macro cycle of length $L$, and $(4k+1)(1+\lceil 4k/e\rceil)$ up to $\lfloor n/4\rfloor$ for defect $e$; for prime $n$ and defect $1$, Pin gives $O(k^2)$ globally).
+- **Circular unit-fold sweep and four-letter cyclic $h=1$ lift.** For any $n$-cycle and any single unit fold $p\mapsto q$, traversing the $n$ rotations while firing $b$ whenever both endpoints are occupied creates a vertex cover of the disjoint-cycle displacement graph, guaranteeing $\lambda_k\le n-1+k$ for $1\le k\le \lceil n/2\rceil$ (and $\le mn+k$ along an Euler circuit when $m$ generators yield a regular permutation group; simultaneous linear-cycle endpoints of lengths $\ell_1,\ell_2$ yield $\min(\ell_1,\ell_2)$ disjoint steps). Replacing the exterior swaps of the Rystsov $h=1$ lift with a single exterior cycle produces a four-letter simple reducible $\mathcal E_2$ family with $(h,P,k_{\min})=(1,\binom{n}{2}-2,1)$ and linear sweep $\lambda_k\le 2k-5$ ($4\le k\le n-1$).
+- **Support obstruction for bounded-alphabet path potentials.** When permutations plus one unit fold on $n$ states admit an integer state potential whose label sum increases by at most $M$ per letter, each permutation moves at most $2M$ states, while strong connectivity forces every state outside the fold pair to move under some generator, so $2mM\ge n-2$.
+
+Finite controls clarify the open bounded-alphabet boundary: Kari ($n=6$) has $\lambda_4=17>16$ and $\mathrm{rt}=25$; all $780$ unit-fold circular sweeps ($2\le n\le 40$, $1\le d<n$) hit corank $\ge \lceil n/2\rceil$ in $n-1+k$; $566$ seeded synchronizing defect-1 circular controls across $n\in\{5,6,7,8,10,12\}$ satisfy $\lambda_k\le k^2$ through $\lceil n/2\rceil$ with observed $\lfloor n/2\rfloor$ maxima $(4,8,8,12,12,20)$; binary Dżyga controls (`figure3(p)`, $n=3p$, $p=3..6$) reach $\lambda_{2p-2}=2p-1$ (and $\lambda_{\lfloor n/2\rfloor}=5,7,7,9$) before jumping at $2p-1$ to $4p=\mu(0)\in\{12,16,20,24\}$; binary double-cycle DFAs ($n=2p+1$, $p=3..8$) achieve corank $p+1$ in one letter. Literature context: Pin ([HAL](https://hal.science/hal-00340771)), Berlinkov–Szykuła ([arXiv:1412.8363](https://arxiv.org/abs/1412.8363)), Szykuła ([arXiv:1702.05455](https://arxiv.org/abs/1702.05455), [arXiv:2608.24245](https://arxiv.org/abs/2608.24245)), Wang–Dong ([arXiv:2610.07044](https://arxiv.org/abs/2610.07044)).
+
+<a id="direct-attack-e2-corank-prefix--quadratic-prefix-lp"></a>
+### Exact quadratic-prefix linear program and rank-two frontier collapse
+
+Write $g_j=\lambda_{j+1}-\lambda_j$, let $\rho$ be the first index with $g_\rho>n$, and set $i_j=\lceil g_j/2\rceil$ for positive gaps $j<\rho$. Whenever $\rho\ge\lfloor n/2\rfloor$, $\lambda_{\lfloor n/2\rfloor}=O(n^2)$ and the standard Frankl tail gives $\le \frac{7}{48}n^3+O(n^2)$. Otherwise $\rho<\lfloor n/2\rfloor$ with $\lambda_\rho\le n\rho$, and for every $r\in[\rho,\lfloor n/2\rfloor)$,
+$$
+g_r \le \min\left\{\binom{r+2}{2},\quad 2r + 2\sum_{j<\rho:\,0<i_j\le r} i_j\right\}.
+$$
+Here the second bound takes a shortest exact-corank-$r$ word $u$ whose singleton-preimage set $A$ satisfies $|A|\ge n-2r>0$, and a shortest word $v$ to exact corank $\tau$ where $g_\tau>2r$ first occurs; its image $Y$ preserves cardinality under all extensions of length $\le b=n-|A|\le 2r$. If every such extension preserved all of $A$, the indicator differences $\mathbf 1_{Yz}-\mathbf 1_Y$ would lie in the augmentation space supported on $Q\setminus A$ (dimension $b-1$), stabilizing the affine span at step $b$, which contradicts reachability of all singleton reset indicators; thus some $|z|\le 2r$ makes $Yz$ miss $A$, compressing $u$ via $vzu$ of length $\le |v|+2r$.
+
+Normalizing with $B=1/2$, $\beta=\rho/n$, point masses $1/n$ at $s=i_j/n>0$, and cumulative $F(t)=\int_{[0,t]} s\,d\mu(s)$, any prefix guarantee $\lambda_K\le \alpha n^2+o(n^2)$ at $K=\lceil\kappa n\rceil$ restricts weak limit measures on $[0,B]$ to
+$$
+2\int_{\max(\beta,\kappa)}^B \min\{t^2/4,\,F(t)\}\,dt, \qquad \mu([0,B])\le \beta,
+$$
+split into early and late measures $\mu_E,\mu_L$ with $|\mu_E|\le\kappa$, $|\mu_L|\le\beta-\kappa$, and $2\int s\,d\mu_E(s)\le\alpha$ (from $2\sum_{j<K} i_j\le \lambda_K+K$) when $\rho\ge K$, whereas $\rho<K$ is bounded directly by the capped integral
+$$
+J(\alpha)=2\int_0^{1/2}\min(t^2/4,\alpha/2)\,dt=
+\begin{cases}
+\alpha/2-(2\alpha)^{3/2}/3,&0\le\alpha\le 1/8,\\
+1/48,&\alpha\ge 1/8,
+\end{cases}
+$$
+crossing $15625/798768$ at $\alpha_1\approx 0.090228160707965$.
+
+1. **Unique unconstrained extremizer.** Transferring weight below $\beta$ to $\beta$ and clipping $F$ to $\min(F,t^2/4)$ weakly reduces ordinary mass $F(B)/B+\int_\beta^B F(t)/t^2\,dt$. With multiplier $\nu\ge 0$ and $Y=F(B)$,
+   $$
+   \int_\beta^B F(t)\,dt \le \nu\beta-\frac{\nu Y}{B}+\int_{\max(\beta,\sqrt\nu)}^B \left(1-\frac{\nu}{t^2}\right)\min(t^2/4,Y)\,dt.
+   $$
+   For $\beta\in[5/29,1/5]$, taking $y=(5/2)\beta$ and $\nu=y(B-y)\le\beta^2$ gives concave derivative $B-z-\nu/z$ vanishing at $z=y$, attained by $F(t)=\min(t^2/4,y^2/4)$ with objective $\Phi(\beta)=(-2\beta^3-4y^3+3y^2)/24$. For $\beta<5/29$, fixing $\nu=(5/29)^2$ reduces $\nu\beta$ strictly; for $\beta>1/5$, even the unclipped $\int_\beta^B t^2/4\,dt$ is strictly smaller. Differentiating $\Phi$ isolates the unique global maximum $15625/798768$ at
+   $$
+   x_0=\beta=\frac{25}{129},\qquad y_0=\frac{125}{258},\qquad \mu_*=\frac{x_0}{4}\,\delta_{x_0}+\frac12\,\mathbf 1_{(x_0,y_0)}(s)\,ds.
+   $$
+
+2. **Exact conditioned critical curve.** The cheapest way for $\mu_*$ to supply early mass $\kappa\le x_0$ determines the sharp prefix threshold separating the relaxation from Shitov's value $S$:
+   $$
+   \alpha_{\mathrm{crit}}(\kappa)=
+   \begin{cases}
+   50\kappa/129,&0<\kappa\le 25/516,\\
+   (25/258+2\kappa)^2/2,&25/516\le\kappa\le 25/129,\\
+   +\infty,&25/129<\kappa\le 1/2.
+   \end{cases}
+   $$
+   Specifically $\alpha_{\mathrm{crit}}$ equals $1/258$ at $\kappa=1/100$, $625/33282$ at $\kappa=25/516$, $146689/3328200$ at $\kappa=1/10$, and $15625/133128$ at $\kappa=25/129$. Every strongly connected synchronizing DFA sequence satisfying $\lambda_{\lceil\kappa n\rceil}\le\alpha n^2+o(n^2)$ for fixed $\kappa\in(0,1/2]$ and $\alpha<\alpha_{\mathrm{crit}}(\kappa)$ admits a strict uniform cubic reduction below $S$ (in particular both $\kappa^2/2$ from paths and $\kappa^2$ from full cycles lie below $50\kappa/129$ for small $\kappa>0$).
+
+3. **Rank-two $\gamma<1$ collapse and $0<h=o(n)$ bridge.** Retaining rank-two core descent from rank $xn$ ($0\le x\le 1/2$) replaces Frankl's tail $\frac{7}{48}n^3$ with $(1-x)^3/6-1/48+\gamma x/2$, minimized at $x=\max(1-\sqrt\gamma,1/2)$ and yielding the exact Shitov tail saving
+   $$
+   \Delta_{\mathrm{Sh}}(\gamma)=
+   \begin{cases}
+   (1-\sqrt\gamma)^2(1+2\sqrt\gamma)/6,&1/4\le\gamma\le 1,\\
+   7/48-\gamma/4,&0\le\gamma<1/4.
+   \end{cases}
+   $$
+   Combined with Stage 1–2 cuts, any $\mathcal E_2$ sequence approaching $S$ must satisfy $\gamma=1-o(1)$, $k_{\min}=o(n)$ (by Stage 2's length-$\le d$ cut-avoiding prefix and $\alpha_{\mathrm{crit}}$), pure head floor $\liminf d/n\ge 2S=0.330789415700178\ldots$, and the stronger Stage 2 active-edge floor $\liminf d/n\ge \delta_*=0.344406807262841\ldots$ solving $\delta_*/2-\delta_*^3/6=S$ (so $0\le h<(1-\delta_*)n$). Meanwhile, the $h=1$ lift satisfies every scalar frontier parameter while admitting a quadratic reset word.
+
+<a id="direct-attack-e2-corank-prefix--uniform-sub-shitov"></a>
+### Uniform sub-Shitov theorem ($\operatorname{rt}(A)\le 0.1643\,n^3+O(n^2)$)
+
+**Theorem.** *Every synchronizing DFA on $n$ states satisfies $\operatorname{rt}(A)\le 0.1643\,n^3+O(n^2)$.*
+
+*Proof sketch.* First enter the unique closed strongly connected component $C$ in at most $\binom{n-|C|+1}{2}=O(n^2)$ letters; apply the strongly connected bound on $C$. For a strongly connected $n$-state DFA, set $D=\max_{|w|\le n-1}(n-|Qw|)$ and split at $\kappa=3/50=0.06$.
+
+- **Case 1 ($D\ge 0.06\,n$).** Put $K=\lceil 3n/50\rceil$. Gaps below $K$ contribute weight at most $n-1+K=O(n)$ and add at most $O(n^2)$ total cost; for $\rho<\lfloor n/2\rfloor$, ordinary mass over $j\in[\rho,\lfloor n/2\rfloor]$ is at most $\rho-K$. Any optimal discrete LP solution on integers $\rho,\ldots,N=\lfloor n/2\rfloor$ with active support $[b,c]$ either satisfies $c-b\le 1$ (contributing at most $n^3/216+O(n^2)$) or saturates every interior cap $b+1\le j<c$: indeed, if cap $j$ were last slack, $s_{j+1}>0$ and shifting $(\Delta s_b,\Delta s_j,\Delta s_{j+1})=(-\epsilon,\epsilon(j-b+1),-\epsilon(j-b))$ preserves mass and strictly raises the sum. Saturation forces $c\le (5/2)b-2K+O(\log n)$, yielding leading coefficient at most
+  $$
+  \frac{7}{48}+2\max\left\{\frac{1}{216},\;\max_{\substack{0\le x\le y\le 1/2\\ y\le \frac{5}{2}x-\frac{3}{25}}}\frac{-2x^3-4y^3+3y^2}{24}\right\}.
+  $$
+  With $x(y)=\frac{2}{5}(y+2\kappa)$ on $[4\kappa/3,1/2]$, rational bisection locates the unique critical point in $[0.4761164343357,0.4761164468527]$ and certifies upper bound $\le 0.164269055 < 0.1643$, while $\frac{7}{48}+\frac{2}{216}<0.1551$.
+
+- **Case 2 ($D<0.06\,n$).** Let $E_t$ be the graph of pairs mergeable in length $\le t$, with degrees $M_t=\Delta(E_t)$, $m_t=\delta(E_t)$, and $h_0=n-1$. Choosing path $|z|\le h_0$ with $pz=q$ for a maximum-degree vertex $q\in E_t$ leaves at most $D$ neighbors of $q$ outside $Qz$, proving Hong's degree-transport inequality $M_t\le m_{t+h_0}+D$. For any $Y\subseteq Q$ of size $n-r>n/2$ and minimum compression length $L>Jh_0+1$ ($J=\lceil\sqrt{n}\rceil$), pigeonhole one of $J$ disjoint $h_0$-intervals ending at $L-1$ to obtain $t<L$ with $L-t\le Jh_0+1$ and $m_{t+h_0}-m_t\le n/J$. Since $Y$ is independent in $E_t$, its $r$ complement vertices cover every edge: $(n-r)m_t\le rM_t$ implies $|E_t|\le rM_t\le\frac{r(n-r)}{n-2r}(D+n/J)$, while the first merger of $Y$ realizes distances $1,\ldots,L$ so $|E_t|\ge t$. Thus
+  $$
+  L \le \frac{r(n-r)}{n-2r}(D+n/J)+Jh_0+1.
+  $$
+  Taking the minimum against Frankl on $r/n\in[0.15,0.41]$ with $D/n<0.06$ saves $\int_{0.15}^{0.41}\bigl(\frac{t^2}{2}-0.06\frac{t(1-t)}{1-2t}\bigr)\,dt$, bounded below by a 260-bin rational Riemann sum $\ge 61/25000$, giving $\le 1/6-61/25000=12317/75000=0.164226666\ldots < 0.1643$. When $D=o(n)$, every fixed $r/n<1/2$ compresses in $o(n^2)$, yielding $\limsup\operatorname{rt}/n^3\le 7/48$.
+
+This self-contained $0.1643$ bound closes the Stage 1–2 $0<h=o(n)$ cubic regime relative to [Shitov (2019)](https://arxiv.org/abs/1901.06542). In global DFA asymptotics, Hong proves degree transport in [2611.00172v1](https://hexagonmath.org/2611.00172v1) and uniform $7/48$ in Lean 4 in [2611.00506v1](https://hexagonmath.org/2611.00506v1), and Borisov improves below $7/48$ via Bernstein polynomials in [2611.00932v1](https://hexagonmath.org/2611.00932v1). Distinct structural outputs here remain the RV26 $\mathcal E_2$ collapse curve ($\Delta_{\mathrm{Sh}}(\gamma)$, $\delta_*\approx 0.344407$, $k_{\min}=o(n)$), path/cycle prefix characterizations, exact $\alpha_{\mathrm{crit}}(\kappa)$, and radical-support avoidance below.
+
+<a id="direct-attack-e2-corank-prefix--fibre-excess-and-open-targets"></a>
+### Fibre excess, radical-support avoidance, and open targets
+
+For any word $u$ of exact corank $r$, kernel excess $\Delta(u)=\sum_{|f|\ge 2}(|f|-2)$ satisfies $|A|=n-2r+\Delta(u)$ on singleton inputs $A$, putting $B_0=Q\setminus A$. For a simple rank-two automaton with radical $T$ ($h=\dim T$, $d=n-1-h$) and $T_{B_0}=T\cap\mathbb C^{B_0}$, whenever $|A|>h-\dim T_{B_0}$ the affine plateau argument works in $V/T$: differences supported on $B_0$ span dimension at most $|B_0|-1-\dim T_{B_0}=W-1<d$, shrinking the stable avoidance window in the discrete compression bound to
+$$
+W = 2r - \Delta(u) - \dim T_{B_0}.
+$$
+Hence forcing a zero gap or certified window $W\le 2r-\zeta n$ across a fixed subinterval of $(x_0,y_0)$ gives an unconditional strict cubic improvement over $S$, even rank by rank without word compatibility. Equal-rank witnesses $Y=Qu$ yield the stronger window $r+1$ via per-fibre augmentation differences, matching Borisov's Theorem 1.4. While $\mathcal C_n$ shows full $\gamma=1$, $d=n-1$, and $k_{\min}=1$ still allow $\Delta(u)=0$ on shortest prefixes up to $\lfloor n/2\rfloor$, Černý simultaneously supplies a linear prefix; resolving whether general bounded-alphabet automata satisfy $\lambda_k=O(k^2)$ through a positive fraction, whether reducible $\mathcal E_2$ with $0<h=o(n)$ obeys a uniform quadratic reset bound, and whether the continuous measure $\mu_*$ is realized by any finite DFA family remain open.
+
+Exact reproducible checks (`py run.py script scripts/direct_attack/check_e2_corank_prefix.py`):
+
+| Check | Coverage | Verified outcome |
+| --- | --- | --- |
+| Path, `averaging/n`, and Černý profiles | $3\le n\le 12$, every corank | Exact $\lambda_k$ formulas and Černý fibre excess $\Delta\in\{0,1\}$ |
+| Rystsov $h=1$ and 4-letter cyclic lifts | $6\le n\le 14$, `audit` up to $n=9$ | Exact $2+\binom{k-2}{2}$ and $\le 2k-5$; $(h,P,k_{\min})=(1,\binom{n}{2}-2,1)$ |
+| Circular sweeps and bounded controls | $780$ sweeps, $566$ defect-1 DFAs, Kari, Dżyga (`p=3..6`), double-cycle (`p=3..8`) | Terminal half-corank $\le n-1+k$; defect-1 $\le k^2$; Kari $(17,25)$; Dżyga $2p-1$ and $\mu(0)=4p$ |
+| Exact LP and $\gamma$-tail frontier | Rational identities and bisection brackets | $S=8257/49923$, $\alpha_{\mathrm{crit}}(\kappa)$, $\Delta_{\mathrm{Sh}}(\gamma)$, $\delta_*\ge 0.344406807$ |
+| Uniform sub-Shitov certificates & fibre excess | Rational LP + 260-bin Riemann sum; 4 DFAs; bounded prefix BFS | Large branch $\le 0.164269055$, small branch $\le 12317/75000$, degree transport and $|A|=n-2r+\Delta(u)$ |
