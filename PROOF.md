@@ -54300,3 +54300,487 @@ Still OPEN: general Cerny; the opposite-pair c0 order-two model's all-n
 square; universal availability of any structural criterion above. Short
 root-return words are paid and cannot be assumed to exist at the required
 cost. The precise two-local-target implication is in the final proof note.
+
+
+<a id="direct-attack-rv26-structural-reductions"></a>
+<a id="direct-attack-rv26-structural-reductions--rv26-synthesis-and-structural-complexity-reductions"></a>
+### RV26 synthesis and structural complexity reductions
+
+**PROVED (paper) for all theorems below; finite witnesses COMPUTATIONALLY VERIFIED.**
+This section synthesizes the residual-core structure theorem of Rodaro and
+Venturi ([arXiv:2612.02285](https://arxiv.org/abs/2612.02285), hereafter RV26)
+with the congruence quotient lifts, bijective-return monoids, and
+obstruction families of this repository. All finite-domain invariants,
+entropy strip inequalities, packing state floors, quadratic lifts, and
+obstruction classifications are replayed by
+`py run.py script scripts/direct_attack/check_rv26_structural_reductions.py`
+using [`rv26_invariants.py`](scripts/direct_attack/rv26_invariants.py).
+
+Throughout, `A=(Q,Sigma,delta)` is an `n`-state synchronizing DFA (`n>=2`)
+acting on the right, `M(A)` is its transition monoid, `V=Aug_C(Q)` is the
+complex augmentation module (`dim V = n-1`), and `rt(A)` counts original
+alphabet letters. Every statement distinguishes formal proof on paper from
+bounded finite verification; unrestricted Cerny remains **OPEN**.
+
+<a id="direct-attack-rv26-cubic-reduction"></a>
+#### 1. Sharpened cubic reductions and non-simple Fibre--Frankl envelope
+
+<a id="direct-attack-rv26-cubic-reduction--fibre-frankl"></a>
+##### 1.1 Fibre--Frankl compression and the 5/96 cubic envelope
+
+Let `sigma` be a proper nontrivial congruence of a strongly connected
+synchronizing `n`-state DFA `A`, with `s=|Q/sigma|` classes of sizes
+`c_1,...,c_s` and minimum class size `b = min_j c_j`. Define
+`J_b(c) = binom(c+1,3) - binom(c-b+2,3)` (understanding `binom(m,k)=0` for
+`m<k`, so `J_1(c)=0`). Then
+```text
+rt(A) <= rt(A/sigma) + (s-1) + sum_j J_b(c_j).                      (FF1)
+```
+
+*Proof.* First apply a shortest reset word of `A/sigma`, then route the
+resulting singleton class of `A/sigma` along a shortest quotient path of length
+at most `s-1` (available by strong connectivity) to a minimum class of size
+`b`. Every subsequent word keeps the image inside one congruence class. When
+compressing a current image `S` of size `k` (`2<=k<=b`) via a shortest
+rank-lowering word of length `L`, each proper prefix `i=0,...,L-1` maps `S` to
+a `k`-set `S_i` inside one `sigma`-class, and a final merged pair pulls back
+to `P_i subset S_i` inside the same class. If `P_i subset S_j` for some
+`j<i`, replacing the suffix after `j` by the suffix from `i` shortens the
+compression word. Choosing general-position vectors in dimension `c-k+2` for
+each class of size `c>=k` and pairing `P_i` against the exterior product of
+the class complement of `S_i` yields a triangular evaluation matrix inside
+that class, bounding occurrences in that class by `binom(c-k+2,2)`. Summing
+over `k=2,...,b` (skipping ranks passed over in one step) telescopes to
+`sum_j J_b(c_j)`.
+
+For fixed `n, b>=2`, keeping one size-`b` class and repeatedly merging pairs of
+remaining classes increases each `k`-term by `xy - binom(k-1,2) > 0` for
+`x,y>=b`, so the exact discrete maximum equals
+```text
+G_n(b) = binom(b+1,3) + binom(n-b+1,3) - binom(n-2b+2,3),            (FF2)
+```
+whose first difference in `b` is `4b^2 - 3nb + (n^2+n)/2`. For `n>=8` the
+unique maximizing integer (up to a boundary zero-difference tie) is
+`ceil((3n - sqrt(n^2-8n))/8)`, and for `n=2,...,7` the maxima are
+`0,0,2,4,8,13`. Passing to the continuous envelope `beta = b/n in [0,1/2]`
+with `L_b(c) = [c^3-(c-b)^3]/6 >= J_b(c)`, merging non-minimum classes gains
+`6bxy - b^3 > 0`, giving
+```text
+sum_j J_b(c_j) <= n^3 F(beta),    F(beta) = (8*beta^3 - 9*beta^2 + 3*beta)/6 <= 5/96,
+```
+with unique maximum `5/96` at `beta=1/4`. By comparison with RV26 Lemma 8.4,
+`psi(beta) - F(beta) = beta^2(3-2*beta)/6 > 0` for all `beta in (0,1/2]`.
+
+*Elimination of non-simple minimal cubic violations.* Fix any `a > 5/96`.
+Then there exist `C >= 1` and `n_0(a)` such that any minimal-state strongly
+connected counterexample to `f(n) = a*n^3 + C*n^2` is simple. Indeed, for any
+nontrivial congruence of `A`:
+- if `b=1`, `(FF1)` gives `rt(A) <= f(n-1) + n - 2 < f(n)` for large `n`;
+- choosing integer `B` with `a/B^3 < (a - 5/96)/2`, if `b >= B` then `s <= n/B`
+  and `f(s) + s + sum_j J_b(c_j) <= (a/B^3 + 5/96)n^3 + C(n/B)^2 + n < f(n)`;
+- if `2 <= b < B`, then `s <= n/2` and `sum_j J_b(c_j) <= B binom(n,2)`, so
+  `f(s) + s + sum_j J_b(c_j) <= a*n^3/8 + C*n^2/4 + O(n^2) < f(n)`.
+A large enough `C` covers `n < n_0(a)` via Pin--Frankl's bound
+`binom(n+1,3) - 1`. (Standalone non-simple automata inherit any cubic lower
+coefficient of all SC DFAs by duplicating one state with redirected entry; the
+`5/96` improvement concerns minimal violations.)
+
+For a state-minimal counterexample to the **quadratic** conjecture `(n-1)^2`,
+state minimality supplies `rt(B_C) <= (b-1)^2` for the minimum-class return
+monoid `B_C` (since `b < n`) alongside the short-return cutoff `n-b+1`
+([Short first returns](#direct-attack-short-return-quotient-lift)), giving
+the conditional suffix bound
+`min{sum_j J_b(c_j), (n-b+1)(b-1)^2} <= n^3 max_{0<=beta<=1/2} min{F(beta), (1-beta)beta^2} = (1-beta_*)beta_*^2 n^3 + O(n^2)`,
+where `beta_* = (15 - sqrt(57))/28` and `(1-beta_*)beta_*^2 = 0.051959633791...`.
+
+<a id="direct-attack-rv26-cubic-reduction--simple-core-hybrid"></a>
+##### 1.2 Simple core-compression hybrid and sharpened Theorem D
+
+For a simple strongly connected synchronizing DFA with residual core `K`
+(`K \ {0} = {y : rk(y)=r}`, where `r` is the former rank), set
+`J = Jac(R(A))`, `T = VJ`, `H = V/T`, `h = dim T`, `d = n-1-h`, and decompose
+`H = oplus_i (C^{m_i})^{t_i}` under the core head `R_K = (langle K rangle + J)/J`.
+Writing `psi_i` for the factor action and `d_i` for its rank on a core
+idempotent gives `sum_i t_i d_i = r-1`. Any word `y` with `rk(y) <= k` satisfies
+`sum_i t_i rank(psi_i(y)) <= min(k-1, d)`, so for `y` non-reset some factor has
+`rank(psi_i(y))/d_i <= min(k-1, d)/(r-1)`. Selecting `x = k*y != 0` with `k in K`
+(since core images span the simple matrix factor) ensures the `d_i`-dimensional
+row space of `psi_i(x)` lies in that of `psi_i(y)`. A shortest killing word
+for `x` decreases `rank(psi_i(y))` by at least `d_i` in at most
+`L = min{D(2,r,n), |Lambda|}` letters, where `Lambda = {Qe : e^2=e in K \ {0}}`.
+Combining Pin--Frankl compression down to rank `<= k` with core descent yields
+```text
+rt(A) <= min_{2<=k<=n} [ binom(n-k+2,3) + floor(min(k-1,d)/(r-1)) L ]. (SH1)
+```
+
+For `r >= 3`, putting `q = r(r-1)^2` and optimizing `k = alpha*n` in
+`(1-alpha)^3/6 + alpha/q` at `alpha = 1 - sqrt(2/q)` yields the asymptotic cubic
+coefficient
+```text
+c_simple(r) = 1/q - 2*sqrt(2)/(3*q^{3/2}).
+```
+At `r=3` (`q=12`), this equals
+```text
+1/12 - sqrt(6)/108 = 0.060652872752...
+```
+(a 27.2% reduction below RV26's `1/12`). Incorporating Section 1.1 for
+non-simple minimal violations, RV26 Theorem 5.9 for trivial local groups in
+rank two, the sink reduction `rt(A) <= rt(A_0) + n(n-1)`, and the definition of
+`c_{E_2}` gives the sharpened global reduction (replacing RV26 Theorem D's
+constant `1/8 = 0.125` by `< 0.060653`, a `>2.06x` reduction):
+```text
+c_all <= max{ c_{E_2}, 1/12 - sqrt(6)/108 }.                        (TD')
+```
+
+Finite packing floors from `(SH1)` raise RV26's simple `r=3,4,5` first
+possible square-violation sizes `(13, 37, 81)` to **(18, 46, 93)**:
+- `r=3`: `D(2,3,18) = 48` (critical packing `47`; at `n=17` the leave-degree
+  cap gives `44` triples and hybrid cost `255 <= 256`).
+- `r=4`: `D(2,4,46) = 171` (critical packing `165`).
+- `r=5`: `423 <= D(2,5,93) <= 426` (critical packing `422`; a `5`-GDD of
+  type `4^20 12^1` with one added point yields `423` blocks, certifying the
+  exact threshold `93` independently of the exact packing number at `93`).
+
+<a id="direct-attack-rv26-vertical-radical"></a>
+#### 2. Vertical core head, radical pre-multiplication, and bijective returns
+
+Let `A` be strongly connected and quasi-simple or radical with monolith `sigma`,
+quotient size `s=|Q/sigma|`, minimum class size `b=min_j c_j`, `N=Rad(A) subset I(sigma)`,
+`S = M(A)/N`, fibre ideal `J_sigma = Syn(A/sigma)/N`, and vertical module
+`U = U_sigma = span{delta_p - delta_q : p sigma q}` (`dim U = n-s`). Write
+`B = <K>`, `J = Jac(R_sigma)`, `T = UJ`, `H_sigma = U/T`, and `d_sigma = n-s-dim T`.
+
+<a id="direct-attack-rv26-vertical-radical--zero-detection-and-premultiplication"></a>
+##### 2.1 Vertical core head and exact radical pre-multiplication
+
+For every nonzero `y in J_sigma`, its generated ideal contains the completely
+`0`-simple vertical core `K`; picking a core idempotent `f = uk in K` gives
+`Uf = Aug_C(Qf) != 0`, so `Uy != 0`. Thus `Uy = 0` iff `y = 0` in `S`, even
+though distinct core idempotents can induce the same action on `U` (witnessed
+on RV26's 4-state radical DFA by adjoining `v=(0,3,0,3)`, giving `av=a`,
+`va=v`, and identical action on `delta_0 - delta_3`). Moreover, for any
+distinct `p,q in Qe`, `(delta_p - delta_q)B` defines an atomic sub-congruence
+of `sigma`, yielding `UB = U`, semisimple corner `e R_sigma e = C G_e`,
+`T = {u in U : uB = 0}`, in-class injectivity of `q |-> (delta_q - delta_{q_C}) + T`,
+rational module decomposition, and the factor rank identities
+`sum t_i m_i = d_sigma` and `sum t_i d_i = r-1`.
+
+With `L_sigma = min{|Lambda|, sum_j D(2,r,c_j)}` (zero terms for `c_j < r`),
+annihilating `u_0 r` in `S` (where `u_0 in Syn(A/sigma)` has length
+`rt(A/sigma)` and `r` is a quotient route of length `<= s-1` to a minimum
+`sigma`-class) costs at most
+```text
+F(A,sigma) <= min_{2<=k<=b} [ sum_j(J_b(c_j) - J_k(c_j)) + floor(min(k-1,d_sigma)/(r-1)) L_sigma ],
+```
+and `0` if `b < r`. Set `w := u_0 r z in N subset I(sigma)`.
+- **Quasi-simple:** `N = Syn(A)`, so `w in Syn(A)` gives
+  `rt(A) <= rt(A/sigma) + (s-1) + F(A,sigma)`.
+- **Radical pre-multiplication:** Since `u_0 in Syn(A/sigma)` maps `Q` into a
+  single `sigma`-class and `w in I(sigma)` is constant on every `sigma`-class,
+  `u_0 w = u_0^2 r z in Syn(A/sigma) I(sigma) subset Syn(A)` resets `A`, giving
+```text
+rt(A) <= 2*rt(A/sigma) + (s-1) + F(A,sigma).                        (RP1)
+```
+This removes RV26's `(1/2) n^{5/2}` radical pair-merging suffix (RV26 Lemma 7.4)
+and avoids doubling `F(A,sigma)` or `s-1`. When the residual rank is `r >= 3`,
+splitting at `beta = b/n <= 0.49` versus `beta > 0.49` (after `0.01n` rank
+compression across two classes) strictly lowers the fibre cubic coefficient
+below `1/48 - 1/3600`.
+
+<a id="direct-attack-rv26-vertical-radical--return-monoid-bridge"></a>
+##### 2.2 Bridge to return monoids and elimination of balanced-cuts
+
+Fix a `sigma`-class `C` containing `F=Qe`. Its return monoid `M_ret(C)` has
+corner `e M_ret(C) e` consisting of `G_e` together with constants from `N`, and
+the core images inside `C` form one orbit under noncollapsing returns with
+common local group `G_e` (acting transitively on core images via `ew` elements).
+Passing to `U` projects away `s-1` stochastic-row weights needed for full-class
+reset, explaining why `dim(Aug_other)` excursion spans stop at `n-b-s+2` while
+synchronizing first-return cutoffs remain `n-b+1`. In RV26 Example 6.5
+(balanced cuts `A_{b,s}`), the wreath action makes the bijective-edge graph
+strongly connected, so the exact return theorem ([Bijective fiber returns](#direct-attack-bijective-fiber-return-monoid))
+gives `rt(A) <= s(s-1) + (2s-1)(b-1)^2 < (sb-1)^2`, eliminating every uniform
+balanced-cuts automaton from state-minimal counterexamples for all `b,s`.
+
+<a id="direct-attack-rv26-cyclic-entropy-packing"></a>
+#### 3. Exact cyclic-core entropy theorem and sharp polynomial packing
+
+The results of this subsection resolve cyclic-prime cores `G_e = C_p` for ALL
+primes `p >= 3` at polynomial scale with sharp constants.
+
+<a id="direct-attack-rv26-cyclic-entropy-packing--entropy-theorem"></a>
+##### 3.1 Exact discrete entropy contraction on Z/p x {0,1}
+
+**Theorem (Sharp `K_{p,p}` edge contraction).** Fix an integer `p >= 3`, put
+`lambda = log(p)/log(2p)`, `alpha = 1/lambda = 1 + log_p(2)`, and
+`c = p(1 - lambda)`. For any probability law `(I, V)` on `(Z/p) x {0,1}` with
+`u_i = P(I=i, V=0)` and `v_j = P(I=j, V=1)`,
+```text
+(1/p) sum_{i,j=1}^p -(u_i+v_j) log(u_i+v_j) >= lambda H(I,V),      (ENT1)
+```
+equivalently
+```text
+H(I,V) <= ((1 + log_p 2)/p) sum_{r=0}^{p-1} H(I + rV).              (ENT2)
+```
+Equality holds precisely at point distributions and at the uniform law on `2p`
+atoms.
+
+*Proof.* Set `f(x,y) = (x+y)log(x+y) - x log x - y log y` and
+`F(u,v) = sum_{i,j} f(u_i,v_j) - c H(u,v)`. By compactness a nonnegative
+maximum occurs on some face of positive support. With one side zero, `F = -cH <= 0`.
+On an interior face (`a = sum u_i > 0`, `b = sum v_j = 1-a > 0`), Lagrange
+stationarity with multiplier `F+c` gives, for every positive `x=u_i`,
+`(prod_j (x+v_j))^{1/p} = e^{F/p} x^lambda`, and symmetrically for `v_j`.
+When `F >= 0`, AM--GM yields `h(x) := x^lambda - x <= b/p` (strict when
+`F > 0` or the opposite list is nonconstant). Swapping sides to ensure `a >= 1/2`
+and taking `x = max u_i` gives `x >= 1/(2p)`, `b <= 1/2`, and `b <= 1-x`.
+
+*Case `p >= 4`.* Here `h(1/(2p)) = 1/(2p)`, `h(1) = 0`, and `h(1/2) > 1/(2p)`
+(equivalently `2^{1-lambda} > 1+1/p`, verified by `2 > (5/4)^3` at `p=4` and
+`p(log 2)^2 > log(2p)` for `p >= 5`, checked at `p=5` via `log 2 > 56/81`,
+`log 10 < 7/3` with positive derivative thereafter). Concavity of `h` on
+`[1/(2p), 1/2]` and `[1/2, 1]` yields `h(x) >= min(1/(2p), (1-x)/p) >= b/p`,
+strictly on `(1/(2p), 1)` by strict concavity, forcing `F < 0` except at the
+uniform (`x=1/(2p)`) and point (`x=1`) equality cases.
+
+*Case `p = 3`.* Here `1/2 < lambda < 8/13` (since `3^5 < 2^8`). Comparing
+`x^{8/13} - x` at `0.415` and `0.650` restricts any interior maximizer with
+`F >= 0` to `x in (0.415, 0.650)`. Letting `y = max_j v_j in [b/3, b]` and
+averaging the two remaining `u`-coordinates bounds the first-order geometric
+mean on `y` above by `R(x,b,y)^{1/3} y^{8/13}` where
+`R(x,b,y) = (x+y)(y+(1-b-x)/2)^2 / y^{24/13}`. Since `d(log R)/d(log y)` is
+nondecreasing in `y`, `max_{[b/3,b]} R` occurs at `t*b` (`t in {1/3, 1}`).
+On the six strips `(x_0, x_1, b_0)` partitioned over `[0.415, 0.650]`
+(`b_0 = 0.482, 0.461, 0.436, 0.409, 0.379, 0.351`), monotonicity of `h` yields
+`b >= 3h(x_1) > b_0` (`x_1^8 > (x_1+b_0/3)^13`), and exact integer-power
+comparisons confirm `[(x_0+t*b_0)(t*b_0+(1-b_0-x_0)/2)^2]^{13} < (t*b_0)^{24}`
+for both `t=1/3` and `t=1`. Monotonicity in `b` and `x` proves `R < 1`,
+excluding `F >= 0` everywhere inside `(1/6, 1)`. Finally, `(ENT1)` equals
+`(ENT2)` because the `p` shifts `I + rV` (`0<=r<p`) enumerate every `(i,j)`
+once.
+
+<a id="direct-attack-rv26-cyclic-entropy-packing--sharp-packing"></a>
+##### 3.2 Sharp polynomial packing and super-polynomial state floors
+
+**Theorem (Sharp cyclic-core packing bound).** For every strongly connected
+synchronizing automaton `A` with residual core `K` having local group `G_e = C_p`
+(`p >= 3` prime), whether `A` is simple or vertical (quasi-simple or radical),
+```text
+simple:    |Lambda| <= P_p(n) := (n^{1 + log_p 2} - n) / p,
+vertical:  |Lambda| <= sum_{j=1}^s P_p(c_j) <= P_p(n).              (CP1)
+```
+Equality holds at every `n = p^k` via the copying affine family on `(Z/p)^k`
+(simple) and via equal `(Z/p)^k`-fibre lifts (quasi-simple vertical).
+
+*Proof.* By Gibbs' variational identity (`log Z = H(I,V) + alpha sum_r E[log x_{r,I+rV}]`)
+and `(ENT2)`, any positive weights `x_{r,i}` yield the one-coordinate Loomis--Whitney
+inequality; induction on dimension gives `T_p(A_0,...,A_{p-1}) <= prod_r |A_r|^{alpha}`,
+where `T_p` counts arithmetic progressions `(x_0 + j*v)` with `v in {0,1}^t`.
+Choosing `A_r = S subset (Z/p)^t`, separating `v=0` (`|S|` tuples) from `v!=0`
+(`p` cyclic shifts per oriented `p`-cycle, with unique `{0,1}` increment direction
+because `p >= 3`), yields at most `(|S|^{alpha} - |S|)/p = P_p(|S|)`
+oriented `p`-cycles in any subset `S`.
+
+In the simple case, RV26's rational core head is `M_d(E)` (`E = Q(zeta_p)`),
+and indexing coordinates by **all nonzero core idempotents** `f in K \ {0}`
+via `E`-affine retractions onto `mu_p` (sharing the global central generator
+`c_{zeta_p} in Z(R_{K,Q})`) embeds `Phi: Q -> (Z/p)^t` injectively (every
+core kernel arises from an idempotent in its `R`-class, and cut duality
+separates every pair). On any core image `x_j = mu + v c_{zeta_p}^j`, centrality
+forces `Phi_f(x_j)` to be constant (`0`-increment) or cycle through all `p`
+roots with increment `+1` (`1`-increment, by rational affine independence of
+`mu_p` from cyclotomic irreducibility of `sum zeta_p^j = 0`). Thus `Lambda`
+bijects into a collection of `{0,1}`-oriented `p`-cycles in `Phi(Q) subset (Z/p)^t`,
+proving `(CP1)`. In the vertical case, `H_{sigma,Q}` factors through `M_{d_sigma}(E)`,
+class differences remain separated within each `sigma`-class, and applying
+`P_p` class by class yields `sum_j P_p(c_j)`.
+
+*Metric consequences and exact state floors.* Substituting `L = min{D(2,p,n), floor(P_p(n)), |Lambda|}`
+into `(SH1)` with `r=p` gives
+```text
+rt(A) <= ((n-1-h)/(p(p-1))) (n^{1 + log_p 2} - n) < n^{2 + log_p 2} / [p(p-1)].
+```
+In a minimum-state counterexample, both the simple bound `n^{log_p 2} > 1 + (1-1/n)p(p-1)`
+and the vertical bound with `c(s) = s(s-1)` (quasi-simple) or `(2s-1)(s-1)` (radical,
+by `(RP1)`),
+```text
+n^{log_p 2} > 1 + s*p*(p-1) ( (n-1)^2/n^2 - c(s)/n^2 ),
+```
+force the super-polynomial floor `n > p^{(2-o(1)) log_2 p}` (eliminating RV26's
+tower-type digraph-removal dependence and raising RV26's `Omega(p^4)` floor).
+Exact integer/80-digit-Decimal thresholds at which the simple bounds first
+exceed `(n-1)^2`:
+
+| `p` | Unfloored pure | Pure `rt` first `n` | Pure bound there | Hybrid first `n` | Hybrid bound there | Optimal `k` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 21 | 23 | 517 | 29 | 794 | 22 |
+| 5 | 1,173 | 1,177 | 1,385,034 | 1,252 | 1,565,500 | 1,204 |
+| 7 | 38,521 | 38,527 | 1,484,336,149 | 39,042 | 1,524,200,248 | 38,760 |
+| 11 | 11,902,957 | 11,902,961 | 141,680,471,045,152 | 11,914,139 | 141,946,685,240,245 | 11,909,260 |
+
+*Elimination of `C_3` from RV26 Corollary 6.4.* For any simple strongly
+connected DFA whose core head `R_K` is non-simple, RV26 Theorem 5.2 and
+Lemma 5.5 imply either `r >= 5` or `G_e = C_3`. By `(CP1)`, the `C_3` branch has
+exponent `2 + log_3 2 = 2.6309... < 3`, while the `r >= 5` branch obeys
+`(SH1)` at `q >= 80`, giving the uniform asymptotic cubic bound for all
+simple DFAs with non-simple core head:
+```text
+limsup rt(A)/n^3 <= 1/80 - 2*sqrt(2)/(3 * 80^{3/2}) = 0.011182384...
+```
+and `rt(A) <= (n-1)^2` holds unconditionally for all such DFAs with `n <= 28`
+(the `C_3` hybrid first exceeds `(n-1)^2` at `n = 29`).
+
+<a id="direct-attack-rv26-open-problem-81"></a>
+#### 4. Open Problem 8.1: irreducibility, cut duality, and quadratic reducible E_2
+
+RV26 Open Problem 8.1 asks whether every simple minimum-state counterexample
+is irreducible (`R(A) = End(V)`, equivalently `h = 0` in `E_2`).
+
+<a id="direct-attack-rv26-open-problem-81--corank-and-cut-duality"></a>
+##### 4.1 Corank-1 irreducibility, support obstructions, and exact rank-2 algebra
+
+1. **Corank-<=1 irreducibility.** Every simple synchronizing DFA whose letters
+   all have rank `>= n-1` is irreducible: any nonzero proper invariant subspace
+   `L subset V` defines a congruence `p ~ q iff delta_p - delta_q in L`,
+   which equals `Delta_Q` by simplicity, so `L` excludes all roots `delta_p - delta_q`.
+   Every transformation of rank `>= n-1` acts invertibly on `L`; synchronization
+   therefore forces `L` to admit a killing letter of rank `<= n-2`. More
+   strongly, on any real invariant subspace of minimum nonzero support `u`,
+   every killing letter has defect at least `ceil(u/2)` (`>= 2`).
+2. **Cut-space duality and support constraints.** For any simple former-rank-`r`
+   DFA, define the core-fibre indicator span `W_F = span{1_F : F a core fibre} subset C^Q`.
+   Since `(v*k)_p = sum_{q in p k^{-1}} v_q` for `k in K`, cut annihilators
+   give `T = V cap W_F^perp`, `dim W_F = d + 1`, and separating core fibres
+   (including `p,q` separated by some fibre). In particular, support size `3`
+   in `T` is impossible for every `h >= 1` (a `3`-vector has no proper nonempty
+   zero-sum part), and support size `4` forces `(1,1,-1,-1)` up to scaling
+   and permutation. If every state is a singleton core fibre, `T=0` and rank-2
+   implies irreducibility. Complete reachability also implies irreducibility
+   directly (every co-singleton rank-`(n-1)` image maps into every proper
+   invariant subspace invertibly), yet complete reachability leaves singleton
+   core fibres optional: on `n=4`, `a=(0,3,1,2)`, `b=(1,1,3,2)`,
+   `c=(0,0,1,3)`, `d=(0,2,0,0)` is irreducible in `E_2`, completely reachable
+   (`15` nonempty subsets), and has singleton core fibres strictly `{1,2,3}`.
+3. **Exact rank-2 algebra.** In simple former rank two, `B = <K>` equals
+   `Hom(H,V)` (maps killing `T`), so `dim R(A) = (n-1)d + dim R_T`. When `h=1`,
+   `Jac(R(A)) = Hom(H,T)` satisfies `Jac(R)^2 = 0` and `dim R(A) = (n-1)d + 1`.
+
+<a id="direct-attack-rv26-open-problem-81--rystsov-and-pointer"></a>
+##### 4.2 Exact quadratic h=1 growth and dense Boolean-cube d^2 bound
+
+**Theorem (Rystsov path lift in reducible `E_2`).** For `m = n-4 >= 2`,
+partition `Q = S cup O` with `S={0,1,2,3}` and `O={o_1,...,o_m}`. Take the
+generators: 4-cycle `(0 1 2 3)`, involution `(0 1)(2 3)`, the `m-1` adjacent
+transpositions `(o_i o_{i+1})`, and the defect-2 map `b`: `{0,1} -> 0`,
+`{2,3} -> o_1`, `o_1 -> 1`, fixing `o_i` (`i>1`). Then `A` is simple, belongs to
+`E_2` with `h=1` (`T = C(delta_0 - delta_1 + delta_2 - delta_3)`), has
+`|Lambda| = binom(n,2)-2`, `k_min = 1`, and exact reset threshold
+```text
+rt(A) = m(m+1)/2 + 2 = (n-4)(n-3)/2 + 2.                           (RL1)
+```
+*Proof.* Independent transitive actions on `S,O` connected by `b` give strong
+connectivity; simplicity follows because any identification in `O` collapses
+`O` and crosses to `S` via `b`, while any pair in `S` rotates to cross the
+two balanced pairs `{0,1},{2,3}` of `b`. The potential `sum_{o_i in X} i`
+decreases by at most `1` per letter, starts with `0` decrease on the first `b`,
+and must reach `{0,1}` or `{2,3}` (no outside states) before the final `b`,
+giving lower bound `1 + m(m+1)/2 + 1`. Resetting `o_1,...,o_m` sequentially via
+`(o_i ... o_1) b` matches equality. The leading coefficient `1/2` holds relative
+to both `n^2` and `d^2`; exceeding `d^2` or `(n-1)^2` for general reducible
+`E_2` remains **OPEN**.
+
+A **dimension-sensitive head-rank refinement** holds in every `E_2` DFA: with
+`P = |Lambda|`, `M = binom(n,2)-P`, any word `y` with `j = rank_H(y) > 0`
+induces at least `A(j) = max{j, binom(j+1,2)-M}` distinct active core pairs
+(since active core roots span `Aug(Qy)`, and non-active image pairs charge
+distinct missing pairs), giving suffix cost at most
+`sum_{j=1}^{d_0} (P + 1 - A(j))`. Furthermore, when a cut basis realizes `Q`
+affinely as `X subset {0,1}^d` with `|X| > 3 * 2^{d-2}`, every letter coordinate
+depends on at most one input coordinate (multi-variable affine dependence on
+`{0,1}` values misses at least one vertex per square, forcing `>= 2^{d-2}`
+missing vertices), so coordinate pointer descent proves `rt(A) <= d(d+1)/2 < d^2`,
+attained with equality on full `{0,1}^d` (`h = 2^d - 1 - d`).
+
+<a id="direct-attack-rv26-dense-e2-obstructions"></a>
+#### 5. Dense irreducible rank two, Conditioned Shitov bound, and obstructions
+
+<a id="direct-attack-rv26-dense-e2-obstructions--cut-prefixes-and-shitov"></a>
+##### 5.1 Short cut prefixes and Conditioned Shitov strict improvement
+
+Let `A in E_2` be simple with `d = n-1-h`, stationary distribution `pi > 0`
+for the uniform random letter walk, core cuts `C_i` (`k_min = min_i |C_i|`),
+`gamma = |Lambda|/binom(n,2)`, `delta = d/n`, `kappa = k_min/n`, and `t = 1-kappa`.
+Because the core-fibre indicator space `W_F` (`dim(W_F/C 1_Q) = d`) is closed
+under pullback and reset words end both inside and outside any nontrivial cut
+`C`, layer stabilization of `span{pi M_w - pi : |w|<=j}` on `W_F` proves the
+existence of words of length `<= d` increasing `pi(A_max)` (`s <= A_max`, rank
+`<= |A_max|`) and decreasing `pi(A_min)` (`s cap A_min = empty`, rank
+`<= n - k_min`). Pairing this avoiding prefix with Pin--Frankl + core descent
+gives
+```text
+rt(A) <= min_{2<=k<=n-k_min} [ d + binom(n-k+2,3) - binom(k_min+2,3) + |Lambda| min(k-1, d) ].
+```
+Relative to the rounded `0.1654` Shitov benchmark, any violation of `0.1654 n^3`
+inside `E_2` requires:
+```text
+gamma > gamma_* = 0.900194650360...,    delta > 0.3308/gamma,    kappa^3 < 3*gamma - 2*gamma^{3/2} - 0.9924,
+```
+in particular `kappa < 0.196609514498...` (and `0.3308/gamma` below `1` leaves
+`h` unconstrained above zero only when `gamma -> 1`).
+
+**Theorem (Conditioned Shitov bound for positive cut fraction).** Whenever an
+automaton reaches corank `>= c_n >= kappa*n` in length `O(n)` (for instance via
+the avoiding cut prefix `c_n >= k_min` in `E_2` within `d <= n`),
+```text
+limsup_{n->infty} rt(A)/n^3 <= 7/48 + 2 max{ 1/216, max_{0<=x<=y<=1/2, y <= (5/2)x - 2*kappa} (-2x^3 - 4y^3 + 3y^2)/24 }.
+```
+For every fixed `kappa > 0`, this upper bound lies strictly below Shitov's
+exact constant `7/48 + 15625/798768 = 0.165394707850...` (`0.1652385899...` at
+`kappa=0.01`, `0.1644895077...` at `kappa=0.05`, `0.1632426007...` at
+`kappa=0.10`).
+
+*Proof.* Letting `lambda_i` be the minimum word length to corank `i`, any early
+gaps below `c_n` lie inside `lambda_{c_n} = O(n)`, contributing `O(n)` to
+Shitov's weighted sum `2 sum_{j<=r} j s_j` for `r in [rho, floor(n/2))` and
+absorbing into `O(n^2)`. The remaining gap multiplicity budget becomes
+`sum s_j <= rho - c_n`, tightening Shitov's LP constraint from
+`y <= (5/2)x` to `y <= (5/2)x - 2*kappa` after mass shifting and saturation
+perturbation `Delta s_beta = -eps`, `Delta s_j = eps(j-beta+1)`,
+`Delta s_{j+1} = -eps(j-beta)`. Because Shitov's unique unconstrained optimizer
+`(x,y) = (25/129, 125/258)` satisfies `y = (5/2)x`, compactness separates it
+for every `kappa > 0`.
+
+**Terminal-filtration barrier.** Combining the rank-conditioned count bound
+`C(k) <= P - max(k-1, binom(k,2)-M) + 1` with the independent terminal wedge
+bound `binom(a,2) + min_{L>=1} (L - tau_a(T_L))` (`a = n-k+2`) satisfies
+`(binom(n,2) - binom(k,2) + 1) - binom(n-k+2,2) = (k-2)(n-k) >= 0` on `C_n`,
+where `kappa = 1/n = o(1)` also collapses the Conditioned Shitov gain. Hence
+any further cubic improvement below Shitov must couple actual prefix images to
+multi-rank pair compatibility inside the sole remaining bottleneck: dense
+irreducible `E_2` with `gamma > 0.90019465...`, `delta > 0.3308/gamma`, and
+`k_min = o(n)`.
+
+<a id="direct-attack-rv26-dense-e2-obstructions--obstruction-survival"></a>
+##### 5.2 Classification of repository obstructions in reduced classes
+
+| Obstruction family | Residual classification | Scope summary |
+|---|---|---|
+| Terminal-window Cerny barrier (`C_n`) | Irreducible `E_2` | All `n>=2`; distance spectrum `1..binom(n,2)` (`n=3..12`) |
+| Quadratic bridge (`C_{6h}`) | Irreducible `E_2` | All `h>=1`; bridge costs `8,28,60` (`h=1,2,3`) |
+| Transposition-fold image extension | Irreducible `E_2` | All `r>=2`; entry costs `5,9,14,20` (`r=2..5`) |
+| Fixed ternary image extension | Irreducible `E_2` | All `p>=2` |
+| Direct fixed binary image extension | Irreducible `E_2` | All `p>=2`; entry `5,8,13,18`, `rt=5,9,17,25` (`p=2..5`) |
+| Permutation-averaging embedding | Irreducible `E_2` | Full symmetric group on embedded core |
+| Augmented all-optimal log counter | Irreducible `E_2` | Base counter excluded; `Sym`-augmented `n=3,7,15` in `E_2` |
+| Locally shortest log history | Irreducible `E_2` | All `d>=3`, `n=2^d-1` |
+| Optimal phase dependence | Irreducible `E_2` | Two 5-state witnesses (`rt=15,14`) |
+| Unique shortest binary dependence | Irreducible `E_2` | 5-state witness (`rt=4`, `abaa`) |
+| Kari 6-state inverse shrink | Irreducible `E_2` | `rt=25`, `|Lambda|=15`, 1 shrink |
+| Antipodal corank slack | Irreducible `E_2` | Odd `m>=3`; `11` singular letters at `m=5` |
+| Completed Figure 3 controls | Irreducible `E_2` | Sizes `9, 12`, `rt=38, 63` |
+| Selector-coded fixed binary extension | Quasi-simple | Outside `E_2`; all `p>=2` |
+| Balanced-cuts (`A_{b,s}`, RV26 Ex. 6.5) | Quasi-simple | Outside `E_2`; eliminated by bijective-return lift |
+| Bijective-edge sharp return family | Quasi-simple | Outside `E_2`; all `h,s>=2` (`cutoff=2s-1`) |
+| Kari coordinate products (`d>=2`) | Outside residual classes | Boolean congruence lattice (`rt=50` at `n=36`) |
+| Nonbijective uniform cutoff family | Outside residual classes | All odd `h>=3`; two pair atoms (`cutoff=h+1`) |
+| Nonuniform odd-tail short-return cutoff | Outside residual classes | All odd `t>=3`; cross-fibre twin atom |
