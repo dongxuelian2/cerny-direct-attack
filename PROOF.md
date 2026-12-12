@@ -54300,3 +54300,1038 @@ Still OPEN: general Cerny; the opposite-pair c0 order-two model's all-n
 square; universal availability of any structural criterion above. Short
 root-return words are paid and cannot be assumed to exist at the required
 cost. The precise two-local-target implication is in the final proof note.
+
+
+<a id="direct-attack-rv26-structural-reductions"></a>
+<a id="direct-attack-rv26-structural-reductions--rv26-synthesis-and-structural-complexity-reductions"></a>
+### RV26 synthesis and structural complexity reductions
+
+**PROVED (paper) for all theorems below; finite witnesses COMPUTATIONALLY VERIFIED.**
+This section synthesizes the residual-core structure theorem of Rodaro and
+Venturi ([arXiv:2612.02285](https://arxiv.org/abs/2612.02285), hereafter RV26)
+with the congruence quotient lifts, bijective-return monoids, and
+obstruction families of this repository. All finite-domain invariants,
+entropy strip inequalities, packing state floors, quadratic lifts, and
+obstruction classifications are replayed by
+`py run.py script scripts/direct_attack/check_rv26_structural_reductions.py`
+using [`rv26_invariants.py`](scripts/direct_attack/rv26_invariants.py).
+
+Throughout, `A=(Q,Sigma,delta)` is an `n`-state synchronizing DFA (`n>=2`)
+acting on the right, `M(A)` is its transition monoid, `V=Aug_C(Q)` is the
+complex augmentation module (`dim V = n-1`), and `rt(A)` counts original
+alphabet letters. Every statement distinguishes formal proof on paper from
+bounded finite verification; unrestricted Cerny remains **OPEN**.
+
+<a id="direct-attack-rv26-cubic-reduction"></a>
+#### 1. Sharpened cubic reductions and non-simple Fibre--Frankl envelope
+
+<a id="direct-attack-rv26-cubic-reduction--fibre-frankl"></a>
+##### 1.1 Fibre--Frankl compression and the 5/96 cubic envelope
+
+Let `sigma` be a proper nontrivial congruence of a strongly connected
+synchronizing `n`-state DFA `A`, with `s=|Q/sigma|` classes of sizes
+`c_1,...,c_s` and minimum class size `b = min_j c_j`. Define
+`J_b(c) = binom(c+1,3) - binom(c-b+2,3)` (understanding `binom(m,k)=0` for
+`m<k`, so `J_1(c)=0`). Then
+```text
+rt(A) <= rt(A/sigma) + (s-1) + sum_j J_b(c_j).                      (FF1)
+```
+
+*Proof.* First apply a shortest reset word of `A/sigma`, then route the
+resulting singleton class of `A/sigma` along a shortest quotient path of length
+at most `s-1` (available by strong connectivity) to a minimum class of size
+`b`. Every subsequent word keeps the image inside one congruence class. When
+compressing a current image `S` of size `k` (`2<=k<=b`) via a shortest
+rank-lowering word of length `L`, each proper prefix `i=0,...,L-1` maps `S` to
+a `k`-set `S_i` inside one `sigma`-class, and a final merged pair pulls back
+to `P_i subset S_i` inside the same class. If `P_i subset S_j` for some
+`j<i`, replacing the suffix after `j` by the suffix from `i` shortens the
+compression word. Choosing general-position vectors in dimension `c-k+2` for
+each class of size `c>=k` and pairing `P_i` against the exterior product of
+the class complement of `S_i` yields a triangular evaluation matrix inside
+that class, bounding occurrences in that class by `binom(c-k+2,2)`. Summing
+over `k=2,...,b` (skipping ranks passed over in one step) telescopes to
+`sum_j J_b(c_j)`.
+
+For fixed `n, b>=2`, keeping one size-`b` class and repeatedly merging pairs of
+remaining classes increases each `k`-term by `xy - binom(k-1,2) > 0` for
+`x,y>=b`, so the exact discrete maximum equals
+```text
+G_n(b) = binom(b+1,3) + binom(n-b+1,3) - binom(n-2b+2,3),            (FF2)
+```
+whose first difference in `b` is `4b^2 - 3nb + (n^2+n)/2`. For `n>=8` the
+unique maximizing integer (up to a boundary zero-difference tie) is
+`ceil((3n - sqrt(n^2-8n))/8)`, and for `n=2,...,7` the maxima are
+`0,0,2,4,8,13`. Passing to the continuous envelope `beta = b/n in [0,1/2]`
+with `L_b(c) = [c^3-(c-b)^3]/6 >= J_b(c)`, merging non-minimum classes gains
+`6bxy - b^3 > 0`, giving
+```text
+sum_j J_b(c_j) <= n^3 F(beta),    F(beta) = (8*beta^3 - 9*beta^2 + 3*beta)/6 <= 5/96,
+```
+with unique maximum `5/96` at `beta=1/4`. By comparison with RV26 Lemma 8.4,
+`psi(beta) - F(beta) = beta^2(3-2*beta)/6 > 0` for all `beta in (0,1/2]`.
+
+*Elimination of non-simple minimal cubic violations.* Fix any `a > 5/96`.
+Then there exist `C >= 1` and `n_0(a)` such that any minimal-state strongly
+connected counterexample to `f(n) = a*n^3 + C*n^2` is simple. Indeed, for any
+nontrivial congruence of `A`:
+- if `b=1`, `(FF1)` gives `rt(A) <= f(n-1) + n - 2 < f(n)` for large `n`;
+- choosing integer `B` with `a/B^3 < (a - 5/96)/2`, if `b >= B` then `s <= n/B`
+  and `f(s) + s + sum_j J_b(c_j) <= (a/B^3 + 5/96)n^3 + C(n/B)^2 + n < f(n)`;
+- if `2 <= b < B`, then `s <= n/2` and `sum_j J_b(c_j) <= B binom(n,2)`, so
+  `f(s) + s + sum_j J_b(c_j) <= a*n^3/8 + C*n^2/4 + O(n^2) < f(n)`.
+A large enough `C` covers `n < n_0(a)` via Pin--Frankl's bound
+`binom(n+1,3) - 1`. (Standalone non-simple automata inherit any cubic lower
+coefficient of all SC DFAs by duplicating one state with redirected entry; the
+`5/96` improvement concerns minimal violations.)
+
+For a state-minimal counterexample to the **quadratic** conjecture `(n-1)^2`,
+state minimality supplies `rt(B_C) <= (b-1)^2` for the minimum-class return
+monoid `B_C` (since `b < n`) alongside the short-return cutoff `n-b+1`
+([Short first returns](#direct-attack-short-return-quotient-lift)), giving
+the conditional suffix bound
+`min{sum_j J_b(c_j), (n-b+1)(b-1)^2} <= n^3 max_{0<=beta<=1/2} min{F(beta), (1-beta)beta^2} = (1-beta_*)beta_*^2 n^3 + O(n^2)`,
+where `beta_* = (15 - sqrt(57))/28` and `(1-beta_*)beta_*^2 = 0.051959633791...`.
+
+<a id="direct-attack-rv26-cubic-reduction--simple-core-hybrid"></a>
+##### 1.2 Simple core-compression hybrid and sharpened Theorem D
+
+For a simple strongly connected synchronizing DFA with residual core `K`
+(`K \ {0} = {y : rk(y)=r}`, where `r` is the former rank), set
+`J = Jac(R(A))`, `T = VJ`, `H = V/T`, `h = dim T`, `d = n-1-h`, and decompose
+`H = oplus_i (C^{m_i})^{t_i}` under the core head `R_K = (langle K rangle + J)/J`.
+Writing `psi_i` for the factor action and `d_i` for its rank on a core
+idempotent gives `sum_i t_i d_i = r-1`. Any word `y` with `rk(y) <= k` satisfies
+`sum_i t_i rank(psi_i(y)) <= min(k-1, d)`, so for `y` non-reset some factor has
+`rank(psi_i(y))/d_i <= min(k-1, d)/(r-1)`. Selecting `x = k*y != 0` with `k in K`
+(since core images span the simple matrix factor) ensures the `d_i`-dimensional
+row space of `psi_i(x)` lies in that of `psi_i(y)`. A shortest killing word
+for `x` decreases `rank(psi_i(y))` by at least `d_i` in at most
+`L = min{D(2,r,n), |Lambda|}` letters, where `Lambda = {Qe : e^2=e in K \ {0}}`.
+Combining Pin--Frankl compression down to rank `<= k` with core descent yields
+```text
+rt(A) <= min_{2<=k<=n} [ binom(n-k+2,3) + floor(min(k-1,d)/(r-1)) L ]. (SH1)
+```
+
+For `r >= 3`, putting `q = r(r-1)^2` and optimizing `k = alpha*n` in
+`(1-alpha)^3/6 + alpha/q` at `alpha = 1 - sqrt(2/q)` yields the asymptotic cubic
+coefficient
+```text
+c_simple(r) = 1/q - 2*sqrt(2)/(3*q^{3/2}).
+```
+At `r=3` (`q=12`), this equals
+```text
+1/12 - sqrt(6)/108 = 0.060652872752...
+```
+(a 27.2% reduction below RV26's `1/12`). Incorporating Section 1.1 for
+non-simple minimal violations, RV26 Theorem 5.9 for trivial local groups in
+rank two, the sink reduction `rt(A) <= rt(A_0) + n(n-1)`, and the definition of
+`c_{E_2}` gives the sharpened global reduction (replacing RV26 Theorem D's
+constant `1/8 = 0.125` by `< 0.060653`, a `>2.06x` reduction):
+```text
+c_all <= max{ c_{E_2}, 1/12 - sqrt(6)/108 }.                        (TD')
+```
+
+Finite packing floors from `(SH1)` raise RV26's simple `r=3,4,5` first
+possible square-violation sizes `(13, 37, 81)` to **(18, 46, 93)**:
+- `r=3`: `D(2,3,18) = 48` (critical packing `47`; at `n=17` the leave-degree
+  cap gives `44` triples and hybrid cost `255 <= 256`).
+- `r=4`: `D(2,4,46) = 171` (critical packing `165`).
+- `r=5`: `423 <= D(2,5,93) <= 426` (critical packing `422`; a `5`-GDD of
+  type `4^20 12^1` with one added point yields `423` blocks, certifying the
+  exact threshold `93` independently of the exact packing number at `93`).
+
+<a id="direct-attack-rv26-vertical-radical"></a>
+#### 2. Vertical core head, radical pre-multiplication, and bijective returns
+
+Let `A` be strongly connected and quasi-simple or radical with monolith `sigma`,
+quotient size `s=|Q/sigma|`, minimum class size `b=min_j c_j`, `N=Rad(A) subset I(sigma)`,
+`S = M(A)/N`, fibre ideal `J_sigma = Syn(A/sigma)/N`, and vertical module
+`U = U_sigma = span{delta_p - delta_q : p sigma q}` (`dim U = n-s`). Write
+`B = <K>`, `J = Jac(R_sigma)`, `T = UJ`, `H_sigma = U/T`, and `d_sigma = n-s-dim T`.
+
+<a id="direct-attack-rv26-vertical-radical--zero-detection-and-premultiplication"></a>
+##### 2.1 Vertical core head and exact radical pre-multiplication
+
+For every nonzero `y in J_sigma`, its generated ideal contains the completely
+`0`-simple vertical core `K`; picking a core idempotent `f = uk in K` gives
+`Uf = Aug_C(Qf) != 0`, so `Uy != 0`. Thus `Uy = 0` iff `y = 0` in `S`, even
+though distinct core idempotents can induce the same action on `U` (witnessed
+on RV26's 4-state radical DFA by adjoining `v=(0,3,0,3)`, giving `av=a`,
+`va=v`, and identical action on `delta_0 - delta_3`). Moreover, for any
+distinct `p,q in Qe`, `(delta_p - delta_q)B` defines an atomic sub-congruence
+of `sigma`, yielding `UB = U`, semisimple corner `e R_sigma e = C G_e`,
+`T = {u in U : uB = 0}`, in-class injectivity of `q |-> (delta_q - delta_{q_C}) + T`,
+rational module decomposition, and the factor rank identities
+`sum t_i m_i = d_sigma` and `sum t_i d_i = r-1`.
+
+With `L_sigma = min{|Lambda|, sum_j D(2,r,c_j)}` (zero terms for `c_j < r`),
+annihilating `u_0 r` in `S` (where `u_0 in Syn(A/sigma)` has length
+`rt(A/sigma)` and `r` is a quotient route of length `<= s-1` to a minimum
+`sigma`-class) costs at most
+```text
+F(A,sigma) <= min_{2<=k<=b} [ sum_j(J_b(c_j) - J_k(c_j)) + floor(min(k-1,d_sigma)/(r-1)) L_sigma ],
+```
+and `0` if `b < r`. Set `w := u_0 r z in N subset I(sigma)`.
+- **Quasi-simple:** `N = Syn(A)`, so `w in Syn(A)` gives
+  `rt(A) <= rt(A/sigma) + (s-1) + F(A,sigma)`.
+- **Radical pre-multiplication:** Since `u_0 in Syn(A/sigma)` maps `Q` into a
+  single `sigma`-class and `w in I(sigma)` is constant on every `sigma`-class,
+  `u_0 w = u_0^2 r z in Syn(A/sigma) I(sigma) subset Syn(A)` resets `A`, giving
+```text
+rt(A) <= 2*rt(A/sigma) + (s-1) + F(A,sigma).                        (RP1)
+```
+This removes RV26's `(1/2) n^{5/2}` radical pair-merging suffix (RV26 Lemma 7.4)
+and avoids doubling `F(A,sigma)` or `s-1`. When the residual rank is `r >= 3`,
+splitting at `beta = b/n <= 0.49` versus `beta > 0.49` (after `0.01n` rank
+compression across two classes) strictly lowers the fibre cubic coefficient
+below `1/48 - 1/3600`.
+
+<a id="direct-attack-rv26-vertical-radical--return-monoid-bridge"></a>
+##### 2.2 Bridge to return monoids and elimination of balanced-cuts
+
+Fix a `sigma`-class `C` containing `F=Qe`. Its return monoid `M_ret(C)` has
+corner `e M_ret(C) e` consisting of `G_e` together with constants from `N`, and
+the core images inside `C` form one orbit under noncollapsing returns with
+common local group `G_e` (acting transitively on core images via `ew` elements).
+Passing to `U` projects away `s-1` stochastic-row weights needed for full-class
+reset, explaining why `dim(Aug_other)` excursion spans stop at `n-b-s+2` while
+synchronizing first-return cutoffs remain `n-b+1`. In RV26 Example 6.5
+(balanced cuts `A_{b,s}`), the wreath action makes the bijective-edge graph
+strongly connected, so the exact return theorem ([Bijective fiber returns](#direct-attack-bijective-fiber-return-monoid))
+gives `rt(A) <= s(s-1) + (2s-1)(b-1)^2 < (sb-1)^2`, eliminating every uniform
+balanced-cuts automaton from state-minimal counterexamples for all `b,s`.
+
+<a id="direct-attack-rv26-cyclic-entropy-packing"></a>
+#### 3. Exact cyclic-core entropy theorem and sharp polynomial packing
+
+The results of this subsection resolve cyclic-prime cores `G_e = C_p` for ALL
+primes `p >= 3` at polynomial scale with sharp constants.
+
+<a id="direct-attack-rv26-cyclic-entropy-packing--entropy-theorem"></a>
+##### 3.1 Exact discrete entropy contraction on Z/p x {0,1}
+
+**Theorem (Sharp `K_{p,p}` edge contraction).** Fix an integer `p >= 3`, put
+`lambda = log(p)/log(2p)`, `alpha = 1/lambda = 1 + log_p(2)`, and
+`c = p(1 - lambda)`. For any probability law `(I, V)` on `(Z/p) x {0,1}` with
+`u_i = P(I=i, V=0)` and `v_j = P(I=j, V=1)`,
+```text
+(1/p) sum_{i,j=1}^p -(u_i+v_j) log(u_i+v_j) >= lambda H(I,V),      (ENT1)
+```
+equivalently
+```text
+H(I,V) <= ((1 + log_p 2)/p) sum_{r=0}^{p-1} H(I + rV).              (ENT2)
+```
+Equality holds precisely at point distributions and at the uniform law on `2p`
+atoms.
+
+*Proof.* Set `f(x,y) = (x+y)log(x+y) - x log x - y log y` and
+`F(u,v) = sum_{i,j} f(u_i,v_j) - c H(u,v)`. By compactness a nonnegative
+maximum occurs on some face of positive support. With one side zero, `F = -cH <= 0`.
+On an interior face (`a = sum u_i > 0`, `b = sum v_j = 1-a > 0`), Lagrange
+stationarity with multiplier `F+c` gives, for every positive `x=u_i`,
+`(prod_j (x+v_j))^{1/p} = e^{F/p} x^lambda`, and symmetrically for `v_j`.
+When `F >= 0`, AM--GM yields `h(x) := x^lambda - x <= b/p` (strict when
+`F > 0` or the opposite list is nonconstant). Swapping sides to ensure `a >= 1/2`
+and taking `x = max u_i` gives `x >= 1/(2p)`, `b <= 1/2`, and `b <= 1-x`.
+
+*Case `p >= 4`.* Here `h(1/(2p)) = 1/(2p)`, `h(1) = 0`, and `h(1/2) > 1/(2p)`
+(equivalently `2^{1-lambda} > 1+1/p`, verified by `2 > (5/4)^3` at `p=4` and
+`p(log 2)^2 > log(2p)` for `p >= 5`, checked at `p=5` via `log 2 > 56/81`,
+`log 10 < 7/3` with positive derivative thereafter). Concavity of `h` on
+`[1/(2p), 1/2]` and `[1/2, 1]` yields `h(x) >= min(1/(2p), (1-x)/p) >= b/p`,
+strictly on `(1/(2p), 1)` by strict concavity, forcing `F < 0` except at the
+uniform (`x=1/(2p)`) and point (`x=1`) equality cases.
+
+*Case `p = 3`.* Here `1/2 < lambda < 8/13` (since `3^5 < 2^8`). Comparing
+`x^{8/13} - x` at `0.415` and `0.650` restricts any interior maximizer with
+`F >= 0` to `x in (0.415, 0.650)`. Letting `y = max_j v_j in [b/3, b]` and
+averaging the two remaining `u`-coordinates bounds the first-order geometric
+mean on `y` above by `R(x,b,y)^{1/3} y^{8/13}` where
+`R(x,b,y) = (x+y)(y+(1-b-x)/2)^2 / y^{24/13}`. Since `d(log R)/d(log y)` is
+nondecreasing in `y`, `max_{[b/3,b]} R` occurs at `t*b` (`t in {1/3, 1}`).
+On the six strips `(x_0, x_1, b_0)` partitioned over `[0.415, 0.650]`
+(`b_0 = 0.482, 0.461, 0.436, 0.409, 0.379, 0.351`), monotonicity of `h` yields
+`b >= 3h(x_1) > b_0` (`x_1^8 > (x_1+b_0/3)^13`), and exact integer-power
+comparisons confirm `[(x_0+t*b_0)(t*b_0+(1-b_0-x_0)/2)^2]^{13} < (t*b_0)^{24}`
+for both `t=1/3` and `t=1`. Monotonicity in `b` and `x` proves `R < 1`,
+excluding `F >= 0` everywhere inside `(1/6, 1)`. Finally, `(ENT1)` equals
+`(ENT2)` because the `p` shifts `I + rV` (`0<=r<p`) enumerate every `(i,j)`
+once.
+
+<a id="direct-attack-rv26-cyclic-entropy-packing--sharp-packing"></a>
+##### 3.2 Sharp polynomial packing and super-polynomial state floors
+
+**Theorem (Sharp cyclic-core packing bound).** For every strongly connected
+synchronizing automaton `A` with residual core `K` having local group `G_e = C_p`
+(`p >= 3` prime), whether `A` is simple or vertical (quasi-simple or radical),
+```text
+simple:    |Lambda| <= P_p(n) := (n^{1 + log_p 2} - n) / p,
+vertical:  |Lambda| <= sum_{j=1}^s P_p(c_j) <= P_p(n).              (CP1)
+```
+Equality holds at every `n = p^k` via the copying affine family on `(Z/p)^k`
+(simple) and via equal `(Z/p)^k`-fibre lifts (quasi-simple vertical).
+
+*Proof.* By Gibbs' variational identity (`log Z = H(I,V) + alpha sum_r E[log x_{r,I+rV}]`)
+and `(ENT2)`, any positive weights `x_{r,i}` yield the one-coordinate Loomis--Whitney
+inequality; induction on dimension gives `T_p(A_0,...,A_{p-1}) <= prod_r |A_r|^{alpha}`,
+where `T_p` counts arithmetic progressions `(x_0 + j*v)` with `v in {0,1}^t`.
+Choosing `A_r = S subset (Z/p)^t`, separating `v=0` (`|S|` tuples) from `v!=0`
+(`p` cyclic shifts per oriented `p`-cycle, with unique `{0,1}` increment direction
+because `p >= 3`), yields at most `(|S|^{alpha} - |S|)/p = P_p(|S|)`
+oriented `p`-cycles in any subset `S`.
+
+In the simple case, RV26's rational core head is `M_d(E)` (`E = Q(zeta_p)`),
+and indexing coordinates by **all nonzero core idempotents** `f in K \ {0}`
+via `E`-affine retractions onto `mu_p` (sharing the global central generator
+`c_{zeta_p} in Z(R_{K,Q})`) embeds `Phi: Q -> (Z/p)^t` injectively (every
+core kernel arises from an idempotent in its `R`-class, and cut duality
+separates every pair). On any core image `x_j = mu + v c_{zeta_p}^j`, centrality
+forces `Phi_f(x_j)` to be constant (`0`-increment) or cycle through all `p`
+roots with increment `+1` (`1`-increment, by rational affine independence of
+`mu_p` from cyclotomic irreducibility of `sum zeta_p^j = 0`). Thus `Lambda`
+bijects into a collection of `{0,1}`-oriented `p`-cycles in `Phi(Q) subset (Z/p)^t`,
+proving `(CP1)`. In the vertical case, `H_{sigma,Q}` factors through `M_{d_sigma}(E)`,
+class differences remain separated within each `sigma`-class, and applying
+`P_p` class by class yields `sum_j P_p(c_j)`.
+
+*Metric consequences and exact state floors.* Substituting `L = min{D(2,p,n), floor(P_p(n)), |Lambda|}`
+into `(SH1)` with `r=p` gives
+```text
+rt(A) <= ((n-1-h)/(p(p-1))) (n^{1 + log_p 2} - n) < n^{2 + log_p 2} / [p(p-1)].
+```
+In a minimum-state counterexample, both the simple bound `n^{log_p 2} > 1 + (1-1/n)p(p-1)`
+and the vertical bound with `c(s) = s(s-1)` (quasi-simple) or `(2s-1)(s-1)` (radical,
+by `(RP1)`),
+```text
+n^{log_p 2} > 1 + s*p*(p-1) ( (n-1)^2/n^2 - c(s)/n^2 ),
+```
+force the super-polynomial floor `n > p^{(2-o(1)) log_2 p}` (eliminating RV26's
+tower-type digraph-removal dependence and raising RV26's `Omega(p^4)` floor).
+Exact integer/80-digit-Decimal thresholds at which the simple bounds first
+exceed `(n-1)^2`:
+
+| `p` | Unfloored pure | Pure `rt` first `n` | Pure bound there | Hybrid first `n` | Hybrid bound there | Optimal `k` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 21 | 23 | 517 | 29 | 794 | 22 |
+| 5 | 1,173 | 1,177 | 1,385,034 | 1,252 | 1,565,500 | 1,204 |
+| 7 | 38,521 | 38,527 | 1,484,336,149 | 39,042 | 1,524,200,248 | 38,760 |
+| 11 | 11,902,957 | 11,902,961 | 141,680,471,045,152 | 11,914,139 | 141,946,685,240,245 | 11,909,260 |
+
+*Elimination of `C_3` from RV26 Corollary 6.4.* For any simple strongly
+connected DFA whose core head `R_K` is non-simple, RV26 Theorem 5.2 and
+Lemma 5.5 imply either `r >= 5` or `G_e = C_3`. By `(CP1)`, the `C_3` branch has
+exponent `2 + log_3 2 = 2.6309... < 3`, while the `r >= 5` branch obeys
+`(SH1)` at `q >= 80`, giving the uniform asymptotic cubic bound for all
+simple DFAs with non-simple core head:
+```text
+limsup rt(A)/n^3 <= 1/80 - 2*sqrt(2)/(3 * 80^{3/2}) = 0.011182384...
+```
+and `rt(A) <= (n-1)^2` holds unconditionally for all such DFAs with `n <= 28`
+(the `C_3` hybrid first exceeds `(n-1)^2` at `n = 29`).
+
+<a id="direct-attack-rv26-open-problem-81"></a>
+#### 4. Open Problem 8.1: irreducibility, cut duality, and quadratic reducible E_2
+
+RV26 Open Problem 8.1 asks whether every simple minimum-state counterexample
+is irreducible (`R(A) = End(V)`, equivalently `h = 0` in `E_2`).
+
+<a id="direct-attack-rv26-open-problem-81--corank-and-cut-duality"></a>
+##### 4.1 Corank-1 irreducibility, support obstructions, and exact rank-2 algebra
+
+1. **Corank-<=1 irreducibility.** Every simple synchronizing DFA whose letters
+   all have rank `>= n-1` is irreducible: any nonzero proper invariant subspace
+   `L subset V` defines a congruence `p ~ q iff delta_p - delta_q in L`,
+   which equals `Delta_Q` by simplicity, so `L` excludes all roots `delta_p - delta_q`.
+   Every transformation of rank `>= n-1` acts invertibly on `L`; synchronization
+   therefore forces `L` to admit a killing letter of rank `<= n-2`. More
+   strongly, on any real invariant subspace of minimum nonzero support `u`,
+   every killing letter has defect at least `ceil(u/2)` (`>= 2`).
+2. **Cut-space duality and support constraints.** For any simple former-rank-`r`
+   DFA, define the core-fibre indicator span `W_F = span{1_F : F a core fibre} subset C^Q`.
+   Since `(v*k)_p = sum_{q in p k^{-1}} v_q` for `k in K`, cut annihilators
+   give `T = V cap W_F^perp`, `dim W_F = d + 1`, and separating core fibres
+   (including `p,q` separated by some fibre). In particular, support size `3`
+   in `T` is impossible for every `h >= 1` (a `3`-vector has no proper nonempty
+   zero-sum part), and support size `4` forces `(1,1,-1,-1)` up to scaling
+   and permutation. If every state is a singleton core fibre, `T=0` and rank-2
+   implies irreducibility. Complete reachability also implies irreducibility
+   directly (every co-singleton rank-`(n-1)` image maps into every proper
+   invariant subspace invertibly), yet complete reachability leaves singleton
+   core fibres optional: on `n=4`, `a=(0,3,1,2)`, `b=(1,1,3,2)`,
+   `c=(0,0,1,3)`, `d=(0,2,0,0)` is irreducible in `E_2`, completely reachable
+   (`15` nonempty subsets), and has singleton core fibres strictly `{1,2,3}`.
+3. **Exact rank-2 algebra.** In simple former rank two, `B = <K>` equals
+   `Hom(H,V)` (maps killing `T`), so `dim R(A) = (n-1)d + dim R_T`. When `h=1`,
+   `Jac(R(A)) = Hom(H,T)` satisfies `Jac(R)^2 = 0` and `dim R(A) = (n-1)d + 1`.
+
+<a id="direct-attack-rv26-open-problem-81--rystsov-and-pointer"></a>
+##### 4.2 Exact quadratic h=1 growth and dense Boolean-cube d^2 bound
+
+**Theorem (Rystsov path lift in reducible `E_2`).** For `m = n-4 >= 2`,
+partition `Q = S cup O` with `S={0,1,2,3}` and `O={o_1,...,o_m}`. Take the
+generators: 4-cycle `(0 1 2 3)`, involution `(0 1)(2 3)`, the `m-1` adjacent
+transpositions `(o_i o_{i+1})`, and the defect-2 map `b`: `{0,1} -> 0`,
+`{2,3} -> o_1`, `o_1 -> 1`, fixing `o_i` (`i>1`). Then `A` is simple, belongs to
+`E_2` with `h=1` (`T = C(delta_0 - delta_1 + delta_2 - delta_3)`), has
+`|Lambda| = binom(n,2)-2`, `k_min = 1`, and exact reset threshold
+```text
+rt(A) = m(m+1)/2 + 2 = (n-4)(n-3)/2 + 2.                           (RL1)
+```
+*Proof.* Independent transitive actions on `S,O` connected by `b` give strong
+connectivity; simplicity follows because any identification in `O` collapses
+`O` and crosses to `S` via `b`, while any pair in `S` rotates to cross the
+two balanced pairs `{0,1},{2,3}` of `b`. The potential `sum_{o_i in X} i`
+decreases by at most `1` per letter, starts with `0` decrease on the first `b`,
+and must reach `{0,1}` or `{2,3}` (no outside states) before the final `b`,
+giving lower bound `1 + m(m+1)/2 + 1`. Resetting `o_1,...,o_m` sequentially via
+`(o_i ... o_1) b` matches equality. The leading coefficient `1/2` holds relative
+to both `n^2` and `d^2`; exceeding `d^2` or `(n-1)^2` for general reducible
+`E_2` remains **OPEN**.
+
+A **dimension-sensitive head-rank refinement** holds in every `E_2` DFA: with
+`P = |Lambda|`, `M = binom(n,2)-P`, any word `y` with `j = rank_H(y) > 0`
+induces at least `A(j) = max{j, binom(j+1,2)-M}` distinct active core pairs
+(since active core roots span `Aug(Qy)`, and non-active image pairs charge
+distinct missing pairs), giving suffix cost at most
+`sum_{j=1}^{d_0} (P + 1 - A(j))`. Furthermore, when a cut basis realizes `Q`
+affinely as `X subset {0,1}^d` with `|X| > 3 * 2^{d-2}`, every letter coordinate
+depends on at most one input coordinate (multi-variable affine dependence on
+`{0,1}` values misses at least one vertex per square, forcing `>= 2^{d-2}`
+missing vertices), so coordinate pointer descent proves `rt(A) <= d(d+1)/2 < d^2`,
+attained with equality on full `{0,1}^d` (`h = 2^d - 1 - d`).
+
+<a id="direct-attack-rv26-dense-e2-obstructions"></a>
+#### 5. Dense irreducible rank two, Conditioned Shitov bound, and obstructions
+
+<a id="direct-attack-rv26-dense-e2-obstructions--cut-prefixes-and-shitov"></a>
+##### 5.1 Short cut prefixes and Conditioned Shitov strict improvement
+
+Let `A in E_2` be simple with `d = n-1-h`, stationary distribution `pi > 0`
+for the uniform random letter walk, core cuts `C_i` (`k_min = min_i |C_i|`),
+`gamma = |Lambda|/binom(n,2)`, `delta = d/n`, `kappa = k_min/n`, and `t = 1-kappa`.
+Because the core-fibre indicator space `W_F` (`dim(W_F/C 1_Q) = d`) is closed
+under pullback and reset words end both inside and outside any nontrivial cut
+`C`, layer stabilization of `span{pi M_w - pi : |w|<=j}` on `W_F` proves the
+existence of words of length `<= d` increasing `pi(A_max)` (`s <= A_max`, rank
+`<= |A_max|`) and decreasing `pi(A_min)` (`s cap A_min = empty`, rank
+`<= n - k_min`). Pairing this avoiding prefix with Pin--Frankl + core descent
+gives
+```text
+rt(A) <= min_{2<=k<=n-k_min} [ d + binom(n-k+2,3) - binom(k_min+2,3) + |Lambda| min(k-1, d) ].
+```
+Relative to the rounded `0.1654` Shitov benchmark, any violation of `0.1654 n^3`
+inside `E_2` requires:
+```text
+gamma > gamma_* = 0.900194650360...,    delta > 0.3308/gamma,    kappa^3 < 3*gamma - 2*gamma^{3/2} - 0.9924,
+```
+in particular `kappa < 0.196609514498...` (and `0.3308/gamma` below `1` leaves
+`h` unconstrained above zero only when `gamma -> 1`).
+
+**Theorem (Conditioned Shitov bound for positive cut fraction).** Whenever an
+automaton reaches corank `>= c_n >= kappa*n` in length `O(n)` (for instance via
+the avoiding cut prefix `c_n >= k_min` in `E_2` within `d <= n`),
+```text
+limsup_{n->infty} rt(A)/n^3 <= 7/48 + 2 max{ 1/216, max_{0<=x<=y<=1/2, y <= (5/2)x - 2*kappa} (-2x^3 - 4y^3 + 3y^2)/24 }.
+```
+For every fixed `kappa > 0`, this upper bound lies strictly below Shitov's
+exact constant `7/48 + 15625/798768 = 0.165394707850...` (`0.1652385899...` at
+`kappa=0.01`, `0.1644895077...` at `kappa=0.05`, `0.1632426007...` at
+`kappa=0.10`).
+
+*Proof.* Letting `lambda_i` be the minimum word length to corank `i`, any early
+gaps below `c_n` lie inside `lambda_{c_n} = O(n)`, contributing `O(n)` to
+Shitov's weighted sum `2 sum_{j<=r} j s_j` for `r in [rho, floor(n/2))` and
+absorbing into `O(n^2)`. The remaining gap multiplicity budget becomes
+`sum s_j <= rho - c_n`, tightening Shitov's LP constraint from
+`y <= (5/2)x` to `y <= (5/2)x - 2*kappa` after mass shifting and saturation
+perturbation `Delta s_beta = -eps`, `Delta s_j = eps(j-beta+1)`,
+`Delta s_{j+1} = -eps(j-beta)`. Because Shitov's unique unconstrained optimizer
+`(x,y) = (25/129, 125/258)` satisfies `y = (5/2)x`, compactness separates it
+for every `kappa > 0`.
+
+**Terminal-filtration barrier.** Combining the rank-conditioned count bound
+`C(k) <= P - max(k-1, binom(k,2)-M) + 1` with the independent terminal wedge
+bound `binom(a,2) + min_{L>=1} (L - tau_a(T_L))` (`a = n-k+2`) satisfies
+`(binom(n,2) - binom(k,2) + 1) - binom(n-k+2,2) = (k-2)(n-k) >= 0` on `C_n`,
+where `kappa = 1/n = o(1)` also collapses the Conditioned Shitov gain. Hence
+any further cubic improvement below Shitov must couple actual prefix images to
+multi-rank pair compatibility inside the sole remaining bottleneck: dense
+irreducible `E_2` with `gamma > 0.90019465...`, `delta > 0.3308/gamma`, and
+`k_min = o(n)`.
+
+<a id="direct-attack-rv26-dense-e2-obstructions--obstruction-survival"></a>
+##### 5.2 Classification of repository obstructions in reduced classes
+
+| Obstruction family | Residual classification | Scope summary |
+|---|---|---|
+| Terminal-window Cerny barrier (`C_n`) | Irreducible `E_2` | All `n>=2`; distance spectrum `1..binom(n,2)` (`n=3..12`) |
+| Quadratic bridge (`C_{6h}`) | Irreducible `E_2` | All `h>=1`; bridge costs `8,28,60` (`h=1,2,3`) |
+| Transposition-fold image extension | Irreducible `E_2` | All `r>=2`; entry costs `5,9,14,20` (`r=2..5`) |
+| Fixed ternary image extension | Irreducible `E_2` | All `p>=2` |
+| Direct fixed binary image extension | Irreducible `E_2` | All `p>=2`; entry `5,8,13,18`, `rt=5,9,17,25` (`p=2..5`) |
+| Permutation-averaging embedding | Irreducible `E_2` | Full symmetric group on embedded core |
+| Augmented all-optimal log counter | Irreducible `E_2` | Base counter excluded; `Sym`-augmented `n=3,7,15` in `E_2` |
+| Locally shortest log history | Irreducible `E_2` | All `d>=3`, `n=2^d-1` |
+| Optimal phase dependence | Irreducible `E_2` | Two 5-state witnesses (`rt=15,14`) |
+| Unique shortest binary dependence | Irreducible `E_2` | 5-state witness (`rt=4`, `abaa`) |
+| Kari 6-state inverse shrink | Irreducible `E_2` | `rt=25`, `|Lambda|=15`, 1 shrink |
+| Antipodal corank slack | Irreducible `E_2` | Odd `m>=3`; `11` singular letters at `m=5` |
+| Completed Figure 3 controls | Irreducible `E_2` | Sizes `9, 12`, `rt=38, 63` |
+| Selector-coded fixed binary extension | Quasi-simple | Outside `E_2`; all `p>=2` |
+| Balanced-cuts (`A_{b,s}`, RV26 Ex. 6.5) | Quasi-simple | Outside `E_2`; eliminated by bijective-return lift |
+| Bijective-edge sharp return family | Quasi-simple | Outside `E_2`; all `h,s>=2` (`cutoff=2s-1`) |
+| Kari coordinate products (`d>=2`) | Outside residual classes | Boolean congruence lattice (`rt=50` at `n=36`) |
+| Nonbijective uniform cutoff family | Outside residual classes | All odd `h>=3`; two pair atoms (`cutoff=h+1`) |
+| Nonuniform odd-tail short-return cutoff | Outside residual classes | All odd `t>=3`; cross-fibre twin atom |
+
+
+<a id="direct-attack-e2-corank-prefix"></a>
+## Corank Prefixes, Rank-Two Cubic Collapses, and a Uniform Sub-Shitov Bound
+
+This section continues after `#direct-attack-rv26-structural-reductions` (`deb593a`) and executes via `py run.py script scripts/direct_attack/check_e2_corank_prefix.py`. Let $\lambda_k$ denote the minimum word length reaching corank at least $k$, with $\operatorname{rt}(A)=\lambda_{n-1}$. Keep the Stage 1–2 notation for strongly connected simple automata $\mathcal E_2$ of former rank two with local group $C_2$: active pair count $P=|\Lambda|$, pair density $\gamma=P/\binom{n}{2}$, radical annihilator $T=V\operatorname{Jac}(R)$, radical dimension $h=\dim T$, head dimension $d=n-1-h$, and minimum rank-two singleton count $k_{\min}$. Define Shitov's 2019 benchmark constant
+$$
+S=\frac{7}{48}+\frac{15625}{798768}=\frac{8257}{49923}=0.165394707850089\ldots .
+$$
+
+<a id="direct-attack-e2-corank-prefix--refutation-and-fast-sweeps"></a>
+### Refutation of the unrestricted linear-corank prefix conjecture and fast bounded-alphabet sweeps
+
+Three explicit $\mathcal E_2$ families require $\frac12\varepsilon^2 n^2 + O(n)$ letters for corank $\lceil\varepsilon n\rceil$, including at $\gamma=1$ and at $h=1$ with $1-\gamma=O(n^{-2})$.
+
+1. **Irreducible adjacent-transposition path families ($\gamma=1$, $h=0$, $k_{\min}=1$).** Let $Q=\{0,\ldots,n-1\}$, take all adjacent transpositions on $Q$, and take one unit fold $b$ fixing all states outside its source.
+   - With $b(0)=1$, the exact corank profile is $\lambda_0=0$ and $\lambda_k=\frac{k(k+3)}{2}-1$ for $1\le k\le n-1$. Endow the hole set $Q\setminus X$ with weight equal to the sum of its labels. Each swap changes the weight by at most $1$; a productive $b$ adds hole $0$ with zero weight change, while a neutral $b$ moves hole $0$ backwards or leaves $X$ unchanged. The first step reaching corank $k$ is a productive $b$ whose holes include $0$ and exclude $1$, forcing at least $k$ productive folds and total hole weight at least $2+\cdots+k$. Equality maintains $\{0,2,\ldots,j\}$ at corank $j$ by shifting $\{2,\ldots,j\}$ right by one ($j-1$ descending swaps), moving hole $0$ to $2$ (two swaps), and applying $b$.
+   - With $b(n-1)=0$ (`averaging/n`), reversed hole weights $n-1-i$ yield exact $\lambda_k=\binom{k+1}{2}$ for $0\le k\le n-1$, realized by keeping $0$ occupied and sliding all $j$ holes immediately left of $n-1$ before each productive $b$.
+   - Because adjacent swaps generate $\mathrm{Sym}(Q)$, the group on the augmentation module is irreducible and conjugacy produces every unit fold, pair, pair swap, and singleton rank-two fibre, giving $(h,\gamma,k_{\min})=(0,1,1)$.
+
+2. **Reducible Rystsov $h=1$ lift ($\gamma=1-2/\binom{n}{2}$, $h=1$, $k_{\min}=1$).** For $m=n-4\ge 2$, partition $Q=S_0\sqcup O$ with $S_0=\{0,1,2,3\}$ and $O=\{o_1,\ldots,o_m\}$. Permutations act independently as the dihedral group on $S_0$ (via Stage 2's two generators) and $\mathrm{Sym}(O)$ (adjacent swaps), while $b$ maps $\{0,1\}\mapsto 0$, $\{2,3\}\mapsto o_1$, $o_1\mapsto 1$, and fixes $O\setminus\{o_1\}$. Its exact profile is $\lambda_0=0$, $\lambda_1=\lambda_2=1$, and
+   $$
+   \lambda_k = 2 + \binom{k-2}{2}, \qquad 3\le k\le n-1.
+   $$
+   Measure exterior hole weight by summing the indices of holes in $O$. Every letter increases this weight by at most $1$. The first $b$ preserves $O$, and any word containing at least one $b$ leaves at most two points inside $S_0$. For $k\ge 3$, consider the first step crossing corank $k$, from preimage $X'$ to $X=X'b$.
+   - If $|X\cap S_0|=2$, then $O\setminus X$ holds at least $k-2$ holes, forcing cost at least $1+\binom{k-1}{2}$.
+   - If $|X\cap S_0|=1$, then $|O\setminus X|\ge k-3$, and no positive exterior weight increment occurred on the final $b$: whenever $o_1\in X'$ without an edge entering $o_1$ from $S_0$, a second point from $\{0,1\}$ would be needed to lose rank (making two inside outputs), whereas if $o_1$ arrived from $\{2,3\}$ without losing rank elsewhere, total weight would remain unchanged or drop; checking explicitly shows $o_1\in X'$ without loss forces an inside merge, while $o_1\notin X'$ yields zero new exterior holes on the last step.
+   - If $X\subseteq O$ (zero inside outputs), every point of $\{0,1\}$ is absent from $X'$ (mapping to $0\in S_0$) and $o_1\notin X'$ (mapping to $1\in S_0$). Because $b$ is injective on $O\setminus\{o_1\}$ and $|X'|>|X|$, $X'\cap\{2,3\}$ is nonempty, forcing $o_1\in X$. Hence $X'\cap O=X\setminus\{o_1\}$ has cardinality at most $n-k-1=m+3-k$, so at least $k-3$ exterior holes already existed in $X'$ prior to the final $b$.
+   Charging the initial and terminal $b$'s separately from at least $\binom{k-2}{2}$ exterior increments proves the lower bound. Equality uses $bb$ at $k=3$, and for $k\ge 4$ walks $o_1,\ldots,o_{k-3}$ successively into $o_1$ before applying $b$ while preserving a safe $S_0$ pair, finishing with one final $b$. Moreover, the alternating vector on $S_0$ gives $h=1$, every inside diagonal pair is absent from rank-two images so $P=\binom{n}{2}-2$, and $o_1\mapsto 1$ immediately before closing realizes a singleton rank-two fibre ($k_{\min}=1$).
+
+Every fixed $0<\varepsilon<1$ in all three families gives $\lambda_{\lceil\varepsilon n\rceil}=\frac12\varepsilon^2 n^2+O(n)$, because each non-fold increments the additive exterior hole weight by at most $1$. By contrast, bounded-alphabet and permutation-cycle mechanisms compress holes in parallel:
+
+- **Černý exact interior prefix ($\mathcal C_n$).** For $a:i\mapsto i+1\pmod n$ and $b(n-1)=0$, $\lambda_k=3k-2$ for $1\le k\le \lceil n/2\rceil$, uniquely realized by $b(a^2 b)^{k-1}$ with holes $\{n-1,1,3,\ldots,2k-3\}$. Through $k\le\lfloor n/2\rfloor$, all nonsingleton fibres are doubletons (zero fibre excess $\Delta=0$); at $k=\lceil n/2\rceil$ for odd $n$, one tripleton appears ($\Delta=1$).
+- **Full-cycle + singular letter.** If $a$ is an $n$-cycle and $b$ collapses at least one pair, then among $a^0,\ldots,a^{2r}$ at corank $r<\lceil n/2\rceil$ at most $2r$ shifts put a chosen merged pair endpoint into a hole, yielding $\lambda_k\le k^2$ for $1\le k\le\lceil n/2\rceil$ (or $k+Lk(k-1)$ for a macro cycle of length $L$, and $(4k+1)(1+\lceil 4k/e\rceil)$ up to $\lfloor n/4\rfloor$ for defect $e$; for prime $n$ and defect $1$, Pin gives $O(k^2)$ globally).
+- **Circular unit-fold sweep and four-letter cyclic $h=1$ lift.** For any $n$-cycle and any single unit fold $p\mapsto q$, traversing the $n$ rotations while firing $b$ whenever both endpoints are occupied creates a vertex cover of the disjoint-cycle displacement graph, guaranteeing $\lambda_k\le n-1+k$ for $1\le k\le \lceil n/2\rceil$ (and $\le mn+k$ along an Euler circuit when $m$ generators yield a regular permutation group; simultaneous linear-cycle endpoints of lengths $\ell_1,\ell_2$ yield $\min(\ell_1,\ell_2)$ disjoint steps). Replacing the exterior swaps of the Rystsov $h=1$ lift with a single exterior cycle produces a four-letter simple reducible $\mathcal E_2$ family with $(h,P,k_{\min})=(1,\binom{n}{2}-2,1)$ and linear sweep $\lambda_k\le 2k-5$ ($4\le k\le n-1$).
+- **Support obstruction for bounded-alphabet path potentials.** When permutations plus one unit fold on $n$ states admit an integer state potential whose label sum increases by at most $M$ per letter, each permutation moves at most $2M$ states, while strong connectivity forces every state outside the fold pair to move under some generator, so $2mM\ge n-2$.
+
+Finite controls clarify the open bounded-alphabet boundary: Kari ($n=6$) has $\lambda_4=17>16$ and $\mathrm{rt}=25$; all $780$ unit-fold circular sweeps ($2\le n\le 40$, $1\le d<n$) hit corank $\ge \lceil n/2\rceil$ in $n-1+k$; $566$ seeded synchronizing defect-1 circular controls across $n\in\{5,6,7,8,10,12\}$ satisfy $\lambda_k\le k^2$ through $\lceil n/2\rceil$ with observed $\lfloor n/2\rfloor$ maxima $(4,8,8,12,12,20)$; binary Dżyga controls (`figure3(p)`, $n=3p$, $p=3..6$) reach $\lambda_{2p-2}=2p-1$ (and $\lambda_{\lfloor n/2\rfloor}=5,7,7,9$) before jumping at $2p-1$ to $4p=\mu(0)\in\{12,16,20,24\}$; binary double-cycle DFAs ($n=2p+1$, $p=3..8$) achieve corank $p+1$ in one letter. Literature context: Pin ([HAL](https://hal.science/hal-00340771)), Berlinkov–Szykuła ([arXiv:1412.8363](https://arxiv.org/abs/1412.8363)), Szykuła ([arXiv:1702.05455](https://arxiv.org/abs/1702.05455), [arXiv:2608.24245](https://arxiv.org/abs/2608.24245)), Wang–Dong ([arXiv:2610.07044](https://arxiv.org/abs/2610.07044)).
+
+<a id="direct-attack-e2-corank-prefix--quadratic-prefix-lp"></a>
+### Exact quadratic-prefix linear program and rank-two frontier collapse
+
+Write $g_j=\lambda_{j+1}-\lambda_j$, let $\rho$ be the first index with $g_\rho>n$, and set $i_j=\lceil g_j/2\rceil$ for positive gaps $j<\rho$. Whenever $\rho\ge\lfloor n/2\rfloor$, $\lambda_{\lfloor n/2\rfloor}=O(n^2)$ and the standard Frankl tail gives $\le \frac{7}{48}n^3+O(n^2)$. Otherwise $\rho<\lfloor n/2\rfloor$ with $\lambda_\rho\le n\rho$, and for every $r\in[\rho,\lfloor n/2\rfloor)$,
+$$
+g_r \le \min\left\{\binom{r+2}{2},\quad 2r + 2\sum_{j<\rho:\,0<i_j\le r} i_j\right\}.
+$$
+Here the second bound takes a shortest exact-corank-$r$ word $u$ whose singleton-preimage set $A$ satisfies $|A|\ge n-2r>0$, and a shortest word $v$ to exact corank $\tau$ where $g_\tau>2r$ first occurs; its image $Y$ preserves cardinality under all extensions of length $\le b=n-|A|\le 2r$. If every such extension preserved all of $A$, the indicator differences $\mathbf 1_{Yz}-\mathbf 1_Y$ would lie in the augmentation space supported on $Q\setminus A$ (dimension $b-1$), stabilizing the affine span at step $b$, which contradicts reachability of all singleton reset indicators; thus some $|z|\le 2r$ makes $Yz$ miss $A$, compressing $u$ via $vzu$ of length $\le |v|+2r$.
+
+Normalizing with $B=1/2$, $\beta=\rho/n$, point masses $1/n$ at $s=i_j/n>0$, and cumulative $F(t)=\int_{[0,t]} s\,d\mu(s)$, any prefix guarantee $\lambda_K\le \alpha n^2+o(n^2)$ at $K=\lceil\kappa n\rceil$ restricts weak limit measures on $[0,B]$ to
+$$
+2\int_{\max(\beta,\kappa)}^B \min\{t^2/4,\,F(t)\}\,dt, \qquad \mu([0,B])\le \beta,
+$$
+split into early and late measures $\mu_E,\mu_L$ with $|\mu_E|\le\kappa$, $|\mu_L|\le\beta-\kappa$, and $2\int s\,d\mu_E(s)\le\alpha$ (from $2\sum_{j<K} i_j\le \lambda_K+K$) when $\rho\ge K$, whereas $\rho<K$ is bounded directly by the capped integral
+$$
+J(\alpha)=2\int_0^{1/2}\min(t^2/4,\alpha/2)\,dt=
+\begin{cases}
+\alpha/2-(2\alpha)^{3/2}/3,&0\le\alpha\le 1/8,\\
+1/48,&\alpha\ge 1/8,
+\end{cases}
+$$
+crossing $15625/798768$ at $\alpha_1\approx 0.090228160707965$.
+
+1. **Unique unconstrained extremizer.** Transferring weight below $\beta$ to $\beta$ and clipping $F$ to $\min(F,t^2/4)$ weakly reduces ordinary mass $F(B)/B+\int_\beta^B F(t)/t^2\,dt$. With multiplier $\nu\ge 0$ and $Y=F(B)$,
+   $$
+   \int_\beta^B F(t)\,dt \le \nu\beta-\frac{\nu Y}{B}+\int_{\max(\beta,\sqrt\nu)}^B \left(1-\frac{\nu}{t^2}\right)\min(t^2/4,Y)\,dt.
+   $$
+   For $\beta\in[5/29,1/5]$, taking $y=(5/2)\beta$ and $\nu=y(B-y)\le\beta^2$ gives concave derivative $B-z-\nu/z$ vanishing at $z=y$, attained by $F(t)=\min(t^2/4,y^2/4)$ with objective $\Phi(\beta)=(-2\beta^3-4y^3+3y^2)/24$. For $\beta<5/29$, fixing $\nu=(5/29)^2$ reduces $\nu\beta$ strictly; for $\beta>1/5$, even the unclipped $\int_\beta^B t^2/4\,dt$ is strictly smaller. Differentiating $\Phi$ isolates the unique global maximum $15625/798768$ at
+   $$
+   x_0=\beta=\frac{25}{129},\qquad y_0=\frac{125}{258},\qquad \mu_*=\frac{x_0}{4}\,\delta_{x_0}+\frac12\,\mathbf 1_{(x_0,y_0)}(s)\,ds.
+   $$
+
+2. **Exact conditioned critical curve.** The cheapest way for $\mu_*$ to supply early mass $\kappa\le x_0$ determines the sharp prefix threshold separating the relaxation from Shitov's value $S$:
+   $$
+   \alpha_{\mathrm{crit}}(\kappa)=
+   \begin{cases}
+   50\kappa/129,&0<\kappa\le 25/516,\\
+   (25/258+2\kappa)^2/2,&25/516\le\kappa\le 25/129,\\
+   +\infty,&25/129<\kappa\le 1/2.
+   \end{cases}
+   $$
+   Specifically $\alpha_{\mathrm{crit}}$ equals $1/258$ at $\kappa=1/100$, $625/33282$ at $\kappa=25/516$, $146689/3328200$ at $\kappa=1/10$, and $15625/133128$ at $\kappa=25/129$. Every strongly connected synchronizing DFA sequence satisfying $\lambda_{\lceil\kappa n\rceil}\le\alpha n^2+o(n^2)$ for fixed $\kappa\in(0,1/2]$ and $\alpha<\alpha_{\mathrm{crit}}(\kappa)$ admits a strict uniform cubic reduction below $S$ (in particular both $\kappa^2/2$ from paths and $\kappa^2$ from full cycles lie below $50\kappa/129$ for small $\kappa>0$).
+
+3. **Rank-two $\gamma<1$ collapse and $0<h=o(n)$ bridge.** Retaining rank-two core descent from rank $xn$ ($0\le x\le 1/2$) replaces Frankl's tail $\frac{7}{48}n^3$ with $(1-x)^3/6-1/48+\gamma x/2$, minimized at $x=\min(1-\sqrt\gamma,1/2)$ and yielding the exact Shitov tail saving
+   $$
+   \Delta_{\mathrm{Sh}}(\gamma)=
+   \begin{cases}
+   (1-\sqrt\gamma)^2(1+2\sqrt\gamma)/6,&1/4\le\gamma\le 1,\\
+   7/48-\gamma/4,&0\le\gamma<1/4.
+   \end{cases}
+   $$
+   Combined with Stage 1–2 cuts, any $\mathcal E_2$ sequence approaching $S$ must satisfy $\gamma=1-o(1)$, $k_{\min}=o(n)$ (by Stage 2's length-$\le d$ cut-avoiding prefix and $\alpha_{\mathrm{crit}}$), pure head floor $\liminf d/n\ge 2S=0.330789415700178\ldots$, and the stronger Stage 2 active-edge floor $\liminf d/n\ge \delta_*=0.344406807262841\ldots$ solving $\delta_*/2-\delta_*^3/6=S$ (so $0\le h<(1-\delta_*)n$). Meanwhile, the $h=1$ lift satisfies every scalar frontier parameter while admitting a quadratic reset word.
+
+<a id="direct-attack-e2-corank-prefix--uniform-sub-shitov"></a>
+### Uniform sub-Shitov theorem ($\operatorname{rt}(A)\le 0.1643\,n^3+O(n^2)$)
+
+**Theorem.** *Every synchronizing DFA on $n$ states satisfies $\operatorname{rt}(A)\le 0.1643\,n^3+O(n^2)$.*
+
+*Proof sketch.* First enter the unique closed strongly connected component $C$ in at most $\binom{n-|C|+1}{2}=O(n^2)$ letters; apply the strongly connected bound on $C$. For a strongly connected $n$-state DFA, set $D=\max_{|w|\le n-1}(n-|Qw|)$ and split at $\kappa=3/50=0.06$.
+
+- **Case 1 ($D\ge 0.06\,n$).** Put $K=\lceil 3n/50\rceil$. Gaps below $K$ contribute weight at most $n-1+K=O(n)$ and add at most $O(n^2)$ total cost; for $\rho<\lfloor n/2\rfloor$, ordinary mass over $j\in[\rho,\lfloor n/2\rfloor]$ is at most $\rho-K$. Any optimal discrete LP solution on integers $\rho,\ldots,N=\lfloor n/2\rfloor$ with active support $[b,c]$ either satisfies $c-b\le 1$ (contributing at most $n^3/216+O(n^2)$) or saturates every interior cap $b+1\le j<c$: indeed, if cap $j$ were last slack, $s_{j+1}>0$ and shifting $(\Delta s_b,\Delta s_j,\Delta s_{j+1})=(-\epsilon,\epsilon(j-b+1),-\epsilon(j-b))$ preserves mass and strictly raises the sum. Saturation forces $c\le (5/2)b-2K+O(\log n)$, yielding leading coefficient at most
+  $$
+  \frac{7}{48}+2\max\left\{\frac{1}{216},\;\max_{\substack{0\le x\le y\le 1/2\\ y\le \frac{5}{2}x-\frac{3}{25}}}\frac{-2x^3-4y^3+3y^2}{24}\right\}.
+  $$
+  With $x(y)=\frac{2}{5}(y+2\kappa)$ on $[4\kappa/3,1/2]$, rational bisection locates the unique critical point in $[0.4761164343357,0.4761164468527]$ and certifies upper bound $\le 0.164269055 < 0.1643$, while $\frac{7}{48}+\frac{2}{216}<0.1551$.
+
+- **Case 2 ($D<0.06\,n$).** Let $E_t$ be the graph of pairs mergeable in length $\le t$, with degrees $M_t=\Delta(E_t)$, $m_t=\delta(E_t)$, and $h_0=n-1$. Choosing path $|z|\le h_0$ with $pz=q$ for a maximum-degree vertex $q\in E_t$ leaves at most $D$ neighbors of $q$ outside $Qz$, proving Hong's degree-transport inequality $M_t\le m_{t+h_0}+D$. For any $Y\subseteq Q$ of size $n-r>n/2$ and minimum compression length $L>Jh_0+1$ ($J=\lceil\sqrt{n}\rceil$), pigeonhole one of $J$ disjoint $h_0$-intervals ending at $L-1$ to obtain $t<L$ with $L-t\le Jh_0+1$ and $m_{t+h_0}-m_t\le n/J$. Since $Y$ is independent in $E_t$, its $r$ complement vertices cover every edge: $(n-r)m_t\le rM_t$ implies $|E_t|\le rM_t\le\frac{r(n-r)}{n-2r}(D+n/J)$, while the first merger of $Y$ realizes distances $1,\ldots,L$ so $|E_t|\ge t$. Thus
+  $$
+  L \le \frac{r(n-r)}{n-2r}(D+n/J)+Jh_0+1.
+  $$
+  Taking the minimum against Frankl on $r/n\in[0.15,0.41]$ with $D/n<0.06$ saves $\int_{0.15}^{0.41}\bigl(\frac{t^2}{2}-0.06\frac{t(1-t)}{1-2t}\bigr)\,dt$, bounded below by a 260-bin rational Riemann sum $\ge 61/25000$, giving $\le 1/6-61/25000=12317/75000=0.164226666\ldots < 0.1643$. When $D=o(n)$, every fixed $r/n<1/2$ compresses in $o(n^2)$, yielding $\limsup\operatorname{rt}/n^3\le 7/48$.
+
+This self-contained $0.1643$ bound closes the Stage 1–2 $0<h=o(n)$ cubic regime relative to [Shitov (2019)](https://arxiv.org/abs/1901.06542). In global DFA asymptotics, Hong proves degree transport in [2611.00172v1](https://hexagonmath.org/2611.00172v1) and uniform $7/48$ in Lean 4 in [2611.00506v1](https://hexagonmath.org/2611.00506v1), and Borisov improves below $7/48$ via Bernstein polynomials in [2611.00932v1](https://hexagonmath.org/2611.00932v1). Distinct structural outputs here remain the RV26 $\mathcal E_2$ collapse curve ($\Delta_{\mathrm{Sh}}(\gamma)$, $\delta_*\approx 0.344407$, $k_{\min}=o(n)$), path/cycle prefix characterizations, exact $\alpha_{\mathrm{crit}}(\kappa)$, and radical-support avoidance below.
+
+<a id="direct-attack-e2-corank-prefix--fibre-excess-and-open-targets"></a>
+### Fibre excess, radical-support avoidance, and open targets
+
+For any word $u$ of exact corank $r$, kernel excess $\Delta(u)=\sum_{|f|\ge 2}(|f|-2)$ satisfies $|A|=n-2r+\Delta(u)$ on singleton inputs $A$, putting $B_0=Q\setminus A$. For a simple rank-two automaton with radical $T$ ($h=\dim T$, $d=n-1-h$) and $T_{B_0}=T\cap\mathbb C^{B_0}$, whenever $|A|>h-\dim T_{B_0}$ the affine plateau argument works in $V/T$: differences supported on $B_0$ span dimension at most $|B_0|-1-\dim T_{B_0}=W-1<d$, shrinking the stable avoidance window in the discrete compression bound to
+$$
+W = 2r - \Delta(u) - \dim T_{B_0}.
+$$
+Hence forcing a zero gap or certified window $W\le 2r-\zeta n$ across a fixed subinterval of $(x_0,y_0)$ gives an unconditional strict cubic improvement over $S$, even rank by rank without word compatibility. Equal-rank witnesses $Y=Qu$ yield the stronger window $r+1$ via per-fibre augmentation differences, matching Borisov's Theorem 1.4. While $\mathcal C_n$ shows full $\gamma=1$, $d=n-1$, and $k_{\min}=1$ still allow $\Delta(u)=0$ on shortest prefixes up to $\lfloor n/2\rfloor$, Černý simultaneously supplies a linear prefix; resolving whether general bounded-alphabet automata satisfy $\lambda_k=O(k^2)$ through a positive fraction, whether reducible $\mathcal E_2$ with $0<h=o(n)$ obeys a uniform quadratic reset bound, and whether the continuous measure $\mu_*$ is realized by any finite DFA family remain open.
+
+Exact reproducible checks (`py run.py script scripts/direct_attack/check_e2_corank_prefix.py`):
+
+| Check | Coverage | Verified outcome |
+| --- | --- | --- |
+| Path, `averaging/n`, and Černý profiles | $3\le n\le 12$, every corank | Exact $\lambda_k$ formulas and Černý fibre excess $\Delta\in\{0,1\}$ |
+| Rystsov $h=1$ and 4-letter cyclic lifts | $6\le n\le 14$, `audit` up to $n=9$ | Exact $2+\binom{k-2}{2}$ and $\le 2k-5$; $(h,P,k_{\min})=(1,\binom{n}{2}-2,1)$ |
+| Circular sweeps and bounded controls | $780$ sweeps, $566$ defect-1 DFAs, Kari, Dżyga (`p=3..6`), double-cycle (`p=3..8`) | Terminal half-corank $\le n-1+k$; defect-1 $\le k^2$; Kari $(17,25)$; Dżyga $2p-1$ and $\mu(0)=4p$ |
+| Exact LP and $\gamma$-tail frontier | Rational identities and bisection brackets | $S=8257/49923$, $\alpha_{\mathrm{crit}}(\kappa)$, $\Delta_{\mathrm{Sh}}(\gamma)$, $\delta_*\ge 0.344406807$ |
+| Uniform sub-Shitov certificates & fibre excess | Rational LP + 260-bin Riemann sum; 4 DFAs; bounded prefix BFS | Large branch $\le 0.164269055$, small branch $\le 12317/75000$, degree transport and $|A|=n-2r+\Delta(u)$ |
+
+
+<a id="direct-attack-open-problem-81-reducible-e2"></a>
+## Open Problem 8.1: Reducible Rank-Two Dynamics, Radical Mortality, and Head-Quotient Bounds
+
+This section continues after `#direct-attack-e2-corank-prefix` (`12aef66`) and executes via `py run.py script scripts/direct_attack/check_open_problem_81.py`. Throughout, $A=(Q,\Sigma,\delta)$ is a strongly connected simple synchronizing $n$-state DFA in $\mathcal E_2$ with nonzero radical module $T=V\operatorname{Jac}(R)$, $h=\dim T\ge 1$, $d=n-1-h$, head $H=V/T$, quotient projection $\pi:V\to H$, core-fibre indicator space $W_{\mathcal F}=T^\perp\subseteq\mathbb C^Q$ ($\dim W_{\mathcal F}=d+1$), radical support $U_T=\bigcup_{t\in T}\operatorname{supp}(t)$ of size $s=|U_T|\ge 4$, exterior $O=Q\setminus U_T$ of size $o=n-s$, minimum nonzero radical support $u_{\min}=\min_{0\ne t\in T}|\operatorname{supp}(t)|\ge 4$, and radical annihilation threshold $\ell_T=\min\{|w|:Tw=0\}$. In `#direct-attack-e2-corank-prefix`, the Stage 3 tail-optimization formula records the exact convex minimizer $x=\min(1-\sqrt\gamma,1/2)$, matching $\Delta_{\mathrm{Sh}}(\gamma)$ and `tail_saving`.
+
+<a id="direct-attack-open-problem-81--extremal-families-and-d3"></a>
+### Extremal reducible $\mathcal E_2$ families and exact classification for $d\le 3$
+
+**Theorem (Ternary and binary quadratic families attaining $\operatorname{rt}/d^2\to 1$ and $\operatorname{rt}/(n-1)^2\to 1$).**
+1. *Ternary family ($n\ge 4$).* Put $m=n-2$, $C=(0,4,5,\ldots,n-1,2)$ with cyclic successor $r$, $a=(1\,3)$, $b|_S=(0,1,1,0)$ on $S=\{0,1,2,3\}$ fixing $O$, and $c|_C=r$, $1c=0$, $3c=r(0)$. Then $A\in\mathcal E_2$ is simple with $T=\mathbb C(\delta_0-\delta_1+\delta_2-\delta_3)$, $(h,d,|\Lambda|,k_{\min})=(1,n-2,\binom n2-3,1)$ for $n\ge 5$ ($k_{\min}=2$ at $n=4$), and exact reset threshold
+   $$
+   \operatorname{rt}(A)=m(m-1)+1=n^2-5n+7=d^2-(n-3).
+   $$
+   Its two shortest reset words are $(ba c^{m-1})^{m-2}ba x$ ($x\in\{b,c\}$), both killing $T$ at step $1$.
+2. *Binary family ($n\ge 6$).* Put $m=n-2$, $C=\mathbb Z/m\mathbb Z$, $A=m$, $B=m+1$, $p=m-1$, and $x=m-2$. Let $K$ act as $r$ on $C$ with $AK=1,BK=0$, and let $P$ swap $p,A$, map $x\mapsto B$, and fix all other states. Then $A\in\mathcal E_2$ is simple with $T=\mathbb C(\delta_0+\delta_B-\delta_p-\delta_A)$, $(h,d,|\Lambda|,k_{\min})=(1,n-2,\binom n2-3,1)$, and exact reset threshold
+   $$
+   \operatorname{rt}(A)=(m-1)^2+2=n^2-6n+11=d^2-(2n-7).
+   $$
+   The word $PK^m(PK^{m-1})^{m-3}PK$ is one of exactly $2^{m-2}$ shortest reset words, all beginning with $PK$ and killing $T$ at step $2$.
+
+*Proof.* In the ternary family, every reset word factors on $C$ into blocks $uc$ ($u\in\{a,b\}^*$) inducing $r$ or $fr$ ($f:2\mapsto 0$ fixing $C\setminus\{2\}$) plus a suffix $v\in\{a,b\}^*$; realizing $fr$ costs at least $bac$ and terminal reset from $\{0,2\}$ costs $bab$. Taking preimages backward from the terminal singleton keeps every intermediate subset a cyclic interval of $C$, and each of the $m-1$ strict expansions moves the interval's left endpoint from $0$ to $2$ while inverse rotations step it back by $1$, forcing $(m-1)(m-2)+2(m-2)+3$ letters; equality is attained by $(bac^{m-1})^{m-2}bax$. Simplicity follows because $(C,r,f)$ makes all ordered pairs in $C$ mutually reachable, every outside pair enters $C$ via $c$ or $ac$, and $\{0,2\}b,\{0,2\}ba$ force $1,3$ into the collapsed class of $0$. Rank-two images omit precisely $\{1,2\},\{1,3\},\{2,3\}$, while exterior singleton cuts and $\{1,2\},\{0,3\},\{2,3\}$ span $W_{\mathcal F}$ of rank $n-1$, giving $h=1$ and $k_{\min}=1$ ($n\ge 5$).
+
+In the binary family, blocks $P^jK$ act on $C$ as $r$ ($j=0$), $Ur$ ($j$ odd, $U:x\mapsto p\mapsto 0$), or $Vr$ ($j\ge 2$ even, $V:x\mapsto p$). Backward preimages on $C$ remain cyclic intervals whose strict expansions start at $s_i\in\{0,-1\}\bmod m$ ($1\le i\le e$, $e\ge m-1$), with at least $m-1+s_i-s_{i+1}$ inverse rotations between successive expansions, $s_e=-1$, and a $V^{-1}$ charge when $s_1=-1$, summing to at least $(e-1)(m-1)+e+2\ge(m-1)^2+2$. Simplicity, $(h,|\Lambda|,k_{\min})=(1,\binom n2-3,1)$, and equality via $PK^m(PK^{m-1})^{m-3}PK$ (with $2^{m-2}$ shortest words from choosing $s_1,\ldots,s_{m-2}\in\{0,-1\}$) follow analogously. $\square$
+
+**Theorem (Complete arbitrary-alphabet classification for $d\le 3$).** *Every strongly connected reducible automaton $A\in\mathcal E_2$ with head dimension $d\le 3$ satisfies $\operatorname{rt}(A)\le d^2-1$. Since $d+2\le n\le 2^d$, $d\le 1$ is empty and $d\in\{2,3\}$ consists solely of five $(n,h)$ strata; the exact unrestricted maxima across arbitrary alphabets are:*
+- $(n,h)=(4,1)$: $\operatorname{rt}_{\max}=3$ (paper proof via diagonal preservation and matching exchange on $\{0,1,2,3\}$);
+- $(n,h)=(5,1)$: $\operatorname{rt}_{\max}=8$ for support $4$ (259 maps, dual SAT encodings UNSAT at $8$, SAT at $7$) and $\operatorname{rt}_{\max}=4$ for support $5$ (65 maps, UNSAT at $4$, SAT at $3$), where the Z3 UNSAT bounds hold over all simple strongly connected synchronizing alphabets preserving the radical space (containing $\mathcal E_2$) and the attained maxima are verified in $\mathcal E_2$;
+- $(n,h)=(6,2)$: $\operatorname{rt}_{\max}=7$ (three spanning 6-point sections of $\{0,1\}^3$ up to cube symmetry, pools $141,311,323$, Z3 UNSAT at $7$ over all radical-preserving simple strongly connected synchronizing alphabets, attained in $\mathcal E_2$ by the planar witness `((1,2,0,4,5,3),(1,1,2,4,4,5),(1,1,4,2,2,5))`);
+- $(n,h)=(7,3)$ and $(8,4)$: $\operatorname{rt}_{\max}=6$ (dense-cube pointer bound $d(d+1)/2=6$ for $|X|>3\cdot 2^{d-2}=6$, attained at both sizes).
+
+*Finite landscape ($4\le n\le 10$).* Audited maxima over tested strata (`exact` marks arbitrary-alphabet maxima; remaining entries are audited search leaders):
+
+| $(n,h)$ | $h=1$ | $h=2$ | $h=3$ |
+|---|---:|---:|---:|
+| $n=4$ | **3** (exact) | — | — |
+| $n=5$ | **8** (exact) | — | — |
+| $n=6$ | 15 ($d^2=16$) | **7** (exact) | — |
+| $n=7$ | 22 ($d^2=25$) | 12 ($d^2=16$) | **6** (exact) |
+| $n=8$ | 31 ($d^2=36$) | 20 ($d^2=25$) | 11 ($d^2=16$) |
+| $n=9$ | 43 ($d^2=49$) | 29 ($d^2=36$) | 16 ($d^2=25$) |
+| $n=10$ | 57 ($d^2=64$) | 30 ($d^2=49$) | — |
+
+The ternary family exceeds $(1-\varepsilon)d^2$ for every fixed $\varepsilon>0$ and excludes asymptotic bounds strictly below $(n-1)^2$; whether any reducible $A\in\mathcal E_2$ achieves $\operatorname{rt}(A)\ge d^2$ or $\operatorname{rt}(A)>(n-1)^2$ remains **OPEN**.
+
+<a id="direct-attack-open-problem-81--mortality-and-support-escape"></a>
+### Radical mortality, support escape, fibre excess, and $3/4$ cube rigidity
+
+**Theorem (Universal radical mortality).** *For every $h=\dim T\ge 1$ (independent of $n$),*
+$$
+\ell_T \le h2^h - \binom{h+1}{2},
+$$
+*with sharp unrestricted maxima $\ell_T=1$ at $h=1$, $\ell_T=4$ at $h=2$, and $6\le\ell_T\le 16$ at $h=3$ ($\ell_T\le 8$ when an original letter has rank $1$ on $T$). Moreover, $\ell_T\le\binom{h+1}{2}+1$ whenever every singular generator on $T$ has rank at most $1$, $\ell_T\le 2h$ whenever $T$ admits an invariant flag with factors of dimension at most $2$, and for arbitrary support $s=|U_T|$ greedy Pin–Frankl support compression gives $\ell_T\le\binom{n-u_{\min}+3}{3}-\binom{n-s+2}{3}$ (simplifying to $\binom{n-u_{\min}+3}{3}$ at $U_T=Q$).*
+
+*Proof sketch.* Restricting to the integer lattice $T_{\mathbb Z}$ yields a finite mortal real matrix monoid. For any word matrix $A$ on $T$ of rank $r>0$ with image $U$, invertible returns $uA|_U$ preserve an averaged positive-definite tensor $J\in\operatorname{Sym}^2 U$, whereas any singular return (supplied by a reset word) alters $J$. Since $\operatorname{Sym}^2 A:\operatorname{Sym}^2 T\to\operatorname{Sym}^2 U$ is surjective with kernel dimension $\binom{h+1}{2}-\binom{r+1}{2}$, span stabilization lowers rank via $AuA$ in $|u|\le\binom{h+1}{2}-\binom{r+1}{2}+1$ steps; iterating $A\mapsto AuA$ from a singular letter gives the recurrence bound $h2^{h-j}-\binom{h+1}{2}+\binom j2$. For $h=2$, pruning interior rank-$1$ factors leaves $BuC$ ($B=x_By_B,C=x_Cy_C$ rank $1$, $u$ invertible on $T$); finiteness forces $(y_Bgx_C)(y_Cx_B)\in\{0,\pm 1\}$, which cuts the invariant ellipse of $y_Bg$ in at most $2$ projective directions, giving $|u|\le 2$ and $\ell_T\le 4$, attained by the planar 6-state witness `((1,2,0,4,5,3),(1,1,2,4,4,5),(1,1,4,2,2,5))` (`baab`, `rt=7`). For $h=3$ with rank-$2$ singular generators, pruning $\bigwedge^2\mathbb R^3$ yields $BuC$ of rank $\le 1$; restriction to $\operatorname{Sym}^2(\operatorname{im}B)^*$ and the invariant metric trace hyperplane leave difference dimension at most $2$ on invertible returns, yielding $|u|\le 3$, rank $\le 1$ in $\le 5$ steps, and final $\operatorname{Sym}^2$ descent via $AvA=0$ ($|v|\le 6$, giving $\ell_T\le 5+6+5=16$). The $h$-block checkerboard family ($n=4h$, $h\ge 2$: block swaps, 4-cycle and reflection on block $1$, and $b$ folding $\{0,1\}\mapsto 0_1$, $\{2,3\}\mapsto 0_2$) belongs to full-support $\mathcal E_2$ with exact $\ell_T=h(h+1)/2$, giving $\ell_T=6$ at $h=3,n=12$ (`rt=12`). $\square$
+
+**Support dichotomy invariants.** Every word $w$ satisfying $Tw=T$ permutes $U_T$ bijectively. Every word singular on $T$ has $\operatorname{corank}(w)\ge\lceil u_{\min}/2\rceil$ (every fibre meeting a nonzero kernel vector hits its support at least twice). Every $T$-killing word $w$ ($Tw=0$) has all fibre indicators in $W_{\mathcal F}=T^\perp$, forcing $|f\cap U_T|\in\{0,2,3,\ldots\}$ on every fibre $f$ and $\operatorname{corank}(w)\ge\max(h,\lceil s/2\rceil)$. For every word $w$, $\operatorname{rank}_H(w)=|Qw|-1-\dim T_{Qw}$ with $\dim(Tw)\le\dim T_{Qw}$. Whenever $U_T\subsetneq Q$, every $q\in O$ has $\mathbf 1_{\{q\}},\mathbf 1_{qw^{-1}}\in W_{\mathcal F}$.
+
+**Theorem (Support escape for proper radical support).** *Assume $U_T\subsetneq Q$ and $0\ne L\subseteq T\cap\operatorname{Aug}(Y)$. Then a shortest path from $U_L$ to $O$ has length at most $s-|U_L|+1$, compresses $Y$, and satisfies $|U_{Lw}|\le |U_L|-2$. Consequently:*
+1. *Every $E_s$-independent set $Y\subseteq Q$ satisfies $T\cap\operatorname{Aug}(Y)=0$ and $|Y\cap U_T|\le s-h$.*
+2. *For $K=\max(h,\lceil s/2\rceil)$ and every $k\le K$, $\lambda_k\le k^2$ (with $g_r\le\min(2r+1,s-3)$ for $r<K$).*
+3. *Repeated escape yields $\ell_T\le (s-2)^2/4$ for even $s$, and $\ell_T\le 1+\sum_{i=2}^{(s-3)/2}2i=\frac{(s-3)(s-1)}{4}-1$ for odd $s\ge 5$. For small proper supports $s=4,5,6,7,8$, the exact sharp maxima are $(1,1,1,3,3)$.*
+
+*Proof.* Every internal vertex of a shortest path $w$ from $U_L$ to $O$ lies in $U_T\setminus U_L$ (escaping $U_L$ inside $U_T$), giving $|w|\le s-|U_L|+1$; any $t\in L$ nonzero at the starting state has zero coefficient at the outside endpoint, forcing a second $U_L$-state into that fibre and compressing $Y$ while dropping support by at least $2$. For any word $w$ of corank $r<K$, $Tw\ne 0$ and every fibre meeting $U_T$ once stays in $U_{Tw}$, while multi-hit fibres satisfy $\sum_{k_y\ge 2}k_y\le 2\sum_{k_y\ge 2}(k_y-1)\le 2r$, giving $|U_{Tw}|\ge\max(4,s-2r)$, $g_r\le\min(2r+1,s-3)$, and $\lambda_k\le\sum_{r=0}^{k-1}(2r+1)=k^2$. Since every nonzero radical subspace has support $\ge 4$ (and any $t$-state subspace of dimension $j$ satisfies $t\le 2^{t-1-j}$), an initial escape letter dropping $a$ support coordinates lowers radical dimension by at most $a-2$, forcing $a\ge 3$ for survival and $\ell_T=1$ for $s\le 6$. At $s=7$, any surviving line has support $4$, giving $\ell_T\le 3$; at $s=8$, $h=2$ leaves at most two support-$\le 5$ lines while $h=3$ reduces to two affine normal forms whose exhaustive local-action and triple-product certificates (165 and 101 actions, 80 and 24 surviving seeds, 0 strongly connected graphs) rule out $\ell_T\ge 4$. Explicit witnesses attain $(1,1,1,3,3)$. $\square$
+
+**Fibre-excess lower bound.** Ordering nonzero coordinate functionals $c_q:t\mapsto t_q$ on $T$ and taking $p$ disjoint opposite pairs $\{c_q,-c_q\}$ with $u=s-2p$ unmatched states, any $T$-killing word $w$ has at most $p$ supported doubletons, forcing at least $u$ supported states into fibres of size $\ge 3$ on $U_T$, hence $\Delta(w)\ge\Delta_U\ge\lceil u/3\rceil$ and $\operatorname{corank}(w)\ge\max(h,s-p-\lfloor u/3\rfloor)$.
+
+**Theorem (Sharpness of $3/4$ Boolean-cube rigidity).** *An affinely spanning $X\subseteq\{0,1\}^d$ with $|X|>2^{d-1}$ constrains all affine Boolean slopes to $\{0,\pm 1\}$; a slope vector of support $k$ restricts $|X|\le 2^{d-k}\binom{k+1}{\lfloor(k+1)/2\rfloor}$. Thus $|X|>3\cdot 2^{d-2}$ forces $k\le 1$ and $\operatorname{rt}(A)\le d(d+1)/2$, while equality $|X|=3\cdot 2^{d-2}$ occurs precisely for a $2$-bit one-corner deletion or a $3$-bit middle slab times free coordinates. The $6$-state triangular prism ($d=3$, $|X|=6$, planar witness) uses $1-x_1-x_2$ and attains $\operatorname{rt}=7>d(d+1)/2=6$.*
+
+<a id="direct-attack-open-problem-81--classical-classes"></a>
+### One-cluster, circular, and Eulerian reducible $\mathcal E_2$ bounds
+
+**Theorem (Radical-quotient one-cluster theorem).** *Let $a\in\Sigma$ be a one-cluster letter with cycle $C$ of size $m\ge 1$ and level $L\ge 1$ (circular $L=0$ treated below). Set $t=n-m$, $T_C=T\cap\operatorname{Aug}(C)$, $g=\dim T_C$, and $e=t-h+g$. Then:*
+1. *On $H=V/T$, the nilpotent part of $a_H$ has dimension $e$, yielding $a_H^{e+m}=a_H^e$, hence $a^{e+m}=a^e$ by $H$-injectivity on roots and $L\le e$.*
+2. *Projecting Zhu's single-seed spaces $L_r(f), M_r(f)=L_r(f)a^L$ to $H$ preserves the full $m$-th root denominator, period-$m$ padding, $+1$-coefficient annular sums, and signed-cardinality pairing for $0\le r\le d-1$, so every proper nonempty cut $S\subset C$ annihilating $T_C$ extends within $m+e+L$ letters ($m+e$ before paid $a^L$).*
+3. *Consequently, every positive-level one-cluster reducible $A\in\mathcal E_2$ satisfies $\operatorname{rt}(A)<(n-1)^2$, with sharper bounds:*
+   - *if $g=0$ (automatic whenever $C\cap O\ne\emptyset$): $\operatorname{rt}(A)\le(m-1)d+mL\le d^2$ ($m\ge 2$, or $\operatorname{rt}\le L\le d$ at $m=1$);*
+   - *if $h=1$ (any $g\in\{0,1\}$): $\operatorname{rt}(A)\le d^2$ (at $g=1$, the alternating character forces even relative cuts with $m\ge 4$ and $\operatorname{rt}(A)\le 1+L+(m/2-1)(m+e+L)<d^2$);*
+   - *if $g>0$ (forcing $m\ge 4$) and $O\ne\emptyset$: $\operatorname{rt}(A)\le t+L+(m-3)(m+e+L)$ (saving $\ge n+1+2L+(m-3)(h-g)$ below Zhu's bound);*
+   - *if $g>0$ and $U_T=Q$: $g<h$ gives slack $\ge m(h-g)+t(t-1)>0$ below $(n-1)^2$.*
+
+**Theorem (Cyclotomic cut divisibility and circular reducible $\mathcal E_2$).** *Let $a\in\Sigma$ be an $n$-cycle ($U_T=Q$), and let $F_T(x)=\prod_{k\mid n,\,k>1}\Phi_k(x)^{\epsilon_k}$ ($\epsilon_k\in\{0,1\}$) be the characteristic polynomial of $a|_T$. A cut $S\subset Q$ satisfies $\mathbf 1_S\perp T$ iff $F_T(x)\mid\sum_{i\in S}x^i$ in $\mathbb Z[x]$, forcing $M=F_T(1)\mid |S|$. Furthermore:*
+1. *For every $h\ge 1$, letting $K=\max_{b\in\Sigma}(n-|Qb|)$, $\operatorname{rt}(A)\le (n-1)^2-(K-1)\le (n-1)^2-(\lceil u_{\min}/2\rceil-1)<(n-1)^2$, with $u_{\min}\ge n/h$.*
+2. *For $h=1$, $\operatorname{rt}(A)\le d^2$. For $h=2$, $\operatorname{rt}(A)\le n^2-\tfrac72 n+3<(n-1)^2$, tightening to $\operatorname{rt}(A)\le d^2$ when the radical polynomial is $\Phi_3$ or $\Phi_4$.*
+3. *For $h=2$ with radical $\Phi_6$ ($6\mid n$), $u_{\min}=2n/3$ gives universal saving $\ge n/3-1$. Moreover, if $n\ge 18$ and a $T$-killing word $b$ has every fibre of even size, setting $Y=Qb$, $p_y=|b^{-1}(y)|/n$, and $f=M_b\mathbf 1_S-p(S)\mathbf 1\in W_{\mathcal F}$ (for $\emptyset\ne S\subsetneq Y$) gives $P(a)f=0$ with nonnegative coefficients ($c_j>0$ on $\operatorname{supp}(P)$, $0\in\operatorname{supp}(P)$), using $P(x)=(1+x+\cdots+x^{n-1})/\Phi_6(x)=(1+2x+2x^2+x^3)\sum_{t=0}^{n/6-1}x^{6t}$ (with $k_0\ge 5$ when Fourier dimension $\ge 7$) or a positive product of prime-factor sums over active orders ($\deg P\le 9$ over all $\sum\phi(k)\le 6$). Since $V_t=\operatorname{span}\{M_{wa^j}f:|w|\le t, j\in\operatorname{supp}(P)\}$ grows in the $d$-dimensional hyperplane $\ker(p\cdot)\cap W_{\mathcal F}$, some $u a^j b$ of length at most $d+1+|b|-k_0+\deg P\le 2n-10+|b|$ strictly increases $p$-mass by at least $2/n$, yielding*
+   $$
+   \operatorname{rt}(A)\le |b|+\Bigl(\frac n2-1\Bigr)(2n-10+|b|),
+   $$
+   *which gives $\operatorname{rt}(A)\le d^2$ for $|b|=1$ and $\operatorname{rt}(A)\le n^2-5n+10<(n-1)^2$ whenever $|b|\le 4$.*
+
+**Proposition (Eulerian and cut-stationary reducible $\mathcal E_2$).** *Actual Eulerian reducible $\mathcal E_2$ automata satisfy $\operatorname{rt}(A)\le 1+(n-2)(n-1)-(K-1-\epsilon)<(n-1)^2$ for all $h\ge 1$ ($K=\max_{b\in\Sigma}(n-|Qb|)\ge\lceil u_{\min}/2\rceil\ge 2$, and $\epsilon=1$ iff the maximizing letter's nonsingleton fibres are all doubletons partitioning $Q$). Under uniform stationarity on $W_{\mathcal F}$ ($\pi P-\pi\in T$ for $\pi=\tfrac1n\mathbf 1$):*
+- *when $o=|O|>0$, $\operatorname{rt}(A)\le 1+(n-2)d$ for all $h\ge 1$, and for $n\ge 5$, $\operatorname{rt}(A)\le 1+(n-3)d+\min(d,o)-2(d-d_2)$ where $d_2=\dim\operatorname{span}\{\mathbf 1_S-\tfrac2n\mathbf 1:|S|=2,\mathbf 1_S\in W_{\mathcal F}\}$ (yielding $\operatorname{rt}\le d^2$ at $h=1$ and at $h=2,o=1,d_2<d$);*
+- *when $U_T=Q$, $\operatorname{rt}(A)\le d^2$ at $h=1$, $\operatorname{rt}(A)\le d^2$ at $h=2$ for $n\ge 12$, and $\operatorname{rt}(A)\le \ell_T+d(n-3)$ for all $h\ge 1$.*
+
+<a id="direct-attack-open-problem-81--quotient-transversals-directions-and-hb"></a>
+### Quotient transversals, projective root directions, and Hong–Borisov transfer
+
+**Theorem (Radical-quotient exact-transversal inequality).** *Let $A$ be a strongly connected simple synchronizing $n$-state DFA with radical $T$ ($\dim T=h$) and $\pi:V\to V/T$. For any word $u$ of corank $r$ ($1\le r\le n-2$), $S=Qu$ ($m=|S|=n-r\ge 2$), $K_u=\ker\Phi_u\subseteq V$, and $k_T(u)=\dim(K_u\cap T)=h-\operatorname{rank}_T(u)$, we have $\dim\pi K_u=r-k_T(u)$. For every $Y\subseteq Q$ of size $m$, some word $p$ of length $|p|\le r-k_T(u)+1$ satisfies $|Ypu|<m$. Hence for every exact-corank-$r$ target $u$ ($r\ge 1$),*
+$$
+g_r = \lambda_{r+1}-\lambda_r \le |u| + r - k_T(u) + 1 \qquad (\text{giving } |u|+r-h+1 \text{ whenever } Tu=0).
+$$
+*More generally, for equal-rank targets $\{u_i\}$ the window is $1+\dim\pi(\bigcap_i K_{u_i})$, and for $\max_i|Qu_i|<|Y|<n$ with $A_*=\bigcup_i\{x:\{x\}\text{ a fibre of }u_i\}$, $B_*=Q\setminus A_*\ne\emptyset$, and $W_*=|B_*|-\dim(T\cap\operatorname{Aug}(B_*))\le d$, some $|p|\le W_*$ compresses $Y$ or makes some $Ypu_i$ miss an output.*
+
+*Proof.* Since $P_u:V\to\operatorname{Aug}(S)$ is surjective, $K_u\cap T=\ker(P_u|_T)$ gives $\dim\pi K_u=r-k_T(u)$. If $|Ypu|=m$ for all $|p|\le r-k_T(u)+1$, every $Yp$ is a transversal of $u$, so $\pi(P_p\mathbf 1_Y-\mathbf 1_Y)\in\pi K_u$. Because $f_{wa}=P_af_w+f_a$ and $T$ is invariant, ascending spans stabilize inside $\pi K_u$ by step $r-k_T(u)+1$, confining all $\pi f_w$ to $\pi K_u$. Subtracting two resets to $q_1,q_2$ with $q_1u\ne q_2u$ and applying $P_u$ yields $m(\delta_{q_1u}-\delta_{q_2u})\in Tu\subseteq T$, contradicting root exclusion by simplicity. The pooled and unequal-rank extensions follow identically in $V/T$. $\square$
+
+**Projective root-direction descent and head-dimension exclusion.** Let $N_\ell$ and $P_\ell$ count projective root directions in $\mathbb P(V/T)$ represented by all state pairs and by core pairs $\Lambda$, respectively. Because pairs sharing a direction merge under identical words, a shortest pair geodesic realizes distinct directions; for any $k$-set $Y$ of affine dimension $j$, an affine bijection onto $j$ Boolean coordinates yields at least $D(k,j)=\max\{\binom{j+1}{2},\lceil\binom k2/\lfloor k/2\rfloor\rceil,\sum_{t=1}^j\binom jt\lceil(k-2^{j-1})_+/2^{j-t}\rceil\}$ represented directions, supplying a simultaneous state- and head-rank reduction in length at most $N_\ell+1-D(k,j)$. Boolean cut-basis packing bounds $N_\ell\le\mathcal N(n,d)\le(3^d-1)/2$, while any $T$-killing word of rank $m$ satisfies $m\le d$, $n\le m2^{d+1-m}$, and $N_\ell\le(\binom m2+\frac12)3^{d+1-m}-\frac12$. Combining Pin–Frankl, simultaneous direction descent, dense-cube pointer bounds, Support Escape (for proper support), and our exact $n=5$ ($d=3$) SAT classification unconditionally proves $\operatorname{rt}(A)\le(n-1)^2$ (eliminating minimal reducible $\mathcal E_2$ counterexamples) for all $n\ge n_0(d)$:
+
+| Head dimension $d$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Unconditional exclusion $n_0(d)$ | 4 | 5 | 11 | 23 | 43 | 81 | 152 |
+| Proper radical support $n_0^{\mathrm{prop}}(d)$ | — | 5 | 9 | 15 | 25 | 41 | 69 |
+
+In general, $d3^d=O(n^2)$ suffices for a quadratic reset bound, while a direct-sum circuit family on $n=4m+2$ states ($d=3m+1,h=m,|\Lambda|=\binom n2,k_{\min}=1$) shows linear $h$ can preserve all $\binom n2$ distinct projective directions.
+
+**Conditional quotient Frankl obstruction.** Along a shortest compression of a $k$-set ($r=n-k$) with prefix images $S_i$, hole complements $B_i=Q\setminus S_i$, $h_i=\dim T_{B_i}$, and suffix-merged pairs $\{p_i,q_i\}\subset S_i$, the exterior-product triangular proof in $\mathbb C^Q/T$ yields compression bound $\binom{r-h_0+2}{2}$ whenever $\dim T_{B_i\cup\{p_i,q_i\}}=h_i\ge h_0$ for all $i$. When that diagonal survival condition fails, two exact metric controls refute unconditional $n\mapsto d$ or $n\mapsto d+1$ Pin–Frankl substitution: Probe-1's ternary $n=6,d=4$ word $c$ has image $\{0,2,4,5\}$ taking length $3>1=\binom{4-4+2}{2}$ to compress, and the $4$-cube copy image has size $4$ taking length $4>3=\binom{4-4+3}{2}$ to compress.
+
+**Hong–Borisov transfers and sharpened $\mathcal E_2$ frontier.**
+1. *One-letter minimum-support saving (arbitrary $h$).* Because some original letter is singular on $T$, $D(1)\ge\lceil u_{\min}/2\rceil$ holds directly from that single letter, independently of $\ell_T$; hence $u_{\min}\ge\alpha n$ ($0<\alpha\le 1$) yields $\limsup\operatorname{rt}(A)/n^3\le \frac{7}{48}-\alpha/3000$ (improving to $\frac{7}{48}-1/5000$ for $1/5\le\alpha\le 3/5$) unconditionally by Borisov Lemmas 3.4–3.5 and Proposition 3.6. The same bound holds whenever $|U_T|\ge\alpha n$ and $\ell_T=o(n^2)$ (e.g., $h2^h=o(n^2)$), improving to $\frac{7}{48}-1/1600$ at $U_T=Q$.
+2. *Linear proper support ($0<\kappa\le 1/2$).* When $U_T\subsetneq Q$ and $K=\max(h,\lceil s/2\rceil)\ge\kappa n-o(n)$, starting Borisov's Case C direct compression cap at corank $K$ via Support Escape ($\lambda_K\le K^2=O(n^2)$) gives net saving $f_\kappa(c)=\frac{c}{16}+(\kappa-\frac7{16})c^2-\frac{23c^3}{48}\ge f_\kappa(c_0)>0$ ($c_0=(50\cdot 10^{14}2^{10^8})^{-1}$), yielding an explicit uniform bound below $7/48$ (and $(1-\kappa^3)/6$ for $\kappa>1/2$; at $h=1$ with $s\ge\sigma n$, saving is at least $\sigma/3000$).
+3. *Sharpened $7/48$ $\mathcal E_2$ frontier.* Truncating Borisov's improved prefix sums at $a_0=301/400$ and appending projective-direction head descent gives leading coefficient at most $\frac7{48}-\varepsilon_{\rm sc}-\bigl(\frac{1-A^3}{6}-\frac{\gamma_\ell(1-A)}{2}\bigr)$ where $\gamma_\ell=P_\ell/\binom n2$, $A=\max(a_0,\sqrt{\gamma_\ell})$, and $\varepsilon_{\rm sc}=(2000\cdot 50\cdot 10^{14}2^{10^8})^{-1}$ (giving $\le 0.1445616773$ at $\gamma_\ell\le 0.9$ and $\le 0.1406527491$ at $\gamma_\ell\le 0.8$). Any $\mathcal E_2$ sequence approaching $7/48$ must satisfy $\gamma_\ell\to 1$ (hence $\gamma\to 1$), $k_{\min}=o(n)$, and $\liminf d/n\ge 0.300732777897\ldots$ solving $\delta/2-\delta^3/6=7/48$.
+4. *Conditional $D(n-1)=o(n)$ bound.* When $D(n-1)=o(n)$, degree transport eliminates the half-corank prefix at cubic order; three exact rational Bernstein certificates certifying $S_{\rm rat}(c)\ge 55/82944$ on $[0.1,6/17]$ and $[6/17,0.5]$ and $(c^3-1/8)/6+S_{\rm rat}(c)\ge 55/82944$ on $[0.5,0.505]$ (with direct Pin–Frankl $(1-0.505^3)/6<0.145203$ above $0.505$), together with Case B's $35937/250000=0.143748$, establish
+   $$
+   \limsup_{n\to\infty}\frac{\operatorname{rt}(A)}{n^3}\le \frac{7}{48}-\frac{55}{82944}+\frac{14}{10^5}=\frac{37664413}{259200000}=0.1453102353395\ldots < 0.145310235340.
+   $$
+
+Open targets remaining for Open Problem 8.1 and dense $\mathcal E_2$: determining whether $\operatorname{rt}(A)\ge d^2$ or $\operatorname{rt}(A)>(n-1)^2$ can occur in reducible $\mathcal E_2$, establishing a polynomial-in-$h$ mortality bound or quadratic-in-$n$ full-support mortality bound, closing the unresolved circular order-$6$ odd-fibre and $g>0$ one-cluster $d^2$ gaps, and tightening the $D(n-1)$ or sparse-radical cubic regime in reducible $\mathcal E_2$.
+
+Exact reproducible checks (`py run.py script scripts/direct_attack/check_open_problem_81.py`):
+
+| Check block | Coverage | Verified outcome |
+| --- | --- | --- |
+| Extremal families & $d\le 3$ maxima | Ternary $4\le n\le 10$, binary $6\le n\le 12$, 15 witnesses/leaders, Z3 SAT at $n=5,6$ | Exact $n^2-5n+7$, $n^2-6n+11$, all $d\le 3$ maxima $< d^2$ |
+| Mortality, escape & $3/4$ cube | Planar $h=2$, checkerboard $h=2,3$, proper $s=4..8$, $s=8$ certificate, cube slopes $d=2..5$ | $\ell_T=4$ ($h=2$), $h(h+1)/2$, $(1,1,1,3,3)$, $(165/80, 101/24)$ zero survival, prism $\operatorname{rt}=7>6$ |
+| Classical classes & annular head | Ternary $n=4..8$, $g=0,1$ clusters, order-$6$ $n=18$ (510 subsets), Cut-stationary $n=4$, Eulerian $n=7$ | 1,236 annuli (6,162 terms), $\max\deg P=9$ ($504$ dim $\ge 7$), Eulerian $h=2$ ($d_2=3$) |
+| Quotient transversals & Frankl barriers | 2,912 windows, Černý-6 pooled witness, ternary $n=6$ & $4$-cube | Windows $\le r-k_T(u)+1$, pooled $6\to 1$, barriers $3>1$ and $4>3$ |
+| Direction exclusions & circuits | Cube subsets $d\le 4$, DP $d=2..8$, $4m+2$ circuits | $n_0(d)=(4,5,11,23,43,81,152)$, $n_0^{\mathrm{prop}}=(5,9,15,25,41,69)$, $\Lambda=\binom n2$ |
+| Hong–Borisov rational certificates | 7 exact `Fraction` Bernstein proofs, frontier brackets, Case C polynomial | $37664413/259200000$, $\delta\ge 0.300732777897$, $\gamma_\ell=0.9,0.8$ bounds, $f_\kappa>0$ |
+
+<a id="direct-attack-multiscale-merge-graphs"></a>
+## Subcubic synchronization from compression on several time scales
+
+For a sequence of strongly connected synchronizing automata on $n\to\infty$
+states over arbitrary finite alphabets, put
+$$
+D(L)=\max_{|w|\le L}(n-|Qw|).
+$$
+Write $E_t$ for the simple graph on $Q$ joining pairs mergeable in at most
+$t$ letters. Write $c(S)$ for the length of a shortest word reducing the
+cardinality of $S$, for $|S|\ge2$.
+
+**Theorem.** Suppose that $D(L_n)=o(n)$ for every sequence $L_n=o(n^2)$.
+For every fixed $\varepsilon>0$ and $\eta>0$, eventually every set of at
+least $\varepsilon n$ states compresses within $\eta n^2$ letters. Consequently
+$\operatorname{rt}=o(n^3)$.
+
+The proof uses degree transport from [Hong, Lemma 2](https://hexagonmath.org/pdf/2611.00172v1)
+and the common-neighbor idea of [Borisov, Lemma 3.7](https://hexagonmath.org/pdf/2611.00932v1).
+We prove both estimates on a word image. The new step iterates matchings at
+different times while keeping the number of internal edges negligible at
+every fixed later time.
+
+### Transport on a word image
+
+Let $v$ be a word, $A=Qv$, $l=|v|$, $m=|A|$, and
+$$
+b(k)=m-\min_{|w|\le k}|Awv|.
+$$
+For $G_t=E_t[A]$ denote the minimum and maximum degrees by $d_t,M_t$
+and the open neighborhoods by $N_t(x)$. For $k\ge n-1$ we have
+$$
+M_t\le d_{t+n-1+l}+b(n-1),\qquad
+|N_{t+k+l}(x)\cap N_{t+k+l}(y)|\ge d_t-b(k)
+\quad(xy\in G_k).
+$$
+
+Indeed, for $x,z\in A$, choose a path of length at most $n-1$ from $x$
+to a preimage of $z$ under $v$. Appending $v$ gives a map $A\to A$
+sending $x$ to $z$ and missing at most $b(n-1)$ points. Lift one preimage
+of each hit neighbor of $z$ to obtain the first inequality, choosing $x,z$
+of minimum later and maximum earlier degree. For the second, append $v$ to
+a word merging $x,y$ within $k$ letters. Lift neighbors of their common
+image in the same way. Each lift differs from both $x$ and $y$.
+
+### A matching argument
+
+Assume now that $v=v_n$, $l=o(n^2)$ and $b(k_n)=o(n)$ whenever
+$k_n=o(n^2)$. After passing to a subsequence, there is a bounded
+nondecreasing function $f$ on $(0,\infty)$ such that at every continuity
+point $t>0$,
+$$
+M_{\lfloor tn^2\rfloor}/n,\ d_{\lfloor tn^2\rfloor}/n\longrightarrow f(t).
+$$
+To see this, extract convergent normalized maxima at all positive rationals
+by diagonal selection and take the supremum of those limits at rationals
+strictly below $t$. Squeezing between rationals gives convergence at
+continuity points, even with an $o(n^2)$ perturbation of the time. Degree
+transport at the earlier time $\lfloor tn^2\rfloor-(n-1+l)$ gives the
+same limit for the minima.
+
+**Claim.** If $f(t)>0$ for every $t>0$, then for every $T>0$,
+$\alpha(G_{\lfloor Tn^2\rfloor})=o(n)$, where $\alpha$ denotes independence
+number.
+
+Suppose along a further subsequence that sets $S\subseteq A$ have
+$|S|\ge\varepsilon n$ and are independent at time $\lfloor Tn^2\rfloor$.
+Call a sequence of sets $B\subseteq A$ admissible if the number of
+internal edges $e_i(B)$ is $o(n^2)$ at $i=\lfloor tn^2\rfloor$ for
+each fixed $0<t<T$. The sets $S$ are admissible. We show that every
+admissible sequence with $\liminf |B|/n>0$ admits an admissible
+enlargement of size at least $2|B|-o(n)$.
+
+Choose continuity points $s_j\downarrow0$ in $(0,T)$.
+At $k=\lfloor s_j n^2\rfloor$ for fixed $j$ we have
+$d_k/M_k\to1$ and $e_k(B)/(nM_k)\to0$ since $f(s_j)>0$.
+Thus one can choose $k=k_n=o(n^2)$ with $k\ge n$, $M_k>0$ and both
+limits still valid. Explicitly, use $s_j$ from an increasing threshold
+$n_j$ up to $n_{j+1}-1$, taking $n_j$ large enough for both errors to be
+at most $1/j$ and for the two inequalities on $k,M_k$.
+
+In the bipartite graph of $G_k$ between $B$ and $A\setminus B$, every
+$X\subseteq B$ has at least
+$$
+\frac{|X|d_k-2e_k(B)}{M_k}\ge |X|-o(n)
+$$
+neighbors across the cut, with uniform error. Hall's theorem gives a
+matching from $B_0\subseteq B$ onto $C\subseteq A\setminus B$ missing
+$o(n)$ vertices of $B$ (add that many universal vertices on the right,
+rounding up, then discard them).
+
+Fix a continuity point $0<t<T$, $i=\lfloor tn^2\rfloor$.
+Every matched pair $x,y$ satisfies
+$$
+|N_i(x)\mathbin{\triangle}N_i(y)|
+\le 2(M_i-d_{i-k-l}+b(k))=o(n).
+$$
+Here $i-k-l\ge0$ eventually. We applied common-neighbor lifting with
+earlier time $i-k-l$, so the estimate holds uniformly over the matching.
+Writing $a_i$ for the adjacency matrix and
+$P_i(U,V)=\sum_{x\in U,y\in V}a_i(x,y)$, replacing each row in $C$ by
+its matched row in $B_0$ gives
+$$
+P_i(C,B)\le P_i(B,B)+o(n^2),\qquad
+P_i(C,C)\le P_i(B,C)+o(n^2).
+$$
+Both bounds use injectivity of the matching. Symmetry and admissibility
+give $P_i(B\cup C,B\cup C)=o(n^2)$. By monotonicity and density of
+continuity points this holds for every fixed $0<t<T$. This proves the
+enlargement assertion. Iterating a fixed number $r$ of times with
+$2^r\varepsilon>1$ contradicts $|A|\le n$, proving the claim.
+
+### Proof of the theorem
+
+Take $v$ empty, so $b(k)=D(k)$. If the compression assertion fails,
+pass to a sequence with an independent set of size at least $\varepsilon n$
+in $E_{\lfloor\eta n^2\rfloor}$ and take the preceding subsequence.
+A shortest word merging a pair from this set traces a path of distinct
+unordered pairs at all remaining distances down to $1$. Indeed a shorter
+continuation at any step would shorten the whole word. Hence
+$|E_i|\ge i$ for $1\le i\le\lfloor\eta n^2\rfloor$, counting edges.
+Thus $M_i\ge 2i/n$, giving $f(t)>0$ for all $t>0$. The claim contradicts
+the independent set. For the reset bound, compress greedily down to fewer
+than $\varepsilon n$ states and use at most $\binom n2$ letters per
+remaining drop by the same pair argument. The upper limit of
+$\operatorname{rt}/n^3$ is at most $\eta+\varepsilon/2$ for arbitrary
+positive $\eta,\varepsilon$.
+
+### Necessary structure for quadratic compression times
+
+The argument also gives an unconditional restriction. Suppose some
+$S_n$ of size at least $\varepsilon n$ satisfies $c(S_n)\ge Tn^2$
+for fixed $\varepsilon,T>0$. Pass to a subsequence on which
+$D(\lfloor n^2/j\rfloor)/n$ has a limit $a_j$ for every positive
+integer $j$, and put $a=\lim_{j\to\infty}a_j$. Then $0<a\le1-\varepsilon$.
+The upper bound follows from injectivity on $S_n$ for $1/j<T$.
+If $a=0$, monotonicity gives the hypothesis of the theorem, a contradiction.
+
+Choose any sequence of words $v$ of length $o(n^2)$ and corank
+$(a+o(1))n$. Such a sequence exists by letting $j$ tend to infinity
+sufficiently slowly and attaining $D(\lfloor n^2/j\rfloor)$.
+For every $k=o(n^2)$,
+$$
+0\le b(k)\le D(2l+k)-(n-m)=o(n)
+$$
+by comparison with each fixed $j$. The sets $S_nv$ have the original
+size and remain independent in $G_{\lfloor Tn^2/2\rfloor}$. Thus, after
+further subsequence extraction, the claim forces $f$ to vanish on a
+positive interval. For some fixed $0<\tau<T/2$ we obtain
+$$
+\Delta(E_{\lfloor\tau n^2\rfloor}[Qv])=o(n),\qquad
+|E_{\lfloor\tau n^2\rfloor}|\ge\lfloor\tau n^2\rfloor .
+$$
+In particular, every fibre of every word of length at most $\tau n^2$
+meets $Qv$ in $o(n)$ states, uniformly, since its intersection is a clique.
+More generally if $p\in (Qv)u$ and $|u|\le\tau n^2/2$, at most $o(n)$
+states of $Qv$ map under $u$ into the closed neighborhood of $p$ in
+$E_{\lfloor\tau n^2/2\rfloor}$. Each such state merges within $\tau n^2$
+letters with a fixed preimage of $p$ in $Qv$.
+
+### Short returns and long excursions
+
+Here is a consequence which also applies when short words have linear
+corank. On an image $A=Qv$, take as letters all words of lengths $1$
+through $K$ mapping $A$ into $A$. Write $\rho_K(A)$ for the minimum rank
+on $A$ of their products, including the identity.
+
+**Theorem.** Suppose $|v|=o(n^2)$ and
+$D(2|v|+k)-(n-|Qv|)=o(n)$ for every $k=o(n^2)$. If
+$$
+\lim_{K\to\infty}\limsup_{n\to\infty}\rho_K(Qv)/n=0,
+$$
+then every set of linear size compresses in $o(n^2)$ letters and
+$\operatorname{rt}=o(n^3)$.
+
+*Proof.* Otherwise take the sets $S_n$ above along a subsequence.
+The assumed stability gives the same bound on $b(k)$, so the matching
+argument gives the same sparse graph on $A$ at some fixed $\tau<T/2$.
+Let $h$ be its number of edges, hence $h=o(n^2)$. Choose integers
+$K_n\to\infty$ slowly enough that $K_n(h+1)\le\tau n^2$.
+Form a directed graph on unordered distinct pairs in $A$ and a terminal
+vertex. A word of length $1$ through $K_n$ gives an arc whenever it
+maps both endpoints into $A$, or merges them anywhere (an arc to the
+terminal). The word may depend on the pair, and its action on the
+remaining states is unrestricted.
+
+Any pair reaching the terminal does so in at most $h$ arcs. Otherwise
+the final $h+1$ arcs of a shortest path start at $h+1$ distinct pairs
+in $A$, each mergeable within $\tau n^2$ original letters. This contradicts
+the definition of $h$. Thus every pair in $S_nv$ is unable to reach the
+terminal, since $|v|+\tau n^2<Tn^2$ eventually. In particular every
+product of return letters is injective on $S_nv$. This forces
+$\rho_{K_n}(A)\ge\varepsilon n$, contradicting the iterated limit by
+monotonicity in $K$. The greedy estimate gives the reset bound. $\square$
+
+This argument also proves an unconditional necessary condition for
+$\operatorname{rt}=\Omega(n^3)$. After subsequence extraction, take the
+sets $S_n$ supplied by the greedy estimate and any images $Qv$ of
+asymptotically maximal subquadratic-length corank as above. Every word
+merging any pair in $S_nv$ must have a gap longer than $K_n$ between
+visits of the pair to $(Qv)^2$, counting time zero and the first merger
+as visits. The unrestricted subcubic question includes the cost of these
+excursions. [Rodaro and Venturi, Question 8.1](https://arxiv.org/abs/2612.02285)
+asks whether every simple minimum-state counterexample to the quadratic
+bound must be irreducible.
+
+### Failure of the short-return hypothesis in simple reducible automata
+
+For every $m\ge2$ there is a simple automaton in $\mathcal E_2$ on
+$n=2m+3$ states with $h=1$ and a letter $v$ satisfying the stability
+hypothesis of the second theorem, yet
+$$
+\rho_K(Qv)=m\quad(1\le K\le m),\qquad
+\operatorname{rt}=(m-1)(m+1)+\binom m2-1.
+$$
+
+Take $A=\{0,\ldots,m-1\}$, a square $F=\{0,1\}^2$ sharing the vertex
+$00=0$ with $A$, and a disjoint chain $z_1,\ldots,z_m$. Write $B$ for
+the union of the square and chain. The alphabet is as follows.
+
+* The map $v$ sends $B$ to $0$ and fixes the other states. Include
+  also the letters $v(i\ i+1)$ for $0\le i<m-1$, with the transposition
+  applied after $v$.
+* On the square allow interchange of the two coordinates and a flip of
+  the second bit as separate letters, fixing its complement.
+* A letter $a$ sends the whole square to $z_1$ and advances along
+  $z_1,\ldots,z_m,1$. A letter $t$ sends a square vertex to $0$ or $z_1$
+  according as its first bit is zero or one, and the entire chain to $0$.
+  Both letters fix $A\setminus\{0\}$.
+
+The permutations induced on $A$, movement on the square and the path
+along the chain give strong connectivity. Any distinct pair can reach
+a distinct pair in $A$. Use $v$ if it separates the pair. For two points
+of $B$ with at least one chain point, advance by $a$ until the leading
+point reaches $1$, then apply $v$. For two square points first use the
+coordinate interchange if needed and apply $t$ to obtain $0,z_1$.
+Thus any nontrivial congruence identifies all of $A$ by the symmetric
+group action. Applying the square permutations and powers of $a$ while
+keeping $1$ fixed identifies every state with $1$.
+
+On $A$, $a^{m+1}$ sends $0$ to $1$ and fixes the remainder. Conjugation
+by permutations on $A$ gives every individual fold on $A$. Prepending
+$v$ and using folds realizes a rank-two idempotent fixing $0,1$, with
+a swap in its local group. Its image pair reaches every $\{1,p\}$ with
+$p\ne1$ by permutations on $A$, square moves or powers of $a$.
+Every nonconstant transformation separates some such pair. Starting
+with the idempotent, move its image to that pair, apply the transformation,
+then return the distinct outputs to $0,1$ in order as above. This puts
+the idempotent in every nonzero ideal modulo resets. Thus it belongs to
+the core, as does every rank-two map with outputs $0,1$, since
+postcomposition by the idempotent fixes such a map.
+
+The alternating vector on the square spans an invariant line, since each
+letter preserves it up to sign or kills it. Every rank-two map kills this
+line since its augmentation image is spanned by a state difference.
+Conversely an augmentation vector killed by the core is killed by every
+word ending in $v$. Subsequent folds and permutations can test each
+singleton of $A$ against its complement with outputs $0,1$, and a
+constant test already kills every augmentation vector.
+Testing $v$ first leaves support in $B$ and total sum zero. Testing
+$a^jv$ for $1\le j\le m$ forces all chain tail sums to vanish. Testing
+$tv$ and its version preceded by coordinate interchange forces both
+coordinate margins to vanish. This leaves exactly the alternating line,
+so cut duality gives $h=1$.
+
+Starting from $A$, every image contains at most one member of $B$.
+Under projection by $v$ the occupied positions change by adjacent swaps
+or a move from $0$ to $1$ when $z_m$ advances. Each such move costs
+at least $m+1$ letters other than swaps since the last move or the
+start, as a fresh chain traversal is necessary. Thus all words of length
+at most $m$ returning $A$ into itself permute it. Moreover,
+$D(L)\le n-m+\lfloor L/(m+1)\rfloor$, proving stability.
+
+There must be $m-1$ moves that merge two positions. The last merger
+leaves position $1$. The sum of occupied positions starts at $\binom m2$,
+stays constant at each merger, increases at each unoccupied-target move,
+and drops by at most one per swap. This proves the lower bound. Start
+on $Q$ with $a^{m+1}$, obtaining $\{1,\ldots,m-1\}$. From
+$\{1,\ldots,j\}$ for $j=m-1,\ldots,2$, shift left by the $j$ successive
+adjacent swaps in increasing index order, then apply $a^{m+1}$ again.
+The total swap cost is $\sum_{j=2}^{m-1} j=\binom m2-1$.
