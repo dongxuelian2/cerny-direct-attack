@@ -55453,7 +55453,7 @@ The total swap cost is $\sum_{j=2}^{m-1} j=\binom m2-1$.
 <a id="direct-attack-multiscale-merge-graphs--transversal-sparsity-congruence-and-binary-irreducible-family"></a>
 ### Transversal compression, phase-transition sparsity, fibre-congruence collapse, and binary irreducible short-return obstructions
 
-This subsection sharpens the multiscale merge-graph framework of `#direct-attack-multiscale-merge-graphs` in six directions: (1) an unconditional subquadratic compression bound on every rank-stable word image, (2) global merge-graph sparsity and a sharp phase-transition cap below the sparsity threshold, (3) elimination of any rank-stable image whose generated fibre congruence admits a subquadratic-length collapsing class, (4) a binary simple irreducible $\mathcal E_2$ family realizing maximal short-return failure together with a separation of $D(n-1)=o(n)$ from $D(o(n^2))=o(n)$, (5) quantitative multi-scale doubling under $D(n-1)=o(n^{1/r})$ yielding $\operatorname{rt}=o(n^3)$ whenever $D(n-1)=n^{o(1)}$, and (6) a fibre-degree deficit cap together with the half-state floor $a\ge 1/2$ under $D(n-1)=o(n)$. Checks for items (1)–(4) run via `py run.py script scripts/direct_attack/check_subcubic_stable_images.py`.
+This subsection sharpens the multiscale merge-graph framework of `#direct-attack-multiscale-merge-graphs` in seven directions: (1) an unconditional subquadratic compression bound on every rank-stable word image, (2) global merge-graph sparsity and a sharp phase-transition cap below the sparsity threshold, (3) elimination of any rank-stable image whose generated fibre congruence admits a subquadratic-length collapsing class, (4) a binary simple irreducible $\mathcal E_2$ family realizing maximal short-return failure together with a separation of $D(n-1)=o(n)$ from $D(o(n^2))=o(n)$, (5) quantitative multi-scale doubling under $D(n-1)=o(n^{1/r})$ yielding $\operatorname{rt}=o(n^3)$ whenever $D(n-1)=n^{o(1)}$, (6) a fibre-degree deficit cap together with the half-state floor $a\ge 1/2$ under $D(n-1)=o(n)$, and (7) a prefix-image sparsity law along subquadratic words $u$ that sharpens the phase-transition cap under $D_n(1)=o(n)$, eliminates the $a=1/2$ almost-regular bipartite wall via $f_Q(t)\le\min(2(2a-1),(5a-1)/4)$ under $D_n(n-1)=o(n)$, and yields the elementary sub-$7/48$ reset threshold bound $\limsup\operatorname{rt}/n^3\le (13-8\sqrt 2)/12\approx 0.140524$ for all $D_n(n-1)=o(n)$. Checks for items (1)–(4) and (7) run via `py run.py script scripts/direct_attack/check_subcubic_stable_images.py`.
 
 **Theorem 1 (Subquadratic compression of stable word images).** *Let $\mathcal A=(Q,\Sigma,\delta)$ be a strongly connected synchronizing $n$-state DFA, and let $v\in\Sigma^*$ have image $A=Qv$ of cardinality $m=|A|\ge 2$. Then*
 $$
@@ -55568,8 +55568,64 @@ For the reset bounds, greedy compression down to size $<\varepsilon n$ costs at 
 1. Fix $t\in(0,\min(\tau_*,T))$ and put $G=E_{\lfloor tn^2\rfloor-(n-1)}$ and $G_0=E_{L_n}\subseteq G$ (eventually). Because $d_A^{G}(b)\ge d_A^{G_0}(b)$ and $d_B^{G}(b)\ge d_B^{G_0}(b)$, each $b\in B$ contributes $(d_A^{G}(b)-d_A^{G_0}(b))+\frac12(d_B^{G}(b)-d_B^{G_0}(b))\le\deg_G(b)-\deg_{G_0}(b)\le an-\deg_{G_0}(b)+o(n)$ to $|E(G)\setminus E(G_0)|$ by Theorem 2(2). Summing over $b\in B$ alongside $e_{G\setminus G_0}(A)\le e_G(A)=o(n^2)$ gives $|E(G)\setminus E(G_0)|\le a^2n^2-\sum_{b\in B}\deg_{G_0}(b)+o(n^2)$. Meanwhile, a shortest word merging a pair of $S_n$ realizes every exact merge distance in $(L_n,\lfloor tn^2\rfloor-(n-1)]$, giving $|E(G)\setminus E(G_0)|\ge \lfloor tn^2\rfloor-(n-1)-L_n$. Dividing by $n^2$ and letting $t\uparrow\min(\tau_*,T)$ establishes (1).
 2. Under $D_n(n-1)=o(n)$, degree transport $M_s(Q)\le d_{s+n-1}(Q)+D_n(n-1)$ and diagonal selection yield the common limit $f_Q(t)\ge 2t>0$ at continuity points $t\in(0,T)$. For $t\in(0,\min(\tau_*,T))$ and $G=E_{\lfloor tn^2\rfloor}$, $e_G(A)=o(n^2)$ yields $e_G(A,B)=\sum_{x\in A}\deg_G(x)-2e_G(A)=(1-a)f_Q(t)n^2+o(n^2)$, while $\sum_{b\in B}\deg_G(b)=e_G(A,B)+2e_G(B)=af_Q(t)n^2+o(n^2)$. Subtracting gives $2e_G(B)=(2a-1)f_Q(t)n^2+o(n^2)\ge 0$. Since $f_Q(t)\ge 2t>0$, we obtain $a\ge 1/2$, with $e_G(B)=o(n^2)$ at $a=1/2$. $\square$
 
+**Theorem 7 (Prefix-image sparsity, elimination of the $a=1/2$ wall, and elementary sub-$7/48$ bound under $D(n-1)=o(n)$).** *Assume the cubic-obstruction setting of Theorem 2 ($S_n\subseteq Q_n$ with $|S_n|\ge\varepsilon n$ and $c(S_n)\ge Tn^2$; stable words $v=v_n=g_1\cdots g_l$ with $l=|v|=o(n^2)$, $A=Qv$, $m=|A|=(1-a+o(1))n$ for $0<a\le 1-\varepsilon$, $b(k)=o(n)$ for all $k=o(n^2)$, and $\tau_*\in(0,1/2]$). Then:*
+1. *(Universal image-sparsity bound)* *For every fixed $t\in(0,\tau_*)$, every fixed sequence $L_n=o(n^2)$, and every word $u$ of length $|u|\le L_n$, setting $U=Qu$ and $G=E_{\lfloor tn^2\rfloor}$ gives*
+   $$
+   \Delta(G[U])\le\bigl(|U|-(1-a)n\bigr)_+ + o(n)
+   $$
+   *uniformly over all $|u|\le L_n$.*
+2. *(Sharpened phase-transition cap under $D_n(1)=o(n)$)* *If $D_n(1)=o(n)$, then for every $t\in(0,\min(\tau_*,T))$,*
+   $$
+   |E_{\lfloor tn^2\rfloor}|\le\psi(a)\,n^2+o(n^2),\qquad \min(\tau_*,\,T)\le\psi(a),
+   $$
+   *where $\psi(a)=\frac34 a^2$ for $0<a\le\frac{3+\sqrt 2}{7}\approx 0.6306$ and $\psi(a)=\frac a2-\frac{(1-a)^2}{8}$ for $\frac{3+\sqrt 2}{7}\le a<1$.*
+3. *(Elimination of the $a=1/2$ wall under $D_n(n-1)=o(n)$)* *If $D_n(n-1)=o(n)$ and $f_Q(t)=\lim M_{\lfloor tn^2\rfloor}(Q)/n=\lim d_{\lfloor tn^2\rfloor}(Q)/n\ge 2t$ at continuity points $t\in(0,T)$, then every continuity point $t\in(0,\min(\tau_*,T))$ satisfies*
+   $$
+   2t\le f_Q(t)\le\min\Bigl(2(2a-1),\,\frac{5a-1}{4}\Bigr),
+   $$
+   *and consequently*
+   $$
+   \min(\tau_*,\,T)\le\min\Bigl(2a-1,\,\frac{5a-1}{8}\Bigr),\qquad a\ge\frac12+\frac12\min(\tau_*,\,T)>\frac12.
+   $$
+4. *(Elementary sub-$7/48$ reset bound under $D_n(n-1)=o(n)$)* *For every sequence $(\mathcal A_n)$ of strongly connected synchronizing $n$-state DFAs satisfying $D_n(n-1)=o(n)$, every fixed $\varepsilon\in(1/4,1/2]$ and every $T>1-2\varepsilon$ satisfy $c(S)\le Tn^2$ eventually for all $S\subseteq Q_n$ with $|S|\ge\varepsilon n$. Consequently,*
+   $$
+   \limsup_{n\to\infty}\frac{\operatorname{rt}(\mathcal A_n)}{n^3}\le\frac{13-8\sqrt 2}{12}\approx 0.140524<\frac{7}{48}\approx 0.145833.
+   $$
+
+*Proof.*
+1. Fix $t\in(0,\tau_*)$ and $t'\in(t,\tau_*)$; eventually $\lfloor t'n^2\rfloor-L_n-(n-1)\ge\lfloor tn^2\rfloor$. Given $|u|\le L_n$ and $y\in U=Qu$, choose $q\in Q$ with $qu=y$ and by strong connectivity choose a word $w_q$ of length $|w_q|\le n-1$ with $q\in Aw_q$. Then $y\in X_y:=A(w_q u)\subseteq U$ with $|w_q u|\le L_n+(n-1)=o(n^2)$. By Theorem 2(1), $|X_y|\ge m-b(L_n+n-1)=(1-a)n-o(n)$ and $|N_G(y)\cap X_y|\le\Delta(E_{\lfloor t'n^2\rfloor}[A])=o(n)$ uniformly over $u$ and $y$. Because $X_y\subseteq U$,
+   $$
+   |N_G(y)\cap U|\le |U\setminus X_y|+|N_G(y)\cap X_y|=|U|-|X_y|+o(n)\le\bigl(|U|-(1-a)n\bigr)_++o(n).
+   $$
+2. Fix $t<t'<\min(\tau_*,T)$ and set $G=E_{\lfloor tn^2\rfloor}$. For each prefix $v_r=g_1\cdots g_r$ ($0\le r\le l$), put $U_r=Qv_r$, $A_r=Av_r\subseteq U_r$, $Y_r=U_r\setminus A_r$, and $Z_r=Q\setminus U_r$. Since $|U_0|=n$, $|U_l|=|A|=(1-a)n+o(n)$, and $0\le |U_r|-|U_{r+1}|\le D_n(1)=o(n)$ (each fibre $F$ of $g_{r+1}$ contributes at most $|F|-1$ to $|U_r|-|U_{r+1}|$), for any fixed $\delta\in[0,a]$ there exists $r=r_n\in\{0,\ldots,l\}$ satisfying $|U_r|=(1-a+\delta)n+o(n)$, $|A_r|=(1-a)n+o(n)$, $|Y_r|=\delta n+o(n)$, $|Z_r|=(a-\delta)n+o(n)$, and $e_G(A_r)=o(n^2)$. Part 1 yields $|N_G(y)\cap U_r|\le\delta n+o(n)$ uniformly over $y\in Y_r$, so
+   $$
+   e_G(A_r,Y_r)+e_G(Y_r)\le e_G(A_r,Y_r)+2e_G(Y_r)=\sum_{y\in Y_r}|N_G(y)\cap U_r|\le\delta^2 n^2+o(n^2).
+   $$
+   By Theorem 2(2) applied at $t'$, every $z\in Z_r$ satisfies $\deg_G(z)\le an+o(n)$ and $d_{A_r}(z)+d_{Y_r}(z)\le\min(a,1-a+\delta)n+o(n)$, contributing $d_{A_r}(z)+d_{Y_r}(z)+\frac12 d_{Z_r}(z)\le\frac{a+\min(a,1-a+\delta)}{2}n+o(n)$ to $e_G(A_r,Z_r)+e_G(Y_r,Z_r)+e_G(Z_r)$. Summing gives
+   $$
+   |E(G)|\le\Bigl(\delta^2+(a-\delta)\frac{a+\min(a,1-a+\delta)}{2}\Bigr)n^2+o(n^2)
+   $$
+   for every $\delta\in[0,a]$. Evaluating at $\delta=a/2\in[0,a]$ (with $\min\le a$) gives $\frac34 a^2$; for $a\ge 1/3$, evaluating at $\delta=(1-a)/2\in[0,a]$ (with $\min\le 1-a+\delta$) gives $\frac a2-\frac{(1-a)^2}{8}$. These two curves cross at $a=\frac{3+\sqrt 2}{7}$ (which exceeds $1/3$), giving $|E(G)|\le\psi(a)n^2+o(n^2)$. Comparing with $|E(G)|\ge\lfloor tn^2\rfloor$ and letting $t\uparrow\min(\tau_*,T)$ establishes Part 2.
+3. Fix a continuity point $t\in(0,\min(\tau_*,T))$ of $f_Q$ and put $\rho:=f_Q(t)\in[2t,a]$ (by Theorem 2(2)) and $G=E_{\lfloor tn^2\rfloor}$. Because $D_n(1)\le D_n(n-1)=o(n)$, the prefix partition $Q=A_r\sqcup Y_r\sqcup Z_r$ of Part 2 exists for every $\delta\in[0,a]$, with $e_G(A_r)=o(n^2)$ and $e_G(A_r,Y_r)+2e_G(Y_r)\le\delta^2 n^2+o(n^2)$. Uniform degree $\deg_G(z)=\rho n+o(n)$ yields the three degree-sum identities
+   $$
+   e_G(A_r,Y_r)+e_G(A_r,Z_r)=(1-a)\rho n^2+o(n^2),\qquad
+   e_G(A_r,Y_r)+e_G(Y_r,Z_r)+2e_G(Y_r)=\delta\rho n^2+o(n^2),
+   $$
+   $$
+   e_G(A_r,Z_r)+e_G(Y_r,Z_r)+2e_G(Z_r)=(a-\delta)\rho n^2+o(n^2).
+   $$
+   Adding the first two and subtracting the third gives $2e_G(A_r,Y_r)+2e_G(Y_r)-2e_G(Z_r)=(1-2a+2\delta)\rho n^2+o(n^2)$, whence
+   $$
+   (1-2a+2\delta)\rho n^2+2e_G(Y_r)+2e_G(Z_r)=2\bigl(e_G(A_r,Y_r)+2e_G(Y_r)\bigr)+o(n^2)\le 2\delta^2 n^2+o(n^2)
+   $$
+   and hence $2\delta(\rho-\delta)\le (2a-1)\rho$ for all $\delta\in[0,a]$. Substituting $\delta=\rho/2\in[0,a/2]\subseteq[0,a]$ gives $\rho^2/2\le (2a-1)\rho$, and dividing by $\rho\ge 2t>0$ yields $\rho\le 2(2a-1)$ (in particular $a>1/2$). In addition, the first degree-sum identity gives $(1-a)\rho n^2\le \delta^2 n^2+|Z_r||A_r|+o(n^2)=(\delta^2+(a-\delta)(1-a))n^2+o(n^2)$; substituting $\delta=(1-a)/2\in[0,1/4]\subseteq[0,a]$ and dividing by $1-a>0$ yields $\rho\le\frac{5a-1}{4}$. Letting $t\uparrow\min(\tau_*,T)$ along continuity points establishes $\min(\tau_*,T)\le\min(2a-1,\frac{5a-1}{8})$ and $a\ge\frac12+\frac12\min(\tau_*,T)>\frac12$.
+4. Suppose along a subsequence that sets $S_n\subseteq Q_n$ satisfy $|S_n|\ge\varepsilon n$ ($\varepsilon\in(1/4,1/2]$) and $c(S_n)>Tn^2$ for fixed $T>1-2\varepsilon$. Extract $a\in(0,1-\varepsilon]$, stable words $v_n$ ($|v_n|=o(n^2)$), $A_n=Q_nv_n$, and $\tau_*\in(0,1/2]$. By Part 3 (or Theorem 6(2)), $a\ge 1/2$. If $\tau_*<T$, pick a continuity point $t\in(\tau_*,T)$ of $f_A$, so $f_A(t)>0$. Eventually $|v_n|+\lfloor tn^2\rfloor<Tn^2<c(S_n)$, so $S'_n=S_nv_n\subseteq A_n$ has size $|S'_n|=|S_n|\ge\varepsilon n$ and is independent in $H=E_{\lfloor tn^2\rfloor}[A_n]$, which is almost-$f_A(t)n$-regular on $A_n$. Counting edges between $S'_n$ and $A_n\setminus S'_n$ gives $|S'_n|f_A(t)n\le |A_n\setminus S'_n|f_A(t)n+o(n^2)$, forcing $\varepsilon\le(1-a)/2\le 1/4$, contradicting $\varepsilon>1/4$. Thus $\tau_*\ge T$, so Part 3 yields $T=\min(\tau_*,T)\le 2a-1\le 2(1-\varepsilon)-1=1-2\varepsilon$, contradicting $T>1-2\varepsilon$. For the reset bound, fix an integer $K\ge 1$ and $\eta>0$, partition $[\sqrt 2-1,1/2]$ into $K$ equal bands $[\varepsilon_{j-1},\varepsilon_j]$, compress from $n$ down to $\lfloor n/2\rfloor$ using at most $\eta n^2$ letters per step (by Part 4 at $\varepsilon=1/2$ or Theorem 5 at $r=1$), compress across each band $[\varepsilon_{j-1}n,\varepsilon_j n]$ using at most $(1-2\varepsilon_{j-1}+\eta)n^2$ letters per step, and compress from $\lfloor(\sqrt 2-1)n\rfloor$ down to $1$ via Frankl–Pin's $\binom{n-s+2}{2}$ bound. Letting $n\to\infty$, $K\to\infty$, and $\eta\downarrow 0$ yields
+   $$
+   \limsup_{n\to\infty}\frac{\operatorname{rt}(\mathcal A_n)}{n^3}\le\frac{1-(2-\sqrt 2)^3}{6}+\int_{\sqrt 2-1}^{1/2}(1-2x)\,dx=\frac{14\sqrt 2-19}{6}+\frac{17-12\sqrt 2}{4}=\frac{13-8\sqrt 2}{12}. \quad\square
+   $$
+
 Open targets remaining on this branch toward unconditional $\operatorname{rt}(A)=o(n^3)$:
-- Bridging polynomial linear-length corank $D_n(n-1)=\Omega(n^{1/r})$ (and specifically the remaining $D_n(n-1)=o(n)$ regime with $a\ge 1/2$ and almost-regular bipartite cut structure at $a=1/2$) to subcubic synchronization.
+- Bridging polynomial linear-length corank $D_n(n-1)=\Omega(n^{1/r})$ (and specifically the remaining $D_n(n-1)=o(n)$ regime with strict inequality $a>1/2$ and internal edge density $e_{E_{\lfloor tn^2\rfloor}}(B)=\Omega(n^2)$) to subcubic synchronization.
 - Single-vertex degree amplification on $A=Qv$: forcing $\Delta(E_{\lfloor\tau n^2\rfloor}[A])=\Omega(n)$ from $c(A)\le an+1+|v|$ and strong connectivity in the small-fibre regime ($\sum_{b\in B}\deg_{E_{l_n}}(b)<a^2n^2$).
 - Removing the exponential length factor $2^k$ in iterated transversal compression $v_k=v_{k-1}w_k v_{k-1}$ when each intermediate word $w_k$ is chosen in $O(n)$ letters.
 
@@ -55582,3 +55638,4 @@ Exact reproducible checks (`py run.py script scripts/direct_attack/check_subcubi
 | Transversal compression bound | Words $|v|\le 4$ on Černý-$6,8$, Kari-$6$, Rystsov-$6$, PR #33-$2,3$, binary-$3,4$ | Every image $A=Qv$ ($|A|\ge 2$) satisfies $c(A)\le (n-|A|+1)+|v|$ |
 | Transported degree & sparsity bound | All $z\in Q$, all $t\ge n$, 6 control DFAs | $\deg_{E_{t-(n-1)}}(z)\le \min_{w:\,|w|\le n-1,\,z\in Aw}(|Q\setminus Aw|+\Delta(E_t[A]))$ |
 | Fibre-congruence quotient stability | Congruence-lifted $\mathcal C_5$ ($n=10$) and 2-fibre-per-class control | Exact $s-|(Q/\sigma)u|\le |A|-|Quv|$ ($|u|\le 5$) and $s\le |A|/2$ failure mode |
+| Prefix-image sparsity & sub-$7/48$ constants | All prefixes $u$ of sampled $v$ on `Cerny-8`, `Kari-6`, `BinaryIrred-4`, `BinaryIrred-5-2`; $\psi(a)$ and $(13-8\sqrt 2)/12$ | 8,053 finite-sample checks of $|N_{t-|u|-(n-1)}(y)\cap Qu|\le |Qu|-|A(w_qu)|+\Delta(E_t[A])$ and exact $\psi(a)$ identity |

@@ -4,7 +4,7 @@ Prints concise verification summaries to stdout; writes zero intermediate files.
 """
 from collections import deque
 from itertools import combinations
-from math import isqrt
+from math import isqrt, sqrt
 
 from direct_attack.rv26_invariants import audit, compose, congruence, image, principals, reset
 
@@ -450,12 +450,110 @@ def verify_fibre_congruence_quotient_stability():
     )
 
 
+def verify_prefix_image_sparsity():
+    # Exact constant identities for psi(a) and (13 - 8*sqrt(2))/12.
+    x0 = sqrt(2) - 1.0
+    total = (1.0 - (1.0 - x0) ** 3) / 6.0 + (1.0 - 2.0 * x0) ** 2 / 4.0
+    closed = (13.0 - 8.0 * sqrt(2)) / 12.0
+    assert abs(total - closed) < 1e-12 and closed < 7.0 / 48.0
+    ac = (3.0 + sqrt(2)) / 7.0
+    assert abs(0.75 * ac * ac - (ac / 2.0 - ((1.0 - ac) ** 2) / 8.0)) < 1e-12
+    for a_int in range(1, 100):
+        a = a_int / 100.0
+        psi_a = 0.75 * a * a if a <= ac else a / 2.0 - ((1.0 - a) ** 2) / 8.0
+        cands = [k * a / 400.0 for k in range(401)]
+        if (1.0 - a) / 2.0 <= a:
+            cands.append((1.0 - a) / 2.0)
+        best = min(
+            d * d + (a - d) * (a + min(a, 1.0 - a + d)) / 2.0
+            for d in cands
+        )
+        assert best <= psi_a + 1e-12
+
+    controls = (
+        ("Cerny-8", cerny(8)),
+        ("Kari-6", KARI),
+        ("BinaryIrred-4", binary_irred(4)),
+        ("BinaryIrred-5-2", binary_irred(5, 2)),
+    )
+    checked = 0
+    for name, rows in controls:
+        n = len(rows[0])
+        dist = pair_distances(rows)
+        max_d = max(dist.values())
+        q_full = frozenset(range(n))
+        vis = {q_full: ()}
+        dq = deque([q_full])
+        sample_vs = []
+        while dq and len(vis) < 400:
+            s = dq.popleft()
+            w = vis[s]
+            if 2 <= len(s) <= n // 2 + 1 and len(sample_vs) < 8:
+                sample_vs.append((w, s))
+            if len(w) >= 8:
+                continue
+            for idx, row in enumerate(rows):
+                ns = image(s, row)
+                if ns not in vis:
+                    vis[ns] = w + (idx,)
+                    dq.append(ns)
+
+        for v_word, a_set in sample_vs:
+            path_from_a = {x: () for x in a_set}
+            pq = deque(a_set)
+            while pq:
+                x = pq.popleft()
+                for idx, row in enumerate(rows):
+                    y = row[x]
+                    if y not in path_from_a:
+                        path_from_a[y] = path_from_a[x] + (idx,)
+                        pq.append(y)
+
+            for r in range(len(v_word) + 1):
+                u_word = v_word[:r]
+                u_img = q_full
+                for idx in u_word:
+                    u_img = image(u_img, rows[idx])
+                pre = {}
+                for q0 in range(n):
+                    cur = q0
+                    for idx in u_word:
+                        cur = rows[idx][cur]
+                    pre[cur] = q0
+
+                for t in range(r + n - 1, max_d + 1):
+                    delta_a = max(
+                        sum(1 for y in a_set if y != x and dist[(min(x, y), max(x, y))] <= t)
+                        for x in a_set
+                    )
+                    t_eff = t - r - (n - 1)
+                    for y in u_img:
+                        wq = path_from_a[pre[y]]
+                        assert len(wq) <= n - 1
+                        xy = a_set
+                        for idx in wq + u_word:
+                            xy = image(xy, rows[idx])
+                        assert y in xy and xy.issubset(u_img)
+                        lhs = sum(
+                            1 for z in u_img
+                            if z != y and dist[(min(y, z), max(y, z))] <= t_eff
+                        )
+                        assert lhs <= (len(u_img) - len(xy)) + delta_a, (name, v_word, r, t, y)
+                        checked += 1
+
+    print(
+        f"[PASS] Prefix-image sparsity & sub-7/48 constants: exact psi(a) and "
+        f"(13-8*sqrt(2))/12 identities; {checked} finite-sample checks across 4 DFAs"
+    )
+
+
 def main():
     verify_binary_irreducible_family()
     verify_separation_family()
     verify_transversal_compression_bound()
     verify_transported_sparsity_and_degree_bound()
     verify_fibre_congruence_quotient_stability()
+    verify_prefix_image_sparsity()
     print("All subcubic stable-image checks passed.")
 
 
