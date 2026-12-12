@@ -55054,3 +55054,284 @@ Exact reproducible checks (`py run.py script scripts/direct_attack/check_open_pr
 | Direction exclusions & circuits | Cube subsets $d\le 4$, DP $d=2..8$, $4m+2$ circuits | $n_0(d)=(4,5,11,23,43,81,152)$, $n_0^{\mathrm{prop}}=(5,9,15,25,41,69)$, $\Lambda=\binom n2$ |
 | Hong–Borisov rational certificates | 7 exact `Fraction` Bernstein proofs, frontier brackets, Case C polynomial | $37664413/259200000$, $\delta\ge 0.300732777897$, $\gamma_\ell=0.9,0.8$ bounds, $f_\kappa>0$ |
 
+<a id="direct-attack-multiscale-merge-graphs"></a>
+## Subcubic synchronization from compression on several time scales
+
+For a sequence of strongly connected synchronizing automata on $n\to\infty$
+states over arbitrary finite alphabets, put
+$$
+D(L)=\max_{|w|\le L}(n-|Qw|).
+$$
+Write $E_t$ for the simple graph on $Q$ joining pairs mergeable in at most
+$t$ letters. Write $c(S)$ for the length of a shortest word reducing the
+cardinality of $S$, for $|S|\ge2$.
+
+**Theorem.** Suppose that $D(L_n)=o(n)$ for every sequence $L_n=o(n^2)$.
+For every fixed $\varepsilon>0$ and $\eta>0$, eventually every set of at
+least $\varepsilon n$ states compresses within $\eta n^2$ letters. Consequently
+$\operatorname{rt}=o(n^3)$.
+
+The proof uses degree transport from [Hong, Lemma 2](https://hexagonmath.org/pdf/2611.00172v1)
+and the common-neighbor idea of [Borisov, Lemma 3.7](https://hexagonmath.org/pdf/2611.00932v1).
+We prove both estimates on a word image. The new step iterates matchings at
+different times while keeping the number of internal edges negligible at
+every fixed later time.
+
+### Transport on a word image
+
+Let $v$ be a word, $A=Qv$, $l=|v|$, $m=|A|$, and
+$$
+b(k)=m-\min_{|w|\le k}|Awv|.
+$$
+For $G_t=E_t[A]$ denote the minimum and maximum degrees by $d_t,M_t$
+and the open neighborhoods by $N_t(x)$. For $k\ge n-1$ we have
+$$
+M_t\le d_{t+n-1+l}+b(n-1),\qquad
+|N_{t+k+l}(x)\cap N_{t+k+l}(y)|\ge d_t-b(k)
+\quad(xy\in G_k).
+$$
+
+Indeed, for $x,z\in A$, choose a path of length at most $n-1$ from $x$
+to a preimage of $z$ under $v$. Appending $v$ gives a map $A\to A$
+sending $x$ to $z$ and missing at most $b(n-1)$ points. Lift one preimage
+of each hit neighbor of $z$ to obtain the first inequality, choosing $x,z$
+of minimum later and maximum earlier degree. For the second, append $v$ to
+a word merging $x,y$ within $k$ letters. Lift neighbors of their common
+image in the same way. Each lift differs from both $x$ and $y$.
+
+### A matching argument
+
+Assume now that $v=v_n$, $l=o(n^2)$ and $b(k_n)=o(n)$ whenever
+$k_n=o(n^2)$. After passing to a subsequence, there is a bounded
+nondecreasing function $f$ on $(0,\infty)$ such that at every continuity
+point $t>0$,
+$$
+M_{\lfloor tn^2\rfloor}/n,\ d_{\lfloor tn^2\rfloor}/n\longrightarrow f(t).
+$$
+To see this, extract convergent normalized maxima at all positive rationals
+by diagonal selection and take the supremum of those limits at rationals
+strictly below $t$. Squeezing between rationals gives convergence at
+continuity points, even with an $o(n^2)$ perturbation of the time. Degree
+transport at the earlier time $\lfloor tn^2\rfloor-(n-1+l)$ gives the
+same limit for the minima.
+
+**Claim.** If $f(t)>0$ for every $t>0$, then for every $T>0$,
+$\alpha(G_{\lfloor Tn^2\rfloor})=o(n)$, where $\alpha$ denotes independence
+number.
+
+Suppose along a further subsequence that sets $S\subseteq A$ have
+$|S|\ge\varepsilon n$ and are independent at time $\lfloor Tn^2\rfloor$.
+Call a sequence of sets $B\subseteq A$ admissible if the number of
+internal edges $e_i(B)$ is $o(n^2)$ at $i=\lfloor tn^2\rfloor$ for
+each fixed $0<t<T$. The sets $S$ are admissible. We show that every
+admissible sequence with $\liminf |B|/n>0$ admits an admissible
+enlargement of size at least $2|B|-o(n)$.
+
+Choose continuity points $s_j\downarrow0$ in $(0,T)$.
+At $k=\lfloor s_j n^2\rfloor$ for fixed $j$ we have
+$d_k/M_k\to1$ and $e_k(B)/(nM_k)\to0$ since $f(s_j)>0$.
+Thus one can choose $k=k_n=o(n^2)$ with $k\ge n$, $M_k>0$ and both
+limits still valid. Explicitly, use $s_j$ from an increasing threshold
+$n_j$ up to $n_{j+1}-1$, taking $n_j$ large enough for both errors to be
+at most $1/j$ and for the two inequalities on $k,M_k$.
+
+In the bipartite graph of $G_k$ between $B$ and $A\setminus B$, every
+$X\subseteq B$ has at least
+$$
+\frac{|X|d_k-2e_k(B)}{M_k}\ge |X|-o(n)
+$$
+neighbors across the cut, with uniform error. Hall's theorem gives a
+matching from $B_0\subseteq B$ onto $C\subseteq A\setminus B$ missing
+$o(n)$ vertices of $B$ (add that many universal vertices on the right,
+rounding up, then discard them).
+
+Fix a continuity point $0<t<T$, $i=\lfloor tn^2\rfloor$.
+Every matched pair $x,y$ satisfies
+$$
+|N_i(x)\mathbin{\triangle}N_i(y)|
+\le 2(M_i-d_{i-k-l}+b(k))=o(n).
+$$
+Here $i-k-l\ge0$ eventually. We applied common-neighbor lifting with
+earlier time $i-k-l$, so the estimate holds uniformly over the matching.
+Writing $a_i$ for the adjacency matrix and
+$P_i(U,V)=\sum_{x\in U,y\in V}a_i(x,y)$, replacing each row in $C$ by
+its matched row in $B_0$ gives
+$$
+P_i(C,B)\le P_i(B,B)+o(n^2),\qquad
+P_i(C,C)\le P_i(B,C)+o(n^2).
+$$
+Both bounds use injectivity of the matching. Symmetry and admissibility
+give $P_i(B\cup C,B\cup C)=o(n^2)$. By monotonicity and density of
+continuity points this holds for every fixed $0<t<T$. This proves the
+enlargement assertion. Iterating a fixed number $r$ of times with
+$2^r\varepsilon>1$ contradicts $|A|\le n$, proving the claim.
+
+### Proof of the theorem
+
+Take $v$ empty, so $b(k)=D(k)$. If the compression assertion fails,
+pass to a sequence with an independent set of size at least $\varepsilon n$
+in $E_{\lfloor\eta n^2\rfloor}$ and take the preceding subsequence.
+A shortest word merging a pair from this set traces a path of distinct
+unordered pairs at all remaining distances down to $1$. Indeed a shorter
+continuation at any step would shorten the whole word. Hence
+$|E_i|\ge i$ for $1\le i\le\lfloor\eta n^2\rfloor$, counting edges.
+Thus $M_i\ge 2i/n$, giving $f(t)>0$ for all $t>0$. The claim contradicts
+the independent set. For the reset bound, compress greedily down to fewer
+than $\varepsilon n$ states and use at most $\binom n2$ letters per
+remaining drop by the same pair argument. The upper limit of
+$\operatorname{rt}/n^3$ is at most $\eta+\varepsilon/2$ for arbitrary
+positive $\eta,\varepsilon$.
+
+### Necessary structure for quadratic compression times
+
+The argument also gives an unconditional restriction. Suppose some
+$S_n$ of size at least $\varepsilon n$ satisfies $c(S_n)\ge Tn^2$
+for fixed $\varepsilon,T>0$. Pass to a subsequence on which
+$D(\lfloor n^2/j\rfloor)/n$ has a limit $a_j$ for every positive
+integer $j$, and put $a=\lim_{j\to\infty}a_j$. Then $0<a\le1-\varepsilon$.
+The upper bound follows from injectivity on $S_n$ for $1/j<T$.
+If $a=0$, monotonicity gives the hypothesis of the theorem, a contradiction.
+
+Choose any sequence of words $v$ of length $o(n^2)$ and corank
+$(a+o(1))n$. Such a sequence exists by letting $j$ tend to infinity
+sufficiently slowly and attaining $D(\lfloor n^2/j\rfloor)$.
+For every $k=o(n^2)$,
+$$
+0\le b(k)\le D(2l+k)-(n-m)=o(n)
+$$
+by comparison with each fixed $j$. The sets $S_nv$ have the original
+size and remain independent in $G_{\lfloor Tn^2/2\rfloor}$. Thus, after
+further subsequence extraction, the claim forces $f$ to vanish on a
+positive interval. For some fixed $0<\tau<T/2$ we obtain
+$$
+\Delta(E_{\lfloor\tau n^2\rfloor}[Qv])=o(n),\qquad
+|E_{\lfloor\tau n^2\rfloor}|\ge\lfloor\tau n^2\rfloor .
+$$
+In particular, every fibre of every word of length at most $\tau n^2$
+meets $Qv$ in $o(n)$ states, uniformly, since its intersection is a clique.
+More generally if $p\in (Qv)u$ and $|u|\le\tau n^2/2$, at most $o(n)$
+states of $Qv$ map under $u$ into the closed neighborhood of $p$ in
+$E_{\lfloor\tau n^2/2\rfloor}$. Each such state merges within $\tau n^2$
+letters with a fixed preimage of $p$ in $Qv$.
+
+### Short returns and long excursions
+
+Here is a consequence which also applies when short words have linear
+corank. On an image $A=Qv$, take as letters all words of lengths $1$
+through $K$ mapping $A$ into $A$. Write $\rho_K(A)$ for the minimum rank
+on $A$ of their products, including the identity.
+
+**Theorem.** Suppose $|v|=o(n^2)$ and
+$D(2|v|+k)-(n-|Qv|)=o(n)$ for every $k=o(n^2)$. If
+$$
+\lim_{K\to\infty}\limsup_{n\to\infty}\rho_K(Qv)/n=0,
+$$
+then every set of linear size compresses in $o(n^2)$ letters and
+$\operatorname{rt}=o(n^3)$.
+
+*Proof.* Otherwise take the sets $S_n$ above along a subsequence.
+The assumed stability gives the same bound on $b(k)$, so the matching
+argument gives the same sparse graph on $A$ at some fixed $\tau<T/2$.
+Let $h$ be its number of edges, hence $h=o(n^2)$. Choose integers
+$K_n\to\infty$ slowly enough that $K_n(h+1)\le\tau n^2$.
+Form a directed graph on unordered distinct pairs in $A$ and a terminal
+vertex. A word of length $1$ through $K_n$ gives an arc whenever it
+maps both endpoints into $A$, or merges them anywhere (an arc to the
+terminal). The word may depend on the pair, and its action on the
+remaining states is unrestricted.
+
+Any pair reaching the terminal does so in at most $h$ arcs. Otherwise
+the final $h+1$ arcs of a shortest path start at $h+1$ distinct pairs
+in $A$, each mergeable within $\tau n^2$ original letters. This contradicts
+the definition of $h$. Thus every pair in $S_nv$ is unable to reach the
+terminal, since $|v|+\tau n^2<Tn^2$ eventually. In particular every
+product of return letters is injective on $S_nv$. This forces
+$\rho_{K_n}(A)\ge\varepsilon n$, contradicting the iterated limit by
+monotonicity in $K$. The greedy estimate gives the reset bound. $\square$
+
+This argument also proves an unconditional necessary condition for
+$\operatorname{rt}=\Omega(n^3)$. After subsequence extraction, take the
+sets $S_n$ supplied by the greedy estimate and any images $Qv$ of
+asymptotically maximal subquadratic-length corank as above. Every word
+merging any pair in $S_nv$ must have a gap longer than $K_n$ between
+visits of the pair to $(Qv)^2$, counting time zero and the first merger
+as visits. The unrestricted subcubic question includes the cost of these
+excursions. [Rodaro and Venturi, Question 8.1](https://arxiv.org/abs/2612.02285)
+asks whether every simple minimum-state counterexample to the quadratic
+bound must be irreducible.
+
+### Failure of the short-return hypothesis in simple reducible automata
+
+For every $m\ge2$ there is a simple automaton in $\mathcal E_2$ on
+$n=2m+3$ states with $h=1$ and a letter $v$ satisfying the stability
+hypothesis of the second theorem, yet
+$$
+\rho_K(Qv)=m\quad(1\le K\le m),\qquad
+\operatorname{rt}=(m-1)(m+1)+\binom m2-1.
+$$
+
+Take $A=\{0,\ldots,m-1\}$, a square $F=\{0,1\}^2$ sharing the vertex
+$00=0$ with $A$, and a disjoint chain $z_1,\ldots,z_m$. Write $B$ for
+the union of the square and chain. The alphabet is as follows.
+
+* The map $v$ sends $B$ to $0$ and fixes the other states. Include
+  also the letters $v(i\ i+1)$ for $0\le i<m-1$, with the transposition
+  applied after $v$.
+* On the square allow interchange of the two coordinates and a flip of
+  the second bit as separate letters, fixing its complement.
+* A letter $a$ sends the whole square to $z_1$ and advances along
+  $z_1,\ldots,z_m,1$. A letter $t$ sends a square vertex to $0$ or $z_1$
+  according as its first bit is zero or one, and the entire chain to $0$.
+  Both letters fix $A\setminus\{0\}$.
+
+The permutations induced on $A$, movement on the square and the path
+along the chain give strong connectivity. Any distinct pair can reach
+a distinct pair in $A$. Use $v$ if it separates the pair. For two points
+of $B$ with at least one chain point, advance by $a$ until the leading
+point reaches $1$, then apply $v$. For two square points first use the
+coordinate interchange if needed and apply $t$ to obtain $0,z_1$.
+Thus any nontrivial congruence identifies all of $A$ by the symmetric
+group action. Applying the square permutations and powers of $a$ while
+keeping $1$ fixed identifies every state with $1$.
+
+On $A$, $a^{m+1}$ sends $0$ to $1$ and fixes the remainder. Conjugation
+by permutations on $A$ gives every individual fold on $A$. Prepending
+$v$ and using folds realizes a rank-two idempotent fixing $0,1$, with
+a swap in its local group. Its image pair reaches every $\{1,p\}$ with
+$p\ne1$ by permutations on $A$, square moves or powers of $a$.
+Every nonconstant transformation separates some such pair. Starting
+with the idempotent, move its image to that pair, apply the transformation,
+then return the distinct outputs to $0,1$ in order as above. This puts
+the idempotent in every nonzero ideal modulo resets. Thus it belongs to
+the core, as does every rank-two map with outputs $0,1$, since
+postcomposition by the idempotent fixes such a map.
+
+The alternating vector on the square spans an invariant line, since each
+letter preserves it up to sign or kills it. Every rank-two map kills this
+line since its augmentation image is spanned by a state difference.
+Conversely an augmentation vector killed by the core is killed by every
+word ending in $v$. Subsequent folds and permutations can test each
+singleton of $A$ against its complement with outputs $0,1$, and a
+constant test already kills every augmentation vector.
+Testing $v$ first leaves support in $B$ and total sum zero. Testing
+$a^jv$ for $1\le j\le m$ forces all chain tail sums to vanish. Testing
+$tv$ and its version preceded by coordinate interchange forces both
+coordinate margins to vanish. This leaves exactly the alternating line,
+so cut duality gives $h=1$.
+
+Starting from $A$, every image contains at most one member of $B$.
+Under projection by $v$ the occupied positions change by adjacent swaps
+or a move from $0$ to $1$ when $z_m$ advances. Each such move costs
+at least $m+1$ letters other than swaps since the last move or the
+start, as a fresh chain traversal is necessary. Thus all words of length
+at most $m$ returning $A$ into itself permute it. Moreover,
+$D(L)\le n-m+\lfloor L/(m+1)\rfloor$, proving stability.
+
+There must be $m-1$ moves that merge two positions. The last merger
+leaves position $1$. The sum of occupied positions starts at $\binom m2$,
+stays constant at each merger, increases at each unoccupied-target move,
+and drops by at most one per swap. This proves the lower bound. Start
+on $Q$ with $a^{m+1}$, obtaining $\{1,\ldots,m-1\}$. From
+$\{1,\ldots,j\}$ for $j=m-1,\ldots,2$, shift left by the $j$ successive
+adjacent swaps in increasing index order, then apply $a^{m+1}$ again.
+The total swap cost is $\sum_{j=2}^{m-1} j=\binom m2-1$.
