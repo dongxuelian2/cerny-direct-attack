@@ -27,6 +27,48 @@ Run commands from the repository root. Python 3.10+ and a C++17 compiler are nee
 for the documented tasks. `CXX=clang++` selects another compiler. The launcher uses
 `-O3 -pthread` without `-DNDEBUG`, so the mathematical assertions remain active.
 
+## First appearances
+
+Use Python 3.10+ for the [finite formula](../PROOF.md#problem4-pair-flag-formula).
+Arguments are the defect `m`, the difference `q=n-r` and the protected
+cardinality `r`. The default mode requires a reachable image.
+`arbitrary` permits any initial set under strong connectivity and
+synchronization. `general` uses full-set avoidability of a marked
+point as in Lemma 3. Without `--evaluate` the program prints the
+reduced size and search ceiling. A reduced protected size of zero
+selects the pure pair table, with the extra distinguished-point
+test in the general mode.
+
+```sh
+python3 run.py script scripts/problem4/check_arrival_formula.py
+python3 run.py script scripts/problem4/arrival_formula.py 6 43 1
+python3 run.py script scripts/problem4/arrival_formula.py 6 39 1 --mode arbitrary
+python3 run.py script scripts/problem4/arrival_formula.py 1 3 1 --evaluate
+python3 run.py script scripts/problem4/arrival_formula.py 1 4 2 --mode general --evaluate
+```
+
+The reference evaluator enumerates labeled tables and maps for small
+implementation checks. Use the size calculation alone at defect six.
+The two defect-six size shortcuts use the earlier computer-assisted
+defect-four and defect-five theorems. For Alex Strugacz's independent
+19-state calculation, unpack his distribution and run `python3 verify.py`
+in its `avoid-compress` directory with `CXX` set to a C++17 compiler.
+
+## Uniform compression arguments
+
+Use Python 3.10+ and the standard library for the
+[independent controls](../PROOF.md#problem4-uniform-controls).
+Run each command from the repository root. The recursion check
+also evaluates the same inputs with an empty reservoir.
+
+```sh
+python3 run.py script scripts/problem4/check_refill_recursion.py
+python3 run.py script scripts/problem4/check_shortest_cuts.py
+python3 run.py script scripts/problem4/check_fractional_occupancy.py
+python3 run.py script scripts/problem4/check_matching_overlap.py
+python3 run.py script scripts/problem4/check_rotation_entry.py
+```
+
 ## Main tasks
 
 | Command | Calculation | Inputs |
