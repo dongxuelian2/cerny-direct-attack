@@ -55453,7 +55453,7 @@ The total swap cost is $\sum_{j=2}^{m-1} j=\binom m2-1$.
 <a id="direct-attack-multiscale-merge-graphs--transversal-sparsity-congruence-and-binary-irreducible-family"></a>
 ### Transversal compression, phase-transition sparsity, fibre-congruence collapse, and binary irreducible short-return obstructions
 
-This subsection sharpens the multiscale merge-graph framework of `#direct-attack-multiscale-merge-graphs` in four directions, verified via `py run.py script scripts/direct_attack/check_subcubic_stable_images.py`: (1) an unconditional subquadratic compression bound on every rank-stable word image, (2) global merge-graph sparsity and a sharp phase-transition cap below the sparsity threshold, (3) elimination of any rank-stable image whose generated fibre congruence admits a subquadratic-length collapsing class, and (4) a binary simple irreducible $\mathcal E_2$ family realizing maximal short-return failure together with a separation of $D(n-1)=o(n)$ from $D(o(n^2))=o(n)$.
+This subsection sharpens the multiscale merge-graph framework of `#direct-attack-multiscale-merge-graphs` in six directions: (1) an unconditional subquadratic compression bound on every rank-stable word image, (2) global merge-graph sparsity and a sharp phase-transition cap below the sparsity threshold, (3) elimination of any rank-stable image whose generated fibre congruence admits a subquadratic-length collapsing class, (4) a binary simple irreducible $\mathcal E_2$ family realizing maximal short-return failure together with a separation of $D(n-1)=o(n)$ from $D(o(n^2))=o(n)$, (5) quantitative multi-scale doubling under $D(n-1)=o(n^{1/r})$ yielding $\operatorname{rt}=o(n^3)$ whenever $D(n-1)=n^{o(1)}$, and (6) a fibre-degree deficit cap together with the half-state floor $a\ge 1/2$ under $D(n-1)=o(n)$. Checks for items (1)–(4) run via `py run.py script scripts/direct_attack/check_subcubic_stable_images.py`.
 
 **Theorem 1 (Subquadratic compression of stable word images).** *Let $\mathcal A=(Q,\Sigma,\delta)$ be a strongly connected synchronizing $n$-state DFA, and let $v\in\Sigma^*$ have image $A=Qv$ of cardinality $m=|A|\ge 2$. Then*
 $$
@@ -55523,9 +55523,54 @@ Thus the strongly connected synchronizing quotient sequence $\mathcal A_n/\sigma
 - *Exact reset threshold (at $k=m$):* Define $\pi:Q\to A$ by $\pi(B)=0$ and $\pi(i)=i$ for $i\in A\setminus\{0\}$. Factor any reset word into maximal $a$-runs separated by $c$'s. Every run $a^j$ with $1\le j\le m$ followed by $c$ acts identically on $\pi$-images to $c$ alone, and a trailing run $a^j$ ($1\le j\le m$) on a set with $|X\cap B|\le 1$ fails to reduce $|X|$, so a shortest reset word uses $a$-runs solely of length $m+1$ (inducing the Černý fold $f:0\mapsto 1$ on $A$) and $c$-letters (inducing the cycle $r:i\mapsto i+1\bmod m$ on $A$). The induced word $w_{\mathcal C}$ resets $\mathcal C_m$, forcing $|w_{\mathcal C}|\ge (m-1)^2$ and $\#_f(w_{\mathcal C})\ge m-1$. Hence $|w|=m\#_f(w_{\mathcal C})+|w_{\mathcal C}|\ge m(m-1)+(m-1)^2=(m-1)(2m-1)$, attained by $a^{m+1}(c^{m-1}a^{m+1})^{m-2}$ via $Q\xrightarrow{a^{m+1}}\{1,\ldots,m-1\}\xrightarrow{c^{m-1}a^{m+1}}\{1,\ldots,m-2\}\to\cdots\to\{1\}$.
 - *Separation at $k=\lfloor\sqrt n\rfloor$:* The general bound gives $D(n-1)\le k+\lfloor (n-1)/(k+1)\rfloor=O(\sqrt n)=o(n)$. Conversely, for $1\le r\le\lceil m/2\rceil$, $a^{k+1}(c^2 a^{k+1})^{r-1}$ has length $(k+1)+(r-1)(k+3)$ and leaves image $\{1,3,\ldots,2r-1,\ldots\}\cap A$ with $A$-holes $\{0,2,\ldots,2(r-1)\}$ and all $k$ states of $Z$ absent, giving corank $k+r$. Setting $r=\lfloor m/2\rfloor$ attains corank at least $n/2$ in length $O(n\sqrt n)=o(n^2)$. $\square$
 
+**Theorem 5 (Quantitative multi-scale doubling under sublinear $D(n-1)$).** *Let $r\ge 1$ be a fixed integer, and let $(\mathcal A_n)$ be a sequence of strongly connected synchronizing $n$-state DFAs satisfying*
+$$
+D_n(n-1)=o\bigl(n^{1/r}\bigr).
+$$
+*Then for every fixed $\varepsilon>2^{-r}$ and every fixed $T>0$, eventually every subset $S\subseteq Q_n$ of size $|S|\ge\varepsilon n$ satisfies $c(S)\le Tn^2$. Consequently:*
+1. *for every fixed integer $r\ge 1$, $D_n(n-1)=o(n^{1/r})$ implies*
+   $$
+   \limsup_{n\to\infty}\frac{\operatorname{rt}(\mathcal A_n)}{n^3}\le \frac{1-(1-2^{-r})^3}{6}
+   $$
+   *(giving $\frac{7}{48}\approx 0.14583$ at $r=1$, $\frac{37}{384}\approx 0.09635$ at $r=2$, $\frac{169}{3072}\approx 0.05501$ at $r=3$, and $\frac{721}{24576}\approx 0.02934$ at $r=4$);*
+2. *if $D_n(n-1)=n^{o(1)}$, then $\operatorname{rt}(\mathcal A_n)=o(n^3)$;*
+3. *contrapositively, any sequence with $\limsup_{n\to\infty}\operatorname{rt}(\mathcal A_n)/n^3\ge c>0$ satisfies $D_n(n-1)=\Omega\bigl(n^{1/r(c)}\bigr)$ where $r(c)=\lceil\log_2(1/(1-(1-6c)^{1/3}))\rceil$ (in particular, $\limsup\operatorname{rt}/n^3>37/384$ forces $D_n(n-1)=\Omega(\sqrt n)$).*
+
+*Proof.* First observe subadditivity of $D_n$: for any words $u,w$ of lengths at most $L_1,L_2$ and $X=Q_nu$, every fibre $F$ of $w$ satisfies $|X\cap F|-\mathbf 1_{X\cap F\ne\emptyset}\le |F|-1$. Summing over fibres of $w$ yields $|X|-|Xw|\le n-|Q_nw|\le D_n(L_2)$, so $n-|Q_nuw|\le D_n(L_1)+D_n(L_2)$, proving $D_n(L_1+L_2)\le D_n(L_1)+D_n(L_2)$ and hence $D_n(L)\le \lceil L/(n-1)\rceil D_n(n-1)$ for all $L\ge 1$.
+
+Assume along a subsequence that sets $S_n\subseteq Q_n$ satisfy $|S_n|\ge\varepsilon n$ with $2^r\varepsilon>1$ and $c(S_n)>Tn^2$. Write $M_t:=\Delta(E_t)$ and $d_t:=\delta(E_t)$ for $E_t$ on $Q_n$. A shortest word merging a pair of $S_n$ supplies $|E_t|\ge t$ and thus $M_t\ge 2t/n$ for every $1\le t\le\lfloor Tn^2\rfloor$. Put $q_n:=\max(\lceil\ln^2 n\rceil,D_n(n-1))=o(n^{1/r})$, $\omega_n:=(Tn/(2q_n^r))^{1/(r+1)}\to\infty$, and $L_j:=\lfloor n(\omega_n q_n)^j\rfloor$ for $1\le j\le r$. Then $2L_r\le 2n\omega_n^r q_n^r=Tn^2/\omega_n\le\lfloor Tn^2\rfloor$ eventually.
+
+Select $r$ scales $t_1,\ldots,t_r$ with $t_j\in[L_j,2L_j]$ inductively:
+- For $j=1$, set $s_1:=n-1$ and $N_1:=\lfloor L_1/s_1\rfloor\ge \frac12\omega_n\ln^2 n$. On $u_a=L_1+a s_1\in[L_1,2L_1]$ ($0\le a\le N_1$), $M_{u_0}\ge 2L_1/n\ge \omega_n q_n\ge 1$ and $M_{u_{N_1}}\le n$ give $\prod_{a=0}^{N_1-1}(M_{u_{a+1}}/M_{u_a})\le n$, so some $a$ satisfies $M_{u_{a+1}}/M_{u_a}\le n^{1/N_1}=1+o(1)$. Setting $t_1:=u_{a+1}$, degree transport $M_{u_a}\le d_{t_1}+D_n(n-1)$ and $M_{t_1}\ge \omega_n q_n$ give $d_{t_1}/M_{t_1}=1-o(1)$.
+- For $j=2,\ldots,r$, set $s_j:=t_{j-1}+(n-1)\le 3L_{j-1}$ and $N_j:=\lfloor L_j/s_j\rfloor\ge \frac14\omega_n\ln^2 n$. The same multiplicative pigeonhole on $u_a=L_j+a s_j\in[L_j,2L_j]$ produces $t_j:=u_{a+1}\in[L_j,2L_j]$ with $M_{u_{a+1}}/M_{u_a}=1+o(1)$. Since $u_a+(n-1)=t_j-t_{j-1}$, degree transport yields $d_{t_j-t_{j-1}}\ge M_{u_a}-D_n(n-1)$, so $d_{t_j-t_{j-1}}/M_{t_j}=1-o(1)$ and hence $d_{t_j}/M_{t_j}=1-o(1)$. Moreover, subadditivity gives $D_n(t_{j-1})\le \lceil 2L_{j-1}/(n-1)\rceil D_n(n-1)\le (3L_{j-1}/n)q_n$ while $M_{t_j}\ge 2L_j/n$, yielding $D_n(t_{j-1})/M_{t_j}=O(1/\omega_n)=o(1)$.
+
+Now run $r$ doubling rounds starting from $B_0:=S_n$, which satisfies $e_{t_m}(B_0)=0$ for all $1\le m\le r$. Inductively for $j=0,\ldots,r-1$, assume $|B_j|\ge 2^j\varepsilon n-o(n)$ and $e_{t_m}(B_j)/(nM_{t_m})=o(1)$ for every $m\in\{j+1,\ldots,r\}$. In $E_{t_{j+1}}$, every $X\subseteq B_j$ sends at least $|X|d_{t_{j+1}}-2e_{t_{j+1}}(B_j)$ edges to $Q_n\setminus B_j$, giving $|N_{t_{j+1}}(X)\setminus B_j|\ge |X|-o(n)$ uniformly. Defect-Hall supplies a matching $\phi:C_{j+1}\xrightarrow{\sim} B'_j\subseteq B_j$ with $C_{j+1}\subseteq Q_n\setminus B_j$ and $|B_j\setminus B'_j|=o(n)$. Put $B_{j+1}:=B_j\cup C_{j+1}$, so $|B_{j+1}|\ge 2^{j+1}\varepsilon n-o(n)$. For every $m\in\{j+2,\ldots,r\}$ and $t=t_m$, common-neighbor lifting on $Q_n$ gives for each matched pair $(\phi(y),y)\in E_{t_{j+1}}$
+$$
+|N_t(\phi(y))\mathbin{\triangle}N_t(y)|\le 2\bigl(M_t-d_{t-t_{j+1}}+D_n(t_{j+1})\bigr)\le 2\bigl(M_{t_m}-d_{t_m-t_{m-1}}+D_n(t_{m-1})\bigr)=o(M_t)
+$$
+uniformly over $y\in C_{j+1}$. Replacing rows in $C_{j+1}$ by their matched rows in $B'_j$ yields $P_t(B_{j+1},B_{j+1})\le 4P_t(B_j,B_j)+o(nM_t)=o(nM_t)$, preserving the invariant. After $r$ rounds $|B_r|\ge 2^r\varepsilon n-o(n)>n$ eventually, a contradiction.
+
+For the reset bounds, greedy compression down to size $<\varepsilon n$ costs at most $\eta n^3$ letters for any fixed $\eta>0$, and Frankl–Pin compression from $\lceil\varepsilon n\rceil-1$ down to $1$ costs at most $\binom{n+1}{3}-\binom{n-\lceil\varepsilon n\rceil+2}{3}=\frac{1-(1-\varepsilon)^3}{6}n^3+O(n^2)$. Letting $\eta\downarrow 0$ and $\varepsilon\downarrow 2^{-r}$ gives (1); letting $r\to\infty$ gives (2); inverting (1) gives (3). $\square$
+
+**Theorem 6 (Fibre-degree deficit cap and the half-state floor $a\ge 1/2$ under $D(n-1)=o(n)$).** *Assume the cubic-obstruction setting of Theorem 2 ($S_n\subseteq Q_n$ with $|S_n|\ge\varepsilon n$ and $c(S_n)\ge Tn^2$; stable image $A=Qv$ with $|v|=l=o(n^2)$, $m=|A|=(1-a+o(1))n$, $B=Q\setminus A$, and phase-transition threshold $\tau_*$). Then:*
+1. *For every subquadratic sequence $L_n=o(n^2)$,*
+   $$
+   \min(\tau_*,\,T)+\limsup_{n\to\infty}\frac{1}{n^2}\sum_{b\in B}\deg_{E_{L_n}}(b)\le a^2.
+   $$
+   *In particular, any cubic sequence excludes stable words $v_n$ collapsing $(1-o(1))an$ states of $B$ into a single fibre (where $\sum_{b\in B}\deg_{E_{l_n}}(b)\ge a^2 n^2-o(n^2)$ forces $\min(\tau_*,T)=0$).*
+2. *Under the additional hypothesis $D_n(n-1)=o(n)$, passing to a subsequence yields a common limit $f_Q(t)=\lim M_{\lfloor tn^2\rfloor}(Q)/n=\lim d_{\lfloor tn^2\rfloor}(Q)/n\ge 2t>0$ at continuity points $t\in(0,T)$. For every continuity point $t\in(0,\min(\tau_*,T))$ and $G=E_{\lfloor tn^2\rfloor}$,*
+   $$
+   e_G(A,B)=(1-a)f_Q(t)n^2+o(n^2),\qquad 2e_G(B)=(2a-1)f_Q(t)n^2+o(n^2).
+   $$
+   *Consequently $a\ge 1/2$ (forcing $|A|\le n/2+o(n)$), and at $a=1/2$ the graph $G$ is almost-regular bipartite on $A\sqcup B$ with $e_G(A)=o(n^2)$ and $e_G(B)=o(n^2)$.*
+
+*Proof.*
+1. Fix $t\in(0,\min(\tau_*,T))$ and put $G=E_{\lfloor tn^2\rfloor-(n-1)}$ and $G_0=E_{L_n}\subseteq G$ (eventually). Because $d_A^{G}(b)\ge d_A^{G_0}(b)$ and $d_B^{G}(b)\ge d_B^{G_0}(b)$, each $b\in B$ contributes $(d_A^{G}(b)-d_A^{G_0}(b))+\frac12(d_B^{G}(b)-d_B^{G_0}(b))\le\deg_G(b)-\deg_{G_0}(b)\le an-\deg_{G_0}(b)+o(n)$ to $|E(G)\setminus E(G_0)|$ by Theorem 2(2). Summing over $b\in B$ alongside $e_{G\setminus G_0}(A)\le e_G(A)=o(n^2)$ gives $|E(G)\setminus E(G_0)|\le a^2n^2-\sum_{b\in B}\deg_{G_0}(b)+o(n^2)$. Meanwhile, a shortest word merging a pair of $S_n$ realizes every exact merge distance in $(L_n,\lfloor tn^2\rfloor-(n-1)]$, giving $|E(G)\setminus E(G_0)|\ge \lfloor tn^2\rfloor-(n-1)-L_n$. Dividing by $n^2$ and letting $t\uparrow\min(\tau_*,T)$ establishes (1).
+2. Under $D_n(n-1)=o(n)$, degree transport $M_s(Q)\le d_{s+n-1}(Q)+D_n(n-1)$ and diagonal selection yield the common limit $f_Q(t)\ge 2t>0$ at continuity points $t\in(0,T)$. For $t\in(0,\min(\tau_*,T))$ and $G=E_{\lfloor tn^2\rfloor}$, $e_G(A)=o(n^2)$ yields $e_G(A,B)=\sum_{x\in A}\deg_G(x)-2e_G(A)=(1-a)f_Q(t)n^2+o(n^2)$, while $\sum_{b\in B}\deg_G(b)=e_G(A,B)+2e_G(B)=af_Q(t)n^2+o(n^2)$. Subtracting gives $2e_G(B)=(2a-1)f_Q(t)n^2+o(n^2)\ge 0$. Since $f_Q(t)\ge 2t>0$, we obtain $a\ge 1/2$, with $e_G(B)=o(n^2)$ at $a=1/2$. $\square$
+
 Open targets remaining on this branch toward unconditional $\operatorname{rt}(A)=o(n^3)$:
-- Single-vertex degree amplification on $A=Qv$: forcing $\Delta(E_{\lfloor\tau n^2\rfloor}[A])=\Omega(n)$ from $c(A)\le an+1+|v|$ and strong connectivity.
-- Closing the $a\ge\sqrt{T/2}$ regime (in particular $a\approx 1/2$, where the transported sparsity cap $\min(a^2,a/2)=1/4$ exceeds $T/2\le 7/96$).
+- Bridging polynomial linear-length corank $D_n(n-1)=\Omega(n^{1/r})$ (and specifically the remaining $D_n(n-1)=o(n)$ regime with $a\ge 1/2$ and almost-regular bipartite cut structure at $a=1/2$) to subcubic synchronization.
+- Single-vertex degree amplification on $A=Qv$: forcing $\Delta(E_{\lfloor\tau n^2\rfloor}[A])=\Omega(n)$ from $c(A)\le an+1+|v|$ and strong connectivity in the small-fibre regime ($\sum_{b\in B}\deg_{E_{l_n}}(b)<a^2n^2$).
 - Removing the exponential length factor $2^k$ in iterated transversal compression $v_k=v_{k-1}w_k v_{k-1}$ when each intermediate word $w_k$ is chosen in $O(n)$ letters.
 
 Exact reproducible checks (`py run.py script scripts/direct_attack/check_subcubic_stable_images.py`):
