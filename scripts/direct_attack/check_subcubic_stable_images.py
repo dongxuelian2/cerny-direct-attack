@@ -547,6 +547,99 @@ def verify_prefix_image_sparsity():
     )
 
 
+def verify_power_law_and_neighborhood_transport():
+    # Exact numerical roots beta_r of sum_{j=1}^r beta^j = 1 and Frankl-Pin binomial inequality.
+    roots = []
+    for r in range(1, 7):
+        lo, hi = 0.5, 1.0
+        for _ in range(100):
+            mid = 0.5 * (lo + hi)
+            if sum(mid ** j for j in range(1, r + 1)) < 1.0:
+                lo = mid
+            else:
+                hi = mid
+        roots.append(0.5 * (lo + hi))
+        binom3 = (r * (r + 1) * (r + 2)) // 6
+        assert binom3 < ((r + 1) ** 3) / 6.0
+    assert abs(roots[0] - 1.0) < 1e-12
+    assert abs(roots[1] - (sqrt(5) - 1.0) / 2.0) < 1e-12
+    for idx in range(len(roots) - 1):
+        assert roots[idx] > roots[idx + 1] > 0.5
+
+    controls = (
+        ("Cerny-8", cerny(8)),
+        ("Kari-6", KARI),
+        ("BinaryIrred-4", binary_irred(4)),
+    )
+    nbhd_checks = 0
+    for name, rows in controls:
+        n = len(rows[0])
+        dist = pair_distances(rows)
+        max_d = max(dist.values())
+
+        # Verify universal Frankl-Pin corank floor D_n(C(r+2, 3)) >= r for r=1,2,3.
+        q_full = frozenset(range(n))
+        vis = {q_full: 0}
+        dq = deque([q_full])
+        d_by_len = [0] * 11
+        while dq:
+            s = dq.popleft()
+            dl = vis[s]
+            if n - len(s) > d_by_len[dl]:
+                d_by_len[dl] = n - len(s)
+            if dl < 10:
+                for row in rows:
+                    ns = image(s, row)
+                    if ns not in vis:
+                        vis[ns] = dl + 1
+                        dq.append(ns)
+        for length in range(1, 11):
+            d_by_len[length] = max(d_by_len[length], d_by_len[length - 1])
+        for r in (1, 2, 3):
+            binom3 = (r * (r + 1) * (r + 2)) // 6
+            assert d_by_len[binom3] >= r, (name, r, binom3, d_by_len[binom3])
+
+        # Verify exact finite-sample neighborhood triangle transport across all (x, z, s).
+        for x in range(n):
+            path = {x: ()}
+            pq = deque([x])
+            while pq:
+                u = pq.popleft()
+                for idx, row in enumerate(rows):
+                    v = row[u]
+                    if v not in path:
+                        path[v] = path[u] + (idx,)
+                        pq.append(v)
+            for z in range(n):
+                w = path[z]
+                assert len(w) <= n - 1
+                qw = q_full
+                for idx in w:
+                    qw = image(qw, rows[idx])
+                for s in range(n - 1, max_d + 1):
+                    s_prev = s - (n - 1)
+                    nx = [u for u in range(n) if u != x and dist[(min(x, u), max(x, u))] <= s]
+                    e_nx = sum(
+                        1 for u, v in combinations(nx, 2)
+                        if dist[(min(u, v), max(u, v))] <= s
+                    )
+                    nz_hit = [
+                        u for u in qw
+                        if u != z and dist[(min(z, u), max(z, u))] <= s_prev
+                    ]
+                    e_nz_hit = sum(
+                        1 for u, v in combinations(nz_hit, 2)
+                        if dist[(min(u, v), max(u, v))] <= s_prev
+                    )
+                    assert e_nx >= e_nz_hit, (name, x, z, s, e_nx, e_nz_hit)
+                    nbhd_checks += 1
+
+    print(
+        f"[PASS] Frankl-Pin floor, beta_r roots & neighborhood transport: beta_2=(sqrt(5)-1)/2, "
+        f"r<=3 floor, and {nbhd_checks} triangle transport checks across 3 DFAs"
+    )
+
+
 def main():
     verify_binary_irreducible_family()
     verify_separation_family()
@@ -554,6 +647,7 @@ def main():
     verify_transported_sparsity_and_degree_bound()
     verify_fibre_congruence_quotient_stability()
     verify_prefix_image_sparsity()
+    verify_power_law_and_neighborhood_transport()
     print("All subcubic stable-image checks passed.")
 
 
