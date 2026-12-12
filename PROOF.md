@@ -24,6 +24,13 @@ F(n,n−5,r)≤min(n−r,18)；[全部十八步候选排除](#problem4-five-glob
 
 ## 目录
 
+- [All-defect state bound and saturation](#problem4-arrival-cutoff)
+- [Recursion across defects](#problem4-refill) and [shortest-word cuts](#problem4-shortest-cuts)
+- [Fractional occupancy](#problem4-fractional-clique), [prefix and suffix dimensions](#problem4-two-sided-occupancy) and [the sharp rank cost](#problem4-cover-rank-gap)
+- [Matched pairs](#problem4-matching-overlap), [rotation and entry](#problem4-rotation-entry) and [independent controls](#problem4-uniform-controls)
+- [Layer-dependent reduction to 21 or 17 states at defect six](#problem4-arrival-hajnal)
+- [Finite extremal formula](#problem4-pair-flag-formula) and [general automata](#problem4-general-avoidable-formula)
+- [Strugacz's computation and the binary strip at defect six](#problem4-strugacz-strip)
 - [1　问题、定义与当前边界](#problem)
 - [2　Avoid-or-compress 的下界构造](#constructions)
 - [3　低余维上界与有限归约](#upper)
@@ -2787,9 +2794,10 @@ $M_m\ge3m-1$。于是对每个固定 $m\ge4$，
 \]
 
 特别取达到 $M_m$ 的 $n_0$，则这个整个参数尾部恒等于 $M_m$。
-所以饱和值的存在性已成立，未知的是它是否恰为 $3m-1$。本论证没有
-给出 $n_0$ 的有效统一上界；检查若干小状态数不能据此证明饱和值。
-(LC3) 使用可增加字母的扩大构造，不能擅自附加二字母结论。
+The [first-appearance theorem](#problem4-arrival-cutoff) gives an
+explicit choice $n_0=N+B-1$ for a maximizer with one protected point.
+The remaining question is whether $M_m=3m-1$ for $m\ge6$.
+Both this choice and (LC3) use arbitrary finite alphabets.
 
 <a id="problem4-six-upper-twenty-four"></a>
 #### 余维六的当前可证区间
@@ -2808,8 +2816,9 @@ $\tau(P_{14})\ge6$；否则一个大小至少 $n-5$ 的独立集违反该上界�
 [一般覆盖压缩界](#problem4-odd-cycle-span-refinement--uniform-compression-consequence)，
 得到全部 $(n-6)$-集的 $c(S)\le14+2\cdot6-2=24$。
 $n\le15$ 时原避开界已经给出 $\operatorname{ac}\le q\le14$。
-合用统一下界即得 (LC4)。此推论继承余维五定理的计算辅助性质，
-不声称余维六已穷尽。尤其 $q=18$ 处仍只有 $[17,18]$。
+Combining the uniform lower construction with this computer-assisted
+upper bound gives (LC4). At $q=18$ the interval for arbitrary finite
+alphabets is $[17,18]$. The [binary value is 17](#problem4-strugacz-strip).
 
 <a id="problem4-linear-conjecture-induction-obstruction"></a>
 #### 每台自动机的“三步递推”不成立：无界跳跃的纸面构造
@@ -2899,6 +2908,1747 @@ $p+t-1\ge2t+1$；初始额外单位行和其余正修正不降低这个计数。
 后审；`maximum_audited_ac=0` 表示未调用后审，不是 ac 最大值为零。
 负搜索没有缩小 (LC4)，目前既没有找到 $m\ge4$ 的通项反例，
 也没有证明剩余余维。复算命令见[运行说明](docs/RUNNING.md)。
+
+<a id="problem4-arrival-cutoff"></a>
+### First appearances of pairs and a finite formula for all defects
+
+Use right actions, $s=n-m\ge2$, $1\le r<s$, $q=n-r$. In this section
+$F$ uses strong connectivity, synchronization and a reachable $S$.
+Write $F^\circ$ for the same maximum allowing arbitrary $S$, the
+strongly connected synchronizing case of
+[Szykuła's Open Problem 4](https://arxiv.org/pdf/2608.24245#page=4).
+All alphabets in the reduction below are arbitrary and finite.
+Let $C(n,m)$ and $C^\circ(n,m)$ be the corresponding **pure compression**
+maxima at size $n-m$. The superscript convention applies throughout.
+
+**Theorem.** For $m\ge1$ put
+$$
+ B=\binom{m+2}{2},\qquad K=B-1,\qquad N=K+\max(m,2),\qquad T=N+B-2.
+$$
+For either convention, suppressing superscripts,
+$$
+\begin{aligned}
+ C(n,m)&=C(N,m) &&(n\ge N),\\
+ F(q+r,q-m+r,r)&=C(N,m) &&(q\ge T),\\
+ F(q+r,q-m+r,r)&=F(q+b,q-m+b,b),\qquad
+ b=\min(r,q+m) &&(q<T).
+\end{aligned} \tag{FA1}
+$$
+In the second line $T$ can be reduced to $N+C(N,m)-2$.
+For $F^\circ,C^\circ$ one can also use $N=K+2$ throughout,
+since the pair simulation below uses just two extra points.
+For $m=6$ the [layer argument](#problem4-arrival-hajnal)
+reduces $N$ further to 21 and 17 respectively.
+For $m=0$ the first singular letter succeeds. For $m\ge1$ the
+[finite formula below](#problem4-pair-flag-formula) evaluates the
+right sides using at most $2^{O(m^3\log(m+1))}$ elementary operations
+after reading the parameters. On the constant tail the exponent drops
+to $O(m^2\log(m+1))$. These are worst-case bounds for a finite
+optimization. Their growth leaves the evaluation at large defect expensive.
+
+In particular the saturation constant in (LC2) equals $C(N,m)$.
+For each $m\ge4$, (LC) for **all** sizes, protected cardinalities and
+both alphabet conventions is equivalent to the single inequality
+$$
+                       C\left(\tfrac{m(m+5)}2,m\right)\le3m-1.                 \tag{FA2}
+$$
+Indeed the tail equality gives necessity. For sufficiency, each
+putative exception has $q\ge3m$ and can be enlarged to the tail
+by [parameter monotonicity](#problem4-parameter-monotonicity).
+The binary constructions give the other direction of the bound.
+The same argument works for arbitrary initial sets using the enlargement
+proved below. For $m=6$ the test in (FA2) is pure compression on a
+reachable 27-set in 33 states. A failure for arbitrary sets alone
+would concern $F^\circ$.
+
+#### A small support for the first appearances of all pairs
+
+Suppose $c(S)\ge L\ge m+2$. For now assume each point is reachable
+from some point of $S$. Let $a(x)$ be its first arrival time and
+$p(x,y)$ the first time a single word from $S$ covers both distinct
+points, capped at $L$ (use $L$ for absence). Each $a(x)\le m$ by
+a shortest path. Put $p(x,x)=L$. With the diagonal understood this way,
+the inequalities for **distinct** inputs are
+$$
+                p(xf,yf)\le p(x,y)+1                         \tag{FA3}
+$$
+for each letter $f$. At a collision the right side must be at least
+$L$, since a shorter prefix followed by $f$ would compress. For
+distinct outputs append $f$ to a witnessing prefix. Conversely, any
+table with diagonal $L$, zero on distinct pairs of $S$, and (FA3)
+certifies $c(S)\ge L$ by following a first colliding pair.
+
+Write $H=Q\setminus S$. Start with $U=S$. Choose an uncovered
+$y\in H$ minimizing $a(y)$ and take an actual image $D$ at time
+$a(y)$ containing $y$. Charge $S\setminus D$ and replace $U$ by
+$U\cup D$. All newly covered points have that same first arrival
+time. If $i$ points of $H$ are now covered, the charge is
+$|D\cap H|\le i$. The successive values of $i$ strictly increase.
+Thus $W$, the union of $H$ and all charges, satisfies
+$$
+ |W|\le m+\sum_{i=1}^m i=K,\qquad
+ p(x,y)=a(y)\quad(x\in R=Q\setminus W,\ y\ne x).             \tag{FA4}
+$$
+Indeed every point of $R$ belongs to every selected image.
+In particular $R\subseteq S$, pairs within $R$ have time zero,
+and every input in $R$ has a singleton letter fibre by (FA3).
+This uses selected **actual** images. A basis of their span alone
+can lose co-occurrences.
+
+#### Bypassing simultaneous exchanges
+
+Let $k=|W|$. Keep $W$ and use a new set $R'$ of
+$u\ge\max(m,2)$ points. The initial set becomes $(S\cap W)\cup R'$.
+Copy the table on $W$ and use (FA4) on $R'$ with the same times on
+$W$. For a letter $f$ retain the original arrows inside $W$.
+Let $Z$ be the set of targets in $W$ supplied from $R$, $j=|Z|$.
+Exactly $j$ inputs leave $R$. The $|R|-j$ staying inputs have
+distinct outputs in $R$ disjoint from all outputs of $W$. Thus
+there are $j$ remaining slots in $R$. Each slot carries the class
+of inputs in $W$ mapping to it, possibly empty.
+
+Choose any partial matching between these $j$ slots and the $j$
+targets in $Z$. Redirect the entire class of each matched slot
+straight to its partner, even for an empty class (in that case the
+target disappears from the image). Let $l$ slots and $l$ targets
+remain unmatched. Require $l\le u$. Send $l$ inputs of $R'$ bijectively
+to these targets, send the other $u-l$ inputs injectively inside
+$R'$, and assign the $l$ unmatched slots bijectively to the remaining
+outputs there. Include every such choice and all permutations of $R'$.
+
+**Safety of redirection.** Every collision in $W$ inputs is inherited
+from $f$. For an output in $Z$ and an unchanged internal arrow
+$y\to yf$, the old input in $R$ supplying that output proves
+$$
+                 p(z,yf)\le a(y)+1\le p(x,y)+1
+$$
+for any new supplier $x$ of $z$. Two distinct targets in $Z$ have
+time at most one, by their two old suppliers in $S$. A target in
+$Z$ paired with a reservoir output has time $a(z)\le1$. An unchanged
+internal output $yf$ paired with a reservoir output has time
+$a(yf)\le a(y)+1$. Two distinct reservoir outputs have time zero.
+These cases and the unchanged internal pairs prove (FA3). All new
+reservoir inputs have singleton fibres.
+
+**Paths.** When the original reservoir is nonempty, any individual
+arrow type can be retained. Strong connectivity transfers by
+identifying the reservoir to one vertex in the state graph and using
+the permutations to join successive paths. For synchronization,
+represent a new pair by an old pair, keeping identities in $W$.
+If $|R|=1$ and both new inputs lie in $R'$, first move one out
+while the other stays, by leaving one target unmatched at an exit
+letter. Follow an old merging word. At a step involving two
+trajectories, reserve their used slots and exit targets as unmatched.
+If their respective counts are $b,e$, leave
+$l=\max(b,e)$ unmatched on each side. Both counts are at most $j$.
+If $t$ trajectories must stay in the reservoir, then $l+t\le2\le u$.
+Realize those arrows and the required equality or distinction of
+their outputs. The reservoir identities can be chosen afresh at the
+next step. This realizes every merger, hence synchronization.
+
+**Reaching a prescribed image.** Along an old word from $Q$ to $S$
+match the occupied points of $W$ and number $h$ missing from $R$.
+Every prefix misses at most $m$ points. Call a target in $Z$ occupied
+if its old supplier is present, and a slot hit if its class contains
+a present input. Let $e,b$ be their respective counts. In the old
+trajectory the next missing count inside $R$ is
+$$
+                             h'=h+e-b.
+$$
+Match occupied targets to hit slots and unoccupied targets to unhit
+slots as far as possible. Exactly $l=|e-b|$ remain on each side.
+If $e>b$, supply all remaining exits from present inputs, possible
+since $l=h'-h\le m-h\le u-h$. If $b>e$, supply them from missing
+inputs, possible since $l=h-h'\le h$. Internal occupancy agrees,
+and the new reservoir has exactly $h'$ vacancies. The last image
+is the required set. This argument tracks every prefix even for
+arbitrarily long reaching words.
+
+For $n\ge N$ we have $|R|,N-k\ge\max(m,2)$ with the general choice
+of $N$ in (FA1). The smaller choice for arbitrary initial sets gives
+at least two points and uses just the pair argument. Apply the construction
+in both directions between $n$ and $N$. The required long instances
+exist by the binary lower bounds ($3m$ for $m\le3$, $3m-1$ for
+$m\ge4$, at these sizes). This proves the first line of (FA1).
+
+#### Transferring the pure maximum to protection
+
+Take a maximizing machine at $N$, put $L=C(N,m)\le B$ by Frankl–Pin
+and select $z_0\in R$. Extend every letter by the identity on
+$z_1,\ldots,z_d$ where $d=q+r-N$. Add as separate letters the
+adjacent transpositions along $z_0,\ldots,z_d$. Include every new
+point in $S$ and protect the final $r$ new points. Under
+$q\ge N+L-2$ their indices are at least $L-1$. The extended pair
+table using (FA4) satisfies (FA3) since the new points are staying
+inputs. A missing point must first appear at $z_0$ at positive time
+before it can move one place per step along this path. Hence none of
+the protected points can be missing before $L$. The old reaching word
+still works when required. The graph is strongly connected. Two
+points outside the old system can be merged by moving one to $z_0$,
+applying an old word sending it away from $z_0$, and moving the other
+to $z_0$. For a mixed pair first move its old point away from $z_0$
+if needed. Old pairs merge by old words. The reverse bound follows
+from $ac\le c$ and the first line of (FA1).
+
+For the last line of (FA1) only $r>q+m$ needs proof. For a delay
+$L\ge m+2$ every protected input has singleton fibre under each
+letter, by reaching any partner within $m$ steps. Replace $A$ by
+$b$ interchangeable points using the preceding exit construction
+with $W=Q\setminus A$ and **empty matching**. This is possible
+since $j\le q$ and both block sizes are at least $q+m$. Every safe
+set contains the whole old block.
+Its next image retains that block exactly when all external classes
+entering it are hit. The external image is identical, so compression
+and protection transfer together up to first success. For a pair, choose
+the required inputs and keep the others free. If two staying inputs
+are needed and $m=1$, the pair can simply stay fixed by a permutation.
+For reaching, all $e$ occupied exits can be supplied since the new
+block has at least $q$ present inputs and $j-e\le h$. The same
+formula for $h'$ applies. The lower
+constructions supply $L\ge m+2$ when $q\ge m+2$. For $q=m+1$
+the known matching bound is $q$. This also proves enlargement of a
+long instance to arbitrarily many protected points. Keeping any
+nonempty subset of the enlarged block protected preserves the lower
+bound, as used in (FA2). In this last enlargement the source block
+can have any positive size. The new one can be taken larger than
+$q+m$, so all prescribed exits fit. A pair of new block inputs can
+first use one exit and one staying input if the original block
+was a singleton.
+
+<a id="problem4-arrival-hajnal"></a>
+#### Charging first appearances against different short-pair layers
+
+One can reduce the state count in (FA2) by using a different
+independence number at each first appearance. Suppose $c(S)\ge L$
+and each point is reachable from $S$, with $L\ge m+2$. For
+$1\le i\le m$ let $d_i=m-\tau(P_{L-1-i})$. These numbers are
+nonnegative since $S$ is independent and nondecreasing since the
+graphs shrink. The set $W$ in (FA4) satisfies
+$$
+             |W|\le 2m+\sum_{i=1}^m \min(i-1,d_i).           \tag{FA7}
+$$
+
+Indeed, just before adding $D$ at time $t$, let $I$ be the
+intersection of the selected sets including $S$, and $U$ their
+union. Put $g=|D\setminus U|$, $i=|U\setminus S|+g$.
+All previous sets and $D$ are independent in $P_{L-1-t}$ by
+concatenation. The set
+$$
+                    (I\setminus D)\ \cup\ (D\cap U)
+$$
+is independent there too. Each cross pair belongs to an earlier
+selected set. Its size is $|I\setminus D|+s-g\le s+d_t$,
+a one-step form of the Hajnal intersection-union argument.
+Thus the number of **new** charges is at most $g+d_t$ and
+also at most $i$. Since $t\le |U\setminus S|+1$ by the intervening
+nonempty distance layers, the extra cost over $g$ is at most
+$\min(i-g,d_{i-g+1})$. Charge this to index $i-g+1$. These indices
+are distinct, $\sum g=m$, and (FA7) follows.
+
+**Defect six.** For $n\ge16$ and $L\ge18$, the
+[defect-five compression theorem](#problem4-five-exact-fourteen)
+gives $\tau(P_{14})\ge6$ and the
+[defect-four theorem](#problem4-four-exact-eleven)
+gives $\tau(P_{11})\ge5$. Thus $(d_1,\ldots,d_6)$ is bounded
+componentwise by $(0,0,0,1,1,1)$, so $|W|\le15$.
+These numerical consequences inherit both computer-assisted bounds.
+Consequently
+$$
+\begin{aligned}
+ C(n,6)&=C(21,6) &&(n\ge21),\\
+ C^\circ(n,6)&=C^\circ(17,6) &&(n\ge17).
+\end{aligned}                                                 \tag{FA8}
+$$
+Both maxima have lower bound 17 by the two-block **compression**
+potential ($t=5$, $p=n-11\ge6$). For any larger value transfer
+the witness in either direction using (FA7) and the bypass
+construction. Six reservoir points suffice for reachability. Without
+that condition two suffice, by the pair simulation. The portable
+threshold here is 18, even when the target machine has 17 states.
+The $n-r$ bound applies to avoidance or compression jointly.
+
+In particular (LC) at defect six is equivalent to
+$C(21,6)\le17$. Its arbitrary-initial-set version is equivalent
+to $C^\circ(17,6)\le17$. Necessity uses the protection path from
+the respective small machine for any compression delay at least
+18, with $|R|\ge2$ as just proved. Sufficiency follows from
+enlargement to larger $q$ and (FA8). A failure in the reachable
+case already yields $F(38,32,1)\ge18$ by adding 17 new states.
+In the arbitrary-set case it yields $F^\circ(34,28,1)\ge18$.
+The [bound of 24](#problem4-six-upper-twenty-four) for pure
+compression on these sizes gives saturation for $q\ge43$ and
+$q\ge39$, respectively. If the pure maximum is 17, use the
+existing matching binary examples directly.
+
+More generally, suppose the pure bounds $c(X)\le3j-1$ hold at
+defects $j=m-\lceil i/3\rceil$ for $1\le i\le m$ for all subsets
+at the sizes under consideration. Then for $L\ge3m$,
+$3j-1\le L-1-i$ gives $d_i\le\lfloor(i-1)/3\rfloor$.
+Thus the support bound becomes
+$2m+\sum_{i=1}^m\lfloor(i-1)/3\rfloor$ under precisely this
+smaller-defect hypothesis. This is a transfer across global bounds.
+It permits the [unbounded jumps](#problem4-linear-conjecture-induction-obstruction)
+between successive defects on one machine.
+
+<a id="problem4-pair-flag-formula"></a>
+#### An exact pair and affine flag formula
+
+Here is a finite expression for the values in (FA1). It optimizes
+over times and binary rows. A feasible table produces an attaining
+alphabet directly. The expression can also be used independently
+at any original size.
+
+Number the points, take $S$ to be the first $s$, and $A$ the first
+$r$ (empty for pure compression). For each threshold $1\le L\le B$
+use the following finite data.
+
+* Choose a symmetric table in $\{0,\ldots,L\}$, with diagonal $L$,
+  zero on distinct pairs of $S$, and positive elsewhere.
+  For each $y\in H$ the entries against $S$ may be taken constant
+  except for at most $m$ larger entries. Indeed an earliest image
+  containing $y$ excludes at most $m$ points of $S$. If its first
+  appearance is at or after $L$, the whole row against $S$ is $L$.
+* When $A$ is nonempty, choose an ordered affinely independent
+  list of binary rows of weight $s$ containing $A$, starting with
+  $\chi_S$. Give them nondecreasing birth times in $[0,L-1]$, with
+  just the first at zero. Let $V_i$ be the affine hull over
+  $\mathbb F_2$ of the rows born by $i$. At most $q$ rows are
+  needed, since the $r$ fixed coordinates and the total parity
+  impose $r+1$ independent affine equations. The dimension can be
+  required to grow strictly at each step. Indeed a plateau of actual
+  affine hulls implies invariance, whereas a reset to a point outside
+  $A$ yields zero at all protected coordinates, in either parity.
+* Form the set $D$ of **all** maps $f:Q\to Q$ satisfying (FA3)
+  and, for each row $v$ of birth $i<L-1$, $vM_f\in V_{i+1}$.
+  Omit the row test for pure compression. Here $M_f$ has one unit
+  entry per row and multiplication uses parity. Test the directed
+  graph of $D$ for strong connectivity, its pair graph for paths
+  from every distinct pair to the diagonal, and, for the reachable
+  convention, its subset graph for a path from $Q$ to $S$.
+  These are ordinary Boolean transitive closures. Subset paths can
+  be restricted to cardinality at least $s$.
+
+Let $I_L$ be the maximum of the zero-one conjunction of these graph
+tests over the data above (empty maximum zero). The requested value is
+$$
+                            \sum_{L=1}^B I_L .                 \tag{FA5}
+$$
+For necessity choose actual capped pair times and extend an affine
+basis with actual short images at every depth. All original letters
+belong to $D$. The three path conditions persist upon adding letters.
+For sufficiency take $D$ itself as the alphabet. By (FA3) every word
+shorter than $L$ is injective on $S$. The affine condition gives
+$V_i M_f\subseteq V_{i+1}$, so every trajectory row through depth
+$L-1$ has ones on $A$. Injectivity identifies these parities with
+actual set membership. Thus the feasible thresholds form the initial
+integer interval through the optimum, proving (FA5). Choosing the
+largest feasible threshold gives a matching construction. A fixed
+alphabet size at the original parameters can be handled by testing
+the path conditions on a subset of $D$ of that size, allowing repeats.
+The size changes in (FA1) use free choice of the alphabet.
+
+For the complexity claim, all sizes after (FA1) are $O(m^2)$.
+The table needs $O(m^2\log(m+1))$ bits by the exceptional-position
+bound. Each basis row needs $m$ omitted positions and one time,
+giving $O(m^3\log(m+1))$ bits in total. Constructing $D$ takes
+at most $n^n$ map tests, and the largest graph has at most $2^n$
+vertices. On the tail use just the table. This proves the claimed
+bounds including the cost of ordinary graph operations.
+
+**Symmetry.** Choose a lexicographically least row-major matrix
+$p[H,S]$ under reordering $H$ and reordering columns within each
+of $A,S\setminus A$ (distinguish the designated point in the general
+tail below). Its rows and each block of columns must be sorted
+lexicographically. In the first row distinguishing two adjacent
+columns of a block, the left entry must be smaller. The other pair
+entries move with the same permutation. After fixing the table, use
+adjacent transpositions within each group that preserve the entire
+table. Following Strugacz's membership-cell principle, retain such a
+swap while the two points agree on all previous basis rows. At their
+first split put the occupied point first. Indeed take a least list
+of supports in lexicographic order within each birth batch, minimizing
+the concatenated list also over these table symmetries. A reversed
+first split would admit a swap decreasing the list while preserving
+all preceding rows. Sorting the batch again can only decrease it
+further. Both rules retain at least one representative per orbit.
+
+<a id="problem4-general-avoidable-formula"></a>
+#### The general automaton in Lemma 3
+
+Use the survey convention that at least one member of $A$ can be
+omitted from **$Q$**. Here neither strong connectivity nor
+synchronization nor reachability of $S$ is required. Denote this
+maximum by $G(q,r;m)$, where $n=q+r$. The following substitutions in
+(FA5) give the same complexity bounds for this version. In this
+subsection take $N=K+1=B$ and $T=N+B-2$. Only the first loss
+of one reservoir point needs to be simulated.
+
+* At $q<T$ use $b=\min(r,q+m)$ protected points and $q+b$ states.
+  Replace the graph conditions by a path from the full set to a
+  subset omitting some member of the protected set. Invariance of
+  an actual affine hull would contradict this path.
+* At $q\ge T$ use $N$ states and pure pair tables. Distinguish
+  $z\in S$ and require a path from the full set to a subset missing
+  $z$. Define $a(z)=0$, $a(x)=p(z,x)$ for $x\ne z$. Include in
+  the maximal alphabet just the maps satisfying (FA3) and
+  $a(xf)\le a(x)+1$ for all $x$. No affine flag is needed.
+  By relabeling one can fix $z$ as the first state.
+* Both sums still stop at $B$. For $m=0$ the value is one.
+
+**Why Frankl–Pin still suffices.** Restrict to $U=S\Sigma^*$,
+the union of images of $S$. A mark $z$ avoidable from $Q$ remains
+avoidable from $U$. Suppose $ac(S,A)>m$. Every $x\in U$ appears
+within $m$ steps, hence co-occurs with $z$. If $S$ were
+incompressible, no pair involving $z$ in $U$ could merge. Take any
+minimum-rank word on $U$. Its kernel has singleton block $\{z\}$.
+Every minimum image must meet that block, since applying the word
+to such an image preserves its size and hits every block. Every
+image of $U$ contains a minimum image (prepend a minimum-rank word).
+This contradicts avoidability. Thus either $ac\le m$ or $S$ is
+compressible, when the shortest-compression set-pair proof gives
+$c(S)\le B$. This uses the full-set meaning of avoidability.
+
+**Size changes.** Write $d=|Q\setminus U|\le m$. Restore these
+points after a construction on $U$ by giving each the outgoing
+arrows of one retained point and keeping all targets inside.
+Every nonempty full image then equals the corresponding full
+image of the restricted machine. For small $q$, apply the
+protected-block argument on $U$ as in (FA1) for a delay at least
+$m+2$. From the full set the same correspondence holds until the
+first missing protected point, even after compression. For
+$q=m+1$ the lower construction meets the survey upper bound.
+For larger $q$ the lower constructions supply $m+2$. Adding fixed
+protected points gives the reverse inequality.
+
+For large $q$ take an extremal delay $L\ge m+2$. Form (FA4) on
+$U$ with defect $m-d$. Every protected point lies in $R$ because
+every charged point is missing in an image of depth at most $m$.
+In particular some full image of $U$ loses a point of $R$.
+Change the size of $U$ to $N-d$. Indeed $k\le B_{m-d}-1$
+where $B_i=\binom{i+2}{2}$, so $N-d-k\ge1$. The safety argument
+for partial matchings holds for every $u\ge1$ when $l\le u$.
+Follow an old word up to the first loss of a reservoir point from
+the full image. While the reservoir stays full, $e=j=b$ at every
+step. Match every slot to an exit target, preserving the internal
+image exactly. At the first loss there is an unhit slot. Leave it
+and one target unmatched, matching the remainder arbitrarily.
+The unmatched slot now gives a missing point in the new reservoir.
+Choose it as $z$ and restore the $d$ outside points. Set pair times
+involving restored points to $L$. The copied table satisfies the
+extra arrival inequality by the original shortest paths on $U$,
+with new reservoir times zero and restored-point times $L$.
+Redirections go to points of arrival time at most one.
+The sparse row bound against $S$ still holds because only the
+original exceptional positions in $S\cap W$ can remain.
+
+Conversely take any feasible large-$q$ table. Add the path of
+transpositions starting at $z$ as in (FA1). Set the time of a
+new point against an old point $x$ to $a(x)$ and between two
+distinct new points to zero. The extra inequality handles old
+letters and the definition of $a$ handles swaps. Thus (FA3)
+and the same missing-point delay hold. After avoiding $z$ from
+the full old set, successive swaps carry that vacancy to a
+protected point. This proves attainment. Feasibility at the
+extremal delay implies feasibility below it by truncating the
+tables (including $a$), completing the proof of the sum formula.
+
+<a id="problem4-strugacz-strip"></a>
+#### Alex Strugacz's calculation and the full binary strip at defect six
+
+**Computer-assisted corollary.** For every $r\ge1$,
+$$
+ F_{\rm bin}(r+18,r+12,r)=F_{\rm bin}^{\circ}(r+18,r+12,r)=17.
+                                                               \tag{FA6}
+$$
+Together with the earlier lower construction and the $q$ bound
+this covers the binary case $m=6,\ q\le18$.
+
+Credit for the upper computation at $(19,13,1)$ belongs to Alex
+Strugacz, *A sharp 17-letter bound for binary avoid-or-compress words
+on 19 states*, research note and reproduction files supplied
+12 December 2026. The lower construction is Wang and Dong's
+[two-block family](#problem4-two-block-proof). The repository already
+contains [equality flags over arbitrary fields](#problem4-integral-equality-flag)
+and the [binary-field prefix basis](#problem4-binary-field-flag--necessary-flags).
+Strugacz enumerates **both images of each new basis row** using
+disjoint source patterns packed into target capacities, records
+counts within membership cells, enumerates joint overlaps in each
+cell, and propagates the entire dependent family by binary elimination.
+His second generator partitions target demands first. It shares
+the overlap, rank, family and connectivity tests with the first.
+
+For clarity, the finite statement used here excludes two maps on
+19 points with strong connectivity and a 13-set whose images through
+depth 17 all have size 13, have a common point, and have binary linear
+rank $i+1$ through each depth $0\le i\le17$. These are exactly the
+hypotheses needed for the induction in Sections 4–6 of the note.
+The source assignments realize the old images because each of the
+13 slots per old index has to be used. Swapping future assignments
+at two targets with equal residual capacities within a cell preserves
+the cell totals. Reordering identical sources restores increasing
+target order. For the two simultaneous new rows, each cell splits
+into four classes determined by its size, the two counts and the
+overlap. The same within-cell permutation therefore realizes both
+rows and fixes all old data. At each step all previous basis
+images lie in the old span. A one-dimensional increase over
+$\mathbb F_2$ leaves just one nonzero coset. Testing every propagated
+row is essential because an XOR image of weight below 13 detects
+a collision even on a dependent row.
+
+Suppose a binary delay of 18 exists. Apply
+[PC1–PC2](#problem4-protected-collapse-strip) with $q=18$ and
+$s-r=12$. Each letter has at most one exit from $A$. Indeed
+the depth-16 exterior rows have rank 17 in 18 coordinates by
+the equality flag, and the one-count equation of each external
+entrance gives a vector $12\chi_B-\mathbf1$ in their one-dimensional
+annihilator. Two disjoint nonempty entrances would give independent
+vectors. Collapse $A$ to one point with **one map per original
+letter**. Strong connectivity and safety transfer. Over $\mathbb F_2$
+deleting the repeated protected coordinates is injective on the
+safe row span (keep one coordinate). By the affine plateau proof
+the original ranks are $i+1$, even when $s$ is even, so the collapsed
+ranks are exactly those required. Strugacz's exclusion now applies
+directly, regardless of synchronization after collapse. The matching
+reachable example uses $t=5,\ p=r+7$.
+
+For reproduction run `python verify.py` with `CXX=clang++` inside
+the supplied `avoid-compress` directory. Both generators reproduced
+the depth counts
+$$
+1,12,925,26439,115171,210885,546759,3884849,1078051,
+429061,275034,158072,27746,567,452,505,567,0.
+$$
+Of 1944 final pairs, 567 lost the common point immediately, 405
+failed rank, and 972 failed full propagation. The 17-state positive
+control retained 378 histories at depth 15. Both witness checks
+and all three transcript comparisons passed.
+
+#### Implementation checks
+
+The [reference evaluator](scripts/problem4/arrival_formula.py) builds
+the maximal alphabet by testing (FA3) as each input is assigned.
+It extends a binary basis in batches, reserving one dimension per
+remaining step. With the first marked coordinate one, linear
+membership plus that coordinate test is affine membership.
+The [controls](scripts/problem4/check_arrival_formula.py) check
+the partial matching rule on all hit and occupied patterns for
+$0\le j\le4$, $2\le u\le7$ and admissible missing counts
+(9131 cases), plus 105 two-trajectory demands. They check 16 size
+changes on explicit constructions at defects one through seven,
+including changes to 17 and 21 states at defect six. The examples
+use ordinary permutations to implement reservoir reorderings.
+Forward pair search, independent backward short-pair layers, exact
+minimum covers, path lifting and the protected path are checked.
+For $q=16,17,18$ and $1\le r\le6$ the two-block controls compare
+the full protected families with their projections through the
+last safe depth. All 18 cases preserve binary rank, with exact
+one-dimensional increments required for $q=16,17$.
+The tests also cover 51 incompressible cases on three points, the
+general tail at defect one, 12 small threshold witnesses and two
+negative controls. For $(n,s,r,L)=(5,3,1,3)$ the table ordering
+retains 666 of 2187 tables and covers all 648 orbits. The symmetric
+and labeled threshold tests agree on 159 inputs through four states.
+See [execution instructions](docs/RUNNING.md#first-appearances).
+The numerical values of $C(21,6)$ and $C^\circ(17,6)$ remain open.
+
+<a id="problem4-refill"></a>
+### A recurrence across defects by restoring missing states
+
+This argument works for **every** strongly connected synchronizing
+automaton, with arbitrary initial $S$. Take $R\subseteq S$ with
+$p(r,y)=a(y)$ for every $r\in R$, $y\ne r$, using actual first
+appearances (or the cap $c(S)$ on both sides). The choice (FA4)
+is available in the long-delay regime. Write $W=Q\setminus R$,
+$k=|W|$, $b=|W\cap S|=k-m$. One may also use a smaller $R$.
+For a word $w$ and a letter $f$ put
+$$
+ T_\epsilon=S,\qquad T_{wf}=(T_w f)\cup R.
+$$
+Stop a branch **before restoration** at the first letter that
+identifies two inputs of the current set. On surviving branches set
+$g(w)=|T_w|-|S|$.
+
+**Exactness.** The earliest stop is precisely $c(S)$. Indeed
+$Sw\subseteq T_w$, and every member of $T_w$ is individually
+reachable from $S$ by time $|w|$. Every pair of distinct members
+co-occurs in an actual image by that time. For two old outputs
+append the letter to the witnessing word for their inputs, and
+for a restored member use the defining property of $R$.
+This inductive argument through depths below $c(S)$ rules out
+an earlier stop. The reverse bound follows by following a shortest
+compression. Thus one can repeatedly fill all vacancies in $R$,
+even if the enlarged sets themselves are unreachable.
+
+For $|w|<c(S)$,
+$$
+ g(wf)-g(w)=|R\setminus T_w f|\quad (|wf|<c(S)),\qquad
+ c(S)\le |w|+c(T_w).                                                \tag{RF1}
+$$
+For the second assertion append a shortest merger of two members
+of $T_w$ to their actual co-occurrence witness.
+Consequently if $e_j<c(S)$ is the first time $g\ge j$, then
+$$
+ c(S)\le e_j+C^\circ(n,m-j).                                      \tag{RF2}
+$$
+Use any $|S|+j$ members of the enlarged set. The arbitrary-set
+maximum here is essential even for reachable $S$. In a least-defect
+counterexample to the linear compression bound for arbitrary sets
+at a fixed $n$, every word before compression therefore satisfies
+$$
+ |w|\ge 3g(w)+1
+ \quad\text{if }g(w)>0,\quad m-g(w)\ge4,                        \tag{RF3}
+$$
+provided the smaller-defect bound holds at that $n$.
+For remaining defects $1,2,3$ the corresponding bound from $3(m-g)$
+is $|w|\ge3g(w)$, and at defect zero it is $3m-1$.
+Equivalently each path starts with zero credit, earns one unit
+per letter and spends three per restored point, with (RF3)
+requiring positive credit after a gain in its stated range.
+These inequalities can also use bounds at a common enlarged size
+via (FA1) whenever the smaller-defect hypotheses hold there.
+
+**A finite-field test at each gain threshold.** Use $x=\chi_{T_w\cap W}$.
+The next row on $W$ is affine in $x$, with coordinates
+$$
+        |R\cap f^{-1}(y)|+\sum_{u\in W:\,uf=y}x_u
+        \qquad (y\in W).
+$$
+For each output in $Q$ the analogous count $l_y$ detects a collision
+by $l_y(l_y-1)\ne0$ over a prime field of characteristic greater
+than $n$. To detect gain at least $j$, use
+$\prod_{i=0}^{j-1}(\sum x_u-b-i)\ne0$.
+Take all squarefree monomials through degree $d=\max(2,j)$,
+including the constant. The lifted dimension is at most
+$\sum_{i=0}^d\binom{k}{i}$. Substitution of an affine letter and
+reduction by $x_u^2=x_u$ act linearly on these lifted rows as
+long as the step is collision-free.
+
+Thus at each depth one needs to extend only a basis of **actual**
+lifted rows seen so far, retaining their first depths. Test the
+collision polynomials on the inputs of every letter before accepting
+a new depth. If all vanish on the basis they vanish everywhere in
+the family, and substitution spans the next family. The gain test
+on its basis is exact by the same argument. This computes the first
+of collision and gain, giving collision priority at ties. A plateau
+before an event would propagate forever, contrary to synchronization.
+This combines the basis-image principle used in
+[Alex Strugacz's affine flag calculation](#problem4-strugacz-strip)
+with the [quadratic lift](#problem4-quadratic-exit-sparsification).
+The restoration rule and the higher-degree tests here concern pure
+compression. For a separately certified safe horizon the gain test
+alone needs degree $j$.
+
+**Exact recursion with smaller-defect leaves.** There is also a
+binary-field version giving an equality in place of the worst-case
+estimate (RF2). At each call choose $R$ afresh, even the empty set
+if necessary. Use a single basis over $\mathbb F_2$ on
+$$
+       \Phi(T)=(1,(x_i)_{i\in W},(x_i x_j)_{i<j\in W}).
+$$
+Process candidates in nondecreasing depth starting at $(S,0)$.
+Discard a candidate if its vector is in the span of previously
+retained vectors. Keep every other candidate in the basis.
+
+* At a retained row of size $|S|$ and depth $d$ generate every
+  one-letter successor. Record $d+1$ for a collision. Otherwise
+  submit the restored successor at depth $d+1$.
+* A retained larger row $T$ at depth $d$ is a leaf. Record
+  $d+c(T)$ by recursion with its smaller defect. At defect zero
+  return one.
+
+Then
+$$
+ c(S)=\min\{\text{recorded values}\},\qquad
+ \#\{\text{retained candidates per call}\}\le1+k+\binom k2.          \tag{RF5}
+$$
+Every candidate has each of its pairs witnessed by the stated
+depth whenever that depth is below $c(S)$. Thus every recorded
+value is at least $c(S)$, including values at greater depths.
+For the reverse inequality, follow a pair attaining $c(S)$.
+Whenever a candidate is discarded, **each** of its pairs occurs
+in a retained candidate of at most that depth. Indeed membership
+of any fixed pair is one coordinate of $\Phi$, including the
+constant for a pair in $R$. Switch to such a candidate for the
+current pair and follow the remaining suffix. A leaf can use this
+suffix as a compression, and an earlier collision only shortens
+the cost. This proves the equality by induction on the defect.
+The same argument permits discarding a candidate when its pairs
+are covered separately by earlier retained rows. In particular
+one can use different rows for different suffixes.
+
+This recursion applies to a fixed alphabet and to the maximal
+alphabet from (FA5). Its descendants are arbitrary subsets on the
+same machine. For a numerical inductive bound $3m-1$ it suffices
+to find a collision within budget or a leaf with
+$c(T)\le 3(m-g)-1+(3g-d)$, where $g=|T|-|S|$.
+The term $d-3g$ measures exactly how much a late leaf must save.
+A uniform estimate on this saving for at least one branch of
+every instance remains open. The branching bound is per call,
+and the recursion can be more expensive than direct pair search.
+
+**Rigidity at the first gain.** Suppose $R\ne\varnothing$, $b\ge1$
+and $e=e_1<c(S)$. Then $e\le k$ by the affine flag bound:
+before $e$ all ordinary rows contain $R$ and have weight $b$ on
+$W$, and a plateau there is impossible by resetting outside $R$.
+For $e\ge2$ each letter sends the $R$ inputs to singleton fibres
+by (FA4)'s co-occurrence property and $c(S)>m+1$ in the long case.
+More generally the following refinement assumes singleton fibres
+on $R$. For each $y\in R\setminus Rf$ take the equation
+$$
+                  \sum_{u\in W:\,uf=y}x_u=1.
+$$
+Let $\rho$ be the rank of all these affine forms (left side minus
+right side) modulo $\sum x_u-b$, e.g. over the rationals.
+Then
+$$
+                          e+\rho\le k+1.                         \tag{RF4}
+$$
+Indeed the homogenized rows through $e-2$ have rank at least $e-1$
+and annihilate these forms and the weight relation in dimension
+$k+1$. For $e=k\ge2$ and $b\ge3$ this forces **one common nonempty
+fibre in $W$ for every replacement slot of every letter**.
+Each fibre meets the starting row exactly once, so is proper.
+Two such indicator vectors dependent modulo the all-ones vector
+must be equal or complementary, and complementary sets would
+give $b=2$. Hence each entry letter supplies just one entry, since
+distinct slots have disjoint fibres.
+
+**Sharp delay and an obstruction to induction by gain alone.**
+In the [two-block family](#problem4-two-block-proof) with
+$t=m-1$, $p\ge4$ and no padding, take $R=P$. The first $t$ steps
+move the initial window one place each time under either letter.
+They realize the first arrivals of the successive $Y$ points,
+and $a^{t+1}$ realizes that of $z$ with $P$ present. Thus (FA4)
+holds for this choice. From time $t$ through $2t-1$ the point
+$y_t$ stays present, since the entire $Y$ chain was full at $t$
+and both letters advance all its interior points. Hence the
+replacement slot stays filled. The word $a^{2t}b$ misses the slot,
+so $e=2t+1=k$. The delay is $3t+2$. In particular the uniform
+shortcut $e_1\le3$ fails even at the conjectured optimum.
+Here (RF1) at the first gain needs the compression time of the
+specific enlarged row. It equals $t+1$ by (RF1) and the suffix
+$a^t b$ of the attaining word. Replacing it with a worst-case
+smaller-defect estimate discards this saving.
+
+<a id="problem4-shortest-cuts"></a>
+#### How freely can shortest words be spliced?
+
+Here are two rank budgets for the entire language of shortest
+witnesses. A cut at $i$ permits free splicing if the prefix of
+length $i$ of any witness and the suffix after position $i$ of
+any other witness concatenate to a witness. At all such cuts one
+can split the language into a Cartesian product of block languages,
+by splicing successively from left to right.
+
+**Restoration.** Suppose $e=e_1<c(S)$ and $R\ne\varnothing$.
+Mark a shortest word by a missing point $r\in R$ at its end.
+At $0\le i<e$ let $A_i$ have rows indexed by words $u$ of length
+$i$, columns by $(v,r)$ with $|v|=e-i$, and entries
+$1-\chi_{Su}D_v e_r$ using the ordinary transformation matrix
+and coordinate column. These are exactly the zero-one indicators
+of the marked witnesses. Over any field,
+$$
+           \sum_{i=0}^{e-1}\operatorname{rank} A_i\le k.             \tag{CUT1}
+$$
+In fact group all row lengths and column types in one matrix.
+All blocks above its diagonal vanish, since shorter products
+contain $R$ and have full starting cardinality. The total rank
+is at most $k$ by the constant coordinates on $R$ and the fixed
+weight on $W$ in the homogenized prefix rows. Selecting a maximal
+nonsingular minor in each diagonal block proves (CUT1).
+Each block has positive rank. Rank one forces all nonzero rows
+to have identical support. Thus at most $k-e$ internal cuts can
+fail free splicing, even keeping the mark on the suffix.
+
+When $e=k$ the entire marked language is a product of individual
+letter sets with the last letter and mark taken together. Moreover
+**each single shortest witness gives an integral affine basis**.
+Take the $k$ proper prefixes of this word and the matching suffixes
+with its mark. The square matrix above on these rows and columns
+is lower triangular with diagonal one. Factor it through the
+integer coordinates $(1,x_1,\ldots,x_{k-1})$, eliminating the last
+coordinate by the weight equation. Both square factors have
+determinant $\pm1$. This specifies individual bases in the setting
+of the [integral flag theorem](#problem4-integral-equality-flag).
+For a separate protected block the same reasoning applies whenever
+avoidance occurs strictly before compression.
+
+**Compression.** Put $L=c(S)$, $B=\binom{m+2}2$. Assign distinct
+rational labels $\lambda_x$ to the states and let
+$z_x=(1,\lambda_x,\ldots,\lambda_x^{m+1})^t$. For each $0\le i<L$
+form a matrix $B_i$ with rows the length-$i$ words $u$, columns
+the pairs $xy$ whose first simultaneous appearance from $S$ is
+at time $i$, and entries
+$$
+             \det[\, (z_h)_{h\in Q\setminus Su},z_x,z_y\,]
+$$
+in a fixed ordering. Write $r_i=\operatorname{rank} B_i$.
+For a graph $G$ let $d(G)$ be the dimension spanned by
+$z_x\wedge z_y$ over its edges. Then for $0\le h\le L$,
+$$
+               d(P_h)+\sum_{i=0}^{L-h-1} r_i\le B.                  \tag{CUT2}
+$$
+This uses the [exterior set-pair method](#direct-attack-terminal-kernel-frankl).
+The determinant is nonzero exactly for a pair in $Su$.
+In the $B$-dimensional exterior square, all prefix tests through
+length $L-h-1$ annihilate the edge span of $P_h$ by concatenation.
+The combined test matrix against the first-appearance columns is
+again block lower triangular. Taking diagonal minors gives (CUT2).
+
+Each $r_i\ge1$ by following a shortest merged pair.
+For any two shortest compression words, take the pair at the cut
+on the second trajectory that merges under its suffix. Its first
+appearance must be exactly $i$, or there is a shorter compression.
+The analogous pair on the first trajectory ensures that its row
+in $B_i$ is nonzero. Hence $r_i=1$ permits free splicing.
+In particular the number of failed cuts before $L-h$ is at most
+$B-d(P_h)-(L-h)$. This accounts for ranks of **all** newly
+appearing pairs as well as the terminal short-pair graph.
+At $L=B$ the shortest compression language is a product of
+individual letter sets. For general $m$ the quadratic budget in
+(CUT2) leaves open the possibility of $L\ge3m$.
+
+<a id="problem4-fractional-clique"></a>
+### Fractional occupancy and growth of short-pair cliques
+
+Use the short-pair graphs $P_h$ with $P_0$ empty. In the following
+arguments a clique includes the possibility of a singleton. Consider
+the fractional stable set polytope with **all clique inequalities**
+$$
+ {\cal P}_h=\{x\in{\mathbb R}_{\ge0}^{Q}:
+                  x(C)\le1\text{ for every clique }C\text{ of }P_h\}.
+$$
+Let $\beta_h=\max_{x\in{\cal P}_h}x(Q)$ and let $d_h$ be the affine
+dimension of its optimal face. Each step uses the actual alphabet.
+For any word $w$ of length $t$,
+$$
+                         {\cal P}_{h+t}D_w\subseteq{\cal P}_h .      \tag{FC1}
+$$
+Indeed the full preimage of a clique is a clique when nonempty.
+This is why constraints of size greater than two matter even when
+the starting graph is triangle-free.
+
+The use of the dimension of an optimum face to bound plateaus
+has a precedent in [Gonze and Jungers, Theorem 3.8](https://arxiv.org/pdf/1410.4034#page=14)
+for the synchronizing probability function. Their columns are
+actual word fibres. Here we impose inequalities on every clique
+of the short-pair graph. The edges of a clique can have different
+merging words. The pullback rule (FC1) lets us work with this
+larger constraint family at all depths.
+
+**Strict change at each layer.** In a synchronizing automaton, as
+long as $\beta_h>1$ the pair $(\beta_h,d_h)$ decreases strictly in
+lexicographic order. If $\beta_{h+1}=\beta_h$ the optimal faces
+are nested. At equal dimension their affine hulls would agree
+and (FC1) would make the common hull invariant under all letters.
+A reset would put $\beta_h e_z$ in this hull for some $z$.
+To obtain a contradiction take an optimizer in the relative
+interior of the optimal face.
+Some clique inequality is tight there, or we could increase all
+coordinates slightly. That equality holds on the whole face and
+the reset row has sum either zero or $\beta_h>1$ on that clique.
+
+For $s=|S|\ge2$ we have $\beta_h\ge s$ whenever $h<c(S)$.
+One can also restrict to $x\in\{0,1/r,\ldots,1\}^Q$ for any
+positive integer $r$, taking the affine hull of all maximizers.
+Under strong connectivity this discrete version has strict change if the maximizers
+lie in a proper affine subspace of their mass hyperplane. Indeed
+a reset followed by paths to each point would place all coordinate
+vectors scaled by the optimal mass in the common hull. Otherwise
+the invariant-hull argument alone gives no strict change.
+The continuous optimum avoids that issue.
+
+<a id="problem4-two-sided-occupancy"></a>
+#### Combining prefix and suffix dimensions
+
+Let $U_t$ be the points seen by time $t$, and let $G_t$ join two
+distinct members of $U_t$ when their first simultaneous appearance
+is later than $t$. Use actual times. Write $\mathcal K_t$ for the
+same clique polytope on $G_t$, with zeroes off $U_t$.
+Let $\gamma_t$ and $b_t$ be its maximum mass and the affine
+dimension of the maximizing face. For $t<c(S)$,
+$$
+ \mathcal K_t\subseteq\mathcal P_h\quad\Longleftrightarrow\quad
+                              c(S)>t+h.                            \tag{BR1}
+$$
+Indeed in the safe case every clique of $P_h$ restricts to a
+clique of $G_t$. Conversely a compression by $t+h$ gives an
+actual row at depth $t$ violating a pair inequality of $P_h$.
+All rows seen by depth $t$ belong to $\mathcal K_t$.
+
+These prefix polytopes are nested increasingly. Moreover
+$\mathcal K_t D_w\subseteq\mathcal K_{t+|w|}$ for $t+|w|<c(S)$.
+Every output from $U_t$ lies in $U_{t+|w|}$. In the preimage of
+a later clique two co-occurring inputs would either co-occur
+at distinct outputs or collide too early. Thus its preimage
+inside $U_t$ is a clique. This gives the opposite monotonicity
+law to (FC1). When $\gamma_t$ stays constant its face dimension
+grows strictly at each safe step. Equal affine hulls would be
+invariant, and a reset contradicts a tight clique equality at
+mass $\gamma_t\ge |S|>1$.
+
+One can compare faces without solving either optimization. Supply
+
+* points of $\mathcal K_t$ of common mass $M>1$ spanning affine
+  dimension $b$, and
+* cliques of $P_h$ with positive weights covering each vertex
+  with total weight at least one, total cost $D$ (sum of weights)
+  and incidence rank $\rho$.
+
+Then
+$$
+\begin{aligned}
+ M>D &\ \Longrightarrow\ c(S)\le t+h,\\
+ M=D &\ \Longrightarrow\ c(S)\le t+h+\max(0,n-\rho-b+1).
+\end{aligned}                                                     \tag{BR2}
+$$
+In fact for $c(S)>t+h$ the cover bounds the mass by $D$.
+At equality the whole prefix family maximizes the mass on
+$\mathcal P_h$ and so do the enlarged prefix families through
+time $c(S)-1-h$. Their dimension grows from at least $b$ to
+at most $n-\rho$, since every positive cover row stays tight.
+In particular for $\gamma_t=\beta_h$ and $c(S)>t+h$,
+$$
+                         c(S)\le t+h+d_h-b_t+1.                   \tag{BR3}
+$$
+This is a two-sided sufficient test for $3m-1$ at arbitrary
+defect. The optimum values can differ, so a proof for all
+automata needs control of the gap as well.
+
+<a id="problem4-cover-rank-gap"></a>
+#### A sharp rank cost for fractional clique covers
+
+For a graph on $v$ vertices let $D$ be the maximum mass in its
+clique polytope, equivalently the minimum cost of a fractional
+clique cover by finite linear programming duality. Let $b$ be
+the affine dimension of the maximizing face. Choose an extreme
+optimal cover and let $\rho$ count its positive columns. Then
+$$
+                    b\le v-\rho,\qquad \rho\ge D.                 \tag{RG1}
+$$
+If the graph has **no integral cover of cost $D$**, then
+$$
+              \rho-D\ge \tfrac52,\qquad b\le v-D-\tfrac52.       \tag{RG2}
+$$
+More precisely, $\rho-D<3$ under this hypothesis forces exactly
+five fractional columns, all of weight $1/2$, with every remaining
+positive column of weight one.
+
+**Proof.** Each positive weight is at most one. The positive
+columns are linearly independent even after restriction to vertices
+covered with total weight exactly one. Otherwise a small perturbation
+of either sign on the support preserves all cover constraints,
+contradicting extremality. Every positive column gives a tight
+clique equation on the whole maximizing face. This proves (RG1).
+
+Suppose $\rho-D<3$ and keep the unit columns. Every vertex they
+miss belongs to at least two fractional columns. If there are at
+most three fractional columns all such vertices form a clique,
+since any two share a column. Covering them with that clique
+would give an integral optimum (or a cheaper cover). Hence there
+are at least four fractional columns.
+
+Any four of them must have total weight at least two. Otherwise
+round every other positive column up to one. All vertices still
+uncovered then receive at least one unit of original weight from
+these four. Any two therefore share a column, and one clique
+finishes the cover at cost at most $\rho-3<D$. It follows that
+a tight vertex meeting fractional columns meets exactly two.
+Indeed three fractional weights summing to at most one, together
+with any fourth fractional weight, would have total below two.
+
+The tight equations on fractional columns consequently read
+$y_i+y_j=1$. They have full column rank as proved above, and
+the constant half vector solves them. Each connected component
+of this equation graph contains an odd cycle, since alternating
+signs on a bipartite component give a kernel vector. There are
+four or five fractional columns since each contributes $1/2$
+to $\rho-D$. Four give an integral cover of the same cost:
+keep one of the four cliques at unit weight, and vertices missed
+by it and the original unit columns form a clique using at least
+two of the other three labels. This leaves precisely five.
+
+The five-cycle attains equality: use all five edges at half
+weight and put half a unit on every vertex. Both costs are
+$5/2$, and the tight edge equations have rank five.
+For integral $D$ with an integrality gap, (RG2) costs at least
+three whole dimensions. For $D\notin\frac12\mathbb Z$ the
+inequality $\rho-D\ge3$ holds as well.
+
+**Consequences for arbitrary defect.** For $t<c(S)$,
+$b_t\le |U_t|-\lceil\gamma_t\rceil$. Since $\gamma_0=s$
+and $b_0=0$, strict prefix growth implies
+$$
+                 c(S)>m+1\ \Longrightarrow\ \gamma_{m+1}>s.
+                                                                    \tag{RG3}
+$$
+Dually $\beta_h=s$ implies $c(S)\le h+m+1$, improving to
+$h+m-2$ if the graph lacks a partition into $s$ cliques.
+Indeed any integral cover can be trimmed to a partition, and
+$\chi_S$ is feasible until compression. Apply (RG1) or (RG2)
+and the dimension bound at equal mass in (BR3), with $t=0$.
+Thus every instance with $c(S)\ge3m$ for $m\ge2$ must satisfy
+$$
+                         \beta_{2m-2}\ge\gamma_{m+1}>s.            \tag{RG4}
+$$
+A plateau at a common nonintegral mass $M>s$ in (BR3) costs at
+most $n-\lceil M+5/2\rceil-b_t+1$ further letters. This saves
+at least three letters relative to the budget $m+1$.
+
+The two-block family illustrates why the strict gain in (RG3)
+is useful even if (RF2) applies only much later. Write $k=m-1$
+in that family. Already by time $k+2$ all pairs in
+$P\cup Y\cup\{z\}$ have appeared. The word $a^k$ supplies all
+of $P\cup Y$, the next rotation supplies $z$ with $P$ and
+$y_2,\ldots,y_k$, and $a^{k+1}b$ supplies $y_1,z$.
+Hence $\gamma_{m+1}\ge s+1$, while the first restoration takes
+$2m-1$ letters. Here the early compatible set itself has
+compression time $2k+1$ by (LC5). Charging that full time gives
+$3m$, exactly one letter above the optimum. This locates a
+one-letter loss even for this stronger choice of induction step.
+
+<a id="problem4-matching-majority"></a>
+#### From fractional gain to larger compatible sets by majority
+
+Call a set compatible at depth $t$ if all its points have appeared
+and each of its pairs has appeared by that depth. Its indicator
+lies in $\mathcal K_t$. Its pairs may have different witness words.
+
+Suppose $c(S)>m+1$ and $m\ge1$. Assume there is a matching
+$\mathcal M$ of $m$ disjoint pairs absent from the simultaneous
+appearances through depth $m$. Treat the remaining vertices as
+singleton blocks. Every row through depth $m$ is a transversal
+of all blocks. Thus each singleton is present throughout, and
+the $m$ binary choices have full affine dimension $m$ by trajectory
+growth. More explicitly, before dimension $m$ a plateau gives
+an invariant affine hull of mass $s$ inside the equations
+of one unit per block, which a reset violates.
+In particular all $2m$ endpoints occur.
+
+Let $A\subseteq\mathcal M$ be the pairs appearing by depth $m+1$.
+Then $A$ is nonempty. Otherwise all letter images of the spanning
+rows still satisfy the block equations, again giving invariance.
+For $e\in A$ let $F_e$ consist of the other pair blocks $f$ such
+that all four cross pairs between $e$ and $f$ occurred by depth
+$m$. Put $F=\bigcup_{e\in A}F_e$. There are compatible sets of
+size $s+1$ at depth $m+1$, and their indicators span affine
+dimension at least
+$$
+                            |A|-1+|F|.                            \tag{MA1}
+$$
+
+**Proof.** Fix $e$. Take a strictly positive mixture of the
+depth-at-most-$m$ rows giving the two endpoints of $e$ probability
+$1/2$ each. The vector of probabilities of one chosen endpoint
+per block ranges over an open set in this slice. Indeed the
+original row hull has full dimension and strictly positive
+mixtures map into its interior. Keeping the $e$ coordinate fixed
+still allows small arbitrary changes of the other coordinates.
+We may therefore avoid ties in every other block.
+Choose both endpoints of $e$, all singletons, and the strict
+majority endpoint in every other pair block. Any two chosen
+points outside $e$, or one inside and one outside, have sum of
+probabilities greater than one, so they have already co-occurred.
+The pair $e$ itself has its new witness.
+
+For $f\in F_e$ one can start with strictly positive coefficients
+and ties at **both** $e,f$: assign total weight $1/4$ to each
+of the four observed joint choices. Keep the two ties and
+perturb to avoid all other ties, then vary just $f$ across its
+tie. The resulting compatible sets supply the difference of
+the two coordinate vectors of $f$. These directions for all
+$f\in F$ are independent and have zero block sums. Projection to
+block sums supplies $|A|-1$ more dimensions, since the one extra
+unit can lie in any block of $A$. This proves (MA1).
+
+Suppose also that $P_h$ has a positive weighted clique cover
+of cost $s+1$ and rank $\rho$. Apply (BR2) at $t=m+1$ to obtain
+$$
+ c(S)\le m+1+h+\max(0,n-\rho-|A|+2-|F|).                          \tag{MA2}
+$$
+In particular take $h=m-1$ and a partition into $s+1$ cliques
+(for example a matching of size $m-1$ and singletons).
+Then $c(S)\le3m$, and $c(S)\le3m-1$ whenever $|A|+|F|\ge2$
+for $m\ge1$. The same conclusion holds for $\beta_{m-1}=s+1$
+by taking a basic optimum cover. With no integral optimum
+the rank saving in (RG2) already suffices.
+
+For equality $c(S)=3m$ with these two matching hypotheses there
+is a unique newly appearing matched pair $e$. For each other
+block exactly one of its four cross pairs with $e$ is still
+absent at depth $m$. Indeed none absent would put that block
+in $F$, and two absent would contradict full dimension of the
+two-coordinate projection. The compatible $(s+1)$-set at
+$m+1$ is unique by (BR2). Also
+$$
+       \gamma_{m+1+i}=s+1,\qquad b_{m+1+i}=i\qquad(0\le i<m).
+$$
+These prefix polytopes remain inside $\mathcal P_{m-1}$ through
+time $2m$, with optimal dimension at most $m-1$. Strict dimension
+growth forces every equality. The matching on the prefix side
+is a genuine restriction. In the two-block example the $2m-1$
+cycle contains all missing pairs at time $m$.
+
+<a id="problem4-matching-overlap"></a>
+#### A second matched pair must appear
+
+**Theorem.** Let $m\ge4$ in a strongly connected synchronizing
+automaton. Suppose $m$ disjoint pairs $\mathcal M$ have yet to
+co-occur at time $m$. If $c(S)\ge2m+2$, **at least two** of those
+pairs have appeared by time $2m$. In particular for every $h\ge1$
+$$
+        |\mathcal M\cap P_h|\ge m-1
+                 \quad\Longrightarrow\quad c(S)\le2m+h.          \tag{MA3}
+$$
+With $h=m-1$ this gives $3m-1$. Thus if $c(S)\ge3m$, for
+**every** matching of size $m-1$ in $P_{m-1}$ all pairs of
+unmatched vertices have already co-occurred by time $m$. Indeed
+any missing pair would complete the matching to $\mathcal M$.
+The proof uses actual images of two starting sets of different sizes.
+
+Assume $c(S)\ge 2m+2$ and suppose to the contrary that at most
+one pair $e$ appears by $2m$.
+By (MA1) it appears at $m+1$, and there exists a compatible
+$(s+1)$-set $T$ at that depth. Put $k=m-1$. Write $\mathcal L$
+for the remaining $k$ pairs. A transversal for either matching
+includes every singleton block. An $\mathcal L$-transversal thus
+contains both points of $e$. We have
+$$
+                   c(T)\ge 2m+2-(m+1)=k+2
+$$
+by pair compatibility. For every $|w|\le k$, $Tw$ is an
+$\mathcal L$-transversal, since all its pairs co-occur by
+$m+1+k=2m$. The affine dimension of the family of compatible
+$(s+1)$-sets through depth $m+1$ is therefore zero. Indeed
+propagate this whole family through $k$ steps, retaining the
+earlier rows. Each step must increase the dimension by at least
+one, as a plateau would put a reset image in the transversal
+equations. The final dimension is at most $k$. Thus $T$ is
+unique. In particular $F_e$ is empty by (MA1).
+
+**The common restriction on the letters.** The ordinary $S$ rows
+through depths $0,\ldots,m$ have affine dimensions $0,\ldots,m$
+in the binary choices for $\mathcal M$. The
+[common transversal lemma](#problem4-transversal-common-blocks)
+applies. A letter preserving every transversal permutes the
+blocks as whole blocks (look at the output block of each choice).
+Every other letter has the same proper domain of preserved
+transversals, given by one fixed bit, or by equality up to
+complement of two bits. Call these letters splitting letters.
+There is at least one. For each such letter some actual input
+through depth $m$ fails its restriction by full affine dimension.
+Its output has a duplicate in block $e$, since there is no
+collision and all other pairs remain absent.
+
+Every letter mapping $e$ into a single block maps it bijectively
+onto $e$, because $Tf$ is an $\mathcal L$-transversal. No other
+input can then map to $e$. Every state occurs in some $Tw$ by
+$|w|\le k$, by a shortest path from $T$, and a collision with an
+$e$ input at the next step contradicts $c(T)\ge k+2$.
+Consequently every splitting letter splits $e$ itself.
+
+The fixed-bit case is impossible. In that case the only split
+block is $e$. For a splitting letter one of its inputs enters
+$e$ and the other enters a block $D$ distinct from $e$. A whole
+block supplies the other input to $e$ on a transversal, since
+the disallowed choice duplicates $e$. Every state of that whole
+block must go to the same endpoint of $e$, by the collision
+argument with $Tw$ just given. All other blocks fill the
+remaining slots by the preserved transversal condition.
+Thus every $\mathcal L$-transversal maps to another one. This
+holds also for letters preserving all $\mathcal M$-transversals,
+and contradicts synchronization.
+
+In the two-bit case the other split block is a common pair $B$.
+All choices through depth $m-1$ respect the two-bit equation,
+and both of its solutions occur: the affine dimension is $m-1$
+and dropping this binary freedom would cost another dimension.
+At depth $m$ a third joint choice occurs. It is the only new one,
+because the two violating choices duplicate different blocks,
+and only $e$ can be duplicated. Name the endpoints of $e$ by
+$0,1$ and those of $B$ by $c_k,d_k$ so the observed choices are
+$$
+        (0,d_k),\quad (1,c_k),\quad (0,c_k),
+$$
+with the last one new. For every splitting letter $f$, the inputs
+$0,c_k$ map to the two distinct endpoints of $e$, and $1,d_k$
+map into a common other block $D_f$. All remaining input blocks
+map as whole blocks bijectively onto the remaining output blocks
+at the level of blocks. The two outputs in $D_f$ are distinct
+by the collision argument using $Tw$. Hence $D_f$ is a pair.
+On the first two joint choices the output bit in $e$ is a
+permutation $\theta_f$ of the input bit. This description by a
+permutation holds for every letter on the ordinary trajectory
+up to and including output depth $m$.
+
+**Distances from the larger set.** The point $d_k$ is absent
+from every $Tw$ with $|w|\le k-1$, since the next splitting
+letter would duplicate $D_f$. Its distance from $T$ is therefore
+exactly $k$. There are just $k$ points outside $T$. Label them
+$d_1,\ldots,d_k$ by their successive distances and write $c_i$
+for the partner of $d_i$. This agrees with the notation for $B$.
+For each $i$ take a suffix $v_i$ of length $k-i$ on a shortest
+path from $d_i$ to $d_k$. Then
+$$
+                          v_i^{-1}(d_k)=\{d_i\}.                  \tag{MA4}
+$$
+Indeed a path of that length ending at $d_k$ stays outside $T$
+at every step. Each letter is injective on the outside inputs
+that stay outside: they start in different blocks and enter
+different blocks by the preceding description. This proves (MA4).
+
+For each ordinary row reached by depth $i$, appending $v_i$
+ends by depth $k=m-1$, where the first two joint choices apply.
+By (MA4) and the permutation action on the bit in $e$, there is
+a bit $\sigma_i$ such that
+$$
+               d_i\text{ is present}\quad\Longleftrightarrow\quad
+                      \text{the bit in }e\text{ is }\sigma_i
+                \qquad\text{through depth }i.                    \tag{MA5}
+$$
+In particular $\sigma_k=0$. The rows through depth one consist
+of the two complementary choices given by these rules, since
+their affine dimension is one. Call them the two reference rows.
+Through depth $m$, presence of $d_i$ still **implies** bit
+$\sigma_i$. To see this, use the construction of
+$T$ in (MA1). In that construction each other block has a
+unique endpoint compatible with both endpoints of $e$ at depth
+$m$, because $F_e$ is empty. That endpoint belongs to $T$, so
+it is $c_i$. The reference rows already pair $d_i$ with bit
+$\sigma_i$, leaving its other cross pair absent.
+
+At depth $i+1$ some row has bit $\sigma_i$ but omits $d_i$.
+Otherwise the $k-i+1$ independent equations (MA5) for indices
+$i,\ldots,k$ would still hold through that depth, leaving affine
+dimension at most $i$. Thus $c_i$ occurs with both bits by
+depth $i+1$. For $i=1$ the new row is exactly the reference row
+of bit $\sigma_1$ with just $d_1$ changed to $c_1$.
+
+**A forced shift and the contradiction.** Choose a letter $f$
+sending some member of $T$ to $d_1$, which exists by distance
+one. Such a supplier cannot be any original singleton or a
+$c_i$ with $i<k$, since these occur with both bits by depth $k$
+and the next bit is permuted. It follows that either $f$ preserves
+the blocks and sends $c_k$ to $d_1$, or $f$ splits $e,B$ with
+$D_f$ the first pair and sends $1$ to $d_1$. In both cases
+$d_k$ goes to $c_1$: in the preserving case use the reference
+row containing $d_k$ and the opposite output bit, and in the
+splitting case use distinctness.
+
+For $j=2,\ldots,k$, the only possible suppliers of $d_j$ are
+outside $T$, by distance. Such a supplier exists by applying
+$f$ to the two reference rows and using (MA5) at depth two.
+The available $d_i$ have $i<k$, and $i\ge j-1$ by distance.
+Thus, starting with $j=k$ and going downwards, the action is
+forced:
+$$
+                  d_i f=d_{i+1},\quad c_i f=c_{i+1}
+                           \qquad(1\le i<k).
+$$
+The second identity uses the whole-block action and distance.
+The two reference rows are permuted by $f$, as follows from
+these arrows and the choice at the first pair. In detail,
+$\sigma_{i+1}=\theta_f(\sigma_i)$ and
+$\sigma_1=\theta_f(1)$, since $d_1$ comes from the reference
+row of bit one. Consequently $\theta_f^k$ exchanges zero and
+one, and $k$ is odd.
+
+Start with the depth-two row differing in just the first pair.
+Applying $f^{j-1}$ gives, by depth $j+1$, the reference row of
+bit $\sigma_j$ with just $d_j$ changed to $c_j$, for every
+$1\le j\le k$. Until the last such row the changed pair has
+index less than $k$, so the action on $e,B$ is unchanged.
+At $j=k$ this is the violating choice $(0,c_k)$.
+Apply $f$ once more. If $f$ preserves blocks, the output has
+bit one and $d_1$, since $\theta_f$ exchanges the bits. Thus
+$d_1$ has now occurred with both bits by depth $m+1$.
+If $f$ splits, the output contains both points of $e$ and also
+$d_2$, because $\sigma_1=0$ and $k\ge3$. In either case there
+is an index $l$ with $d_l$ compatible with both points of $e$
+by depth $m+1$.
+
+Finally $d_l$ already occurs together with every $c_j$ for
+$j\ne l$ by depth $m$. For opposite bits use the reference row
+of bit $\sigma_l$, and for equal bits use the row with just
+$d_j$ changed to $c_j$ constructed above. The singletons occur
+throughout those depths. Hence replacing $c_l$ by $d_l$ in $T$
+gives a second compatible $(s+1)$-set by depth $m+1$, the
+required contradiction. This proves the theorem. For (MA3)
+observe that all pairs in $P_h$ must remain absent through
+$2m$ if $c(S)>2m+h$.
+
+#### Using a distribution of actual prefixes
+
+One way to find the prefix points is to average actual rows
+by time $t$, obtaining $p$. Any nonnegative $x$ supported on
+$U_t$ with $x(C)\le1$ whenever $p(C)\le1$ belongs to $\mathcal K_t$.
+The next proposition uses rounding on a uniform block.
+In particular the cover can pay for a mass **larger** than
+$|S|$, and (BR2) still applies when $S$ lies below the maximum
+independent set size of $P_h$.
+
+**A bound by a weighted clique cover.** Let $X\subseteq Q$ have
+$N$ points, $J=Q\setminus X$, and $r\ge2$.
+Suppose $P_h[X]$ admits a family of $r$-cliques with positive
+weights summing to one at each vertex of $X$. Write $\rho$ for
+the real rank of their incidence rows. Suppose
+$|J|+N/r>1$. In a synchronizing automaton,
+by layer $h+N-\rho+1$ there must be either an edge touching
+$J$ or a clique of size $r+1$ in $X$.
+
+Indeed the cover and singleton constraints give the upper bound
+$|J|+N/r$ on $\beta_h$. Until one of those two events the vector
+equal to one on $J$ and $1/r$ on $X$ is feasible and attains
+the bound. Every optimum is tight on every cover row and at every
+point of $J$, so $d_h\le N-\rho$. Apply strict decrease.
+The event is already present if the proposed vector is infeasible
+at $h$.
+
+Now take any probability distribution on actual words of lengths
+at most $a$. Suppose their images of $S$ always contain $J$ and
+every point in $X$ has inclusion probability **strictly greater**
+than $1/(r+1)$. The two events give
+$$
+                        c(S)\le a+h+N-\rho+1.                       \tag{FC2}
+$$
+A pair touching $J$ occurs in some such image, and the expected
+occupancy of the larger clique exceeds one. In either case some
+prefix together with a merger suffices. This is an all-defect
+criterion for $3m-1$ when $a+h+N-\rho\le3m-2$. It permits any
+alphabet, any $S$, and any mixture of prefix lengths.
+
+For $r=2$ the term $N-\rho$ counts the bipartite components of
+the positive-weight edge graph. Its null equations read
+$x_i=-x_j$ on every edge, leaving one parameter per bipartite
+component and zero on each odd component. For example, a spanning
+union of odd cycles with weight $1/2$ on each edge allows a single
+additional layer. This gives a way to use odd cycles even for
+nonmaximum independent starting sets. The threshold $1/3$ here
+comes from the next clique size, independently of $m$.
+
+**Using the times of individual edges.** For a distribution on
+safe words with inclusion probabilities $p_x$, put
+$\eta_i=\Pr(|u|>i)$. Suppose $c(S)\ge L$ and all these words
+satisfy $|u|+|w|<L$. For any clique $C$ in $P_h$,
+$$
+ \sum_{x\in w^{-1}C}p_x
+       \le 1+(|C|-1)\eta_{L-1-|w|-h}.                            \tag{FC3}
+$$
+In fact the left side is the expected size of $Suw\cap C$ by
+injectivity. On the shorter prefixes this size is at most one,
+and on the rest it is at most $|C|$. This inequality uses even
+the part of the distribution that extends beyond the uniform
+deadline in (FC2). Equality with a positive tail requires full
+occupancy on the tail and exactly one point everywhere else.
+
+<a id="problem4-rotation-entry"></a>
+### Rotation, forced omissions and the linear bound in every defect
+
+Let $m\ge4$ and let the automaton be strongly connected and synchronizing.
+Allow arbitrary finite alphabets and arbitrary initial $(n-m)$-sets $S$
+of size at least two. Suppose a permutation letter $a$ has a cycle $X$
+containing $Q\setminus S$ and meeting $S$, with $X\ne Q$.
+Write $N=|X|$, $J=Q\setminus X$, and call a
+letter $f$ with $Jf\cap X\ne\varnothing$ an entry. Then
+$$
+                           c(S)\le 3m-1                                  \tag{ROT}
+$$
+under **either** of these conditions.
+
+* $N\ge 2m-1$.
+* Some entry has rank at least $n-1$.
+
+In particular this proves the bound for every such cycle when all letters
+have rank at least $n-1$, with arbitrary other permutations, any number of
+singular letters and arbitrary action of $a$ off $X$. The
+[Wang–Dong construction](#problem4-two-block-proof) attains equality
+at $N=2m-1$. For avoid-or-compress the usual avoidance bound gives
+$\min(q,3m-1)$ in these domains. The cycle hypothesis is additional
+structure on a feasible table in (FA3). The finite reduction alone
+places the holes in a bounded set.
+
+#### A return inequality for arbitrary alphabets
+
+For $B\subseteq S$ put $D=\max_{b\in B,y\ne b}p(b,y)$, using actual
+first pair appearances capped at the proposed delay $L\le c(S)$.
+Take $B\ne\varnothing$. In (FA4) one can take $B=R$ and $D\le m$
+when $R$ is nonempty. Write $P_h$ for the pairs merging by time $h$,
+and $M(w)=Q\setminus Qw$. Then for $x\in Bw$,
+$$
+ \bigcup_{v:\, |v|+h\le L-1-D-|w|}
+     v^{-1}\big(N_{P_h}(xv)\big)\ \subseteq\ M(w)
+       \qquad(h\ge1).                                             \tag{RET}
+$$
+Here $v^{-1}$ denotes set preimage. Indeed if $y\in Qw$ contributes,
+its supplier and the supplier of $x$ are distinct and co-occur by
+time $D$. Following $wv$ and a merger gives a contradiction.
+The same missing set pays for **all** the terms, including different
+$h$. This uses the joint-entry principle of (JEN) with the original
+co-occurrence times.
+
+For example fix a permutation word $u$ of positive length with $xu=x$.
+Any set $A$ of partners of $x$ in $P_h$ forces
+$\bigcup_{i=0}^t Au^{-i}\subseteq M(w)$ when
+$t|u|+h\le L-1-D-|w|$. On each $u$-cycle $C$ meeting $A$ this costs
+at least $\min(|C|,|A\cap C|+t)$ omissions, since each step grows a
+proper nonempty segment union by at least one point. In particular
+if a permutation letter has disjoint cycles of lengths $p,q$, $x$
+is on the first, and a kernel pair meets both, first rotate $x$ to
+its endpoint in $s<p$ steps. The successive partner preimages have
+period $q/\gcd(p,q)$. With $d=|M(w)|<q/\gcd(p,q)$ one obtains
+$$
+             c(S)\le D+|w|+s+pd+1
+$$
+when $D$ uses uncapped finite appearances, by trying the $d+1$
+rotations $s,s+p,\ldots,s+pd$. The full period of the pair can thus
+overestimate the delay at a cheap entry.
+
+#### The rotation argument and the opposite-pair case
+
+Assume $c(S)\ge3m$. Number $X$ modulo $N$ in the direction of $a$.
+The largest run $D$ of holes on $X$ is at most $m$. Every state
+co-occurs with every distinct member of $J$ within $D$ rotations.
+Thus $P_{2m-1}$ has all its edges in $X$. There is an immediate kernel
+pair by synchronization. If $N>2m$, one of its first $2m+1$ backward
+rotations lies in $S$, since each hole rules out at most two rotation
+times. Hence $N\le2m$. Each immediate pair generates its whole
+rotation orbit in $P_N$.
+
+At $N=2m$, the opposite pairs, if present as a kernel orbit, give
+a perfect matching by time $m$. Every safe image through depth
+$2m-1$ consists of $J$ and a transversal. Their row rank is at most
+$m+1$. Any other kernel orbit is a union of cycles with total
+independence number at most $m$. Equality is necessary and makes
+them all even. Through depth $m-1$ every image then contains $J$
+and alternates on each cycle, giving rank at most $1+m/2$ because
+the cycles have length at least four. Both bounds contradict rank
+growth. Indeed over the rationals the uncompressed rows through
+depth $t$ span at least $t+1$ dimensions until full rank. A plateau
+is invariant under all letters, hence contains the constant-word
+images $|S|e_x$ for all $x$ by synchronization and strong connectivity.
+This uses the growing flag of actual rows, in the same spirit as
+[Strugacz's affine flags](#problem4-strugacz-strip).
+
+Suppose $N\le2m-2$ and some kernel pair is nonopposite.
+Choose an entry $f$ of defect at most one as in (ROT).
+For $z\in Jf\cap X$, the two distinct partners from this orbit
+must both be missing from $Qf$ by (RET), since $D+1+N\le3m-1$.
+This contradicts the defect bound.
+
+Now suppose all immediate pairs are opposite and $N=2k\le2m-2$.
+The matching $M$ of opposite points lies in $P_k$. Some letter
+$g$ pulls back $M$ to a nonmatching pair, since otherwise $M$
+together with the diagonal is closed under every inverse image,
+contrary to synchronization. Here $n>2$ and a nonmatching pair
+means a distinct pair outside $M$. All such pullbacks lie inside
+$X$ by the bound on $P_{2m-1}$.
+
+In fact at least two distinct nonmatching pairs arise from $g$.
+If a double fibre lands on a point whose partner is hit, each of
+its two inputs gives such a pair with any supplier of that partner.
+Otherwise let $d$ count double fibres and $j$ count entries from
+$J$ under $g$. The $j$ entry targets have missing partners too,
+since pairs touching $J$ are excluded. At most $j$ doubles can land
+in $J$. Thus at least $d$ distinct partners are missing, using the
+entire defect. Exactly $j$ doubles land in $J$, and the $2k-2d$
+remaining single inputs of $X$ map bijectively to whole matching
+blocks. Their pulled-back matching and the original matching
+on these inputs differ in at least two edges if they differ at all.
+
+For a new edge of circular distance $b<k$, the set $T=S\cap X$
+avoids this difference since $k+1+2k-1\le3m-1$. The disjoint sets
+$T,T+b$ fit inside a projected interval of length $2k-D+b$.
+Consequently $D\le2(m-k)+b$. From any fixed $z\in X$ the first
+forward visit to either endpoint takes at most $2k-b-1$ rotations,
+with a unique extremal edge at each fixed $b$. Thus for one of
+the two new edges this visit takes $s$ steps with
+$$
+ D+1+s+(k+1)\le 2m+k+1\le3m.
+$$
+Equality at $3m$ requires $b=D-2(m-k)$ and the unique extremal
+placement, so we can achieve at most $3m-1$.
+
+Use $z\in Jf\cap X$ for an entry of defect at most one.
+The opposite partner is missing by (RET) applied to $M$.
+The new edge after $s$ rotations forces a second, distinct omission,
+a contradiction.
+
+#### The sharp odd length, with unrestricted letter ranks
+
+It remains to treat $N=2m-1=2k+1$, where $k=m-1\ge3$.
+Every immediate pair orbit has independence number at least $k$
+because it avoids $S$. Its cycles all have odd length, so it forms
+one odd cycle. Its maximum independent sets are exactly $N$ windows
+of length $k$ in a suitable cyclic order (step two along the graph).
+Indeed there is one gap of three steps and all other gaps have two.
+All $a$-rotations of $S\cap X$ give these windows. In window coordinates
+the graph joins $i$ to $i+k$ and $a$ adds a unit modulo $N$.
+Every other pair of $X$ occurs in some window, so every immediate
+kernel pair belongs to the same graph. Include all of $J$ in each
+window row $W_i$ starting at $i$.
+
+We use the [odd-cycle transformation lemma](#problem4-odd-cycle-span-refinement--odd-cycle-transformation-lemma-self-contained)
+and its [equality conditions](#problem4-odd-cycle-equality-crossing).
+The $N$ rows are independent over the rationals, a singular letter
+preserves at most $k+2$ of them, and at equality its row kernel
+is contained in the span of the preserved inputs. The row differences
+$W_i-W_{i+1}=e_i-e_{i+k}$ will locate the kernels.
+Strong connectivity supplies an entry $f$. Through depth $k+1$
+all images are windows since the whole graph lies in $P_N$.
+Thus $f$ preserves at least $k+1$ distinct rotations. All outputs
+contain $z\in Jf\cap X$, which belongs to just $k$ windows, so $f$
+is singular. Its kernel consists of disjoint doubled pairs and singletons.
+
+**One doubled pair.** Either partner of $z$ in the cycle gives a
+compression by first rotating to supply a preimage of that partner,
+then applying $f$, rotating to the kernel and applying $f$ again,
+provided the partner is hit by $f$. At least one partner is hit.
+The cost is at most $D+1+2k+1\le3k+3$. To avoid a shorter word,
+$D=k+1$, exactly one partner is hit, and the rotation from $z$ for
+it costs $2k$. Hence in the actual direction of $a$ we may write
+$S\cap X=[0,k-1]$, and the kernel has distance $k$, the unique
+distance avoided by this interval. Use this numbering as window
+coordinates. The only possible supplier of the hit partner is
+$2k$, the last point reached from $S$. The kernel contains $z-1$.
+
+The $k+1$ inputs $W_0,\ldots,W_k$ have exactly $k$ distinct
+outputs by the rank bound and the common $z$. Their span contains
+the kernel difference. By independence of the full window family
+the doubled pair is $\{j,j+k\}$ for $0\le j<k$.
+The $k$ outputs intersect on $X$ exactly in $z$. Thus exactly one
+input from $J$ crosses. The remaining slot of $J$ receives the
+double, as the inputs have empty common intersection on $X$.
+The entry $z$ occurs already in $Sf$ so $z\le k$: if $z>k$,
+then $Sf a^{2k-z}$ contains $2k$ and all of $J$ by time $k$,
+beating the required supply cost. Hence $z=j+1$, and $2k$ maps
+to $z+k$.
+
+Let $t_i$ be the start of $W_i f$. Consecutive outputs agree at
+step $j$ and otherwise differ by one exchanged point, so their
+starts traverse the $k$ windows containing $z$ monotonically,
+with one repeat. A reversal would repeat another window.
+For $0\le i<k$, the output avoids $2k$, since it contains $J$
+and is reached by time $k$. Also $t_0\in\{0,1\}$, by rotating
+its last point to $2k$ as above. An increasing traversal starts
+at $z-k+1$, giving $z=k-1$ or $k$. A decreasing traversal starts
+at $z$, hence $z=1$, $j=0$ and $k=3$ (start $-1$ at index three).
+The following words give the contradictions. For each nonrepeat
+step $i$, $if$ is the departing point and $(i+k)f$ the arriving
+point, which determines all the arrows used here.
+
+* For $z=k$, $a^{2k}f$ supplies $k-1,2k$ from $k-2,2k$.
+  Append $a^kf$.
+* For $z=k-1$, $a^{k+1}f$ supplies $k-1,2k-1$ from $J,2k$.
+  They map to $k-2,2k-2$, so append $ff$.
+* In the decreasing case $a^4f$ supplies $1,4$ from $J,6$.
+  They map to $3,0$, so append $ff$.
+
+**At least two doubled pairs.** Two different kernel edges cover the
+whole cycle by backward rotations through $N-2$, so all images
+through depth $k+2$ are windows. The $k+2$ rotations at depths
+$0,\ldots,k+1$ exhaust the preservation domain of $f$.
+The two edges must be consecutive under rotation by $a$, and there
+are exactly two. Otherwise rotations through $N-3$ suffice (the
+largest spacing between marked positions is at most $N-2$),
+giving $k+3$ preserved windows.
+
+By equality, $f$ has exactly one entry target $z$ and maps the
+preserved inputs onto all $k$ windows containing it. The one vacant
+slot in $J$ receives a doubled pair since $k+2$ windows have empty
+intersection on $X$. Write the other pair as $\{i,i+k\}$.
+Its target in $X$ differs from $z$ and is absent in some output.
+The unique input window missing this pair is $W_{i+k+1}$, so it
+lies in the preservation domain. The corresponding missing window
+for the pair sent to $J$ lies outside. These two missing windows
+are consecutive under $a$, making $W_{i+k+1}$ an endpoint of the
+$k+2$ successive rotations. Also $W_i,W_{i+1}$ belong to the
+domain by the row-kernel condition. They lie at opposite offsets
+$\pm k$ from that endpoint in window coordinates. Their offsets
+in rotation time, measured inward, sum to $2k+1$ and are both at
+most $k+1$. Thus they are $k,k+1$ in some order. Since $k$ is
+invertible modulo $2k+1$, $a$ acts by $+1$ or $-1$ in window
+coordinates. Orient and translate so $a$ adds one and $S=W_0$.
+
+The two kernel edges now start at $j,j+1$ with $j=0$ or $k-1$
+(their starts must lie in $[0,k]$, with the missing window for
+the internal double at either endpoint of $[0,k+1]$).
+The pair sent to $J$ starts at $r=1$ or $k-1$, respectively.
+Again the output starts traverse all $k$ windows containing $z$
+monotonically with repeats at the two kernel steps. The first
+start $b$ is zero or one. Indeed $Sf$ is a preserved input, and
+from a start $2\le b\le k+1$ we could reach $W_{k+2}$ by depth
+$1+k+2-b\le k+1$, enlarging the preservation domain.
+
+Here is the explicit final calculation. Put $\epsilon=+1$ or $-1$
+for the traversal direction. The starts are
+$t_i=b+\epsilon(i-|\{j,j+1\}\cap[0,i)|)$.
+At nonrepeat steps the images of $i,i+k$ are $t_i,t_i+k$ if
+increasing, and $t_i+k-1,t_i-1$ if decreasing. The internal double
+maps to $z-\epsilon$ for $j=0$ or $z+\epsilon$ for $j=k-1$,
+as follows by using the shared input $k$ in steps $0,k$.
+Here $z=b+k-1$ if increasing and $z=b$ otherwise.
+The table gives an edge $\{x,x+k\}$ in $Sa^u f$ modulo $N$,
+and a rotation $v$ sending it to a kernel edge. The two suppliers
+in each row lie in $Sa^u$, in the displayed order.
+
+| $j$ | $\epsilon$ | $u$ | suppliers | $x$ | $v$ |
+|---|---|---|---|---|---|
+| $0$ | $+$ | $k+2$ | $0,2k$ | $k-2+b$ | $k+3-b$ |
+| $0$ | $-$ | $k+2$ | $2k,0$ | $k+2+b$ | $k-1-b$ |
+| $k-1$ | $+$ | $2k$ | $0,2k$ | $b$ | $k-1-b$ |
+| $k-1$ | $-$ | $2k$ | $2k,0$ | $b-1$ | $k-b$ |
+
+The word $a^u f a^v f$ costs at most $3k+2$ except in the first
+row when $k+b<5$. For $(k,b)=(3,0)$ use $v=0$ since $x=1$.
+For $(3,1),(4,0)$ the first row gives respectively $[2,5]$ and
+$[2,6]$ on $X$ after $a^u f$. Applying $f$ to these intervals
+gives sets containing $1,4$ and $0,4$, respectively. Append $ff$
+to $a^u f$. This proves (ROT).
+
+The [independent controls](scripts/problem4/check_rotation_entry.py)
+use direct set images for the boundary words and a separate check
+of the cyclic spacing argument. The proof applies for all $m\ge4$.
+Within the proper-cycle hypothesis the remaining case has
+$m<N\le2m-2$ and every entry has defect at least two.
+In the general problem even the existence of a permutation moving
+all the holes on one cycle requires additional hypotheses.
+
+#### Dense odd lengths below the sharp cycle
+
+Here is a further restriction on the remaining case, allowing
+arbitrary ranks. In the setting of (ROT) assume $N$ is odd and
+$$
+                        3m<2N,\qquad N\le2m-2.
+$$
+Then $c(S)\le3m$. In case of equality **all** entries have defect
+two, with the same two kernel edges, which differ by one step of
+$a$. All immediate kernel edges of the whole alphabet belong to
+this pair of edges. Every entry sends just one point of $J$ to
+$X$. Relative to that target as zero, there is an orientation
+$b$ of the kernel difference such that the omitted points are
+$-b,b$. One double lands in $J$, the other at $2b$.
+The edge $\{2b,3b\}$ has merging distance $N-1$.
+In particular the $3m-1$ bound holds throughout this range if
+any entry has defect other than two.
+
+**Proof.** Suppose $c(S)\ge3m$. Work in $\mathbb Z/N$ with
+$a$ adding one. Put $k=N-m$, $E=3k-N=2N-3m>0$.
+Use the uniform distribution on $S,Sa,\ldots,Sa^{N-1}$.
+The probabilities are one on $J$ and $k/N>1/3$ on $X$.
+All kernel pairs are in $X$ and disjoint for each letter, since
+three preimages would have expected occupancy greater than one.
+Fix an entry $f$ of defect $d$. Let $B$ consist of both signs
+of every kernel difference of the entire alphabet, and put
+$t=|B|/2$. The partners $z+B$ of any entry target $z$ are
+missing from $Qf$ by (RET) as in (ROT), so $d\ge2t$.
+
+For a difference $b\in B$ the graph of edges $x,x+b$ consists of
+odd cycles. If $\ell$ distinct kernel edges occur in this orbit,
+all its edges are present in $P_{N-\ell+1}$ by backward rotation.
+If $\ell\ge2$, at most one edge can require time $N-1$, since
+the cyclic spacings sum to $N$ and $N\ge5$.
+
+Define $w(x)$ on $X$ to be two at entry targets, and elsewhere
+the fibre size of $f$. With $j=|Jf\cap X|$ there are at most $j$
+slots in $J$ available to $X$ inputs, each receiving at most two.
+Thus $\sum_X w\ge N$. On an orbit with $\ell\ge2$ consider the
+weight sum on each edge. At entry targets it is two by the
+missing partners. For the other edges use (FC3) with the one-letter
+word $f$. At merging time $h\le N-2$ the number of late rotations
+is at most $E-1$, so the two fibres have at most two points
+in total since $3k=N+E$. At time $N-1$ the number of late
+rotations is $E$, permitting three points in total.
+
+The edge sums add up to $2\sum_X w\ge2N$.
+If every edge had sum two, then every odd component would have
+constant weight one, impossible at an entry target.
+Thus $\ell=2$, exactly one edge has sum three, one has sum one,
+and all others have sum two. Indeed the total is even and the
+only possible excess is one. Each cycle has even total, so both
+exceptional edges are on the same component. On all other
+components $w=1$. On the exceptional component the nonunit
+weights form a single alternating segment of zeroes and twos,
+bounded by the two exceptional edges. The segment has equally
+many zeroes and twos since $\sum_X w=N$.
+
+Every orbit therefore contains at most two immediate kernel edges,
+including the orbits with $\ell=1$. Since $d\ge2t$, the chosen
+entry uses exactly two of each, and $d=2t$. Thus the preceding
+segment conclusion holds for every $b\in B$. Also all missing
+points are in $X$, exactly $z+B$. Take $z=0$.
+
+To see that $t=1$, fix $b\in B$. The zeroes $B$ form an interval
+of $d$ consecutive points in step $2b$ within the component of
+zero, of odd length $l\ge2d+1$. The notation $l$ here refers to
+the size of the component. This interval equals its own negative,
+so its two endpoints sum to zero: negation exchanges first and
+last in step $2b$. Therefore
+$$
+                       B=\{-(d-1)b,-(d-3)b,\ldots,(d-1)b\}.
+$$
+If $d\ge4$, then $3b\in B$. The same segment result for $3b$
+gives $|B\cap(B+6b)|=d-1$, whereas shifting this displayed
+interval by three steps gives $d-3$ since $l\ge2d+1$.
+Thus $d=2$. There is just one entry target because the two
+missing points have a unique midpoint in the odd group. The
+slot in $J$ receives two inputs by equality in $\sum_X w\ge N$.
+The alternating segment has its other two at $2b$ after choosing
+the sign of $b$, so its excess edge is $\{2b,3b\}$.
+Time $N-1$ there requires the two kernel edges to be consecutive
+under rotation. As the argument applies to every entry, all use
+this same pair of edges.
+
+Finally (FC3) is tight for the excess edge. For every rotation
+index $i<3m-N$, exactly one of its three preimages belongs to
+$Sa^i$, and for $3m-N\le i<N$ exactly two do. The first of
+the latter rotations followed by $f$ and an $(N-1)$-letter
+merger costs exactly $3m$. This proves the bound and the equality
+conditions. In particular the single supplier of $3b$ has to
+occur for $E$ consecutive rotations, so $S\cap X$ contains a run
+of at least $E$ points.
+
+<a id="problem4-uniform-controls"></a>
+#### Independent controls for the uniform arguments
+
+These checks exercise the structural statements above. The proofs
+use no parameter cutoff. Commands are in the
+[execution notes](docs/RUNNING.md#uniform-compression-arguments).
+
+* [Restoration](scripts/problem4/check_refill_recursion.py) compares
+  (RF5) with ordinary pair BFS on 431 strongly connected synchronizing
+  inputs from 840 seeded draws. The restored recursion uses 238
+  smaller-defect leaves and discards 4313 dependent candidates.
+  The empty-reservoir control gives the same distances. Eight
+  two-block instances also check the first gain and the compression
+  cost after that gain.
+* [Shortest cuts](scripts/problem4/check_shortest_cuts.py) checks
+  400 seeded inputs and four two-block instances. The marked
+  cuts use binary rank, the exterior cuts use labels modulo 101
+  and rank over that field. The determinant proof works there too
+  because the labels are distinct. There are 19 first gains before
+  compression and 76 inputs with a multidimensional new-pair cut
+  among the 400.
+* [Fractional occupancy](scripts/problem4/check_fractional_occupancy.py)
+  enumerates vertices with exact rational elimination. It checks
+  the two monotonicities and the mass comparisons on 175 machines
+  (171 seeded and four cyclic controls), including 161 equalities
+  and 598 strict comparisons at safe cuts. The rank checks use
+  all 1024 labeled five-vertex graphs, the seven-cycle and its
+  complement. Of 14 nonintegral optima, 12 attain (RG2).
+  A separate loop checks the alternating-segment restriction for
+  symmetric hole sets on odd orders five through fifteen, retaining
+  50 weight patterns.
+* [Matching overlap](scripts/problem4/check_matching_overlap.py)
+  verifies (MA1) directly on 1122 full-dimensional family and
+  activation choices. These include the full three-bit domain
+  and seeded higher-dimensional controls. Fifty controls reconstruct
+  the two possible final shifts in (MA3). A prospective extremal
+  construction uses one outside singleton, a split shift and a
+  return letter. The 25 tests, one per odd $k=3,5,\ldots,51$,
+  give $c(S)=2k+4$ and a second appearance by $2k+2$.
+* [Rotation](scripts/problem4/check_rotation_entry.py) directly
+  applies 962 boundary words, checks 4200 endpoint tests and 1224
+  visit tests, and uses pair BFS on 13 sharp two-block examples.
 
 <a id="constructions"></a>
 ## 2　Avoid-or-compress 的下界构造

@@ -4,6 +4,9 @@
 
 ## 主要结果
 
+- [First appearances and an exact finite optimization](PROOF.md#problem4-arrival-cutoff) reduce the arbitrary-alphabet maximum at each defect to bounded size. At defect six the linear conjecture reduces to pure compression of [reachable 15-sets on 21 states, or arbitrary 11-sets on 17 states](PROOF.md#problem4-arrival-hajnal).
+- [Recursion across defects](PROOF.md#problem4-refill), [fractional occupancy](PROOF.md#problem4-fractional-clique) and [two-sided rank bounds](PROOF.md#problem4-two-sided-occupancy) apply in arbitrary defect. The [matching overlap](PROOF.md#problem4-matching-overlap) and [rotation](PROOF.md#problem4-rotation-entry) theorems prove the linear bound under their stated hypotheses.
+- [Alex Strugacz's computation and its extension](PROOF.md#problem4-strugacz-strip) give the binary value 17 for every `m=6, n-r=18`. The arbitrary-alphabet interval there is 17–18.
 - **余维三（纸面证明）：** 对每个 `n≥5`、`1≤r<n−3`，
   `F_bin(n,n−3,r) = F(n,n−3,r) = min(q,9)`。其中 `n≥6` 的九字母压缩上界由早期短对结构分类、轨迹秩与原字母作用证明；二字母构造给出匹配下界。
 - **余维四（计算辅助证明）：** `F_bin(n,n−4,r) = F(n,n−4,r) = min(q,11)`。
