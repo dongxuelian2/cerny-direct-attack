@@ -55449,3 +55449,91 @@ on $Q$ with $a^{m+1}$, obtaining $\{1,\ldots,m-1\}$. From
 $\{1,\ldots,j\}$ for $j=m-1,\ldots,2$, shift left by the $j$ successive
 adjacent swaps in increasing index order, then apply $a^{m+1}$ again.
 The total swap cost is $\sum_{j=2}^{m-1} j=\binom m2-1$.
+
+<a id="direct-attack-multiscale-merge-graphs--transversal-sparsity-congruence-and-binary-irreducible-family"></a>
+### Transversal compression, phase-transition sparsity, fibre-congruence collapse, and binary irreducible short-return obstructions
+
+This subsection sharpens the multiscale merge-graph framework of `#direct-attack-multiscale-merge-graphs` in four directions, verified via `py run.py script scripts/direct_attack/check_subcubic_stable_images.py`: (1) an unconditional subquadratic compression bound on every rank-stable word image, (2) global merge-graph sparsity and a sharp phase-transition cap below the sparsity threshold, (3) elimination of any rank-stable image whose generated fibre congruence admits a subquadratic-length collapsing class, and (4) a binary simple irreducible $\mathcal E_2$ family realizing maximal short-return failure together with a separation of $D(n-1)=o(n)$ from $D(o(n^2))=o(n)$.
+
+**Theorem 1 (Subquadratic compression of stable word images).** *Let $\mathcal A=(Q,\Sigma,\delta)$ be a strongly connected synchronizing $n$-state DFA, and let $v\in\Sigma^*$ have image $A=Qv$ of cardinality $m=|A|\ge 2$. Then*
+$$
+c(A)\le (n-m+1)+|v|.
+$$
+*In particular, for every rank-stable image with $|v|=o(n^2)$, the graph $E_{n+|v|}[A]$ has at least one edge, and iterating $v_0=v$, $v_j=v_{j-1}w_j v_{j-1}$ with $|w_j|\le n-m+1$ produces words of length $|v_j|\le 2^j(|v|+n)$ satisfying $|Qv_j|\le m-j$ (giving $\Omega(\log n)$ rank drops within $o(n^2)$ letters).*
+
+*Proof.* If $|Av|<m$, then $v$ merges a pair of distinct states in $A$, giving $c(A)\le |v|$. Assume $|Av|=m$, so $A$ is a transversal of the $m$ nonempty fibres of $v$ and $Av=A$. Let $M_w$ denote the right pushforward operator on row vectors $u\in\mathbb R^Q$, defined by $(uM_w)_q=\sum_{p\in Q:\,pw=q} u_p$, so $\mathbf 1_S M_w=\mathbf 1_{Sw}$ whenever $w$ is injective on $S$. Because $Qv=A$, the image of $M_v$ spans $\mathbb R^A$ and $\dim\ker(M_v)=n-m$.
+
+Suppose $|Awv|=m$ for every word $w$ of length at most $n-m+1$. Every such $w$ maps $A$ injectively onto a transversal of the $m$ fibres of $v$, forcing $Awv=Qv=A$ and $\mathbf 1_A M_w M_v=\mathbf 1_{Aw}M_v=\mathbf 1_A=\mathbf 1_A M_v$. Setting $f_w:=\mathbf 1_A M_w-\mathbf 1_A$, we obtain $f_w\in\ker(M_v)$ for all $|w|\le n-m+1$. For every $w\in\Sigma^*$ and every letter $x\in\Sigma$,
+$$
+f_{wx}=\mathbf 1_A M_{wx}-\mathbf 1_A=(\mathbf 1_A M_w-\mathbf 1_A)M_x+(\mathbf 1_A M_x-\mathbf 1_A)=f_w M_x+f_x.
+$$
+Put $V_j=\operatorname{span}\{f_w:|w|\le j\}$. Because $V_0=\{0\}\subseteq V_1\subseteq\cdots\subseteq V_{n-m+1}\subseteq\ker(M_v)$ is an ascending chain of subspaces inside an $(n-m)$-dimensional space, $V_{j+1}=V_j$ holds for some $0\le j\le n-m$. By the recursion $f_{wx}=f_w M_x+f_x$, the subspace $V_j$ contains $V_1$ and is invariant under right multiplication by every $M_x$, so $f_w\in V_j\subseteq\ker(M_v)$ for every word $w\in\Sigma^*$. Taking a reset word $w$ sending $Q$ to $\{q\}$ gives $f_w M_v=m\delta_{qv}-\mathbf 1_A\ne 0$ (since $m\ge 2$), contradicting $f_w\in\ker(M_v)$. Thus some word $w$ of length at most $n-m+1$ satisfies $|Awv|<m$, proving $c(A)\le |wv|\le (n-m+1)+|v|$. Iterating $v_j=v_{j-1}w_j v_{j-1}$ with $|w_j|\le n-|Qv_{j-1}|+1\le n$ yields $|v_j|\le 2|v_{j-1}|+n\le 2^j(|v|+n)$ and $|Qv_j|\le m-j$. $\square$
+
+**Theorem 2 (Transported sparsity and the phase-transition cap $\min(\tau_*,T)\le\min(a^2,a/2)$).** *Assume the cubic-obstruction setting of `### Necessary structure for quadratic compression times`: along a subsequence of strongly connected synchronizing $n$-state DFAs, sets $S_n\subseteq Q_n$ satisfy $|S_n|\ge\varepsilon n$ and $c(S_n)\ge Tn^2$, and words $v=v_n$ satisfy $|v|=o(n^2)$, $A=Qv$, $m=|A|=(1-a+o(1))n$ with $0<a\le 1-\varepsilon$, and $b(k)=m-\min_{|w|\le k}|Awv|=o(n)$ for every $k=o(n^2)$. Let $f_A(t)=\lim_{n\to\infty} M_{\lfloor tn^2\rfloor}(A)/n$ on continuity points and set $\tau_*:=\sup\{t>0:f_A(t)=0\}\in(0,1/2]$. Then for every fixed $t\in(0,\tau_*)$:*
+1. *every word $w$ with $|w|=o(n^2)$ satisfies $|Aw|=(1-a+o(1))n$ and $\Delta(E_{\lfloor tn^2\rfloor-|w|}[Aw])=o(n)$;*
+2. *every state $z\in Q$ satisfies $\deg_{E_{\lfloor tn^2\rfloor-(n-1)}}(z)\le an+o(n)$;*
+3. *the global merge graph satisfies $|E_{\lfloor tn^2\rfloor-(n-1)}|\le\min(a^2,a/2)\,n^2+o(n^2)$, and consequently*
+   $$
+   \min(\tau_*,\,T)\le\min\Bigl(a^2,\,\frac{a}{2}\Bigr).
+   $$
+
+*Proof.* Fix $t\in(0,\tau_*)$, so $M_{\lfloor tn^2\rfloor}(A)=\Delta(E_{\lfloor tn^2\rfloor}[A])=o(n)$. For any word $w$ of length $k=o(n^2)$, $|Aw|\ge |Awv|\ge m-b(k)=(1-a+o(1))n$. Given any $z\in Aw$, fix $x\in A$ with $xw=z$. Each neighbor $y'\in N_{\lfloor tn^2\rfloor-k}(z)\cap Aw$ lifts to a state $y\in A\setminus\{x\}$ with $yw=y'$; concatenating $w$ with a word of length at most $\lfloor tn^2\rfloor-k$ merging $y'$ and $z$ merges $x$ and $y$ within $\lfloor tn^2\rfloor$ letters. Distinct $y'$ lift to distinct $y$, yielding
+$$
+|N_{\lfloor tn^2\rfloor-k}(z)\cap Aw|\le \Delta(E_{\lfloor tn^2\rfloor}[A])=o(n).
+$$
+For an arbitrary state $z\in Q$, strong connectivity provides a word $w$ of length $k\le n-1$ mapping a state of $A$ to $z$, so $z\in Aw$ and monotonicity in time gives
+$$
+\deg_{E_{\lfloor tn^2\rfloor-(n-1)}}(z)\le \deg_{E_{\lfloor tn^2\rfloor-k}}(z)\le |Q\setminus Aw|+|N_{\lfloor tn^2\rfloor-k}(z)\cap Aw|\le an+o(n).
+$$
+Write $G=E_{\lfloor tn^2\rfloor-(n-1)}$, partition $Q=A\sqcup B$ with $|B|=(a+o(1))n$, and denote by $d_A(b),d_B(b)$ the degrees of $b\in B$ into $A,B$ in $G$. Then $e_G(A)=o(n^2)$, $d_A(b)+d_B(b)\le an+o(n)$, and $d_A(b)\le |A|=(1-a+o(1))n$. Averaging yields
+$$
+d_A(b)+\frac12 d_B(b)=\frac12\bigl(d_A(b)+d_B(b)\bigr)+\frac12 d_A(b)\le\frac{a+\min(a,1-a)}{2}\,n+o(n)=\min\Bigl(a,\,\frac12\Bigr)n+o(n).
+$$
+Summing over $b\in B$ gives $|E(G)|=e_G(A)+\sum_{b\in B}\bigl(d_A(b)+\frac12 d_B(b)\bigr)\le \min(a^2,a/2)\,n^2+o(n^2)$. Since a shortest word merging a pair in $S_n$ realizes every edge count $|E_i|\ge i$ for $1\le i\le\lfloor Tn^2\rfloor$, taking $t\uparrow\min(\tau_*,T)$ proves $\min(\tau_*,T)\le\min(a^2,a/2)$. $\square$
+
+**Theorem 3 (Fibre-congruence collapse).** *Let $(\mathcal A_n)$ be a sequence of strongly connected synchronizing $n$-state DFAs admitting words $v_n$ of length $l_n=o(n^2)$ with rank-stable images $A_n=Q_nv_n$, satisfying $D_n(2l_n+k_n)-(n-|A_n|)=o(n)$ for every $k_n=o(n^2)$. Let $\sigma_n=\langle\ker(v_n)\rangle_{\mathrm{cong}}$ be the smallest congruence on $\mathcal A_n$ containing $\ker(v_n)$, with quotient size $s_n=|Q_n/\sigma_n|$. Suppose $\sigma_n$ has at least one class $C_{\mathrm{good}}$ collapsing to a singleton under some word $z_n$ of length $o(n^2)$ (in particular, this holds whenever $\sigma_n$ has a single-$v_n$-fibre class or a singleton class). Then every linear-sized subset compresses in $o(n^2)$ letters and $\operatorname{rt}(\mathcal A_n)=o(n^3)$. Consequently, any sequence with $\operatorname{rt}=\Omega(n^3)$ forces every $\sigma_n$-class to contain at least two $v_n$-fibres ($s_n\le |A_n|/2$) and require $\Omega(n^2)$ letters to collapse to a singleton.*
+
+*Proof.* Suppose along a subsequence that sets $S_n\subseteq Q_n$ satisfy $|S_n|\ge\varepsilon n$ and $c(S_n)\ge Tn^2$ for fixed $\varepsilon,T>0$. Put $S'_n=S_nv_n\subseteq A_n$. For $n$ large enough that $l_n<(T/2)n^2$, $v_n$ is injective on $S_n$, so $|S'_n|=|S_n|\ge\varepsilon n$ and $c(S'_n)\ge (T/2)n^2$.
+
+*Case 1:* Infinitely often, two distinct states $x,y\in S'_n$ belong to the same $\sigma_n$-class $C$. By strong connectivity of $\mathcal A_n/\sigma_n$, a shortest quotient path $r$ from $C$ to $C_{\mathrm{good}}$ has length at most $s_n-1<n$. Congruence invariance forces $xr,yr\in C_{\mathrm{good}}$, so $rz_n$ merges $x,y$ in length less than $n+|z_n|=o(n^2)$, contradicting $c(S'_n)\ge (T/2)n^2$.
+
+*Case 2:* Eventually every state of $S'_n$ lies in a distinct $\sigma_n$-class, forcing $s_n\ge |S'_n|\ge\varepsilon n$. Because $\ker(v_n)\subseteq\sigma_n$, every $\sigma_n$-class is a nonempty union of $v_n$-fibres. If $(Q_n/\sigma_n)u$ misses $d$ congruence classes for a word $u$ of length $k=o(n^2)$, then $Q_nuv_n$ misses at least one state from each of those $d$ classes, giving
+$$
+s_n-|(Q_n/\sigma_n)u|\le |A_n|-|Q_nuv_n|\le b_n(k)=o(n)=o(s_n).
+$$
+Thus the strongly connected synchronizing quotient sequence $\mathcal A_n/\sigma_n$ satisfies $D_{\mathcal A_n/\sigma_n}(o(s_n^2))=o(s_n)$. By the first theorem of `#direct-attack-multiscale-merge-graphs` applied to $\mathcal A_n/\sigma_n$, eventually a word $u$ of length at most $(T/4)s_n^2\le (T/4)n^2$ merges two distinct classes of $S'_n/\sigma_n$ into some class $C^*$. Routing $C^*$ to $C_{\mathrm{good}}$ via a quotient path $r$ of length less than $n$ and appending $z_n$ yields $urz_n$ of length at most $(T/4)n^2+n+|z_n|<(T/2)n^2$ merging two states of $S'_n$, contradicting $c(S'_n)\ge (T/2)n^2$. The greedy compression bound yields $\operatorname{rt}(\mathcal A_n)=o(n^3)$. $\square$
+
+**Theorem 4 (Binary irreducible $\mathcal E_2$ short-return obstruction and $D(n-1)$ vs. $D(o(n^2))$ separation).**
+1. *For every $m\ge 2$, let $Q=A\sqcup Z$ on $n=2m$ states with $A=\{0,\ldots,m-1\}$, $Z=\{z_1,\ldots,z_m\}$, and $B=\{0\}\cup Z$. Define two letters by*
+   $$
+   qc=\begin{cases}1,&q\in B,\\ q+1\bmod m,&q\in A\setminus\{0\},\end{cases}
+   \qquad
+   qa=\begin{cases}z_1,&q=0,\\ z_{j+1},&q=z_j\ (1\le j<m),\\ 1,&q=z_m,\\ q,&q\in A\setminus\{0\}.\end{cases}
+   $$
+   *Then $\mathcal A_m=(Q,\{a,c\})$ is binary, strongly connected, simple, and irreducible in $\mathcal E_2$ ($h=0$, $d=n-1$). Taking $v=c$ gives $A=Qc$, exact rank stability $D(L)\le m+\lfloor L/(m+1)\rfloor$ (hence $D(2|c|+k)-(n-|A|)\le\lfloor (k+2)/(m+1)\rfloor=o(n)$ and $\ell_1$-stability $\|\mathbf 1_A M_w M_c-\mathbf 1_A\|_1\le 2\lfloor |w|/(m+1)\rfloor=o(n)$ for every $k=|w|=o(n^2)$), $e_{E_1}(Aw)\le 1$ for every word $w\in\{a,c\}^*$ (with $e_{G_c}(Aw)=0$ on the $\binom{m+1}{2}$-edge subgraph $G_c=\binom{B}{2}\subseteq E_1$) alongside $|E_1|=\binom{m+1}{2}+1$, maximal short-return rank $\rho_K(Qc)=m=n/2$ for all $1\le K\le m$, and exact reset threshold*
+   $$
+   \operatorname{rt}(\mathcal A_m)=(m-1)(2m-1)=\frac12 n^2-\frac12 n-1,
+   $$
+   *attained by $a^{m+1}(c^{m-1}a^{m+1})^{m-2}$.*
+2. *Replacing the chain length $m$ by $k=\lfloor\sqrt n\rfloor$ ($n=m+k$, $m\ge 2$) yields a binary simple irreducible $\mathcal E_2$ family satisfying $D(n-1)\le k+\lfloor (n-1)/(k+1)\rfloor=O(\sqrt n)=o(n)$ while $a^{k+1}(c^2 a^{k+1})^{r-1}$ at $r=\lfloor m/2\rfloor$ achieves corank $k+r\ge n/2=\Omega(n)$ in length $(k+1)+(r-1)(k+3)=O(n^{3/2})=o(n^2)$, strictly separating $D(n-1)=o(n)$ from $D(o(n^2))=o(n)$.*
+
+*Proof.*
+- *Strong connectivity, simplicity, and irreducibility in $\mathcal E_2$:* The $m$-cycle $c|_A$ and the directed path $0\xrightarrow{a}z_1\to\cdots\to z_m\xrightarrow{a}1$ yield strong connectivity. Let $\sigma$ be any congruence identifying a distinct pair $\{p,q\}$. If $p,q\in B$, advancing by powers of $a$ brings the leading state to $1$ while the trailing state remains in $B\setminus\{0\}$, and $c$ sends that pair to $\{1,2\}$ (or $\{0,1\}$ after $c^{m-1}$) inside $A$. If $p\in B$ and $q\in A\setminus\{0\}$, then $c$ separates them in $A$ unless $q=m-1$ (so $pc=1, qc=0$), and any remaining case $pc=qc=1$ occurs only for $p\in B$ and $q=0$ (already in $B$); applying $a$ sends $0\mapsto z_1$ while fixing $q\in A\setminus\{0\}$, after which $c$ maps the pair to distinct points of $A$ unless $q=0$. Thus $\sigma$ identifies two distinct states of $A$. Because $(A,c|_A,a^{m+1}|_A)$ is isomorphic to the simple Černý automaton $\mathcal C_m$, $\sigma$ collapses all of $A$, and preimages under $a$ collapse $Z$ into $A$, proving simplicity. For the residual core, $c$ maps $Q$ onto $A$ and $(A,c|_A,a^{m+1}|_A)\cong\mathcal C_m$ belongs to irreducible $\mathcal E_2$, so every rank-two idempotent $e$ on $A$ extends via $ce$ to a rank-two idempotent on $Q$ whose image ranges over all pairs in $A$, putting $\mathcal A_m\in\mathcal E_2$. Every $t\in T$ is killed by every rank-two core element ending in $c$, forcing $\operatorname{supp}(t)\subseteq B$ and $\sum_{q\in B} t_q=0$. Testing $a^j c$ for $j=1,\ldots,m$ sequentially equates the sum over $\{z_{m+1-j},\ldots,z_m\}$ to zero modulo $A$, forcing $t_{z_m}=\cdots=t_{z_1}=0$ and hence $t_0=0$. Thus $T=0$, $h=0$, and $d=n-1$.
+- *Stability, $\rho_K$, and $e_{E_1}$:* For general chain length $k\ge 1$ ($n=m+k$, $B=\{0\}\cup\{z_1,\ldots,z_k\}$), every word $w$ maps $A$ to a set $X=Aw$ satisfying $|X\cap B|\le 1$: initially $|A\cap B|=1$, $c$ maps $B\mapsto 1$ and $m-1\mapsto 0$ (leaving at most $\{0\}$ in $B$), and $a$ shifts a single $B$-element along $0\to z_1\to\cdots\to z_k\to 1$ while fixing $A\setminus\{0\}$. Consequently $c$ is injective on every $Aw$, and a rank drop from $Aw$ requires $a^{k+1}$ starting from $0\in Aw$ to traverse the entire chain. Every return word of length at most $k$ mapping $A$ into $A$ therefore permutes $A$, giving $\rho_K(A)=m$ for all $1\le K\le k$ (so $\rho_K(Qc)=m=n/2$ at $k=m$). Furthermore, since $E_1=\binom{B}{2}\cup\{\{1,z_k\}\}$ ($|E_1|=\binom{k+1}{2}+1$) and $|Aw\cap B|\le 1$, we have $e_{G_c}(Aw)=0$ on $G_c=\binom{B}{2}$ and $e_{E_1}(Aw)\le 1$ for all $w\in\{a,c\}^*$. For any word $w$ of length $L$, if $w=a^L$ then $|Qa^L|=m-1+\max(0,k+1-L)\ge n-\min(L,k+1)$; if $w=ucw'$, then $Quc\subseteq Qc=A$ gives $|Qw|=|(Quc)w'|\ge |Quc|-\lfloor |w'|/(k+1)\rfloor$, and in fact every subset $Y\subseteq A$ preserves $|Yw''\cap B|\le 1$ so $|Qw|\ge m-\lfloor (L-1)/(k+1)\rfloor$. Both cases satisfy $D(L)\le k+\lfloor L/(k+1)\rfloor$. Since $b(k')=m-\min_{|w|\le k'}|Awc|$ and $|Awc|=|Aw|$ for all $w$, $b(|w|)=m-|Aw|\le \lfloor |w|/(k+1)\rfloor$, giving $\|\mathbf 1_A M_w M_c-\mathbf 1_A\|_1=2(m-|Awc|)\le 2\lfloor |w|/(k+1)\rfloor$.
+- *Exact reset threshold (at $k=m$):* Define $\pi:Q\to A$ by $\pi(B)=0$ and $\pi(i)=i$ for $i\in A\setminus\{0\}$. Factor any reset word into maximal $a$-runs separated by $c$'s. Every run $a^j$ with $1\le j\le m$ followed by $c$ acts identically on $\pi$-images to $c$ alone, and a trailing run $a^j$ ($1\le j\le m$) on a set with $|X\cap B|\le 1$ fails to reduce $|X|$, so a shortest reset word uses $a$-runs solely of length $m+1$ (inducing the Černý fold $f:0\mapsto 1$ on $A$) and $c$-letters (inducing the cycle $r:i\mapsto i+1\bmod m$ on $A$). The induced word $w_{\mathcal C}$ resets $\mathcal C_m$, forcing $|w_{\mathcal C}|\ge (m-1)^2$ and $\#_f(w_{\mathcal C})\ge m-1$. Hence $|w|=m\#_f(w_{\mathcal C})+|w_{\mathcal C}|\ge m(m-1)+(m-1)^2=(m-1)(2m-1)$, attained by $a^{m+1}(c^{m-1}a^{m+1})^{m-2}$ via $Q\xrightarrow{a^{m+1}}\{1,\ldots,m-1\}\xrightarrow{c^{m-1}a^{m+1}}\{1,\ldots,m-2\}\to\cdots\to\{1\}$.
+- *Separation at $k=\lfloor\sqrt n\rfloor$:* The general bound gives $D(n-1)\le k+\lfloor (n-1)/(k+1)\rfloor=O(\sqrt n)=o(n)$. Conversely, for $1\le r\le\lceil m/2\rceil$, $a^{k+1}(c^2 a^{k+1})^{r-1}$ has length $(k+1)+(r-1)(k+3)$ and leaves image $\{1,3,\ldots,2r-1,\ldots\}\cap A$ with $A$-holes $\{0,2,\ldots,2(r-1)\}$ and all $k$ states of $Z$ absent, giving corank $k+r$. Setting $r=\lfloor m/2\rfloor$ attains corank at least $n/2$ in length $O(n\sqrt n)=o(n^2)$. $\square$
+
+Open targets remaining on this branch toward unconditional $\operatorname{rt}(A)=o(n^3)$:
+- Single-vertex degree amplification on $A=Qv$: forcing $\Delta(E_{\lfloor\tau n^2\rfloor}[A])=\Omega(n)$ from $c(A)\le an+1+|v|$ and strong connectivity.
+- Closing the $a\ge\sqrt{T/2}$ regime (in particular $a\approx 1/2$, where the transported sparsity cap $\min(a^2,a/2)=1/4$ exceeds $T/2\le 7/96$).
+- Removing the exponential length factor $2^k$ in iterated transversal compression $v_k=v_{k-1}w_k v_{k-1}$ when each intermediate word $w_k$ is chosen in $O(n)$ letters.
+
+Exact reproducible checks (`py run.py script scripts/direct_attack/check_subcubic_stable_images.py`):
+
+| Check block | Coverage | Verified outcome |
+| --- | --- | --- |
+| Binary irreducible short-return family | $m=2..7$ ($n=4..14$); `audit` $m=2..5$; BFS $m=2..7$ | Simple irreducible $\mathcal E_2$ ($h=0$), $\operatorname{rt}=(m-1)(2m-1)$, $\rho_K(Qc)=m$ ($1\le K\le m$), $e_{E_1}(Aw)\le 1$, $e_{G_c}(Aw)=0$ |
+| $D(n-1)$ vs. $D(o(n^2))$ separation | $(m,k)\in\{(4,2),(5,2),(6,3)\}$ full $D(L)$; $k=2..6$ ($m=k^2$) | Exact $D(L)\le k+\lfloor L/(k+1)\rfloor$, corank $k+\lfloor m/2\rfloor$ at length $(k+1)+(r-1)(k+3)$ |
+| Transversal compression bound | Words $|v|\le 4$ on Černý-$6,8$, Kari-$6$, Rystsov-$6$, PR #33-$2,3$, binary-$3,4$ | Every image $A=Qv$ ($|A|\ge 2$) satisfies $c(A)\le (n-|A|+1)+|v|$ |
+| Transported degree & sparsity bound | All $z\in Q$, all $t\ge n$, 6 control DFAs | $\deg_{E_{t-(n-1)}}(z)\le \min_{w:\,|w|\le n-1,\,z\in Aw}(|Q\setminus Aw|+\Delta(E_t[A]))$ |
+| Fibre-congruence quotient stability | Congruence-lifted $\mathcal C_5$ ($n=10$) and 2-fibre-per-class control | Exact $s-|(Q/\sigma)u|\le |A|-|Quv|$ ($|u|\le 5$) and $s\le |A|/2$ failure mode |
