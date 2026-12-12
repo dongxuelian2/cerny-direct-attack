@@ -640,6 +640,102 @@ def verify_power_law_and_neighborhood_transport():
     )
 
 
+def verify_bifiltered_doubling_and_d1_bound():
+    # Exact D(1)=o(n) -> 7/48 polynomial identity on (0, 1/2].
+    for k in range(1, 501):
+        a = k / 1000.0
+        f_a = 0.375 * (1.0 - a) * a * a + (1.0 - ((1.0 + a) / 2.0) ** 3) / 6.0
+        exact = a * (19.0 * a * a - 15.0 * a + 3.0) / 48.0
+        assert abs((7.0 / 48.0 - f_a) - exact) < 1e-14 and exact > 0.0
+
+    controls = (
+        ("Cerny-7", cerny(7), 0),
+        ("Kari-6", KARI, 1),
+        ("BinaryIrred-5-2", binary_irred(5, 2), 2),
+    )
+    max_t = 10
+    dt_checks = 0
+    cn_checks = 0
+    for name, rows, expected_dtr in controls:
+        n = len(rows[0])
+        ident = tuple(range(n))
+        seen = {ident: 0}
+        dq = deque([ident])
+        tr_best = [[n] * n for _ in range(n)]
+        for i in range(n):
+            tr_best[i][i] = 0
+        min_c_at_len = {}
+        while dq:
+            m_map = dq.popleft()
+            d_len = seen[m_map]
+            cor = n - len(set(m_map))
+            if d_len <= n - 1:
+                for i in range(n):
+                    j = m_map[i]
+                    if cor < tr_best[i][j]:
+                        tr_best[i][j] = cor
+            if cor > 0:
+                fib = {}
+                for i, val in enumerate(m_map):
+                    fib.setdefault(val, []).append(i)
+                for grp in fib.values():
+                    if len(grp) >= 2:
+                        for idx in range(len(grp)):
+                            u = grp[idx]
+                            for jdx in range(idx + 1, len(grp)):
+                                v = grp[jdx]
+                                mp = min_c_at_len.setdefault((u, v), {})
+                                if d_len not in mp or cor < mp[d_len]:
+                                    mp[d_len] = cor
+            if d_len >= max_t:
+                continue
+            for row in rows:
+                nm = tuple(row[x] for x in m_map)
+                if nm not in seen:
+                    seen[nm] = d_len + 1
+                    dq.append(nm)
+
+        d_tr = max(max(row) for row in tr_best)
+        assert d_tr == expected_dtr, (name, d_tr, expected_dtr)
+
+        adj = [[None] * n for _ in range(max_t + 1)]
+        for t in range(1, max_t + 1):
+            for c in range(n):
+                a_arr = [0] * n
+                for (u, v), mp in min_c_at_len.items():
+                    if any(dl <= t and cv <= c for dl, cv in mp.items()):
+                        a_arr[u] |= 1 << v
+                        a_arr[v] |= 1 << u
+                adj[t][c] = a_arr
+
+        for t in range(1, max_t - (n - 1) + 1):
+            for c in range(n - d_tr):
+                mt = max(x.bit_count() for x in adj[t][c])
+                dt = min(x.bit_count() for x in adj[t + n - 1][c + d_tr])
+                assert mt <= dt + d_tr, (name, t, c, mt, dt, d_tr)
+                dt_checks += 1
+
+        for t1 in range(1, max_t // 2 + 1):
+            for t2 in range(t1 + 1, max_t + 1):
+                for c1 in range(n):
+                    for c2 in range(c1, n):
+                        d_in = min(x.bit_count() for x in adj[t2 - t1][c2 - c1])
+                        a1 = adj[t1][c1]
+                        a2 = adj[t2][c2]
+                        for x in range(n):
+                            mask = a1[x]
+                            for y in range(x + 1, n):
+                                if (mask >> y) & 1:
+                                    cn = (a2[x] & a2[y]).bit_count()
+                                    assert cn >= d_in - c1, (name, t1, t2, c1, c2, x, y, cn, d_in)
+                                    cn_checks += 1
+
+    print(
+        f"[PASS] Bi-filtered E_{{t,c}} transport/lifting & D(1)=o(n) 7/48 identity: "
+        f"D^tr=(0,1,2), {dt_checks} degree-transport and {cn_checks} common-neighbor checks across 3 DFAs"
+    )
+
+
 def main():
     verify_binary_irreducible_family()
     verify_separation_family()
@@ -648,6 +744,7 @@ def main():
     verify_fibre_congruence_quotient_stability()
     verify_prefix_image_sparsity()
     verify_power_law_and_neighborhood_transport()
+    verify_bifiltered_doubling_and_d1_bound()
     print("All subcubic stable-image checks passed.")
 
 
