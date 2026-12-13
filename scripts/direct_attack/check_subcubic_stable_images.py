@@ -957,6 +957,24 @@ def verify_structural_barriers():
         u_gen = tuple(x % m for x in range(n))
         h_gen = tuple(1 if x == n - 1 else x + 1 for x in range(n))
         dm_rows = (u_gen, h_gen)
+        # The final return u contributes one letter to the corank budget.
+        a_set = frozenset(range(m))
+        boundary = a_set
+        for _ in range(m + 1):
+            boundary = image(boundary, h_gen)
+        assert len(image(boundary, u_gen)) == m - 1
+        seen_active = {a_set: 0}
+        pending = deque([a_set])
+        while pending:
+            active = pending.popleft()
+            k = seen_active[active]
+            assert m - len(image(active, u_gen)) <= (k + 1) // (m + 2)
+            if k < 3 * (m + 2):
+                for row in dm_rows:
+                    nxt = image(active, row)
+                    if nxt not in seen_active:
+                        seen_active[nxt] = k + 1
+                        pending.append(nxt)
         if m <= 7:
             assert all(len(set(congruence(dm_rows, [p]))) == 1 for p in combinations(range(n), 2))
             e1_cnt = sum(
