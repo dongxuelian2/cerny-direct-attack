@@ -736,6 +736,287 @@ def verify_bifiltered_doubling_and_d1_bound():
     )
 
 
+def verify_structural_barriers():
+    # 1. Transversal and G_band(1/3) skew-intersecting barriers.
+    transversal_checked = 0
+    for m, s in ((6, 4), (10, 4), (10, 6), (20, 8)):
+        n = 2 * m
+        k = n - s
+        a_base = [2 * r for r in range(s - 2)]
+        w_fibs = list(range(s - 2, m))
+        pairs = []
+        for idx1 in range(len(w_fibs)):
+            for idx2 in range(idx1 + 1, len(w_fibs)):
+                r1, r2 = w_fibs[idx1], w_fibs[idx2]
+                for x in (2 * r1, 2 * r1 + 1):
+                    for y in (2 * r2, 2 * r2 + 1):
+                        pairs.append((frozenset(a_base + [x, y]), frozenset((x, y))))
+        r_pad1, r_pad2 = 2 * w_fibs[0], 2 * w_fibs[1]
+        for r in range(s - 2):
+            for r2 in w_fibs[1:]:
+                for y in (2 * r2, 2 * r2 + 1):
+                    s_set = frozenset(
+                        [2 * u for u in range(s - 2) if u != r] + [2 * r + 1, y, r_pad1]
+                    )
+                    pairs.append((s_set, frozenset((2 * r + 1, y))))
+        for r1 in range(s - 2):
+            for r2 in range(r1 + 1, s - 2):
+                s_set = frozenset(
+                    [2 * u for u in range(s - 2) if u not in (r1, r2)]
+                    + [2 * r1 + 1, 2 * r2 + 1, r_pad1, r_pad2]
+                )
+                pairs.append((s_set, frozenset((2 * r1 + 1, 2 * r2 + 1))))
+        assert len(pairs) == (k + 2) * (k + 1) // 2 - (m + s - 2)
+        for s_set, b_set in pairs:
+            assert len(s_set) == s and len(b_set) == 2 and b_set.issubset(s_set)
+            assert len({x // 2 for x in s_set}) == s
+        for i in range(len(pairs)):
+            si = pairs[i][0]
+            for j in range(i + 1, len(pairs)):
+                assert not pairs[j][1].issubset(si)
+        transversal_checked += 1
+
+    for n, s in ((24, 4), (36, 6)):
+        d0 = n // 3
+        band_pairs = []
+        for d in range(s - 1, d0):
+            for x in range(n):
+                s_set = frozenset([(x + idx) % n for idx in range(s - 1)] + [(x + d) % n])
+                b_set = frozenset((x, (x + d) % n))
+                band_pairs.append((s_set, b_set))
+        assert len(band_pairs) == n * (d0 - s + 1)
+        for s_set, b_set in band_pairs:
+            assert len(s_set) == s and b_set.issubset(s_set)
+            for p, q in combinations(s_set, 2):
+                diff = abs(p - q)
+                assert min(diff, n - diff) < d0
+        for i in range(len(band_pairs)):
+            si = band_pairs[i][0]
+            for j in range(i + 1, len(band_pairs)):
+                assert not band_pairs[j][1].issubset(si)
+        transversal_checked += 1
+
+    # 2. Strongly connected double-cover reduction.
+    def exact_dtr(rows):
+        n = len(rows[0])
+        ident = tuple(range(n))
+        seen = {ident: 0}
+        dq = deque([ident])
+        best = [[n] * n for _ in range(n)]
+        for i in range(n):
+            best[i][i] = 0
+        while dq:
+            mp = dq.popleft()
+            d_len = seen[mp]
+            cor = n - len(set(mp))
+            for i in range(n):
+                j = mp[i]
+                if cor < best[i][j]:
+                    best[i][j] = cor
+            if d_len >= n - 1:
+                continue
+            for row in rows:
+                nm = tuple(row[x] for x in mp)
+                if nm not in seen:
+                    seen[nm] = d_len + 1
+                    dq.append(nm)
+        return max(max(row) for row in best)
+
+    def subset_compress_len(rows, start_set):
+        seen = {start_set: 0}
+        dq = deque([start_set])
+        while dq:
+            cur = dq.popleft()
+            d_len = seen[cur]
+            if len(cur) < len(start_set):
+                return d_len
+            for row in rows:
+                nxt = image(cur, row)
+                if nxt not in seen:
+                    seen[nxt] = d_len + 1
+                    dq.append(nxt)
+        return -1
+
+    b4_nonperm = ((1, 2, 0, 2), (2, 3, 1, 0))
+    for bm, q0, g0 in ((cerny(4), 3, 0), (b4_nonperm, 0, 0)):
+        m = len(bm[0])
+        n = 2 * m
+        cov = []
+        for idx, row in enumerate(bm):
+            nrow = [0] * n
+            for q in range(m):
+                for bit in (0, 1):
+                    nb = bit ^ (1 if q == q0 and idx == g0 else 0)
+                    nrow[2 * q + bit] = 2 * row[q] + nb
+            cov.append(tuple(nrow))
+        cov.append(tuple(2 * q for q in range(m) for _ in (0, 1)))
+        cov = tuple(cov)
+        assert reset(cov) is not None
+        for s_start in range(n):
+            reach = {s_start}
+            rq = deque([s_start])
+            while rq:
+                x = rq.popleft()
+                for row in cov:
+                    if row[x] not in reach:
+                        reach.add(row[x])
+                        rq.append(row[x])
+            assert len(reach) == n
+        c0 = m - len(set(bm[g0]))
+        assert exact_dtr(cov) <= 6 * exact_dtr(bm) + 2 * c0
+        for sub in combinations(range(m), 3):
+            s_bar = frozenset(sub)
+            s_lift = frozenset(2 * q for q in sub)
+            assert subset_compress_len(cov, s_lift) >= subset_compress_len(bm, s_bar)
+
+    # 3. Simple O(1)-leaky band-graph barrier.
+    for m in (3, 4, 6, 10):
+        n = 3 * m
+        a_gen = tuple((x + 1) % n for x in range(n))
+        b_gen = tuple(0 if x == n - 1 else x for x in range(n))
+        u_gen = tuple(x % m for x in range(n))
+        band_rows = (a_gen, b_gen, u_gen)
+        assert len(pair_distances(band_rows)) == n * (n - 1) // 2
+        if m <= 6:
+            assert all(len(set(congruence(band_rows, [p]))) == 1 for p in combinations(range(n), 2))
+        g0 = {
+            (x, y)
+            for x in range(n)
+            for y in range(x + 1, n)
+            if min(y - x, n - (y - x)) >= m
+        }
+        assert len(g0) == 3 * m * (m + 1) // 2
+        leaks = []
+        rev = {}
+        for x in range(n):
+            for y in range(x + 1, n):
+                for row in band_rows:
+                    nx, ny = row[x], row[y]
+                    key = None if nx == ny else ((nx, ny) if nx < ny else (ny, nx))
+                    rev.setdefault(key, []).append((x, y))
+        for row in band_rows:
+            cnt = 0
+            for x in range(n):
+                for y in range(x + 1, n):
+                    if (x, y) not in g0:
+                        nx, ny = row[x], row[y]
+                        if nx == ny or ((nx, ny) if nx < ny else (ny, nx)) in g0:
+                            cnt += 1
+            leaks.append(cnt)
+        assert tuple(leaks) == (0, 2, 0)
+        dist_g0 = {p: 0 for p in g0}
+        dq = deque(g0)
+        for p in rev.get(None, ()):
+            if p not in dist_g0:
+                dist_g0[p] = 1
+                dq.append(p)
+        while dq:
+            p = dq.popleft()
+            for prev in rev.get(p, ()):
+                if prev not in dist_g0:
+                    dist_g0[prev] = dist_g0[p] + 1
+                    dq.append(prev)
+        for x in range(n):
+            for y in range(x + 1, n):
+                if (x, y) not in g0:
+                    if y - x < m:
+                        p, q, d_arc = x, y, y - x
+                    else:
+                        p, q, d_arc = y, x, n - (y - x)
+                    phi = min(d_arc * n - p, (m - d_arc) * n - q)
+                    assert dist_g0[(x, y)] == phi
+        max_phi = max(dist_g0.values())
+        for k_len in range(1, max_phi + 1):
+            assert sum(1 for v in dist_g0.values() if 1 <= v <= k_len) <= 2 * k_len
+
+    # 4. Exact l1 rank-stability identity, simple doubleton-fibre Dm, and 2-layer cover.
+    for rows in (cerny(6), KARI):
+        n = len(rows[0])
+        q_full = frozenset(range(n))
+        for v_len in (1, 2):
+            for g_idx in range(len(rows)):
+                v_word = (g_idx,) * v_len
+                a_set = q_full
+                for idx in v_word:
+                    a_set = image(a_set, rows[idx])
+                for w_word in ((0,), (1,), (0, 1), (1, 0), (0, 1, 0)):
+                    counts = [0] * n
+                    for st in a_set:
+                        cur = st
+                        for idx in w_word + v_word:
+                            cur = rows[idx][cur]
+                        counts[cur] += 1
+                    l1 = sum(abs(counts[z] - 1) for z in a_set) + sum(
+                        counts[z] for z in range(n) if z not in a_set
+                    )
+                    img_sz = sum(1 for z in range(n) if counts[z] > 0)
+                    assert l1 == 2 * (len(a_set) - img_sz)
+
+    for m in range(2, 13):
+        n = 2 * m
+        u_gen = tuple(x % m for x in range(n))
+        h_gen = tuple(1 if x == n - 1 else x + 1 for x in range(n))
+        dm_rows = (u_gen, h_gen)
+        if m <= 7:
+            assert all(len(set(congruence(dm_rows, [p]))) == 1 for p in combinations(range(n), 2))
+            e1_cnt = sum(
+                1
+                for x in range(n)
+                for y in range(x + 1, n)
+                if u_gen[x] == u_gen[y] or h_gen[x] == h_gen[y]
+            )
+            assert e1_cnt == m + 1
+            rw = reset(dm_rows)
+            assert rw is not None and len(rw) == 2 * m * m - 2 * m + 1
+        if m <= 5:
+            q_full = frozenset(range(n))
+            vis = {q_full: 0}
+            dq = deque([q_full])
+            d_by_len = [0] * 13
+            while dq:
+                s_cur = dq.popleft()
+                dl = vis[s_cur]
+                if n - len(s_cur) > d_by_len[dl]:
+                    d_by_len[dl] = n - len(s_cur)
+                if dl < 12:
+                    for row in dm_rows:
+                        ns = image(s_cur, row)
+                        if ns not in vis:
+                            vis[ns] = dl + 1
+                            dq.append(ns)
+            for l_len in range(1, 13):
+                d_by_len[l_len] = max(d_by_len[l_len], d_by_len[l_len - 1])
+                assert d_by_len[l_len] <= m + (l_len - 1) // (m + 2)
+        w_reset = [0] + [1] * (m + 1) + [0]
+        for j in range(1, m - 1):
+            w_reset.extend([1] * j + [0] + [1] * (2 * m - 1 - j) + [0])
+        assert len(w_reset) == 2 * m * m - 2 * m + 1
+        s_end = frozenset(range(n))
+        for idx in w_reset:
+            s_end = image(s_end, dm_rows[idx])
+        assert len(s_end) == 1
+
+    # Transverse 2-class congruence cover of C_5.
+    bm5 = cerny(5)
+    m5 = 5
+    n10 = 2 * m5
+    cov2 = []
+    for row in bm5:
+        cov2.append(tuple(2 * row[q] + b for q in range(m5) for b in (0, 1)))
+    cov2.append(tuple(2 * q for q in range(m5) for _ in (0, 1)))
+    cov2.append(tuple(2 * q + (1 - b) for q in range(m5) for b in (0, 1)))
+    cov2.append(tuple(2 * ((q + 1) % m5 if b == 1 else q) + b for q in range(m5) for b in (0, 1)))
+    cov2 = tuple(cov2)
+    assert reset(cov2) is not None
+    assert len(set(congruence(cov2, [(2 * q, 2 * q + 1) for q in range(m5)]))) == 1
+    assert len(set(congruence(cov2, [(0, 2)]))) == 2
+
+    print(
+        f"[PASS] Structural barriers (Theorem 10): {transversal_checked} skew families, "
+        f"2 double covers, 4 band-graph DFAs, exact l1 identity, Dm (m=2..12), and C5 transverse cover"
+    )
+
+
 def main():
     verify_binary_irreducible_family()
     verify_separation_family()
@@ -745,6 +1026,7 @@ def main():
     verify_prefix_image_sparsity()
     verify_power_law_and_neighborhood_transport()
     verify_bifiltered_doubling_and_d1_bound()
+    verify_structural_barriers()
     print("All subcubic stable-image checks passed.")
 
 
