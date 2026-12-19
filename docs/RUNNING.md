@@ -65,6 +65,7 @@ also evaluates the same inputs with an empty reservoir.
 python3 run.py script scripts/problem4/check_refill_recursion.py
 python3 run.py script scripts/problem4/check_shortest_cuts.py
 python3 run.py script scripts/problem4/check_fractional_occupancy.py
+python3 run.py script scripts/problem4/check_fibre_budget.py
 python3 run.py script scripts/problem4/check_matching_overlap.py
 python3 run.py script scripts/problem4/check_rotation_entry.py
 ```
