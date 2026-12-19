@@ -28,7 +28,7 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\symdiff}{\mathbin{\triangle}}
 
-\title{An Unconditional Upper Bound of $0.12055\,n^3$ on the Reset Threshold of Synchronizing Automata}
+\title{An Asymptotic Upper Bound of $0.12055\,n^3$ on the Reset Thresholds of Synchronizing Automata}
 \author{Qichao Wang\\[0.15em]
 {\normalsize Hebei University of Technology}\\[0.5em]
 Daoyu Dong\\[0.15em]
@@ -36,7 +36,7 @@ Daoyu Dong\\[0.15em]
 \date{}
 
 \hypersetup{
-  pdftitle={An Unconditional Upper Bound of 0.12055 n³ on the Reset Threshold of Synchronizing Automata},
+  pdftitle={An Asymptotic Upper Bound of 0.12055 n cubed on the Reset Thresholds of Synchronizing Automata},
   pdfauthor={Qichao Wang and Daoyu Dong},
   pdfkeywords={synchronizing automata, Cerny conjecture, reset threshold, skew-symmetric matrices, mixing inequality}
 }
@@ -45,13 +45,13 @@ Daoyu Dong\\[0.15em]
 \maketitle
 
 \begin{abstract}
-Let $R_n$ denote the maximum reset threshold of a complete synchronizing deterministic finite automaton with $n$ states over an arbitrary finite alphabet. We prove the unconditional asymptotic upper bound
+Let $R_n$ denote the maximum reset threshold of a complete synchronizing deterministic finite automaton with $n$ states over an arbitrary finite alphabet. We prove the uniform asymptotic upper bound
 \[
   \limsup_{n\to\infty}\frac{R_n}{n^3}
   \le \frac{5\,786\,025\,327\,509}{48\,000\,000\,000\,000}
-  = 0.12054219432310416\ldots < 0.12055,
+  = 0.12054219432310416\ldots < 0.12055.
 \]
-improving the recent sub-$1/8$ bound of Gu. The proof combines three new ingredients on an asymptotically stable word image $A$: (i) a skew-symmetric low-rank recovery lemma that extends short-image linear-functional closures to regimes with a positive density of fast-merging pairs; (ii) a quantitative Kemperman-type mixing inequality for the internal fast-merge graph on $A$, proved by extremal minimization, spectral packing, and exact rounding to exclude nontrivial invariant partitions; and (iii) rooted triangle sparsity below the worst-case compression time, which drives an iterative neighbourhood-thinning word construction. Integrating the resulting compression profiles via an exact integer interval enclosure over $10^6$ parameter rectangles establishes the stated bound.
+The proof combines three ingredients on an asymptotically stable word image $A$: (i) a skew-symmetric low-rank recovery lemma that extends short-image linear-functional closures to regimes with a positive density of fast-merging pairs; (ii) a quantitative Kemperman-type mixing inequality for the internal fast-merge graph on $A$, proved by extremal minimization, spectral packing, and exact rounding to exclude nontrivial invariant partitions; and (iii) rooted triangle sparsity below the worst-case compression time, which drives an iterative neighbourhood-thinning word construction. Integrating the resulting compression profiles gives a two-parameter bound, evaluated by an exact integer interval enclosure over $10^6$ parameter rectangles.
 \end{abstract}
 
 \medskip
@@ -67,43 +67,43 @@ A complete deterministic finite semiautomaton $\mathcal{A} = (Q, \Sigma, \delta)
 \[
   R_n = \max_{|Q|=n} \rt(\mathcal{A}),
 \]
-where the maximum is taken over all complete synchronizing automata on $n$ states over arbitrary finite alphabets. In 1964, \v{C}ern\'y~\cite{cerny1964} constructed $n$-state synchronizing automata with reset threshold $(n-1)^2$ and conjectured that $R_n = (n-1)^2$ for all $n \ge 1$. Despite extensive work over six decades (see Volkov~\cite{volkov2022} and Szyku\l a~\cite{szykula2026} for surveys), even the weaker question of whether $R_n = o(n^3)$ remains open.
+where the maximum is taken over all complete synchronizing automata on $n$ states over arbitrary finite alphabets. \v{C}ern\'y's construction~\cite{cerny1964} attains reset threshold $(n-1)^2$, and the \v{C}ern\'y conjecture asserts that $R_n = (n-1)^2$ for all $n \ge 1$. Even the weaker question of whether $R_n = o(n^3)$ remains open; see Volkov~\cite{volkov2022} and Szyku\l a~\cite{szykula2026} for surveys.
 
 For more than three decades, the best general upper bound was the Pin--Frankl bound $\frac{1}{6}(n^3 - n)$~\cite{frankl1982,pin1983}. Szyku\l a~\cite{szykula2018} first lowered the leading cubic coefficient below $1/6$, and Shitov~\cite{shitov2019} sharpened this to
 \[
   \limsup_{n\to\infty}\frac{R_n}{n^3} \le \frac{7}{48} + \frac{15\,625}{798\,768} \approx 0.1654.
 \]
-Recently, Gu~\cite{gu2026} introduced a new asymptotic framework based on short-image closures, linear functionals on state pairs, and Hajnal's clique intersection inequality, proving $\limsup_{n\to\infty} R_n/n^3 < 1/8 = 0.125$.
+Hong~\cite{hong2026} subsequently obtained the coefficient $7/48$. Gu~\cite{gu2026} introduced a new asymptotic framework based on short-image closures, linear functionals on state pairs, and Hajnal's clique intersection inequality, proving $\limsup_{n\to\infty} R_n/n^3 < 1/8 = 0.125$.
 
-In this paper, we establish a substantial further improvement to the unconditional cubic coefficient.
+We obtain the following explicit upper bound.
 
 \begin{theorem}[Main Theorem]\label{thm:main}
 For complete synchronizing automata over arbitrary finite alphabets,
 \[
   \limsup_{n\to\infty}\frac{R_n}{n^3}
   \le \frac{5\,786\,025\,327\,509}{48\,000\,000\,000\,000}
-  < \frac{121}{1000}.
+  < 0.12055.
 \]
 \end{theorem}
 
 \subsection*{Overview of the proof}
 After the standard reduction to strongly connected automata, we extract along a subsequence a monotone defect profile $d(t) = \lim D(\lfloor tn^2 \rfloor)/n$, where $D(j) = \max_{|w|\le j}(n - |Qw|)$, and let $c = d(0+)$ and $m = 1-c$. A subquadratic word $v$ yields a \emph{stable image} $A = Qv$ of size $(m+o(1))n$ such that every short return $g = uv$ ($|u| \le n-1$) maps $A$ into $A$ while missing only $o(n)$ states. Inside $A$, we track the fast-merge graph $H_t = E_{\lfloor tn^2\rfloor}[A]$, whose vertices at any positive continuity point of its normalized degree profile $f(t)$ all have degree $(f(t)+o(1))n$ and whose adjacency rows are uniformly preserved up to $o(n)$ errors by short returns.
 
-Gu's bound approaches $1/8$ when the initial defect $c$ is small or moderate, because the linear-functional closure method requires short images to have negligible fast-merge degree, and because compression times of sets of size $s \in (m/3, m/2)$ are bounded only by the degree-sum curve $g_c(s)$. We overcome these bottlenecks via three mechanisms:
+We extend Gu's short-image framework in three directions:
 
 \begin{enumerate}
-  \item \emph{Skew-symmetric low-rank recovery (Section~\ref{sec:skew}).} Using generic pairwise linear forms $L_{ij}(v) = z_i^\top v_j - z_j^\top v_i$, we show by a transcendence-degree estimate on skew-symmetric matrices (Lemma~\ref{lem:skew-recovery}) that the forms outside a missing-edge graph $B$ span all pairwise forms even when $\Delta(B)$ is linear in the number of vertices. Coupled with a two-threshold closure and spectral truncation (Theorem~\ref{thm:closure}), this bounds the total number of fast-merging pairs appearing in any image $Aw$ of arbitrary length, tightening the compression profile across all intermediate ranks (Theorem~\ref{thm:profile}).
+  \item \emph{Skew-symmetric low-rank recovery (Section~\ref{sec:skew}).} Using generic pairwise linear forms $L_{ij}(v) = z_i^\top v_j - z_j^\top v_i$, we show by a transcendence-degree estimate on skew-symmetric matrices (Lemma~\ref{lem:skew-recovery}) that the forms outside a missing-edge graph $B$ span all pairwise forms even when $\Delta(B)$ is linear in the number of vertices. Coupled with a two-threshold closure and spectral truncation (Theorem~\ref{thm:closure}), this bounds the total number of fast-merging pairs appearing in any image $Aw$ of arbitrary length, giving a compression profile for intermediate ranks (Theorem~\ref{thm:profile}).
 
-  \item \emph{A quantitative mixing inequality on the stable image (Section~\ref{sec:mixing}).} Inspired by quantitative Kemperman inequalities on connected compact groups~\cite{kemperman1964,tao2012}, we prove directly for $H_t$ that any two subsets $U, V \subseteq A$ of limiting densities $x, y$ satisfy
+  \item \emph{A quantitative mixing inequality on the stable image (Section~\ref{sec:mixing}).} Inspired by quantitative Kemperman inequalities on connected compact groups~\cite{kemperman1964,tao2011}, we prove directly for $H_t$ that any two subsets $U, V \subseteq A$ of limiting densities $x, y$ satisfy
   \[
     \liminf_{n\to\infty}\frac{e_{H_t}(U,V)}{n^2} \ge p(x + y + f(t) - m - p)
   \]
-  for all $0 \le p \le \min(x,y,f(t))$ (Theorem~\ref{thm:mixing}). Here the role of group connectedness is played by the impossibility of a nontrivial partition of $A$ permuted by all short returns (Lemma~\ref{lem:no-partition}), achieved via extremal minimization, spectral packing of translates, and exact rounding of sorted degree vectors. Setting $U=V$ yields an explicit lower bound $P_m(b,f)$ on the maximum degree of any dense induced subgraph $H_t[U]$ (Corollary~\ref{cor:induced-deg}).
+  for all $0 \le p \le \min(x,y,f(t))$ (Theorem~\ref{thm:mixing}). The proof uses extremal minimization, spectral packing of translates, and exact rounding of sorted degree vectors. The absence of a nontrivial partition of $A$ permuted by all short returns (Lemma~\ref{lem:no-partition}) plays the role of connectedness. Setting $U=V$ yields an explicit lower bound $P_m(b,f)$ on the maximum degree of any dense induced subgraph $H_t[U]$ (Corollary~\ref{cor:induced-deg}).
 
-  \item \emph{Rooted triangle sparsity and iterative neighbourhood thinning (Section~\ref{sec:thinning}).} Let $T$ be the worst-case normalized compression time for sets of fixed limiting density strictly above $m/3$. Uniform return invariance forces rooted embedding counts of any fixed graph in $H_t$ to be nearly vertex-independent; thus a positive density of triangles in $H_t$ would bound the independence number of $H_t$ by $(m/3 + o(1))n$. Consequently $H_t$ has $o(n^3)$ triangles for all $t < T$ (Lemma~\ref{lem:triangles}). Merging an edge of $H_\lambda$ ($\lambda > k = c^2/2$) that has $o(n)$ common neighbours in $H_t$ produces a state whose image under every medium-length word retains $o(n)$ fast neighbours. Repeatedly prepending this word and routing the sparse vertex to a maximum-degree vertex of the current image deletes at least $P_m(b, F_c(T-jk))n$ states per step (Theorem~\ref{thm:thinning}), directly truncating the compression integral.
+  \item \emph{Rooted triangle sparsity and iterative neighbourhood thinning (Section~\ref{sec:thinning}).} Let $T$ be the worst-case normalized compression time for sets of fixed limiting density strictly above $m/3$. Uniform return invariance forces rooted embedding counts of any fixed graph in $H_t$ to be nearly vertex-independent; thus a positive density of triangles in $H_t$ would bound the independence number of $H_t$ by $(m/3 + o(1))n$. Consequently $H_t$ has $o(n^3)$ triangles for all $t < T$ (Lemma~\ref{lem:triangles}). Merging an edge of $H_\lambda$ ($\lambda > k = c^2/2$) that has $o(n)$ common neighbours in $H_t$ produces a state whose image under every medium-length word retains $o(n)$ fast neighbours. Repeatedly prepending this word and routing the sparse vertex to a maximum-degree vertex of the current image reduces the rank by at least $(P_m(b, F_c(T-jk))-o(1))n$ per step (Theorem~\ref{thm:thinning}), giving additional caps on the compression integral.
 \end{enumerate}
 
-In Section~\ref{sec:main-proof}, we combine these profiles with Shitov's prefix bound~\cite{shitov2019} and verify the resulting two-parameter integral bound over $(c,T) \in [0,1] \times [0,1/2]$ by an exact integer interval enclosure using directed rounding (no floating-point arithmetic). Section~\ref{sec:remarks} briefly discusses the remaining obstacle to proving $R_n = o(n^3)$.
+In Section~\ref{sec:main-proof}, we combine these profiles with Shitov's prefix bound~\cite{shitov2019} and verify the resulting two-parameter integral bound over $(c,T) \in [0,1] \times [0,1/2]$ by an exact integer interval enclosure with directed rounding.
 
 %======================================================================
 \section{Preliminaries and Asymptotic Profiles}\label{sec:prelim}
@@ -129,7 +129,11 @@ Every complete synchronizing automaton $\mathcal{A}$ on $n$ states has a unique 
 Since $\mathcal{A}$ is synchronizing, a reset state is reachable from every state, so there is a unique sink strongly connected component $Q_0$. Routing one state outside $Q_0$ into $Q_0$ at a time takes at most $n-1$ letters per state and at most $n(n-1)$ letters in total, after which a reset word for $\mathcal{A}|_{Q_0}$ synchronizes $Q$. Since $n(n-1) = o(n^3)$ and $\rt(\mathcal{A}|_{Q_0}) \le R_{|Q_0|}$, any sequence attaining $\alpha > 0$ must have $|Q_0| \to \infty$ and $\rt(\mathcal{A}|_{Q_0})/|Q_0|^3 \to \alpha$.
 \end{proof}
 
-We therefore restrict attention to a sequence of strongly connected synchronizing automata $\mathcal{A}_n$ with $n \to \infty$. Passing to a subsequence by diagonal selection on $\Q_{>0}$, the limit $\tilde{d}(q) = \lim_{n\to\infty} D(\lfloor qn^2\rfloor)/n$ exists for every $q \in \Q_{>0}$ and is nondecreasing. Defining $d(t) = \sup_{q \in \Q_{>0},\, q < t} \tilde{d}(q)$ for $t > 0$ gives a bounded nondecreasing function on $(0,\infty)$ such that at every continuity point $t > 0$ of $d$,
+We therefore restrict attention to a sequence of strongly connected synchronizing automata $\mathcal{A}_n$ with $n \to \infty$. By diagonal selection, pass to a subsequence on which the limit
+\[
+  \tilde{d}(q)=\lim_{n\to\infty}D(\lfloor qn^2\rfloor)/n
+\]
+exists for every positive rational $q$. This defines a nondecreasing function on $\Q_{>0}$. For $t>0$, putting $d(t)=\sup_{q\in\Q_{>0},\,q<t}\tilde{d}(q)$ gives a bounded nondecreasing function on $(0,\infty)$ such that at every continuity point $t>0$ of $d$,
 \[
   \lim_{n\to\infty} \frac{D(\lfloor tn^2\rfloor + r_n)}{n} = d(t)
 \]
@@ -377,7 +381,7 @@ Fix a positive continuity point $t$ of the degree profile $f$ with $f = f(t) > 0
 \]
 count ordered incidences in $H$ (counting internal edges in both orders).
 
-The following result has the form of the quantitative Kemperman inequality for connected compact groups~\cite{kemperman1964,tao2012}, adapted directly to the graphs $H_t$ via uniform return invariance~\eqref{eq:M1} and Lemma~\ref{lem:no-partition}.
+The following result has the form of the quantitative Kemperman inequality for connected compact groups~\cite{kemperman1964,tao2011}, adapted directly to the graphs $H_t$ via uniform return invariance~\eqref{eq:M1} and Lemma~\ref{lem:no-partition}.
 
 \begin{theorem}[Two-set mixing inequality]\label{thm:mixing}
 Let $U, V \subseteq A$ satisfy $|U|/n \to x$ and $|V|/n \to y$. Then for every $p$ with $0 \le p \le \min(x, y, f)$,
@@ -517,9 +521,9 @@ Let $t \in (0, T)$ be a continuity point of $f$ with $f(t) > 0$. Then $H_t$ cont
 \end{lemma}
 
 \begin{proof}
-We first show a general rooted-count invariance: for any fixed simple graph $\Gamma$ on $a$ vertices with a distinguished root $r \in V(\Gamma)$, the number $\operatorname{emb}_x(\Gamma, H_t)$ of labelled embeddings of $\Gamma$ into $H_t$ mapping $r \mapsto x$ varies by $o(n^{a-1})$ across $x \in A$. Indeed, given $x, x' \in A$, choose a short return $g$ with $xg = x'$. Discard the $o(n)$ vertices of $A$ where $g$ collides with another vertex or misses $Ag$; this discards $o(n^{a-1})$ tuples. For any edge of $\Gamma$ incident to $r$,~\eqref{eq:M1} applied to the row of $x$ shows that at most $o(n) \cdot n^{a-2} = o(n^{a-1})$ tuples change adjacency under $g$. For any non-root edge of $\Gamma$, summing~\eqref{eq:M1} over one endpoint again shows at most $o(n^2) \cdot n^{a-3} = o(n^{a-1})$ tuples change adjacency. Thus $\operatorname{emb}_x(\Gamma, H_t) \le \operatorname{emb}_{x'}(\Gamma, H_t) + o(n^{a-1})$, and routing $x' \to x$ gives the reverse inequality.
+We first show a general rooted-count invariance: for any fixed simple graph $\Gamma$ on $a$ vertices with a distinguished root $r \in V(\Gamma)$, the number $\operatorname{emb}_x(\Gamma, H_t)$ of labelled embeddings of $\Gamma$ into $H_t$ mapping $r \mapsto x$ varies by $o(n^{a-1})$ across $x \in A$. Indeed, given $x, x' \in A$, choose a short return $g$ with $xg = x'$. At most $2(|A|-|Ag|)=o(n)$ vertices belong to nonsingleton fibres of $g$. Discard the tuples whose non-root entries include any of these vertices, removing $o(n^{a-1})$ tuples; on the remaining tuples, applying $g$ is injective and preserves distinctness of the entries. For any edge of $\Gamma$ incident to $r$,~\eqref{eq:M1} applied to the row of $x$ shows that at most $o(n) \cdot n^{a-2} = o(n^{a-1})$ tuples change adjacency under $g$. For any non-root edge of $\Gamma$, summing~\eqref{eq:M1} over one endpoint again shows at most $o(n^2) \cdot n^{a-3} = o(n^{a-1})$ tuples change adjacency. Thus $\operatorname{emb}_x(\Gamma, H_t) \le \operatorname{emb}_{x'}(\Gamma, H_t) + o(n^{a-1})$, and routing $x' \to x$ gives the reverse inequality.
 
-Now pass to a further subsequence supplying sets $S_n$ of size $\lceil sn \rceil$ ($s > m/3$) with $\liminf \tau(S_n)/n^2 > t$. Then $S_n v$ is an independent set of $H_t$ of size $(s + o(1))n > (m/3 + \epsilon')n$ for a fixed $\epsilon' > 0$. Apply the rooted count to $\Gamma = K_3$: if $H_t$ had at least $\delta n^3$ ordered triangles along a subsequence, then every $x \in A$ would lie in $(t_3 + o(1))n^2$ ordered triangles with $t_3 \ge \delta/m > 0$. Counting incidences between vertices of the independent set $S_n v$ and ordered triangles $(x_1, x_2, x_3)$ in $H_t$: each ordered triangle contains at most $1$ vertex of $S_n v$, whereas each vertex of $S_n v$ appears in $3(t_3 + o(1))n^2$ ordered triangles across the three positions. Comparing with the total $|A|(t_3 + o(1))n^2$ gives $3|S_n v| \le |A| + o(n)$, contradicting $s > m/3$.
+Pass to a further subsequence with sets $S_n$ of size $\lceil sn \rceil$ for some $s>m/3$, satisfying $\liminf \tau(S_n)/n^2>t$. Then $S_n v$ is an independent set of $H_t$ of size $(s+o(1))n$. Apply the rooted count to $\Gamma=K_3$. If $H_t$ has at least $\delta n^3$ ordered triangles along a subsequence, pass to a further subsequence on which their normalized count converges. For every $x\in A$, the number with first vertex $x$ is then $(t_3+o(1))n^2$, where $t_3\ge\delta/m>0$. Counting incidences between vertices of the independent set $S_n v$ and ordered triangles $(x_1, x_2, x_3)$ in $H_t$: each ordered triangle contains at most $1$ vertex of $S_n v$, whereas each vertex of $S_n v$ appears in $3(t_3 + o(1))n^2$ ordered triangles across the three positions. Comparing with the total $|A|(t_3 + o(1))n^2$ gives $3|S_n v| \le |A| + o(n)$, contradicting $s > m/3$.
 \end{proof}
 
 We now convert triangle sparsity and Corollary~\ref{cor:induced-deg} into an iterative word construction that deletes a large neighbourhood at each step.
@@ -627,7 +631,7 @@ To bound the right-hand side of~\eqref{eq:total-bound} rigorously over $[0, 1] \
   \item \emph{Thinning cap for small $c$.} Whenever $D \le 1/20$, set $j = \min(120, \lfloor 0.63/D \rfloor)$. If $jK < a$, then $jk < T$ throughout the rectangle. Compute a lower bound $f_{\mathrm{low}}$ on $F_c(T - jk)$ at $u = a - jK$ as in step~1, and iterate~\eqref{eq:M6} $j$ times starting from $M \ge m$ with $f_{\mathrm{low}}$ in place of $F_c(T - jk)$, rounding each removal $P_M(b', f_{\mathrm{low}})$ downward. Because $P_m(b', f)$ is nonincreasing in $m$ and nondecreasing in $f$, and $b' \mapsto b' - P_m(b', f)$ is nondecreasing in $b'$, the resulting integer $B$ satisfies $B \ge B_j$ throughout the rectangle. On every subinterval $i \le N/3$ whose right endpoint $r_i = i/N$ satisfies $(1 - D)(1 - r_i)/2 > B$, we have $m(1-r)/2 > B_j$ throughout the subinterval, so we apply the additional cap $jK$ (which is strictly smaller than $a \le b$).
 \end{enumerate}
 
-The verification script \nolinkurl{scripts/direct_attack/check_mixing_bound.py} in~\cite{repo2026} executes this exact integer computation in approximately $5$ seconds using Python's arbitrary-precision integers (no floating-point operations). Table~\ref{tab:enclosure} summarizes the verification parameters and outcome.
+The accompanying script \nolinkurl{check_mixing_bound.py} implements the interval enclosure using Python's arbitrary-precision integers and integer square roots. Table~\ref{tab:enclosure} records the verification parameters and outcome.
 
 \begin{table}[htbp]
 \centering
@@ -647,21 +651,19 @@ Decimal expansion & $0.12054219432310416\ldots < 0.12055$ \\
 \end{tabular}
 \end{table}
 
-Since every closed rectangle in the cover has upper enclosure at most the rational value in Table~\ref{tab:enclosure},~\eqref{eq:total-bound} completes the proof of Theorem~\ref{thm:main}. Note that the maximizing rectangle $[0.493, 0.4935] \times [0.274, 0.275]$ merely identifies where this system of inequalities is loosest; it does not imply the existence of automata approaching this constant.
+Since every closed rectangle in the cover has upper enclosure at most the rational value in Table~\ref{tab:enclosure},~\eqref{eq:total-bound} completes the proof of Theorem~\ref{thm:main}.
 
 %======================================================================
 \section{Concluding Remarks}\label{sec:remarks}
 %======================================================================
 
-Theorem~\ref{thm:main} reduces the unconditional cubic constant for synchronizing automata below $0.12055$, while the subcubic problem $R_n = o(n^3)$ remains open. It is instructive to identify the exact obstruction left by our method.
+Proposition~\ref{prop:f-lower} guarantees positive internal fast-merge degree density $f(t)$ at continuity points $c^2/2 < t < T$. A natural next question is whether $f(t)$ can remain zero on a nontrivial initial interval even when a set of linear size requires quadratic time to compress. Refining the closure bound to control the fast-merging pairs arising outside the stable image could lead to stronger compression profiles and ultimately to a subcubic reset bound.
 
-In our framework, the stable image $A = Qv$ has size $(m+o(1))n$ with $m = 1-c$. If $f(t) > 0$ for every $t > 0$—that is, if fast-merging pairs appear inside $A$ at arbitrarily small quadratic time scales—then an iterative Hall-matching argument on $H_t$ forces $\alpha(H_T) = o(n)$ for every $T > 0$, which in turn implies $R_n = o(n^3)$. In the present paper, Proposition~\ref{prop:f-lower} only guarantees $f(t) > 0$ for $t > k = c^2/2$, leaving open the possibility of an initial interval $(0, t_*)$ with $0 < t_* \le c^2/2$ on which $f(t) = 0$ even though the full automaton contains at least $\lfloor tn^2 \rfloor$ fast-merging pairs. Those pairs may lie outside $A$, or appear in distinct images without ever co-occurring inside $A$. Closing this initial vanishing gap—or proving directly that the amortized cost of rank drops is subcubic—appears to be the central next step toward $R_n = o(n^3)$.
+\paragraph{Computational certificate.}
+The ancillary file \nolinkurl{check_mixing_bound.py} reproduces the integer enclosure in Section~\ref{sec:main-proof} using only the Python standard library. Run it with Python~3.
 
-\paragraph{Reproducibility.}
-The exact integer verification script \nolinkurl{scripts/direct_attack/check_mixing_bound.py} is publicly available in~\cite{repo2026} and can be executed from the repository root by running
-\begin{center}
-  \texttt{python3 run.py script scripts/direct\_attack/check\_mixing\_bound.py}
-\end{center}
+\paragraph{Acknowledgment.}
+OpenAI Codex assisted the research, computational verification, and manuscript preparation.
 
 \bibliographystyle{plain}
 \bibliography{references}
