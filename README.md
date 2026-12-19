@@ -4,6 +4,8 @@
 
 ## 主要结果
 
+- [Global reset time through disjoint inverse sets](global/PROOF.md) gives two equivalent formulations of cubic delay, a description of minimizing images, and a subcubic bound under a return condition. The [remaining inequality](global/PROOF.md#target) concerns one word acting on a disjoint family of fixed-size sets.
+
 - [First appearances and an exact finite optimization](PROOF.md#problem4-arrival-cutoff) reduce the arbitrary-alphabet maximum at each defect to bounded size. At defect six the linear conjecture reduces to pure compression of [reachable 15-sets on 21 states, or arbitrary 11-sets on 17 states](PROOF.md#problem4-arrival-hajnal).
 - [Recursion across defects](PROOF.md#problem4-refill), [fractional occupancy](PROOF.md#problem4-fractional-clique) and [two-sided rank bounds](PROOF.md#problem4-two-sided-occupancy) apply in arbitrary defect. The [matching overlap](PROOF.md#problem4-matching-overlap) and [rotation](PROOF.md#problem4-rotation-entry) theorems prove the linear bound under their stated hypotheses.
 - [Alex Strugacz's computation and its extension](PROOF.md#problem4-strugacz-strip) give the binary value 17 for every `m=6, n-r=18`. The arbitrary-alphabet interval there is 17–18.
