@@ -24,6 +24,10 @@ F(n,n−5,r)≤min(n−r,18)；[全部十八步候选排除](#problem4-five-glob
 
 ## 目录
 
+- [Global reset time, total excess mass and a common cover](#global-capacity)
+- [Pair recovery in short images](#global-skew) and [an explicit reset bound](#global-skew-explicit)
+- [Avoidance from intervals of slow rank loss](#global-diameter-avoidance)
+- [Mixing on stable images](#global-pollard), [repeated neighbourhood removal](#global-rooted-thinning) and [the coefficient below 0.121](#global-mixing-coefficient)
 - [All-defect state bound and saturation](#problem4-arrival-cutoff)
 - [Recursion across defects](#problem4-refill) and [shortest-word cuts](#problem4-shortest-cuts)
 - [Fractional occupancy](#problem4-fractional-clique), [prefix and suffix dimensions](#problem4-two-sided-occupancy) and [the sharp rank cost](#problem4-cover-rank-gap)
@@ -56917,6 +56921,1072 @@ Exact reproducible checks (`py run.py script scripts/direct_attack/check_open_pr
 | Quotient transversals & Frankl barriers | 2,912 windows, Černý-6 pooled witness, ternary $n=6$ & $4$-cube | Windows $\le r-k_T(u)+1$, pooled $6\to 1$, barriers $3>1$ and $4>3$ |
 | Direction exclusions & circuits | Cube subsets $d\le 4$, DP $d=2..8$, $4m+2$ circuits | $n_0(d)=(4,5,11,23,43,81,152)$, $n_0^{\mathrm{prop}}=(5,9,15,25,41,69)$, $\Lambda=\binom n2$ |
 | Hong–Borisov rational certificates | 7 exact `Fraction` Bernstein proofs, frontier brackets, Case C polynomial | $37664413/259200000$, $\delta\ge 0.300732777897$, $\gamma_\ell=0.9,0.8$ bounds, $f_\kappa>0$ |
+
+<a id="global-capacity"></a>
+## Reset time, total excess mass and a common cover of the states
+
+Use right actions on a complete synchronizing automaton with $n\ge2$ states,
+arbitrary finite alphabet, reset threshold $R$ and $N=\binom n2$.
+Write $xw$ for the pushforward of a nonnegative row $x$ and $|x|$ for
+its total mass. A fibre of $u$ is a nonempty set $u^{-1}\{q\}$.
+The [fibre discrepancy argument](https://github.com/dongxuelian2/cerny-direct-attack/blob/07d6b70fed48e7b0295f427236b8efc4a23ca5f8/PROOF.md#cycle-rank)
+uses a prescribed total mass. Here we price the initial mass as well.
+This gives a common cover of the states and a bound on the total
+overflow at every intermediate word.
+
+**Theorem 1.** Let $0<a<1$ and $\lambda>0$. There exist a nonnegative
+row $x$ and a probability law on words $u$ with $|u|\le n/\lambda$
+having the following properties. Write $F_u(i)$ for the fibre at input
+$i$, $m_F=x(F)$, $t_F=(xw)(F)$, $d_F=(1-m_F)_+$ and
+$g_i=\mathbb E d_{F_u(i)}$.
+
+1. Each $x_i\le1-a$, and
+   $$
+   2(1-a)|x|\ \ge\
+   \min_v\{\operatorname{rank}(v)+\lambda |v|\}-2an .
+   \tag{C1}
+   $$
+2. Every word $w$ satisfies
+   $$
+   \sum_{q\in Q} L_a((xw)_q) \le \lambda |w|,\qquad
+   L_a(t)=\begin{cases}
+   (t-1+a)_+^2&0\le t\le1,\\
+   a^2+2a(t-1)&t\ge1 .
+   \end{cases}                                                   \tag{C2}
+   $$
+3. We have $0\le g_i\le a$ with equality $g_i=a$ on the support of
+   $x$. For every word $w$,
+   $$
+   2\sum_i(xw)_i(a-g_i)+
+   \mathbb E\sum_{F\text{ fibre of }u}
+       \left( ((1-t_F)_+-d_F)^2+2d_F(t_F-1)_+\right)
+      \le\lambda |w| .                                            \tag{C3}
+   $$
+   In a strongly connected automaton with $|x|>0$, the same cover
+   satisfies $a-g_i\le n(n-1)\lambda/(2|x|)$ at every state.
+
+*Proof.* Set $f(t)=1-(1-t)_+^2$ for $t\ge0$, and maximize
+$$
+ J(z)=\min_v\left\{\sum_q f((zv)_q)+\lambda |v|\right\}-2a|z|
+ \quad(z\ge0).
+$$
+The empty word bounds the minimum by $n$, so a finite set of words
+suffices. For any row $y$ clip each entry at $1-a$, obtaining $y'$.
+For each $v$ the loss in the sum of $f$ under clipping is at most
+$\sum_i(f(y_i)-f(y'_i))$, by decreasing marginal increments.
+Hence $J(y')-J(y)\ge\sum_i L_a(y_i)$. Compactness on the clipped
+box gives a global maximizer $x$. The all-ones row and $f(t)\le2t$
+give (C1). Since $J(xw)\ge J(x)-\lambda|w|$ by concatenation,
+clipping $xw$ gives (C2).
+
+Call a word active if it attains the minimum at $x$. At the maximum,
+a convex combination of the active gradients has entries zero
+where $x_i>0$ and nonpositive elsewhere. Indeed, if their convex hull
+missed this closed cone, strict separation would give a direction
+nonnegative at zero coordinates with positive derivative for every
+active word. A sufficiently small move in that direction increases
+the finite minimum. The gradient for $u$ has entries
+$2d_{F_u(i)}-2a$, giving the desired law and the assertions on $g$.
+For $m,t\ge0$ and $d=(1-m)_+$ we have
+$$
+ f(m)+2d(t-m)-f(t)=((1-t)_+-d)^2+2d(t-1)_+ .
+$$
+Compare each active $u$ with $wu$, sum this identity over its fibres,
+and average. The linear term is $2(xw-x)g=-2\sum_i(xw)_i(a-g_i)$.
+This proves (C3). Routing an atom of mass at least $|x|/n$ to any
+state within $n-1$ steps proves the last assertion. $\square$
+
+**Consequences at the cubic scale.** Every pair merges in at most $N$
+letters by a shortest path of distinct unordered pairs. Thus
+$R\le |v|+(\operatorname{rank}(v)-1)N$ for all $v$.
+If $R\ge\delta n^3$ for a fixed $0<\delta<1/2$, take
+$\lambda=1/N$ and $a=\delta/2$. Then $|x|\ge\delta n/2$,
+$g_i=a+O_\delta(1/n)$ under strong connectivity, and
+$$
+ \sum_q ((xw)_q-1)_+\le |w|/(2aN).
+$$
+In particular, for every $s>0$, the number of coordinates above
+$1-a+s$ is at most $|w|/(N L_a(1-a+s))$. The same estimate applies
+to one word chosen after inspecting the entire row and the law.
+Conversely, any sequence with $|x|\ge c n$ and
+$\sum_q((xw)_q-1)_+\le C|w|/n^2$ for every $w$, with fixed
+$c,C>0$, has $R\ge(cn-1)n^2/C$ by evaluation at a reset.
+
+<a id="global-skew"></a>
+## A compression bound from the degrees inside short images
+
+Let $E_j$ join distinct states which some word of length at most $j$
+merges, and let $G_j$ be the complementary simple graph.
+Write $\tau(S)$ for the shortest length compressing $S$, for $|S|\ge2$.
+All lengths count letters of the original automaton.
+
+The starting point is [Alex Gu's argument](https://doi.org/10.5281/zenodo.25196201)
+with short images, closure under a neighbourhood rule and linear
+functionals on pairs. We allow a positive density of missing edges of
+$G_j$ in **each** short image. A rank estimate for skew matrices
+recovers their functionals from the edges present in that image.
+
+<a id="global-skew-recovery"></a>
+### Recovering missing pairs
+
+For $m$ points and $1\le d<m$, choose vectors $z_i\in\mathbb R^d$
+whose entries together are algebraically independent over $\mathbb Q$.
+Use the forms
+$$
+   L_{ij}(v)=z_i^{\mathsf T}v_j-z_j^{\mathsf T}v_i
+       \qquad(i<j),\quad v\in(\mathbb R^d)^m.
+$$
+For a graph $B$ on the points write $e=|E(B)|$, $b=\Delta(B)$,
+and $r=m-d$. Define
+$$
+   C_r(l)=
+   \begin{cases}
+      lr-\binom{l+1}2 & l<r,\\
+      \binom r2 & l\ge r .
+   \end{cases}
+$$
+
+**Lemma 2.** If for $1\le l\le\lfloor m/2\rfloor$,
+$$
+             \min(e,2lb)\le C_r(l),                                  \tag{S1}
+$$
+then the forms for pairs outside $B$ span all the forms on the $m$ points.
+
+*Proof.* Put the $z_i$ in the rows of $Z$.
+A relation on the forms is a skew matrix $A$ with $AZ=0$, using its
+upper triangular entries as coefficients. If $P$ is any $r\times m$
+matrix whose rows form a basis of $\ker Z^{\mathsf T}$, these relations
+are exactly $P^{\mathsf T}DP$, for arbitrary skew $r\times r$ matrices
+$D$. This follows by taking coordinates in a basis adapted to the
+column space of $Z$. In particular the space of relations has dimension
+$\binom r2$. Recovery asks that this space project onto the full set of
+coordinates indexed by $B$. By duality the obstruction is a nonzero
+skew matrix $W$ supported on $B$ with $PWP^{\mathsf T}=0$.
+
+First take $P$ with algebraically independent entries. Suppose such a
+$W$ has rank $2l$. Scale one nonzero entry to one. Its entries then
+have transcendence degree at most $\min(e,2lb)-1$. Indeed a skew matrix
+of rank $2l$ has a nonsingular principal submatrix of size $2l$,
+by successive elimination of a nonzero off-diagonal pair and its
+skew Schur complement. The rows of those indices determine the whole
+matrix by the zero Schur complement. They meet at most $2lb$ edge
+coordinates. Normalize at an edge among them.
+
+Over the field generated by $W$, change coordinates to split the
+alternating form into a nondegenerate part of dimension $2l$ and its
+radical. The projections of the rows of $P$ to the first part span a
+totally isotropic subspace of dimension $j\le\min(r,l)$. A choice of $j$
+independent projected rows uses at most $2lj-\binom j2$ parameters,
+since each successive row satisfies one independent linear constraint
+for each earlier row. The other projected rows use at most $j(r-j)$
+parameters. The radical coordinates use at most $r(m-2l)$.
+The resulting deficit from $rm$ is at least
+$$
+           (r-j)(2l-j)+\binom j2\ \ge\ C_r(l),
+$$
+the minimum occurring at $j=\min(r,l)$. Together with (S1) this bounds
+the transcendence degree of $P$ by $rm-1$, a contradiction.
+
+Finally, the existence of one such $P$ gives one full column rank $Z$
+with the asserted span by taking a basis of $\ker P$. The rank of all
+forms at any full column rank $Z$ is $\binom m2-\binom r2$.
+A minor of this size among the available forms is therefore a nonzero
+polynomial in $Z$. It stays nonzero at algebraically independent entries.
+The same choice works on every required subset of a finite ambient set.
+$\square$
+
+For $0\le h\le b_0$ and $b_0>0$ put
+$$
+  q(b_0,h)=\begin{cases}
+  \sqrt{b_0h}& h\le b_0/16,\\
+  2h+b_0/8& h\ge b_0/16 .
+  \end{cases}                                                       \tag{S2}
+$$
+If $m=(b_0+o(1))n$, $b\le (h+o(1))n$, it suffices to take
+$r/n$ above $q(b_0,h)$ by a fixed positive amount, with $r<m$.
+Here are the finite comparisons. For $l\ge r$ it suffices that
+$r(r-1)\ge mb$. For $l<r$ divide (S1) by $l$. Up to $m/4$ we can
+use $2b+(l+1)/2\le r$. Above $m/4$ use
+$mb/(2l)+(l+1)/2\le r$, whose left side is convex in $l$ and
+therefore controlled by its two endpoint values at $m/4$ and $r$.
+When $r\le m/4$ the first range alone requires $r\ge4b+1$,
+which follows with room in the first branch of (S2) for $r/n$
+strictly above the threshold. When $r>m/4$ the requirement at $m/4$
+is $r\ge2b+m/8+1/2$. For $h\le b_0/16$ its limiting right side
+after division by $n$ is at most $b_0/4$, with equality at the
+junction. For $h\ge b_0/16$ use
+$2h+b_0/8\ge\sqrt{b_0h}$.
+
+<a id="global-skew-closure"></a>
+### A finite-time closure bound
+
+Consider a sequence of automata. Fix $P=\lceil n^{5/4}\rceil$, a set
+$A$ of size $(b_0+o(1))n$ and a time $t$ which may depend on $n$.
+Suppose every $Y=Au$ with $|u|\le P$ satisfies
+$$
+       |Y|=|A|-o(n),\qquad
+       \Delta(E_{t+P}[Y])\le(h+o(1))n                               \tag{S3}
+$$
+uniformly. Write $q=q(b_0,h)$, and assume $q<b_0$.
+
+**Theorem 3.** The number of edges of $E_t$ lying in at least one
+$Aw$, over words of arbitrary length, is at most
+$$
+                   \left(\frac{(1-b_0+q)^2}2+o(1)\right)n^2.          \tag{S4}
+$$
+
+*Proof.* Fix $\epsilon>0$ with $q+4\epsilon<b_0$. Use
+$d=\lfloor(b_0-q-4\epsilon)n\rfloor$ and
+$D=\lfloor(b_0-q-2\epsilon)n\rfloor$.
+Every short image has minimum degree at least $D+\epsilon n$ in
+$G_{t+P}$ for large $n$, since $q\ge h$. By Lemma 2, on each such
+image the forms of $G_{t+P}$ span all its pair forms in dimension $d$.
+
+We give the closure argument with the two separate thresholds.
+At stage $i$, $0\le i\le P$, close a set $X$ by adding a vertex $y$
+whenever some $|u|\le i$ has
+$$
+        |\{p\in A:pu\in X\cap N_{G_{t+P-i}}(y)\}|\ge D .
+$$
+Iterate to stability and write $C_i(X)$ for the resulting least closed
+superset. The rule is monotone both in $X$ and in $i$.
+Every added vertex has at least $d$ distinct earlier neighbours in $G_t$
+by (S3). Also $C_i(X)a\subseteq C_{i+1}(Xa)$ for each letter $a$ and
+$i<P$. Indeed every witnessing edge stays an edge after $a$ when the
+time threshold decreases by one, and the same inputs witness the rule
+with $ua$.
+
+Partition the short images into boundedly many classes so that two in
+one class satisfy
+$\|B({\bf1}_X-{\bf1}_Y)\|_1\le \epsilon^2 n^2/8$,
+where $B$ is the adjacency matrix of $G_{t+P}$. To see this, truncate
+the spectral decomposition to eigenvalues of modulus at least
+$\xi n$, $\xi=\epsilon^2/64$. The retained rank is at most $\xi^{-2}$
+by the squared Frobenius norm. Cover the retained images of the
+indicator columns, of norm at most $n^{3/2}$, by balls of radius
+$\xi n^{3/2}$ in this space. Two in one ball have full images at
+distance at most $4\xi n^{3/2}$ in Euclidean norm, as required.
+
+If $X,Y$ in the same class both occur by length $i$, every vertex of
+$Y$ except at most $\epsilon n/8$ has at least $D$ neighbours in $X$.
+These vertices enter $C_i(X)$ using the word for $X$. Each remaining
+vertex has at least $D$ neighbours among those just covered, using
+the word for $Y$. Thus $C_i(X)=C_i(Y)$ by symmetry.
+Track one earliest image per class, with closure empty before its
+first appearance. Each sequence of closures grows at most $n$ times.
+Since $P/n\to\infty$, at some step $i\to i+1$ they all stay fixed.
+Their nonempty members at that step contain $A$ in one of them,
+and each letter sends each member into a member by the shift inclusion
+and the equality within classes. Consequently every $Aw$ lies in such
+a closure.
+
+On a set of at least $d$ points, vanishing of all pair forms means
+$v_p=M z_p$ for one symmetric matrix $M$. Indeed, the values on a
+basis define $M$, the pair constraints there give symmetry, and the
+constraints against the basis then force each remaining value.
+The same argument extends the formula to a new point with $d$
+earlier neighbours. For a vector annihilated by all $G_t$ forms,
+Lemma 2 gives this formula on each starting image and the rule extends
+it to that closure. Thus every pair in the closure has its form in the
+span of the $G_t$ forms. Each such pair from $E_t$ gives an independent
+relation by its own coordinate. The full relation space has dimension
+$\binom{n-d}2$. Divide by $n^2$ and let $\epsilon\downarrow0$.
+$\square$
+
+<a id="global-skew-profile"></a>
+### From a slow set to a degree bound
+
+Take a sequence of strongly connected synchronizing automata with
+$n\to\infty$. Set $D(j)=\max_{|w|\le j}(n-|Qw|)$.
+After passage to a subsequence let
+$$
+ d(t)=\lim_n D(\lfloor tn^2\rfloor)/n,\qquad
+ c=d(0+),\qquad m=1-c .
+$$
+Here and below a monotone profile is taken at its continuity points.
+Indeed, extract on the positive rationals and use the left limits of
+the resulting function. Squeezing between rationals gives convergence
+at continuity points, including under $o(n^2)$ perturbations of time.
+By taking continuity points tending sufficiently slowly to zero one
+gets words $v$ of length $o(n^2)$ with $A=Qv$ of size $(m+o(1))n$.
+Every word of length $o(n^2)$ has defect at most $(c+o(1))n$, by
+comparison with each fixed positive continuity point. In particular
+every return $uv$ with $|u|=o(n^2)$ maps $A$ into $A$ missing $o(n)$
+points, since its image is $Qvuv$.
+
+We give the degree argument of [Gu, Sections 4–5](https://doi.org/10.5281/zenodo.25196201)
+in this notation. Suppose $|S|/n\to s>0$ and
+$\liminf\tau(S)/n^2>T>0$. Then $Sv$ has size $|S|$, so $s\le m$.
+For $0<t<T$ and $P=\lceil n^{5/4}\rceil$,
+$$
+  \max_{|u|\le P}\Delta(E_{\lfloor tn^2\rfloor+P}[Au])
+       \le ((m-2s)_++o(1))n.                                        \tag{S5}
+$$
+
+*Proof.* A violating vertex $y\in Au$ would give every $p\in A$ at
+least $((m-2s)_++\gamma)n$ neighbours in $E_{\lfloor t' n^2\rfloor}[A]$
+for some fixed $\gamma>0$ and $t<t'<T$, on a further subsequence.
+Indeed, route $p$ in at most $n-1$ steps to a preimage of $y$ under
+$vu$ and append $vu$. This map sends $A$ into $Au$ missing $o(n)$
+points. Lift one preimage of each hit neighbour.
+Thus all closed neighbourhoods in $G=G_{\lfloor t' n^2\rfloor}[A]$
+have size at most $(\min(m,2s)-\gamma/2)n$.
+
+Choose $t'$ also a continuity point of the subsequential limit of
+$\omega(G_{\lfloor t'n^2\rfloor}[A])/n$, where $\omega$ denotes
+clique number. Write $\mathcal F$ for the maps induced on $A$ by
+$uv$, $|u|\le n-1$, and $\mathcal F_i$ for products of at most $i$
+such maps including the identity. For fixed $J$ let $H$ be a maximum
+clique on $A$ at time $\lfloor t'n^2\rfloor+J(n+|v|)$. Its size
+$k$ satisfies $k\ge |S|$ by $Sv$, and $\omega(G)=k+o(n)$.
+Each $Hg$, $g\in\mathcal F_J$, is a clique of size $k$ in $G$,
+since any earlier compression would compress $H$ in the allowed time.
+
+We use Hajnal's inequality in the following form. For $r$ cliques of
+size $k$ in a graph with clique number $k+\delta$, their intersection
+and union have sizes summing to at least $2k-(r-1)\delta$. Indeed,
+if $I,U$ are the old intersection and union, and $K$ is the next
+clique, $(I\setminus K)\cup(K\cap U)$ is a clique. Its size is at most
+$k+\delta$, so the sum decreases by at most $\delta$.
+
+Let $b_i$ be the smallest nonempty intersection size of at most $2^i$
+sets $Hg$ with $g\in\mathcal F_i$, $0\le i\le J$. The union in
+any such intersection lies in the closed neighbourhood of a common
+point. Thus $b_J\ge \gamma n/2-o(n)$ for each fixed $J$.
+Take $J\to\infty$ by diagonal selection so this bound holds,
+$J(n+|v|)=o(n^2)$ and all the translated cliques retain size $k$.
+Since $b_i$ decreases, some $i\le J-2$ has $b_i-b_{i+2}=o(n)$.
+Let $B$ realize $b_i$.
+
+For $g\in\mathcal F_2$, $Bg$ is a clique of size $b_i$.
+The intersection of the defining cliques translated by $g$ differs
+from $Bg$ by $o(n)$ points, since each extra point has at least two
+preimages in $A$ and $g$ misses $o(n)$ points. Thus if $Bg,Bg'$
+meet, they intersect in at least $b_{i+2}-o(n)=b_i-o(n)$ points.
+Meeting is an equivalence relation on these translates, by the
+strict half-size overlap. The unions of the classes partition $A$,
+since even the $Bf$, $f\in\mathcal F$, cover $A$ by routing.
+If there is one block, every vertex of $A$ has at least $b_i-o(n)$
+points of $B$ in its closed neighbourhood. Summing over $A$ gives
+$|A|(b_i-o(n))\le b_i(m-\gamma/2)n$, impossible.
+
+Every block is covered by its sets $Bf$ with $f\in\mathcal F$.
+Each $f'\in\mathcal F$ takes meeting sets of this kind to meeting
+sets, and takes disjoint ones to disjoint ones since $f'$ loses
+$o(n)$ points and a nonempty overlap has size $b_i-o(n)$.
+Hence each $f'$ permutes the blocks. Choose one representative per
+block in $X$, and put $W=v^{-1}(B')$ for one block $B'$.
+Exactly one element of $X$ goes into $W$ under every word of length
+at most $n-1$. This holds for all lengths by linearity. Indeed the
+span of the pushforward rows $\mathbf1_X u$ for words of length at
+most $j$ starts in dimension one and stabilizes by $n-1$, since
+one equality makes the span invariant. The rows in question
+annihilate the column $\mathbf1_W-\mathbf1_Q/|X|$. A reset gives count
+zero or $|X|\ge2$, a contradiction. $\square$
+
+**Theorem 4 (compression profile).** Along the chosen subsequence
+for every $S$ with $|S|/n\to s>0$,
+$$
+ \limsup\frac{\tau(S)}{n^2}\le
+ \min\left\{g_c(s),\frac12\left(c+q(m,(m-2s)_+)\right)^2\right\},
+ \quad
+ g_c(s)=\begin{cases}
+ \frac12-s-\frac c2(2s-c)_+&s<m/2,\\
+ c^2/2&s\ge m/2 .
+ \end{cases}                                                        \tag{S6}
+$$
+For $s>m$ the left side is zero, so use this directly when $m=0$.
+
+*Proof.* Pass to a subsequence attaining a positive limit and take
+$0<t<T$ below it. On a shortest word compressing $Sv$, follow one
+merged pair. With $j$ letters left its merge distance is exactly $j$,
+by minimality. The last $\lfloor tn^2\rfloor$ positive distances thus
+give distinct edges of $E_{\lfloor tn^2\rfloor}$ inside images $Aw$.
+Apply (S5) and Theorem 3, or the trivial pair count if $q\ge m$.
+This gives the second bound as $t$ increases to the limit, also
+giving $g_c$ when $2s\ge m$.
+
+For $2s<m$ use Gu's count. Each vertex lies in some short $Au$ by
+routing, hence has at least $(2s-o(1))n$ neighbours in
+$G_{\lfloor tn^2\rfloor}$. Those in $A$ have that many inside $A$.
+Each vertex outside $A$ has at least $((2s-c)_+-o(1))n$ neighbours
+in $A$. Sum the degrees internal to $A$, the full degrees outside,
+and the crossing edges once more. This leaves at most
+$(1/2-s-c(2s-c)_+/2+o(1))n^2$ pairs for the distinct edges above.
+$\square$
+
+<a id="global-skew-explicit"></a>
+### An explicit uniform bound
+
+**Theorem 5.** For the maximum reset threshold $R_n$ over complete
+synchronizing automata with $n$ states and any finite alphabet,
+$$
+              \limsup_{n\to\infty}R_n/n^3<0.12499 .                  \tag{S7}
+$$
+
+*Proof.* Strong connectivity suffices. Indeed there is a unique sink
+component, since a reset state is reachable from every state. Send
+the current image into that component in at most $n(n-1)$ steps by
+routing one outside state at a time, then reset the component. A
+positive limiting cubic ratio requires the component size to tend
+to infinity. Suppose there is a strongly connected sequence with
+limiting ratio at least $0.12499$, and extract the profiles in (S6).
+
+**Summation.** Let $\lambda_i$ be the minimum length to reach defect
+at least $i$, and $\Delta_i=\lambda_{i+1}-\lambda_i$ for $i\le n-2$.
+A positive gap forces every minimizer at $i$ to have rank $n-i$
+exactly and the gap is at most the compression time of its image.
+Put $C=n-|A|$ for the subquadratic word chosen above.
+Since $\lambda_C=o(n^2)$ and all gaps are at most $\binom n2$,
+we have $m>0$. We may integrate the upper bounds in (S6) on $[0,m]$.
+Indeed put $\Delta_i/n^2$ on $((n-i-1)/n,(n-i)/n]$ for $i\ge C$
+and zero elsewhere. The integral is $(R-\lambda_C)/n^3$ and bounded
+reverse Fatou applies. The same reasoning applies to any truncated
+sum and to bounds valid along further subsequences.
+
+Integration of $g_c$ gives [Gu's estimate](https://doi.org/10.5281/zenodo.25196201)
+$$
+ I(c)=\frac{1-c^2}8-\frac{c(1-2c)_+^2}8+\frac{c^2(1-c)}4,
+ \qquad
+ 8I(c)-1=\begin{cases}
+ -c(1-2c)(1-3c)&c\le 1/2,\\
+ c^2(1-2c)&c\ge 1/2 .
+ \end{cases}
+$$
+On $[0.0001,0.3]$ the product $c(1-2c)(1-3c)$ has concave
+logarithm and both endpoint values exceed $0.00008$. Also
+$I(c)<0.12499$ for $c\ge0.7$.
+
+For $0.3\le c<1/2$ bound the cost of reaching defect
+$H=\lfloor n/2\rfloor$ by Shitov's argument. If all gaps from $C$
+to $H-1$ are at most $n$, this cost is $O(n^2)$. Otherwise let $\rho$
+be the first index there with $\Delta_\rho>n$. An image $X$ of a
+minimizer at $\rho$ is injective under each word of length at most
+$n$, and $\lambda_\rho\le o(n^2)+n(\rho-C)$. At a positive gap
+$\Delta_i$ for $\rho\le i<H$, a minimizer has a singleton fibre
+$\{q\}$ since its rank exceeds $n/2$. Some word of length at most
+$n-1$ sends $X$ away from $q$, by the linear span argument in (S5)
+and injectivity. Prepending the word for $X$ and this avoiding word
+to the minimizer gives $\Delta_i\le\lambda_\rho+n$. Hence
+$$
+ \lambda_H\le n(H-\rho)(\rho-C)+o(n^3)
+ \le (\tfrac14(1/2-c)^2+o(1))n^3.
+$$
+Adding $\int_0^{1/2}g_c(s)\,ds$ to this coefficient gives
+$1/8+(1/2-c)(c^2-2c+1/2)/4\le1/8$.
+On $[1/2,0.7]$ use $I(c)\le1/8$.
+
+Over the entire range $0.3\le c\le0.7$ the strip
+$m/2-0.005<s<m/2$ is in the integrated part. Here $m-2s<0.01\le m/16$,
+so $q<0.084$. On this strip $g_c(s)\ge\min(c^2,c/2)$ and
+$$
+ \min(c^2,c/2)-(c+0.084)^2/2>0.016,
+$$
+by monotonicity up to $1/2$ and concavity thereafter. The second
+bound in (S6) therefore saves at least $0.00008$ on integration.
+
+**Consequences of near equality at small defect.** We are left with
+$0\le c<0.0001$. For every fixed $0.24\le s\le0.494$, eventually
+there is a set $S$ of size $\lceil sn\rceil$ with
+$$
+        \tau(S)>T(s)n^2,\qquad T(s)=1/2-s-0.005 .                    \tag{S8}
+$$
+Otherwise along a subsequence every larger set also compresses
+by that time. Integrating $1/2-s$ below $m/2$ and $c^2/2$ above it
+gives at most $1/8+c^2/4$. The extra bound on $[s,s+0.005]$ saves
+a triangle of area $0.005^2/2>0.00001+c^2/4$, impossible.
+By (S6) applied to maximum cliques and by (S8) at $s=0.494$,
+$$
+ \limsup_n\omega(G_{\lfloor tn^2\rfloor})/n\le1/2-t
+      \quad(c^2/2<t<1/2),\qquad
+ d(t)\le0.506\quad(0<t<0.001).                                       \tag{S9}
+$$
+
+**An initial increase.** Choose $\ell_0\in(9.5\cdot10^{-9},10^{-8})$
+so that $\ell_i=2.01^i\ell_0$, $0\le i\le9$, are continuity points of
+$d$, and put $d_i=d(\ell_i)$. We show $d_0\ge0.090$.
+
+In $A=Qv$ extract the monotone profile $f(t)$ of the maximum degree
+of $E_{\lfloor tn^2\rfloor}[A]$ divided by $n$. At continuity points
+the minimum degree has the same limit. Indeed every point can be
+sent to the maximizing vertex by a return of length at most $n+|v|$
+missing $o(n)$ points of $A$. Lifting its neighbours costs that
+additional length, so compare with the maximum at the correspondingly
+earlier time. Choose a continuity point $k\in(6\cdot10^{-9},8\cdot10^{-9})$.
+Then $f(k)>0$. Otherwise any $k'$ strictly between $c^2/2$ and $k$
+satisfies (S3) at time $\lfloor k'n^2\rfloor$ with $h=0$, by lifting
+from $Au$ back to $A$ along $u$. Theorem 3 and the last distinct
+pairs for $Sv$ from (S8) at $s=0.4$ would give $k'\le c^2/2$.
+
+Let $B=Sv$ for this $S$. Then $|B|/n\to0.4$ and $B$ is independent
+at every fixed normalized time below $0.095$ for large $n$.
+The neighbours $W$ of $B$ in $E_{\lfloor kn^2\rfloor}[A]$ lie outside
+$B$ and number at least $(0.4-o(1))n$, by counting the incident
+edges using the common degree limit $f(k)>0$.
+Choose $t\in(0.092,0.094)$ with $t,t-2k$ continuity points and
+$f(t)-f(t-2k)<0.001$. The integral of the difference over this
+interval is at most $2k$ by monotonicity. The distinct pairs at
+the end of a shortest compression give
+$$
+  f(t)\ge \frac{2t-(1-m^2)}m>0.183 ,
+$$
+by discarding all pairs outside the complete graph on $A$.
+
+For each $y\in W$, choose $x\in B$ and a word $u$ of length at most
+$kn^2$ merging them. The map $uv$ sends $A$ into $A$ missing at
+most $(d_0-c+o(1))n$ points, by the length of $vuv$. Lift the
+neighbours of the common output at time $\lfloor(t-2k)n^2\rfloor$.
+They give at least $(f(t-2k)-d_0+c-o(1))n$ common neighbours of
+$x,y$ at time $\lfloor tn^2\rfloor$, all outside $B$.
+Thus each $y\in W$ has at most $(a+o(1))n$ neighbours in $B$ there,
+where $a=f(t)-f(t-2k)+d_0-c$. Counting all edges incident to $B$
+at that time gives, when $a\le f(t)$,
+$$
+            0.4 f(t)\le0.4a+(m-0.8)f(t).
+$$
+Consequently $a\ge(3-m/0.4)f(t)\ge f(t)/2$ in either case.
+This proves $d_0>0.0905$.
+
+**Nine further increases.** Use the following rational constants.
+In row $i$, assume $a_i\le d_i\le0.506$. We prove
+$d_{i+1}-d_i>e_0$. Here $a_{i+1}=a_i+e_0$ and $a_9=0.524$.
+
+| $i$ | $a_i$ | $e_0$ | $\xi$ | $w$ | $j$ | $\eta$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.090 | 0.028 | 0.001 | 0.001 | 1500 | 0.006 |
+| 1 | 0.118 | 0.038 | 0.001 | 0.001 | 1500 | 0.006 |
+| 2 | 0.156 | 0.049 | 0.001 | 0.001 | 1500 | 0.006 |
+| 3 | 0.205 | 0.054 | 0.001 | 0.001 | 1500 | 0.006 |
+| 4 | 0.259 | 0.056 | 0.002 | 0.002 | 1100 | 0.007 |
+| 5 | 0.315 | 0.056 | 0.002 | 0.002 | 1100 | 0.007 |
+| 6 | 0.371 | 0.055 | 0.003 | 0.003 | 900 | 0.008 |
+| 7 | 0.426 | 0.053 | 0.003 | 0.003 | 900 | 0.008 |
+| 8 | 0.479 | 0.045 | 0.006 | 0.004 | 500 | 0.012 |
+
+Put $d=d_i$, $\ell=\ell_i$, $b=1-d$, $e=d_{i+1}-d$,
+$L=10^{-8}\cdot2.01^i$ and $h=e_0+\eta$.
+The table satisfies
+$$
+\begin{aligned}
+ &2\xi-(j-1)\frac{L(w+0.005+5L)}{w-L}>(1-\eta)^j,\\
+ &d/2-\xi-0.005-w-4L>
+          \tfrac12(d+(1-d)/8+2h)^2 .                              \tag{S10}
+\end{aligned}
+$$
+For the second inequality the difference is concave in $d$,
+so it suffices to substitute $a_i$ and $0.506$.
+We have $\ell<L<w$, $2h+b/8<b$ and $s=b/2+\xi\in[0.24,0.494]$.
+The [rational check](scripts/direct_attack/check_skew_reset_bound.py)
+verifies these comparisons by integer arithmetic.
+
+Take a word $z$ of length at most $\ell n^2$ attaining the largest
+defect by that time and put $X=Qz$. For all $|u|\le P$,
+$Y=Xu$ has size $(b+o(1))n$ uniformly, by continuity at $\ell$.
+Use (S8) at $s$, write $T=T(s)$ and put $t=T-w-4\ell>0$.
+Suppose $e\le e_0$. We claim
+$$
+  h_*=\limsup_n\ \max_{|u|\le P}
+          \Delta(E_{\lfloor tn^2\rfloor+P}[Xu])/n\le e+\eta .
+$$
+Otherwise on a subsequence choose a maximizing $y\in Xu$.
+From each $p\in X$ route to a preimage of $y$ under $zu$ in at
+most $n-1$ steps and append $zu$. This sends $X$ into $Y$ missing
+at most $(e+o(1))n$ points because the total length including the
+first $z$ is below $2.01\ell n^2$. Lifting the hit neighbours gives
+closed degrees at most $(b-h_*+e+o(1))n$ in every
+$G_{\lfloor\theta n^2\rfloor}[X]$ for $\theta\ge t+2\ell$.
+
+Partition $[t+2\ell,T-2\ell]$ into $\lceil w/\ell\rceil-1$
+equal intervals, each of length strictly above $\ell$.
+The normalized clique number on $X$ starts at most
+$s+0.005+w+2\ell+o(1)$ by (S9) and ends at least $s$ by $Sz$.
+Thus on some interval $[\theta_1,\theta_2]$ it drops by at most
+$\delta+o(1)$, where
+$$
+ \delta=\frac{\ell(w+0.005+5\ell)}{w-\ell}.
+$$
+A maximum clique at $\theta_2$ has size $k\ge sn$, and all its
+translates by words $rz$ with $|r|\le n-1$ are cliques of size
+$k$ at $\theta_1$. These translates cover $X$ by routing.
+For each $p\in X$ choose one containing $p$ and independently draw
+$j$ such cliques using uniform $p$. By Hajnal's inequality in (S5)
+their intersection has size at least
+$(2\xi-(j-1)\delta-o(1))n$ for every draw.
+For any vertex to be in a drawn clique, $p$ must belong to its
+closed neighbourhood. Thus the expected intersection size is at
+most $(b(1-\eta/b)^j+o(1))n\le((1-\eta)^j+o(1))n$.
+This contradicts the first inequality in (S10), proving the claim.
+
+The hypotheses of Theorem 3 now hold for $X$ with parameters $b,h$
+at time $\lfloor tn^2\rfloor$, since $q(b,h)\le 2h+b/8<b$.
+Also $\tau(Sz)>(T-\ell)n^2>tn^2$. Counting the last distinct pairs
+as in (S6) gives
+$$
+      t\le\tfrac12(d+q(b,h))^2\le\tfrac12(d+b/8+2h)^2 ,
+$$
+contrary to the second inequality in (S10). This proves the row.
+Induction gives $d_9>0.524$, whereas $\ell_9<0.001$ implies
+$d_9\le0.506$ by (S9). This proves (S7). $\square$
+
+<a id="global-diameter-avoidance"></a>
+## Turning intervals of slow rank loss into avoidance of fixed sets
+
+Consider a strongly connected synchronizing automaton. Keep the
+notation $D(t)$ for maximum defect within $t$ letters and write
+$\mu(p,q)$ for minimum merge time. For nonempty $F\subsetneq Q$
+write $a(F)=\min\{|w|:Qw\cap F=\varnothing\}$ and define
+$$
+ b(F)=\max_{p,q\in F}\mu(p,q)
+$$
+with $\mu(p,p)=0$. This parameter allows a separate merger for
+each pair. Write $A_j$ for the maximum of $a(F)$ over sets of
+size $j<n$, with $A_0=0$. These maxima are finite, since one
+can route a reset state outside any proper set.
+
+**Lemma 6.** For integers $s\ge0$, $r\ge1$ and $b\ge b(F)$,
+$$
+ a(F)>s+r(n-1+b)\quad\Longrightarrow\quad
+ D(s+r(n-1+b))\ge D(s)+r.                                           \tag{A1}
+$$
+Set
+$$
+ B(b)=\min_{s\ge0,\ r\ge1}
+  \{s+r(n-1+b):D(s+r(n-1+b))-D(s)<r\}.
+$$
+Then $B$ is nondecreasing and
+$$
+       a(F)\le B(b(F)),\qquad A_{j+1}\le A_j+B(A_j)
+                           \quad(0\le j<n-1).                       \tag{A2}
+$$
+
+*Proof.* Start with an image $X$ attaining defect $D(s)$.
+If $|X|\ge2$, some word of length at most $n-1$ sends a number
+of inputs from $X$ different from one into $F$, by the row span
+argument in (S5). In the zero case we have avoided $F$. In the
+other case two inputs already agree or their distinct outputs in
+$F$ merge within $b$ letters. We obtain a strict rank drop in at
+most $n-1+b$ steps. From a singleton we can route outside $F$
+within $n-1$ letters. Iteration proves (A1). The defining minimum
+exists by taking $r=n$. Decreasing $b$ preserves the strict test
+for the same $s,r$ by monotonicity of $D$, proving monotonicity of
+$B$.
+
+For a set $F$ of size $j+1$, avoid all but one of its points with
+a word $u$ of length at most $A_j$. If $Q u$ still meets $F$,
+then $U=u^{-1}F$ is a fibre of $u$. If $U=Q$, the word $u$ is a
+reset and appending at most $n-1$ letters avoids $F$. Otherwise
+$b(U)\le |u|$, and a word avoiding $U$ followed by $u$ avoids
+$F$. Since $B(b)\ge n-1$, both cases give (A2). $\square$
+
+The recursion relates two questions in
+[Szykuła's survey, Sections 2.2–2.4](https://arxiv.org/abs/2608.24245).
+In particular the cost of the second step depends on the extra
+defect on an interval, even if most of the defect is already
+present at its left endpoint.
+
+**Theorem 7 (several intervals).** For any $1\le k<n$ choose
+integers $s_i\ge0$, $H_i>s_i$ and put
+$e_i=D(H_i)-D(s_i)$ for $1\le i\le k$.
+Starting at $p_0=0$, suppose
+$$
+   p_i=p_{i-1}+s_i+(e_i+1)(n-1+p_{i-1}),
+       \qquad p_i-p_{i-1}\le H_i\quad(1\le i\le k).                  \tag{A3}
+$$
+Then $A_i\le p_i$ for $i\le k$. In particular, writing $N=\binom n2$,
+$$
+   R\le n p_k+\left(\left\lfloor\frac n{k+1}\right\rfloor-1\right)N.
+                                                                         \tag{A4}
+$$
+For one common pair $s,H$ and $e=D(H)-D(s)$ it suffices that
+$$
+       p_k=\left(n-1+\frac{s}{e+1}\right)
+                       ((e+2)^k-1)\le H .                           \tag{A5}
+$$
+
+*Proof.* The interval beginning at $s_i$ of length
+$(e_i+1)(n-1+p_{i-1})$ lies inside $[s_i,H_i]$. Thus (A1) with
+$r=e_i+1$ and (A2) give $A_i\le p_i$ by induction.
+While the current rank exceeds $\lfloor n/(k+1)\rfloor$, some
+fibre has size at most $k$. Prepend a word avoiding that fibre.
+This reduces rank by at least one. Finish by pair mergers.
+Solving the constant-coefficient recursion gives (A5). $\square$
+
+**Consequences.**
+
+* Suppose that for some $\delta>0$ there are integers
+  $s=O(n^{2-\delta})$ with $D(n^2)-D(s)=n^{o(1)}$ or zero.
+  Then $R=o(n^3)$, even for linear $D(s)$. For each fixed $k$,
+  (A5) gives $p_k=o(n^2)$ with $H=n^2$. Apply (A4) and let $k$
+  increase after taking the upper limit in $n$.
+* More quantitatively, $R\ge\gamma n^3$ and $1/(2(k+1))<\gamma$
+  force, for every $s\le n^2$,
+  $$
+     n(e+2)^k+s(e+2)^{k-1}\ \ge\ c_{\gamma,k} n^2,
+     \qquad e=D(n^2)-D(s),                                          \tag{A6}
+  $$
+  where one may take $c_{\gamma,k}=(\gamma-1/(2(k+1)))/2$.
+  Indeed, the expression in (A5) is at most twice the left side
+  of (A6). If it exceeds $n^2$ the conclusion follows directly.
+  Otherwise apply (A4). Thus a cubic sequence needs extra defect
+  of order at least $\min(n^{1/k},n^{\delta/(k-1)})$ after every
+  time $s\le n^{2-\delta}$, for fixed $k\ge2$ as above.
+* At a fixed quadratic time, let $d(t)$ and $c$ be the profiles
+  of (S6). If $d(t)=c$ at a positive continuity point, every proper
+  set of pair diameter $O(n)$ is avoidable in $o(n^2)$ uniformly
+  for each fixed diameter constant. Indeed choose $s=o(n^2)$ with
+  $D(s)/n\to c$ and $H=\lfloor tn^2\rfloor$. Then
+  $s+(D(H)-D(s)+1)O(n)=o(n^2)$ in (A1).
+  More generally if sets of diameter at most $(b+o(1))n$ require
+  avoidance time at least $Tn^2$, then
+  $d(t_2)-d(t_1)\ge(t_2-t_1)/(1+b)$ at all continuity points
+  $0<t_1<t_2<T$. Apply (A1) with as many complete steps as fit
+  between the two times.
+
+For an obstruction formulated using [disjoint inverse sets](https://github.com/dongxuelian2/cerny-direct-attack/blob/9964352812b6048f057a903197715c53b42b4063/global/PROOF.md#packing),
+the diameter test applies to every preimage. If $a(F)>T$, then
+$a(u^{-1}F)>T-|u|$ for every $|u|\le T$ with $u^{-1}F$ proper,
+by concatenation. This lets one choose the suffix $u$ before
+applying (A1).
+
+<a id="global-pollard"></a>
+## Mixing estimates on a stable image
+
+We retain $A=Qv$, $|v|=o(n^2)$, $|A|/n\to m>0$ from (S5).
+The estimates below use original letters, including the cost of $v$
+on each return. Write $H_t=E_{\lfloor tn^2\rfloor}[A]$.
+We extract a monotone limit $f(t)$ of $\Delta(H_t)/n$.
+At any positive continuity point of $f$, all degrees in $H_t$ are
+$(f(t)+o(1))n$, uniformly. To see this, route any $p\in A$ to the
+maximizing vertex at the earlier time $\lfloor tn^2\rfloor-n-|v|$
+using a return $g=uv$, $|u|\le n-1$. Since $Ag$ misses $o(n)$
+vertices, lifting the hit neighbours gives the lower bound.
+
+Fix such a time and write $H=H_t$, $f=f(t)$. Let $H(x,y)$ be the
+zero-one adjacency function, zero on the diagonal. Then
+$$
+ \max_{p\in A}\sum_{q\in A}|H(p,q)-H(pg,qg)|=o(n)                   \tag{M1}
+$$
+uniformly over the returns, and over products of any bounded number
+of them. Indeed, each product misses $o(n)$ points, and the neighbours
+of $pg$ at the earlier time with the length of the product subtracted
+pull back to neighbours of $p$. The two rows being compared have
+$(f+o(1))n$ ones and share at least $(f-o(1))n$ of them.
+The same argument works simultaneously at finitely many continuity
+points.
+
+### An inequality for two sets
+
+For $U,V\subseteq A$ let $e(U,V)=\sum_{p\in U,q\in V}H(p,q)$ count
+ordered incidences, including both orders for internal edges.
+The next statement has the form of the
+[quantitative Kemperman inequality](https://terrytao.wordpress.com/wp-content/uploads/2012/11/blog-book.pdf)
+for connected compact groups. We prove it directly for the graphs
+arising here. The role of connectedness is played by the impossibility
+of a finite partition permuted by all short returns.
+
+**Theorem 8.** If $|U|/n\to x$, $|V|/n\to y$, and
+$0\le p\le\min(x,y,f)$, then
+$$
+       \liminf_n e(U,V)/n^2\ \ge\ p(x+y+f-m-p).                     \tag{M2}
+$$
+
+*Proof.* Take $0<p<f$, with endpoints obtained by continuity or
+directly. Maximize the limiting value of
+$$
+       J(U,V)=p(|U|+|V|)/n-e(U,V)/n^2
+$$
+over subsequences and pairs with limiting sizes $x,y\ge p$.
+The joint set of attainable triples of sizes and incidence density
+is compact by diagonal selection. Among maximizers first minimize
+$x$, then minimize $y$. By symmetry $y\ge x$.
+Suppose the maximum exceeds $p(m-f+p)$. Then $p<x\le y<m$.
+Indeed if $x=p$, each vertex in $U$ has at least
+$(f+y-m-o(1))n$ neighbours in $V$. If $y=m$, use
+$e(U,V)/n^2\to fx$ and $f\ge p$. Fix a sequence attaining the
+chosen triple.
+
+For $W\subseteq A$ put $d_W(z)=\sum_{w\in W}H(z,w)/n$.
+Membership of $U$ is determined up to $o(n)$ errors by
+$d_V(z)<p$, and the corresponding assertion holds for $V$ and
+$d_U$. More precisely, outside $U$ at most $o(n)$ points have
+$d_V(z)<p-\epsilon$ for each fixed $\epsilon>0$, since adding
+them would improve $J$. Also
+$$
+ \lim_{\epsilon\downarrow0}\limsup_n
+     |\{z\in U:d_V(z)\ge p-\epsilon\}|/n=0.                          \tag{M3}
+$$
+Otherwise one could remove a fixed small positive fraction on a
+subsequence with $\epsilon\to0$, preserving $x\ge p$ and the
+maximum while lowering $x$. The same removal argument uses the
+second minimization for $V$. These estimates hold also on every
+translate $(Ug,Vg)$ by a bounded product, since (M1) gives
+$d_{Wg}(zg)=d_W(z)+o(1)$ uniformly and $g$ loses $o(n)$ points.
+In particular all such translates attain the same limiting triple.
+
+Two translates $(U_1,V_1),(U_2,V_2)$ are either equal up to $o(n)$
+points in each coordinate or separated in at least one coordinate
+by a fixed positive fraction, upon taking limits of intersection
+sizes. Indeed
+$$
+ J(U_1\cap U_2,V_1\cup V_2)+J(U_1\cup U_2,V_1\cap V_2)
+                   \ \ge\ J(U_1,V_1)+J(U_2,V_2).
+$$
+This follows by counting incidences between the two differences with the same index,
+or by checking each ordered pair. If both normalized intersections
+are at least $p$ in the limit, both new pairs attain the maximum.
+The first size minimization gives $|U_1\cap U_2|/n\to x$ and
+then the second gives $|V_1\cap V_2|/n\to y$.
+Otherwise some symmetric difference has size at least
+$(2(x-p)-o(1))n$.
+
+There are boundedly many mutually separated translates on any
+subsequence. In fact (M3) and the outside estimate imply that two
+such translates have either their $d_U$ columns or their $d_V$
+columns at distance at least $\eta n$ in $\ell^1$, for a fixed
+$\eta>0$. To see this, in a difference of size at least
+$(x-p-o(1))n$ use (M3) at $2\epsilon$ inside and the outside
+estimate at $\epsilon$, for sufficiently small fixed $\epsilon$.
+The required packing bound now follows from the spectral truncation
+in Theorem 3 applied to $H$ and tolerance below $\eta$. The bound
+is independent of the fixed number of factors used in each translate.
+
+Choose on a further subsequence a family $(U_i,V_i)$ of largest
+possible finite size with pairwise separation, including $(U,V)$.
+One may maximize over all further subsequences, allowing each
+translate a bounded number of factors. Every short return sends
+this family into itself up to $o(n)$ errors, uniformly. Otherwise
+a sequence of exceptions would supply a new translate after taking
+limits of the intersection sizes. Distinct members stay distinct
+since the returns lose $o(n)$ points, so each return acts by a
+permutation of the family up to these errors.
+
+For each $z\in A$ form the finite vector
+$D(z)=(d_{V_i}(z))_i$. Under a short return its coordinates are
+permuted up to a uniform $o(1)$ error, by (M1). Since any $z$ can
+be sent to any other point, the sorted vectors all agree up to
+$o(1)$. Pass to a limit of one sorted vector. Thus every coordinate
+at every vertex lies within $o(1)$ of a fixed finite list of limiting
+values. Round to the nearest distinct value in the list. For large
+$n$, every short return permutes coordinates of the rounded vectors
+**exactly**. At least two vectors occur, since by (M3) the original
+$d_V$ is below $p$ by a fixed amount on a positive fraction, and
+is at least $p-o(1)$ on most of the complement of $U$.
+The classes of equal rounded vectors give a nontrivial partition
+permuted by all returns. The linear span argument of (S5) excludes
+it. This proves (M2). $\square$
+
+**Corollary.** If $|U|/n\to b>0$ then the maximum degree in $H[U]$
+divided by $n$ has lower limit at least
+$$
+  P_m(b,f)=
+  \begin{cases}
+     0 & b\le(m-f)/2,\\
+     (b-(m-f)/2)^2/b & (m-f)/2\le b\le(m+f)/2,\\
+     f(2b-m)/b & b\ge(m+f)/2 .
+  \end{cases}                                                       \tag{M4}
+$$
+Indeed use $V=U$ and optimize over $p$. In particular, for $f>0$
+even a set with $o(n^2)$ internal edges has size at most
+$((m-f)/2+o(1))n$. This applies also to sequences of sets depending
+on the graphs.
+
+<a id="global-rooted-thinning"></a>
+### A sparse neighbourhood that can be used repeatedly
+
+Let
+$$
+ T=\sup_{m/3<s\le 1}\limsup_n
+          \max_{|S|=\lceil sn\rceil}\tau(S)/n^2,\qquad k=c^2/2.
+$$
+In this display the supremum is over **fixed** real $s$.
+Extract the profiles $d,f$ before defining $T$. In particular, if
+$t<T$ we may take a further subsequence with sets of some fixed
+limiting size strictly above $m/3$ and compression time above $t n^2$
+by a fixed positive multiple of $n^2$. All previously extracted
+profile limits persist. For a sequence with limiting size $s>m/3$,
+the normalized compression time has upper limit at most $T$, by
+using any fixed size strictly between $m/3$ and $s$ and taking subsets.
+
+We first record a lower bound for $f$. For $0<u<T$ put
+$$
+ \begin{aligned}
+ z&=(\sqrt{2u}-c)_+,\qquad
+ Q_m(z)=
+ \begin{cases}
+ z^2/m & 0\le z\le m/4,\\
+ (z-m/8)/2 & z\ge m/4 ,
+ \end{cases}\\
+ F_c(u)&=\max\left(0,\ 2u-c,\ \frac{2u-2c^2}{1+c},\ Q_m(z)\right).
+                                                                    \tag{M5}
+ \end{aligned}
+$$
+Use $F_c(u)=0$ for $u\le0$. At every continuity point $0<u<T$,
+$f(u)\ge F_c(u)$. In fact lifting along the word for a short image
+$Aw$, $|w|\le P$, bounds its maximum degree at time
+$\lfloor un^2\rfloor+P$ by $(f(u)+o(1))n$. The last distinct pairs
+of a shortest compression as in (S6) and Theorem 3 give
+$\sqrt{2u}\le c+q(m,f(u))$, also true by the pair count when
+$q\ge m$. Inversion gives $Q_m$. The degree count of (S6) with
+$m-f(u)$ in place of $2s$ gives
+$$
+              2u\le c+f(u)-c(m-f(u)-c)_+,
+$$
+which implies both linear bounds in (M5). In particular $f(u)>0$
+whenever $k<u<T$ is a continuity point.
+
+**Lemma 9.** For each fixed integer $j\ge1$ with $jk<T$, set
+$$
+ B_0=m,\qquad B_{i+1}=B_i-P_m(B_i,F_c(T-jk))
+                 \quad (0\le i<j),                                  \tag{M6}
+$$
+using $P_m(0,f)=0$. Then
+$$
+ \begin{aligned}
+ \liminf_n D(\lfloor(jk+\epsilon)n^2\rfloor)/n&\ge1-B_j
+                              &&(\epsilon>0),\\
+ \limsup_n \tau(S)/n^2&\le jk
+                              &&\text{if }\lim_n |S|/n>B_j .
+ \end{aligned}                                                       \tag{M7}
+$$
+In particular the first step saves at least $F_c(T-k)$ in rank
+density beyond $c$ when $T>k$.
+
+*Proof.* Choose continuity points $k<\lambda<t<T$ with $j\lambda<t$,
+and $0<h<t-j\lambda$ also a continuity point.
+On the further subsequence supplied by $t<T$, the graph $H_t$ has
+an independent set $Sv$ of size strictly above $(m/3+\epsilon')n$
+for some fixed $\epsilon'>0$.
+
+For any fixed simple graph, counts of labelled embeddings in $H_t$
+with one specified vertex mapped to $x\in A$ differ by $o(n^{a-1})$
+between choices of $x$, where $a$ is the number of vertices.
+Indeed, route one specified image to the other by a return,
+discarding $o(n)$ arguments to make the return injective while
+keeping the specified input. The discarded tuples number $o(n^{a-1})$.
+For each edge incident with the root use (M1) on its row. For every
+other edge sum (M1) over the first endpoint. Thus the changed tuples
+also number $o(n^{a-1})$. Route in the reverse direction for the
+other inequality. Consequently a positive limiting embedding density
+forces $|Sv|/|A|\le\alpha_{\rm ind}/a+o(1)$, where $\alpha_{\rm ind}$
+is the independence number of the fixed graph. Indeed count incidences
+of embeddings with vertices in $Sv$ in all $a$ roles.
+
+Taking a triangle shows that $H_t$ has $o(n^3)$ triangles.
+Since $H_\lambda$ has a positive density of edges, some edge $xy$
+of $H_\lambda$ has $o(n)$ common neighbours in $H_t$.
+Fix a word $u$ of length at most $\lambda n^2$ merging $x,y$.
+Write $X=Qvu$ and $p=xu=yu$.
+For **every** word $w$ with $|w|\le(t-h-\lambda)n^2$, the vertex
+$pw$ has $o(n)$ neighbours at time $\lfloor hn^2\rfloor$ in $Xw$,
+uniformly. One preimage in $A$ of each such neighbour under $uw$
+gives a distinct common neighbour of $x,y$ in $H_t$.
+
+Start with $z_0=v$ and $Y_0=A$. Given $Y_i=Qz_i\subseteq A$,
+choose a maximum-degree vertex $y_i$ of $H_h[Y_i]$.
+Route $p$ to a preimage of $y_i$ under $z_i$ with $|r_i|\le n-1$.
+Set
+$$
+       z_{i+1}=vu r_i z_i,\qquad
+       Y_{i+1}=X r_i z_i\subseteq Y_i .
+$$
+The new image contains $y_i$ but omits all except $o(n)$ of
+its neighbours in $Y_i$. The preceding uniform estimate applies
+since $|r_i z_i|\le i\lambda n^2+o(n^2)$ and $h+j\lambda<t$.
+Thus if $|Y_i|/n\to b$, its next upper limit is at most
+$b-P_m(b,f(h))$ by (M4). This expression is nondecreasing in $b$
+and nonincreasing in $f(h)$. In the middle range it equals
+$2a-a^2/b$ for $a=(m-f(h))/2$. In the last range its derivative
+in $b$ is $1-mf(h)/b^2\ge0$. These formulas also show continuity
+at the junctions. Take subsequences for the finitely many sizes
+and use $f(h)\ge F_c(h)$.
+
+The resulting word has length at most $j\lambda n^2+o(n^2)$.
+At any continuity point of $d$ strictly above $j\lambda$, the
+defect bound passes back to the original subsequence, because the
+profile was fixed before the choice of $t$. Let $t\uparrow T$,
+$\lambda\downarrow k$ and $h\uparrow T-jk$ within the strict
+constraints. Monotonicity of $D$ gives the first assertion of (M7)
+even at discontinuities. A word whose total rank is below $|S|$
+compresses $S$, proving the second. For $j=1$ the initial loss
+in (M6) is exactly $F_c(T-k)$. $\square$
+
+<a id="global-mixing-coefficient"></a>
+### A uniform cubic coefficient from the two profiles
+
+**Theorem 10.** For arbitrary finite alphabets,
+$$
+  \limsup_{n\to\infty}\frac{R_n}{n^3}
+       \le\frac{5786025327509}{48000000000000}<\frac{121}{1000}.
+                                                                        \tag{M8}
+$$
+
+*Proof.* Use the strongly connected reduction, subsequence extraction
+and gap integration in Theorem 5. We can take $m>0$. Split the integral
+at $s=m/2$. The part at higher ranks is bounded by
+$$
+ k(m/2-F_c(T-k))_+ .                                                  \tag{M9}
+$$
+Indeed it has height at most $k$ by (S6). The rank density
+$m-F_c(T-k)$ can be reached up to arbitrarily small errors at cost
+$O(n^2)$ by (M7), or by $v$ when $T\le k$. The sum of all gaps
+at higher ranks is consequently negligible at cubic scale.
+
+For $c\le1/2$ we can also bound the higher-rank part by
+$$
+       kc/2+\max_{0\le x\le 1/2-c}(1/2-c-x)\min(k,x).               \tag{M10}
+$$
+Indeed integrate $k$ from $m/2$ to $1/2$. For ranks above $1/2$ use
+the first gap larger than $n$ in the prefix argument of Theorem 5.
+If its defect is $\rho$, take a further subsequence with
+$(\rho-C)/n\to x$. All earlier gaps after $C$ cost $O(n^2)$ in total.
+Every later gap in this prefix is at most $\lambda_\rho+n\le(x+o(1))n^2$
+and also bounded asymptotically by $kn^2$ by (S6).
+An empty prefix or one with all gaps at most $n$ contributes zero.
+The maximum is at $x=\min(k,(1/2-c)/2)$.
+
+At lower ranks use $r=1-2s/m\in[0,1]$. The Jacobian is $m/2$.
+By (S6) the integrand before this factor is at most
+$$
+ G(c,r)=\min\left(
+ \frac{c+mr-c(m(1-r)-c)_+}2,\
+ \frac12(c+m\min(1,q(1,r)))^2\right).
+$$
+It is nondecreasing in $r$ and $c$. For the first expression use
+$c^2+(1-c^2)r/2$ on the region where the positive part is active.
+Additionally cap the integrand by $T$ for $r<1/3$.
+If $jk<T$, also cap it by $jk$ wherever $m(1-r)/2>B_j$,
+by (M7). Endpoints of intervals have zero measure.
+
+**Finite arithmetic.** The [integer check](scripts/direct_attack/check_mixing_bound.py)
+uses $2000$ equal intervals $[C,D]$ for $c\in[0,1]$ and $500$
+equal intervals $[a,b]$ for $T\in[0,1/2]$. The following upper
+enclosures cover each closed rectangle.
+
+1. Put $M=1-C$ and round $K=D^2/2$ up. Bound (M9) using $K,M$
+   and the lower estimate for $F_c(T-k)$ at $a-K$. In (M5)
+   substitute $D$ for $c$ and $M$ for $m$ and round down.
+   These substitutions give lower bounds since $Q_m(z)$ is
+   nondecreasing in $z$ and nonincreasing in $m$. When $D\le1/2$,
+   take the minimum with (M10) using $KD/2$ and length $1/2-C$
+   in its maximum, with price $K$.
+2. Use $2400$ equal intervals for $r$ and sum the right endpoint
+   values of $G(D,r)$ rounded up, with prefactor $M/2$.
+   Apply the cap $b$ on the first $800$ intervals.
+3. For $D\le1/20$ set $j=\min(120,\lfloor0.63/D\rfloor)$.
+   When $jK<a$, use (M6) with $M$ in place of $m$ and a lower
+   degree estimate at $a-jK$ as in step 1. Round each removal down.
+   This gives an upper bound $B$ on $B_j$, since $P_m(b',f)$
+   is nonincreasing in $m$ for fixed $b',f$ and the update is
+   nondecreasing in $b'$. Cap by $jK$ on the first $800$ intervals
+   whose right endpoints satisfy $(1-D)(1-r)/2>B$.
+
+All directed roundings use units of $1/12000000$ and integer
+square roots. The sums and final products use exact integers.
+The largest upper endpoint sum, including the higher-rank part, is
+$83318764716129600/691200000000000000$, attained by the rectangle
+with lower endpoints $C=0.493$ and $a=0.274$. This proves (M8).
+The rectangle identifies the largest enclosure in this calculation.
+Its attainability by automata is a separate question. $\square$
 
 <a id="direct-attack-multiscale-merge-graphs"></a>
 ## Subcubic synchronization from compression on several time scales
