@@ -172,6 +172,10 @@ def script(args):
         if source.is_relative_to(ROOT/'scripts/direct_attack'):
             module = '.'.join(source.relative_to(ROOT/'scripts').with_suffix('').parts)
             invoke([sys.executable, '-B', '-m', module, *args.arguments], work, env)
+        elif source.is_relative_to(ROOT/'scripts/anchors'):
+            # Anchor producers and readers use paths relative to the repository root.
+            (target.parent/'sprint_results').mkdir(exist_ok=True)
+            invoke([sys.executable, '-B', target.relative_to(work), *args.arguments], work, env)
         else:
             invoke([sys.executable, '-B', target.name, *args.arguments], target.parent, env)
     elif source.suffix == '.cpp':
