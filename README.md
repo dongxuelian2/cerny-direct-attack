@@ -21,7 +21,6 @@ restrict the alphabet to two letters.
 - [First appearances and an exact finite optimization](PROOF.md#problem4-arrival-cutoff) reduce the arbitrary-alphabet maximum at each defect to bounded size. At defect six the linear conjecture reduces to pure compression of [reachable 15-sets on 21 states, or arbitrary 11-sets on 17 states](PROOF.md#problem4-arrival-hajnal).
 - [Recursion across defects](PROOF.md#problem4-refill), [fractional occupancy](PROOF.md#problem4-fractional-clique) and [two-sided rank bounds](PROOF.md#problem4-two-sided-occupancy) apply in arbitrary defect. The [matching overlap](PROOF.md#problem4-matching-overlap) and [rotation](PROOF.md#problem4-rotation-entry) theorems prove the linear bound under their stated hypotheses.
 - [Alex Strugacz's computation and its extension](PROOF.md#problem4-strugacz-strip) give the binary value 17 for every `m=6, n-r=18`. The arbitrary-alphabet interval there is 17–18.
-=======
 - **Codimension three, paper proof:** for `n ≥ 5` and `1 ≤ r < n − 3`,
   `F_bin(n,n−3,r) = F(n,n−3,r) = min(q,9)`. For `n ≥ 6`, the upper
   compression bound follows from the short-pair classification, trajectory
@@ -31,6 +30,7 @@ restrict the alphabet to two letters.
   `F_bin(n,n−4,r) = F(n,n−4,r) = min(q,11)`.
 - **Codimension five, computer-assisted proof:** for admissible `n,r`,
   `F_bin(n,n−5,r) = F(n,n−5,r) = min(q,14)`.
+- [Subcubic reset bounds from cycle counts](PROOF.md#subcubic-cycle-counts) use either an indegree bound or comparable flows across cuts. The [inverse theorem](PROOF.md#cycle-gap) gives a common integer conservation law under cubic delay.
 
 The upper bounds in codimensions four and five combine mathematical reductions
 with exhaustive finite computations; binary constructions give the matching
