@@ -58414,6 +58414,238 @@ The general question is how to control first appearances when a
 short image consists almost entirely of states occurring with many
 different partners.
 
+<a id="global-rectangular-mixing"></a>
+### Mixing for an incidence relation with one transitive side
+
+Use the stable set $A=Qv$ of limiting density $m>0$ and the returns
+$g=uv$, $|u|\le n-1$, from [Theorem 8](#global-pollard). Give each
+row in $A$ mass $1/n$. Let $I=I_n$ be a nonempty finite column set
+with uniform measure $\nu$ of total mass $m$, and
+$W:A\times I\to[0,1]$. Write $\mu$ for the row measure and
+$e(U,V)=\int_{U\times V} W\,d\mu\,d\nu$.
+
+**Theorem 15.** Suppose every column has integral at least
+$\beta-o(1)$ and for each return $g$ there is a permutation $\pi_g$
+of $I$ with
+$$
+ \max_{z\in A}\int_I |W(z,i)-W(zg,\pi_g i)|\,d\nu(i)=o(1)           \tag{R12}
+$$
+uniformly over the returns. If $\mu(U)\to x$, $\nu(V)\to y$, then
+$$
+ \liminf e(U,V)\ge p(x+y+\beta-m-p)
+ \qquad(0\le p\le\min(x,y,\beta)).                                  \tag{R13}
+$$
+The number of columns can grow arbitrarily fast.
+
+*Proof.* Assume $0<p<\beta\le m$ and put $b=m-\beta+p$.
+For $x\ge b$ use the column estimate
+$\liminf e(U,V)\ge y(x+\beta-m)$, sufficient since
+$(y-p)(x-b)\ge0$. The row integrals agree up to $o(1)$ by (R12)
+and routing. Their common lower bound is $\beta-o(1)$ by averaging.
+Maximize the limiting value of
+$$
+ J(U,V)=p(\mu(U)+\nu(V))-e(U,V)
+$$
+subject to $p\le x\le b$, allowing **all** column sizes. As in
+Theorem 8, take subsequences and minimize $x$, then $y$, among
+maximizers. Both boundary values give $J\le pb+o(1)$. At $x=p$
+use $e(U,V)\ge e(U,I)-\mu(U)\nu(I\setminus V)$, and at $x=b$
+use the column estimate for arbitrary $y$. Hence a violation of
+(R13) would give $p<x<b$ and a maximum strictly above $pb$.
+
+Translate the maximizing pair by $(g,\pi_g)$ and by any bounded
+product of these maps. The return loses $o(n)$ rows, and (R12)
+iterates by the triangle inequality, so the limiting triple stays
+fixed. For two translates take limits of the intersection sizes.
+If the row intersection and union both have limiting sizes in
+$[p,b]$, the intersection-union inequality of Theorem 8 for
+nonnegative incidences gives two maximizing pairs. The first
+minimization forces the two row sets to agree up to mass $o(1)$.
+The second, applied to the pair with intersected columns, forces
+their column sets to agree up to mass $o(1)$ as well. Otherwise
+the row difference in either direction has lower limiting mass
+at least $\min(x-p,b-x)>0$.
+
+For $D_V(z)=\int_V W(z,i)\,d\nu(i)$ the outside estimate and (M3)
+apply on the row side, since $p<x<b$. In particular separated row
+sets force the functions $D_V$ of the two translates to have
+$L^1(\mu)$ distance bounded below by a fixed positive constant.
+The bounds are uniform by (R12), including for bounded products.
+These functions have a bounded packing number at that distance.
+Indeed the operator from $L^2(\nu)$ to $L^2(\mu)$ with kernel $W$
+has squared Hilbert-Schmidt norm at most $m(m+o(1))$. Keeping its
+singular values above a fixed $\eta>0$ gives bounded rank and
+operator norm error at most $\eta$. Apply this to indicators of
+norm at most $\sqrt m$ and take $\eta$ sufficiently small.
+
+The finite-family argument at the end of Theorem 8 now applies.
+In detail, maximize the number of separated translates over
+subsequences allowing any bounded number of factors. Every return
+permutes this finite family up to vanishing errors in both measures,
+since it preserves separation and each further translate must agree
+with an existing member. Uniformity follows by choosing a sequence
+of exceptions if necessary. For the column sets $V_i$ of the family,
+(R12) permutes the coordinates of $(D_{V_i}(z))_i$ up to $o(1)$
+uniformly in $z$. Routing and rounding the common limiting sorted
+list gives an exact partition permuted by every return. By (M3)
+and the outside estimate at $0<x<m$, at least two classes occur.
+This contradicts the span argument of (S5). Taking limits in $p$
+proves the endpoints. $\square$
+
+<a id="global-common-neighbours"></a>
+### Common neighbours of tuples and the cost of merging a batch
+
+For fixed $j\ge1$ let $\mathcal M_j(u)$ consist of the ordered
+tuples of $j$ distinct points of $A$ sent to a single state by
+**one** word of length at most $\lfloor un^2\rfloor$. Extract
+monotone limits of $|\mathcal M_j(u)|/n^j$ simultaneously for all
+fixed $j$, at their continuity points. We also keep $f$ from (M1).
+Call a positive time regular if it is a continuity point for these
+countably many profiles. The regular times are dense.
+
+**Theorem 16.** Suppose $S\subseteq A$ is independent in $H_t$,
+$|S|/n\to s>0$, and $0<\lambda\le t$ are regular. Let $\mathcal B$
+be either $\mathcal M_j(\lambda)$ or the ordered $j$-cliques of
+$H_\lambda$. Write
+$$
+ C(X)=\bigcap_{x\in X}N_{H_t}(x)\qquad(X\in\mathcal B).
+$$
+For every fixed $\epsilon>0$ and every $z\in A$, at most
+$o(n^{j-1})$ tuples in $\mathcal B$ starting at $z$ satisfy
+$$
+             |C(X)|/n>(m-(j+1)s)_++\epsilon .                       \tag{R14}
+$$
+The estimate is uniform in $z$. Whenever $\mathcal B$ has positive
+lower density, $js\le m$. In particular for $j=2$ and $f(\lambda)>0$,
+if every edge of $H_\lambda$ has at least $(\beta-o(1))n$ common
+neighbours in $H_t$ with $\beta>0$, then $3s+\beta\le m$.
+
+*Proof.* We give the transport details since the column space can
+have several types of edges. The tuples in $\mathcal B$ starting
+at two different points have counts differing by $o(n^{j-1})$.
+For cliques this is the rooted count in Lemma 9. For simultaneous
+mergers, first extract an additional monotone limit of the maximum
+root count divided by $n^{j-1}$. At any continuity point of that
+limit, route a given root to a maximizing root at the earlier time
+with $n+|v|$ letters subtracted. All but $o(n^{j-1})$ of the tuples
+there lift with the prescribed first entry, since the return misses
+$o(n)$ points. Thus all root counts are asymptotically equal there.
+Their normalized average is the normalized total count divided by
+$m+o(1)$. Squeezing between such times on either side of $\lambda$
+proves uniformity at $\lambda$ and at shifts by $o(n^2)$ letters,
+by continuity of the total density. The argument works on every
+subsequence.
+
+Given $g$, discard $o(n)$ inputs to make it injective, keeping a
+prescribed root. For this root, membership of tuples in $\mathcal B$
+changes on $o(n^{j-1})$ tuples among the retained inputs. For
+simultaneous mergers use the preceding lift from the earlier time
+and equality of counts, and for cliques use (M1). Also (M1) at $t$
+gives $|\,|C(Xg)|-|C(X)|\,|=o(n)$ uniformly, by adding the $j$
+row errors and allowing for the missed points. Uniform root counts
+and the fact that each tuple meets $S$ at most once give $js\le m$
+when the density is positive.
+
+If (R14) fails on a subsequence, routing the exceptional root to
+every other root gives positive total density even with $\epsilon$
+replaced by $\epsilon/2$. Pass to a subsequence on which the
+normalized number of tuples with $|C(X)|/n\ge a$ converges at
+continuity points in $a$. Choose such a point
+$$
+       (m-(j+1)s)_+<\beta<(m-(j+1)s)_++\epsilon/2
+$$
+and take these tuples at $a=\beta$ as columns $I$. Their root counts
+are again uniform up to $o(n^{j-1})$. Indeed, apply the same
+maximum-root argument, routing to a maximizing root with threshold
+increased by $o(1)$ to absorb the common-neighbour error, then
+squeeze using continuity at $\beta$. Column permutations as in
+(R12) exist. On an injective restriction of $g$, keep the map
+$X\mapsto Xg$ wherever both tuples are columns. The discarded
+fraction is $o(1)$ by the tuple estimates and continuity at $\beta$.
+Complete the injection arbitrarily to a permutation. For
+$W(z,X)=\mathbf1_{\{z\in C(X)\}}$, row $z$ has $o(n^j)$ errors,
+since each of the $o(n)$ changed entries in (M1) affects at most
+$jn^{j-1}$ tuples. The positive density of $I$ proves (R12).
+
+The columns meeting $S$ have limiting mass $js$, by the uniform
+root counts, permutation symmetry of the entries and independence.
+Their incidence with rows $S$ is zero, since the diagonal of $H_t$
+is zero. Now (R13) with $p\downarrow0$ gives
+$(j+1)s+\beta\le m$, a contradiction. $\square$
+
+**Corollary 17.** Write $\kappa_j$ for the infimum of regular $u>0$
+at which $\mathcal M_j(u)$ has positive limiting density. Put
+$a=\lim_{t\to\infty}(1-d(t))$. Thus
+$0\le a\le m$, $\kappa_1=0$ and $\kappa_j\le(j-1)/2$ by the pair
+bound. Also $\kappa_2\le c^2/2$ by (S4) on the last distinct pairs
+of a slow pair from $A$. Indeed, take a regular $u$ with $f(u)=0$.
+Some pair in $A$ takes more than $un^2$ letters, and (S3) holds
+with $h=0$ by lifting each fast neighbour. Thus $u\le c^2/2$.
+
+For arbitrary sets of limiting density $s>0$ with normalized
+compression time tending to $T>\kappa_j$,
+$$
+ js\le m,\qquad
+ f((T-\kappa_j)^-)\ \le\
+ d(\kappa_j^+)-c+(m-(j+1)s)_+ .                                    \tag{R15}
+$$
+If $R$ denotes the reset time on the extracted subsequence, then
+for every finite $J\ge2$,
+$$
+ \limsup R/n^3\ \le\ \int_0^a
+ \min\left(\frac12,\
+       \min_{\substack{2\le j\le J\\js>m}}
+          \frac{\kappa_j}{\lceil js/m\rceil-1}\right)\,ds .          \tag{R16}
+$$
+An empty inner minimum contributes $+\infty$. One may further cap
+the integrand by a piecewise continuous uniform bound for one drop
+at density $s$, for example (S6) or (R9) on its domain.
+
+*Proof.* For regular $\kappa_j<\lambda<t<T$, applying $v$ gives an
+independent set in $H_t$ of limiting density $s$. Theorem 16
+applies to $\mathcal M_j(\lambda)$, which has positive density.
+Choose a tuple with at most $((m-(j+1)s)_++o(1))n$ common
+neighbours. Let $u$ merge it within $\lambda n^2$ letters.
+The image $Auv\subseteq A$ misses at most
+$(d(\lambda^+)-c+o(1))n$ points, by comparison with every later
+continuity point of $d$. The common image of the tuple has
+$(f(h)+o(1))n$ neighbours in $A$ for regular $0<h<t-\lambda$.
+Each hit neighbour lifts through $uv$ to a distinct common neighbour
+in $H_t$. This proves (R15) by taking $t$ up to $T$, $\lambda$
+down to $\kappa_j$ and $h$ up to $T-\kappa_j$.
+
+For (R16) first reach rank at most $(a+\epsilon)n$ at cost $O(n^2)$,
+using a fixed large continuity point of $d$. Consider a current set
+of limiting density $s$ away from the finitely many breakpoints
+$js/m\in\mathbb Z$. At any regular $\lambda>\kappa_j$, a uniformly
+chosen tuple in $\mathcal M_j(\lambda)$ meets a given subset of
+$A$ of limiting density $s$ in $js/m+o(1)$ entries on average,
+by the rooted counts in Theorem 16. Hence some tuple meets it in
+at least $\lceil js/m\rceil$ entries. First send the current set
+into $A$ by $v$. If this already removes $\lceil js/m\rceil-1$
+points, the step is complete. Otherwise the limiting density stays
+$s$, and merging the chosen tuple gives at least that many drops
+at total cost at most $(\lambda+o(1))n^2$.
+
+On each closed subinterval between breakpoints this estimate is
+uniform by subsequence selection. Greedily use the best available
+step there. Charge its cost to the guaranteed number of ranks
+crossed, leaving further crossed ranks free. A step crossing an
+interval boundary costs $O(n^2)$ and occurs at most once per
+boundary. Use the pair bound in small neighbourhoods of the
+breakpoints, then shrink these neighbourhoods, send
+$\lambda\downarrow\kappa_j$ for each $j$ and let $\epsilon\downarrow0$.
+The same argument with a finite mesh gives the additional cap
+for piecewise continuous single-drop bounds. $\square$
+
+In particular, $\liminf_{j\to\infty}\kappa_j/j=0$ suffices for
+$R=o(n^3)$. For $s\ge\epsilon>0$ and $j\epsilon\ge2m$, the quotient
+in (R16) is at most $2m\kappa_j/(j\epsilon)$, and the interval below
+$\epsilon$ costs at most $\epsilon/2$. Thus a cubic lower bound
+along a subsequence requires **linear growth** of the positive-density
+merger thresholds, in addition to the initial zero interval of $f$.
+The tuple size is fixed before taking each limit in $n$.
+
 <a id="direct-attack-multiscale-merge-graphs"></a>
 ## Subcubic synchronization from compression on several time scales
 
