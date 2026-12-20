@@ -57706,9 +57706,8 @@ $e(U,V)/n^2\to fx$ and $f\ge p$. Fix a sequence attaining the
 chosen triple.
 
 For $W\subseteq A$ put $d_W(z)=\sum_{w\in W}H(z,w)/n$.
-Membership of $U$ is determined up to $o(n)$ errors by
-$d_V(z)<p$, and the corresponding assertion holds for $V$ and
-$d_U$. More precisely, outside $U$ at most $o(n)$ points have
+We use two one-sided degree estimates for $U$ and then for $V$.
+Outside $U$ at most $o(n)$ points have
 $d_V(z)<p-\epsilon$ for each fixed $\epsilon>0$, since adding
 them would improve $J$. Also
 $$
@@ -58142,14 +58141,117 @@ would force $f$ to vanish throughout an initial interval, contrary
 to (R4) at a fixed point of that interval. The case $c=0$ follows
 directly from the same matching argument.
 
+<a id="global-reachable-growth"></a>
+### Counting slow edges as the union of closures grows
+
+**Theorem 12.** Let $t>0$ be a continuity point of $f$ and take
+$j=\lfloor tn^2\rfloor$. For any $h\in[f(t),m]$ put
+$$
+ r=m-h,\qquad z=\frac{\sqrt{h^2+r^2}-h}{2}.
+$$
+With $L$ as in Theorem 11,
+$$
+                  2L\le 1-r-z\min(c,m).                           \tag{R5}
+$$
+
+*Proof.* The case $r=0$ follows by counting all pairs. First take
+$0<r<m-f(t)$, with $h=m-r$. We will pass to the endpoint by
+continuity. Put $\theta=r-z$. The useful identities are
+$$
+ z(h+z)=r^2/4,\qquad 0<z\le r/2\le\theta,\qquad m-\theta=h+z\ge r/2.
+$$
+Call a set $Y=Au$ with $|u|\le P$ a seed. In each seed every vertex
+has at least $rn$ neighbours in $G=G_j$ for large $n$, even at the
+shifted threshold $j+P$, by lifting fast neighbours to $A$.
+There is also a uniform cut estimate. In any partition of a seed
+into parts of sizes $xn+o(n),yn+o(n)$, with $x+y=m$, the slow edges
+between the parts number at least
+$$
+  (\phi(x,y)-o(1))n^2,\qquad
+  \phi(x,y)=p(r-p),\qquad p=\min(x,y,r/2).                         \tag{R6}
+$$
+Indeed the slow graph on $A$ at time $j+P$ satisfies (M1) and has
+uniform degree $(m-f(t)+o(1))n$. Complementation changes the
+diagonal convention on at most $o(n)$ entries per row under a
+return, by the $o(n)$ loss, and a shift of $P$ changes each row by
+$o(n)$ at a continuity point. The proof of [Theorem 8](#global-pollard)
+therefore applies to this graph. Lift each element of $Y$ once to
+$A$ through $u$. The two lifted sets have the same sizes, and a
+slow edge between them at time $j+P$ maps to a slow edge at time
+$j$. Applying (M2) gives (R6). This also proves uniformity by
+passing to limits of part sizes on any sequence of exceptions.
+
+Use the stabilized family of [Theorem 3](#global-skew-closure) with
+input threshold strictly between $rn$ and $(m-f(t))n$, separated
+from both by a fixed multiple of $n$. There are boundedly many
+closures. Each has an ordering starting with its seed, in which
+every subsequent vertex has at least $rn$ slow neighbours earlier
+in the order. Each vertex thus has at least $rn$ slow neighbours
+in its own closure. Every $Aw$ lies in a member of the family.
+
+For $D\subseteq Q$, write $s(D)$ for the number of unordered slow
+edges inside $D$, and set
+$$
+ \Phi(D)=2s(D)/n^2-r|D|/n.
+$$
+Start with $D=A$. While a closure $C$ contains a point outside $D$
+and $|C\cap D|\ge\theta n$, replace $D$ by $D\cup C$. We claim that
+$$
+ \Phi(D\cup C)-\Phi(D)\ge z|C\setminus D|/n-o(1).                  \tag{R7}
+$$
+Pass to limits for the finitely many sizes. Let the seed of $C$
+have densities $x$ outside $D$ and $y$ inside $D$. The increment
+from the seed alone is at least $\phi(x,y)-o(1)$. Indeed the sum
+of its internal degrees at the new vertices pays for $rx$, and
+the edges across the split are counted once more in $2s$.
+
+Read the rest of $C$ in its order. Each new vertex outside $D$
+contributes at least $r/n$ after subtracting its vertex cost.
+For a vertex already in $D$ with $wn$ earlier vertices in $C\cap D$,
+there are at least $(r-w)n$ earlier neighbours outside $D$. Up to
+$w=\theta$ this contributes at least $2(r-w)/n$ with zero vertex
+cost. Each credited edge has its later endpoint at the step that
+credits it. Thus it suffices to verify
+$$
+ \phi(x,y)+2\int_{\min(y,\theta)}^\theta(r-w)\,dw\ \ge\ zx,
+ \qquad x=m-y.
+$$
+The integral is the limit of the sums over successive old vertices.
+If $y\ge\theta$, either $x\le r/2$, giving $x(r-x)\ge zx$, or
+$\phi=r^2/4=z(m-\theta)\ge zx$. For $r/2\le y\le\theta$ we have
+$\phi=r^2/4$ and the integral term supplies at least $z(\theta-y)$.
+For $y<r/2$ the loss from $r^2/4$ is $(r/2-y)^2$. The extra
+integral term up to $r/2$ is at least $r(r/2-y)$, covering both
+this loss and $z(r/2-y)$. This proves (R7).
+
+At termination let $|D|/n\to d$. Since $\Phi(A)\ge0$ and each
+closure enters at most once, $\liminf\Phi(D)\ge z(d-m)$.
+If $D=Q$ this saves $zc$ in the doubled pair count. Otherwise
+each closure meeting the exterior has fewer than $\theta n$ points
+in $D$ and has size at least $(m-o(1))n$. Such a closure exists
+by strong connectivity. Hence the exterior has size at least
+$(m-\theta-o(1))n\ge(z-o(1))n$. Every vertex in $D$ occurring
+together with any exterior point in some $Aw$ has at least
+$(r-\theta)n=zn$ slow neighbours outside, by the internal degree
+of that closure. For every other vertex in $D$ all its cross pairs
+lie outside $\mathcal R(A)$.
+
+Sum $2s(D)$ and the full degrees in $G$ outside $D$. This pays
+for the baseline $r$ and the surplus $\Phi(D)$, using each slow
+cross edge once. The second copy of each slow cross edge and the
+excluded fast cross pairs give at least $zd-o(1)$ more in the
+doubled count divided by $n^2$. This saves at least $zm$.
+Taking subsequences for the two termination cases proves (R5).
+$\square$
+
 <a id="global-reachable-coefficient"></a>
 ### Compression profile after excluding unreachable pairs
 
-**Corollary 12.** Over arbitrary finite alphabets the maximum reset
+**Corollary 13.** Over arbitrary finite alphabets the maximum reset
 threshold satisfies
 $$
  \limsup_{n\to\infty}R_n/n^3
- \le\frac{11567251458083}{96000000000000}<\frac{241}{2000}.       \tag{R5}
+ \le\frac{17128546621619}{144000000000000}<\frac{119}{1000}.      \tag{R8}
 $$
 
 *Proof.* In the low-rank integral of [Theorem 10](#global-mixing-coefficient)
@@ -58157,21 +58259,27 @@ write $x=1-2s/m$. Define
 $$
  \begin{aligned}
  \Delta(c,x)&=(\min(c,m(1-x))-mx)_+,\\
+ Z(x)&=\frac{\sqrt{x^2+(1-x)^2}-x}{2},\\
+ W(c,x)&=\frac{c+mx-m\min(c,m)Z(x)}2,\\
  J(c,x)&=\min\left\{
  \frac{c+mx-c(m(1-x)-c)_+}{2}-\frac{\Delta(c,x)^2}{8},\
- \frac{(c+m\min(1,q(1,x)))^2}{2}\right\}.
- \end{aligned}                                                     \tag{R6}
+ W(c,x),\ \frac{(c+m\min(1,q(1,x)))^2}{2}\right\}.
+ \end{aligned}                                                     \tag{R9}
 $$
-For $s<m/2$, (S5) permits $h=mx$ in (R1), giving the first
-branch for the last distinct pairs. The second comes from (S4)
-as in (S6). Thus $J$ replaces $G(c,x)$ in Theorem 10.
+For $s<m/2$, take continuity points $t$ increasing to a positive
+subsequential compression limit as in (S6). By (S5) we may use
+$h=mx$ in (R1) and (R5), giving the first two branches for the
+last distinct pairs. The third comes from (S4) as in (S6).
+Thus $J$ replaces $G(c,x)$ in Theorem 10.
 
-Both branches are nondecreasing in $x$ and $c$. For the first,
+All branches are nondecreasing in $x$ and $c$. For the first,
 $\Delta$ decreases weakly with $x$. In the region $c\le m(1-x)$,
 the derivative in $c$ before subtracting the saving is $c(2-x)$,
 and the derivative of the saving is at most $c(1+x)/4$.
 In the other region the saving decreases weakly with $c$.
-The expressions match on the boundary.
+The expressions match on the boundary. For $W$, use that $Z(x)$
+is nonincreasing, $0\le Z(x)\le(1-x)/2$, and the derivative of
+$(1-c)\min(c,1-c)$ is at most one on both pieces.
 
 There is a corresponding lower bound on $f$. For a continuity
 point $0<u<T$, use $h=f(u)$ in (S3) by lifting neighbours,
@@ -58181,17 +58289,130 @@ $J(c,x)<u$ gives $f(u)\ge mx$. This strengthens (M5) in the
 applications to (M6) and (M9). With a strict inequality the
 same lower bound works as the time approaches $u$ from below.
 
-Use the boxes, grid, directed roundings and caps of Theorem 10.
-On $[C,D]\times[a,b]$ round $J(D,i/2400)$ up at each right
-endpoint, forming values $g_i$. For a required degree at time
+Use the boxes, grid, directed roundings and caps of Theorem 10,
+applying step 3 on the wider range $D\le1/2$. Its $j$ is still
+a fixed positive integer on each such box. On $[C,D]\times[a,b]$
+round $J(D,i/2400)$ up at each right endpoint, forming values $g_i$.
+Use the upper square root for $q$ and the lower one for $Z$.
+For a required degree at time
 $a-jK>0$, take the larger of the old lower bound and
 $(1-D)i/2400$ rounded down, with $i$ the largest index satisfying
 $g_i<a-jK$ (zero when the set is empty). Monotonicity just proved
 and $m\ge 1-D$ justify this choice. The high-rank estimate uses
 $j=1$. The [integer calculation](scripts/direct_attack/check_mixing_bound.py)
-gives the largest numerator $83284210498197600$ over
-$691200000000000000$, at lower endpoints $C=0.493$, $a=0.274$.
-Reduction of this fraction gives (R5). $\square$
+gives the largest numerator $82217023783771200$ over
+$691200000000000000$, at lower endpoints $C=0.4965$, $a=0.268$.
+Reduction of this fraction gives (R8). $\square$
+
+<a id="global-linear-pair-arrivals"></a>
+### Pairs that first appear after a linear number of letters
+
+Here is a different way to control the union over all words. It uses
+only which pairs occur in a common short image. It works for arbitrary
+alphabets and arbitrary sets, including sets of density below $1/2$.
+
+**Theorem 14.** In a complete automaton on $n$ states let
+$\varnothing\ne X\subseteq Q$, $M=|X|$ and
+$$
+ \mathcal Y=\{Xu:|u|\le n\},\qquad
+ d=M-\min_{Y\in\mathcal Y}|Y|,\qquad
+ U(p)=\bigcup_{Y\in\mathcal Y:\ p\in Y}Y .
+$$
+Choose $s\ge0$ integral. Mark $p$ if $|U(p)|\le M+s$.
+Write $e=s+d$, and suppose every $Y\in\mathcal Y$ contains at least
+$b\ge 2e+1$ marked points. Then there are at most $\lfloor n/b\rfloor$
+sets $C_i$, each a union of short images and each of size at most
+$M+2e$, covering the images of $X$ in the following sense.
+One contains $X$, and each letter sends every $C_i$ into some $C_j$.
+Moreover, with $\mathcal R_{\le l}(X)=\bigcup_{|w|\le l}\binom{Xw}2$,
+$$
+ |\mathcal R(X)\setminus\mathcal R_{\le n-1}(X)|
+              \le 4e^2\lfloor n/b\rfloor.                          \tag{R10}
+$$
+If $X$ is compressible then
+$$
+                  \tau(X)\le n+4e^2\lfloor n/b\rfloor.             \tag{R11}
+$$
+
+*Proof.* If two short images share a marked point, each has at
+most $e$ points outside the other. This follows by putting both
+inside the same $U(p)$. Sharing a mark is an equivalence relation.
+Indeed in a chain of two such overlaps, the first image has at
+most $2e<b$ points outside the last. The classes have disjoint sets
+of marks, giving the bound on their number.
+
+In one class fix $Y$ with $b_0\ge b$ marks. Each point of its
+class union outside $Y$ occurs together with at least $b_0-e$
+of these marks, by comparing $Y$ with an image containing the point.
+Each mark of $Y$ occurs together with at most $e$ points outside $Y$.
+Hence the union has at most $b_0e/(b_0-e)\le2e$ points outside
+**any** member of the class.
+
+Track the union in each class through lengths $0,\ldots,n$, starting
+empty until the first occurrence. Relative to the first member,
+at most $2e$ more points can enter. Thus each union grows at most
+$1+2e\le b$ times counting the first occurrence. The class of $X$ first occurs
+at zero, so across the $n$ transitions there are at most $n-1$
+strict increases. Choose $i<n$ with all unions unchanged from $i$
+to $i+1$, and take the nonempty unions at $i$ as the sets $C_j$.
+For any letter, the images of two members of the same class through
+length $i$ have at most $e$ points outside one another. They still
+share a mark, as both occur by length $i+1$ and have at least $b$
+marks. Thus the letter sends the whole union into a single union at
+$i+1$, already present at $i$.
+
+Inside each such $C_j$ fix one member $Y$ present at $i$. A pair
+missing through length $i$ must use a point outside $Y$, with at
+most $2e$ choices. For that point choose a member present at $i$
+containing it. The other endpoint must lie outside that member,
+again with at most $2e$ choices. This proves (R10).
+
+On a shortest compression of $X$, follow the pair merged at the last
+step. Its image after $k$ letters, $0\le k<\tau(X)$, first occurs
+together at exactly $k$. Any earlier occurrence followed by the
+same suffix would shorten the compression. Hence the pairs for
+$k\ge n$ are distinct and counted by (R10), proving (R11). $\square$
+
+**Two subcubic criteria.**
+
+1. On a sequence of synchronizing automata, suppose that for every
+   fixed $\epsilon>0$ and all $X$ of size at least $\epsilon n$
+   with $\tau(X)>n$, the hypothesis of Theorem 14 holds with
+   $s=o(n)$ uniformly. Here $d=0$. Then (R11) gives
+   $\tau(X)\le n+2ns=o(n^2)$. Greedy compression to
+   $\epsilon n$ and the pair bound below it give $R=o(n^3)$.
+2. On a strongly connected subsequence with the stable image $A$
+   above, suppose every $Au$, $|u|\le n$, contains at least $\beta n$
+   points $p$ with $|U(p)|\le |A|+o(n)$, uniformly, for some
+   $\beta>0$. Here $X=A$. Then $R=o(n^3)$, for any $m>0$.
+   Indeed, stability gives $d=o(n)$, so Theorem 14 applies with
+   $e=o(n)$ and boundedly many unions. A cubic subsequence would
+   supply a positive-density slow set and a fixed $t>0$ with
+   $\Delta(E_{\lfloor tn^2\rfloor}[A])=o(n)$ by multiscale matching.
+   Each union differs from one short image by $o(n)$ points.
+   On that short image the number of fast pairs at time
+   $\lfloor tn^2/2\rfloor$ is $o(n^2)$ by lifting to $A$.
+   Summing over the boundedly many unions gives
+   $|E_{\lfloor tn^2/2\rfloor}\cap\mathcal R(A)|=o(n^2)$,
+   contradicting the last distinct pairs for the slow set after $v$
+   upon reducing $t$ if necessary.
+
+**Order of the late-pair term.** Let a permutation fix $k\ge4l$ points
+and rotate two disjoint cycles of lengths $l$ and $l+1$. A second
+letter identifies two fixed points and fixes every other point.
+Take $X$ to consist of the fixed points and one point of each cycle.
+Here $n=k+2l+1$, $M=k+2$, $d=1$. Taking $s=n-M=2l-1$ marks all
+states and gives $e=2l$, $b=k+1$. The cross pairs between the
+cycles first occur at lengths $0,\ldots,l(l+1)-1$, since their
+coordinates advance together under the permutation and the second
+letter fixes them. Taking $k=\lceil l^{3/2}\rceil$ for $l\ge16$
+gives $l(l+1)-n$ such late pairs. Thus the quadratic dependence on
+$e$ in (R10) occurs already for a compressible set with $e=o(n)$
+and $\lfloor n/b\rfloor=1$. The first compression here costs one letter.
+
+The general question is how to control first appearances when a
+short image consists almost entirely of states occurring with many
+different partners.
 
 <a id="direct-attack-multiscale-merge-graphs"></a>
 ## Subcubic synchronization from compression on several time scales

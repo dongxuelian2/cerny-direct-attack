@@ -24,10 +24,15 @@ def profile(d, *, reachable=False):
         g = ((d * P + (P - d) * r) * P
              - d * max(0, (P - d) * (P - r) - d * P))
         skew = (d * P + (P - d) * min(P, q)) ** 2
-        cut = 0
+        # The two degree estimates and the skew bound share denominator 8 P^4.
+        degree_numerator = 4 * P * g
         if reachable:
-            cut = max(0, min(d * P, (P - d) * (P - r)) - (P - d) * r)
-        out.append(ceil_div(min(4 * P * g - cut**2, 4 * skew), 8 * P**3))
+            m = P - d
+            cut = max(0, min(d * P, m * (P - r)) - m * r)
+            twice_z = isqrt(r**2 + (P - r)**2) - r
+            growth = 4 * P**2 * (d * P + m * r) - 2 * P * m * min(d, m) * twice_z
+            degree_numerator = min(degree_numerator - cut**2, growth)
+        out.append(ceil_div(min(degree_numerator, 4 * skew), 8 * P**3))
     assert all(a <= b for a, b in zip(out, out[1:]))
     return out, list(accumulate(out))
 
@@ -87,7 +92,7 @@ def enclosure(*, reachable=False):
             # The cap t applies up to r=1/3 in the lower-rank integral.
             i = bisect_right(g, t, 1, N // 3 + 1) - 1
             total = prefix[N] - prefix[N // 3] + prefix[i] + (N // 3 - i) * t
-            if d <= P // 20:
+            if d <= P // (2 if reachable else 20):
                 j = min(120, (63 * P) // (100 * d))
                 if j * k < a:
                     b = thin(m, degree(a - j * k), j)
@@ -115,9 +120,9 @@ def check():
 
 def check_reachable():
     num, denominator = enclosure(reachable=True)
-    assert num * 96_000_000_000_000 == 11_567_251_458_083 * denominator
-    assert num * 2000 < 241 * denominator
-    print("Every reachable-pair upper bound is strictly below 241/2000.")
+    assert num * 144_000_000_000_000 == 17_128_546_621_619 * denominator
+    assert num * 1000 < 119 * denominator
+    print("The reachable-pair integral bound is strictly below 119/1000.")
 
 
 if __name__ == "__main__":
