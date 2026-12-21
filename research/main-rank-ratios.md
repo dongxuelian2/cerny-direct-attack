@@ -8,18 +8,32 @@ For strongly connected synchronizing sequences with positive cubic delay, let $r
 
 ## Current Result
 
-At continuity points $1+\gamma<p<q<3$, [Theorem LIX](thm-integer-ratios.md) forces $R(p)/\alpha$ and $R(p)/R(q)$ to be positive integers. [Constant intervals](cor-width-one.md) have width at most one. For $p<2,3/2,6/5$ respectively, [Theorem LXVI](thm-fourth-hit.md) forces ratios at least $2,3,4$. With $\Delta=n^{o(1)}$, [a strict drop before exponent two](cor-early-rank-drop.md) makes $R(1+)/\alpha$ composite.
+For arbitrary state diameter a [finite product bound](lem-rank-product.md) gives [linear control after a short initial interval](thm-finite-rank-loss.md). Under cubic delay a [finite initial slope](thm-cubic-slope.md) yields [one fixed price](cor-cubic-price.md) at the full subcubic minimum density $\alpha$. The infimum $b_*$ of the limiting rank densities at fixed multiples of $n$ satisfies [$b_*>\alpha$](cor-separated-densities.md).
+
+[Integer ratios](thm-integer-ratios.md) and [signed rank loss](thm-rank-loss.md) constrain every constant rank interval $(a,b)$ above $1+\gamma$. The rank loss from $n^p$ to $2n^p$ inside it is at most $n^{1+p-b+o(1)}$. This also gives [a mass error linear in word length](thm-linear-discrepancy.md) around the appropriate finite-rank level.
+
+Under cubic delay the initial ratio is at least eight for $\gamma<1/10$. For strongly connected sequences the following [coefficient bounds](thm-diameter-coefficients.md) hold with a strict upper bound on $\limsup\log_n\Delta$.
+
+| Diameter exponent below | Upper bound on $\limsup\operatorname{rt}/n^3$ |
+|---|---|
+| $1/10$ | $7/128$ |
+| $2/5$ | $5/72$ |
+| $1/2$ | $2/25$ |
 
 ## Proof Routes
 
-1. [Nearly equal fibre masses](lem-equal-fibre-mass.md) and [coupling](lem-stable-coupling.md) → [the two signed estimates](thm-integer-ratios.md) → divisibility and a bound on within-interval rank loss.
-2. [Selector length from width](thm-selector-width.md) → [three hits for small diameter](cor-third-hit.md). Independently [the width bound](cor-width-one.md) excludes long plateaus.
-3. [Simultaneous rounding](lem-half-integers.md) → [two exceptional groups](thm-two-group-rounding.md) → [four representatives](thm-fourth-hit.md). [Selection by pair orbits](main-pair-orbits.md) removes a fixed bound on outputs under a different budget.
+- **Finite comparisons.** [Rank product](lem-rank-product.md), [capacity product](lem-capacity-product.md) and [integer intersections](lem-rank-intersections.md) use the two orders of composition. [Finite rank loss](thm-finite-rank-loss.md) gives the same power estimate as the signed argument and a [quadratic obstruction](thm-quadratic-rank-gap.md). See [finite checks](calc-rank-product.md).
+- **Cubic time.** [The slope at zero](thm-cubic-slope.md) → [fixed price](cor-cubic-price.md) → [density gap](cor-separated-densities.md). A [capacity gap](thm-capacity-gap.md) uses a single unavoidable fibre.
+
+1. [Nearly equal fibre masses](lem-equal-fibre-mass.md) and [coupling](lem-stable-coupling.md) → [integer ratios](thm-integer-ratios.md) → [width at most one](cor-width-one.md). The [exponential derivative](thm-rank-loss.md) improves the growth estimate, then [a smoothed absolute value](thm-linear-discrepancy.md) controls individual tests.
+2. [Fibre capacity](lem-fibre-capacity.md) → [simultaneous thinning](thm-simultaneous-thinning.md) and [a triple on an image](lem-triple-necessity.md) → [a factor of three](thm-third-capacity.md) → [integral capacity ratios](thm-capacity-quantization.md). [Constant capacity intervals](thm-capacity-intervals.md) also give protection independently of the chosen target.
+3. [Output lifetimes](thm-output-lifetimes.md) and [three rank scales](thm-rank-window-comparison.md) → [a lower cost of two per additional output](thm-output-capacity.md) → [stronger exponents](cor-capacity-windows.md). With at most two outputs, [charging mergers to original inputs](thm-bounded-residues.md) gives [a further saving](thm-residue-windows.md) and [excludes six followed by three](thm-diameter-coefficients.md).
+4. Earlier bounds use [selector length from width](thm-selector-width.md), [three hits](cor-third-hit.md), [two-group rounding](thm-two-group-rounding.md) and [four representatives](thm-fourth-hit.md).
 
 ## Obstructions
 
-The theorem leaves values at discontinuities free. For linear diameter the coupling reaches only exponents above two. The rounding step handles tests on at most two exceptional groups. Its proof includes an obstruction for triples.
+Values exactly at a discontinuity are left free. For linear diameter the uniform-image coupling reaches only exponents above two. The [three-output estimate](thm-three-residues.md) uses the word action to handle [incompatible chains](lem-half-integers.md). At four outputs, isolating a single possible partner leaves the case of two partners supplying a prescribed sum.
 
 ## Next Steps
 
-Seek [a uniform comparison for arbitrary diameter](note-uniform-partitions.md). With small diameter compare the [first endpoint and protected-point exponent](note-orbit-gap.md) before applying another rank-ratio bound.
+For arbitrary diameter seek [a uniform comparison](note-uniform-partitions.md) below quadratic length. For subpolynomial diameter study [eight followed by four](note-orbit-gap.md) and the joint action on the two remaining outputs.

@@ -8,18 +8,22 @@ Can positive cubic delay coexist with the separated pair orbits forced by a prot
 
 ## Current Result
 
-[Theorem LXXIII](thm-prescribed-coordinate.md) sends $a$ to any prescribed $q$ while at most $h$ companions avoid $F$ at cost $L=(2hj+1)(\Delta+|t|+4hj\ell)$ if $|Ft|\le j$, $L+|t|\le H\le B$ and each companion stays separate from $a$ through $H$. They may merge with each other. With bounded $F$, $t$ empty, $B=n^{2-o(1)}$ and $|v|\le n^{2-\xi}$, [the calibrated row obstruction](cor-quadratic-exceptions.md) requires at least $n^{\xi/2-o(1)}$ exceptional points.
+For up to three outputs, [separating signatures](lem-separate-signature.md) and [limiting the possible single hits](thm-singleton-partners.md) give a [residue bound](thm-three-residues.md) of order $h\log^2(2h)\ell$ for $h$ exceptions and error $o(1/\log(2h))$. With only a compulsory hit and protection of all three outputs, [half-integral covers](thm-two-remaining-outputs.md) give a cost of order $h^{5/3}(2n+|t|)$.
+
+When $|Ft\setminus\{qt\}|\le1$, [two prefixes](thm-one-remaining-output.md) take one input to $q$ while $h$ separated companions miss $F$ in $O((1+h)\ell)$ letters with $|t|$ added to the separation budget. [A weighted version](thm-weighted-one-output.md) permits arbitrarily many small charges. For calibrated rows [residue selection](thm-residue-selection.md) can use a shorter protection interval than the test interval. For $j$ bounded outputs [Theorem LXXIII](thm-prescribed-coordinate.md) gives the general quadratic budget.
 
 ## Proof Routes
 
-- **Common input.** [Polynomial-scale protection](thm-polynomial-relation.md) supplies (AG1). [The orbit theorem](thm-pair-fans.md) grows an independent neighbourhood by one for each block of $\ell$ letters.
-- **Two selection arguments.** [Minimal transversals](lem-transversal-union.md) → [select one independent input](thm-select-one.md) → [growing forbidden sets](cor-prescribed-point.md). Alternatively [average with a prescribed coordinate](thm-prescribed-coordinate.md) for bounded outputs.
-- **Applications.** [Many exceptions](thm-many-exceptions.md) → [a strict early rank drop](cor-early-rank-drop.md) for $\Delta=n^{o(1)}$. [The quadratic budget](cor-quadratic-exceptions.md) strengthens the exception bound.
+- **Three outputs.** [Switch across an interval](lem-switch-interval.md) → [one separated signature](lem-separate-signature.md) → [three residues](thm-three-residues.md), using [a second branch for each possible single hit](thm-singleton-partners.md). For ordinary hitting, [align two sets](lem-align-tests.md) and [round a half-integral cover](lem-half-cover-cost.md). See the [finite checks](calc-half-cover.md).
+- **Common input.** [Polynomial-scale protection](thm-polynomial-relation.md) supplies (AG1). [Pair orbits](thm-pair-fans.md) grow one independent neighbourhood.
+- **One remaining output.** [Prefix switching](thm-one-remaining-output.md) → [linear cost for two outputs](cor-linear-two-outputs.md) → [exclusion without initial protection](thm-two-output-exclusion.md). The [weighted law](thm-weighted-one-output.md) also gives a [lattice bound for signed rows](thm-lattice-error.md).
+- **Different time budgets.** [Compulsory sums force mergers](lem-residue-mergers.md) → [a narrow interval of residues](thm-residue-selection.md) → [the improved exponent](thm-residue-windows.md). See the [finite controls](calc-capacity-selection.md).
+- **Arbitrary output count.** [Minimal transversals](lem-transversal-union.md) → [selection](thm-select-one.md) → [growing forbidden sets](cor-prescribed-point.md). Alternatively [average with a prescribed coordinate](thm-prescribed-coordinate.md) → [quadratic cost](cor-quadratic-exceptions.md).
 
 ## Obstructions
 
-The last budget is quadratic in the number of companions. Integer rank plateaus allow an upper exponent $2-q_0$ near time exponent one, with $q_0$ the right endpoint of the first plateau. The current estimates permit $2-q_0\ge\xi/2$.
+With two available companion outputs a hit from the alternate prefix can coexist with the hit at the protected position. Existing bounds permit an early interval with three unavoidable outputs.
 
 ## Next Steps
 
-Read [the exponent comparison](note-orbit-gap.md). Seek simultaneous spreading at several points per step, a shorter protected word, or fewer exceptional points from [the coupling](lem-stable-coupling.md). Check separation after every common suffix, including the equality case.
+See [the first remaining rank profile](note-orbit-gap.md). At four outputs a pair of other signatures can supply a prescribed sum. Control those pairs while retaining the common first image and a bound on the total word length.

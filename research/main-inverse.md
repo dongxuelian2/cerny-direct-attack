@@ -8,6 +8,8 @@ Replace the global subcubic problem by simultaneous avoidance of many disjoint b
 
 ## Current Result
 
+Under positive cubic delay a [finite slope](thm-cubic-slope.md) allows a [fixed price](cor-cubic-price.md) at the subcubic minimum density $\alpha$. The same word supplies an independent image and a partition into unavoidable fibres through a fixed quadratic window. This gives [a strict separation at linear length](cor-separated-densities.md).
+
 [The packing equivalence](thm-packing.md) identifies subsequential cubic delay with a linear family of disjoint fixed-size blocks for which $D_{\mathcal F}(w)\le C|w|/n^2$ for **every** word. Therefore [unbounded normalized efficiency](goal-packing.md) uniformly over each fixed block size would prove the target. [T-WEIGHTED-PACKING](thm-weighted-packing.md) gives a weighted fibre formulation under strong connectivity.
 
 ## Proof Routes

@@ -12,7 +12,10 @@ The [Černý conjecture](research/conj-cerny.md) asks for $\operatorname{rt}\le(
 |---|---|---|
 | Improve the cubic coefficient | [Stable images and mixing](research/main-reset.md) → [kernel averaging](research/main-kernel.md) | Compare two time budgets after controlling the degrees of word images. |
 | Prove a subcubic bound | [Merge graphs](research/main-subcubic.md) | Force [early positive density](research/goal-fast-onset.md) or supply many cheap edges. |
-| Resume the current obstruction | [Pair orbits](research/main-pair-orbits.md) and [rank ratios](research/main-rank-ratios.md) | Compare [the number of exceptions](research/cor-quadratic-exceptions.md) with the first rank plateau. |
+| Compare all state diameters | [Finite rank loss](research/thm-finite-rank-loss.md) and [the cubic slope](research/thm-cubic-slope.md) | Test the [quadratic rank gap](research/thm-quadratic-rank-gap.md) and [separation of densities](research/cor-separated-densities.md). |
+| Treat a target with three outputs | [Separating signatures](research/lem-separate-signature.md) → [residues](research/thm-three-residues.md) | Keep the same first image while changing one label. |
+| Resume the current obstruction | [Pair orbits](research/main-pair-orbits.md) and [rank ratios](research/main-rank-ratios.md) | Compare [fibre capacity](research/thm-output-capacity.md) with the [cost of residues](research/thm-residue-selection.md). |
+| Bound the coefficient for small diameter | [Three diameter ranges](research/thm-diameter-coefficients.md) | The first remaining profile for $\Delta=n^{o(1)}$ starts with [eight followed by four](research/note-orbit-gap.md) at the smallest allowed initial ratio. |
 | Isolate a prescribed output | [Protection and erasure](research/main-selectors.md) | Match the two word orders on the same image. |
 | Use a short selector | [Incidence and communication](research/main-incidence.md) and [joint tests](research/main-joint.md) | Track the same input labels across cuts. |
 | Bypass individual rank drops | [Disjoint inverse sets](research/main-inverse.md) | Find one word missing many blocks. |

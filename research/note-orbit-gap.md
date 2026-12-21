@@ -1,29 +1,39 @@
 ---
 id: N-ORBIT-GAP
 status: blocked
-statement: "With Δ=n^o(1), first plateau endpoint q₀ and Theorem XLIX exponent ξ, the comparison gives only 2−q₀≥ξ/2. A strict contradiction, including the equality case with the initial ratio four, is missing."
-requires: [R-QUADRATIC-EXCEPTIONS, T-INTEGER-RATIOS, T-FOURTH-HIT, R-EARLY-RANK-DROP]
+statement: "Under strongly connected cubic delay with Δ=n^o(1), the first possible value R(1+)/α=8 forces a single rank drop below two, from eight to four at r₀∈[3/2,32/19]. Excluding the remaining profiles is open."
+requires: [T-DIAMETER-COEFFICIENTS, R-EARLY-RANK-DROP, R-CAPACITY-WINDOWS, T-RESIDUE-WINDOWS]
 ---
 
-# Comparing the exceptional-set exponents
+# Eight followed by four
 
-[Route](main-pair-orbits.md) · Uses [R-QUADRATIC-EXCEPTIONS](cor-quadratic-exceptions.md), [T-INTEGER-RATIOS](thm-integer-ratios.md), [T-FOURTH-HIT](thm-fourth-hit.md), [R-EARLY-RANK-DROP](cor-early-rank-drop.md)
+[Route](main-pair-orbits.md) · Uses [T-DIAMETER-COEFFICIENTS](thm-diameter-coefficients.md), [R-EARLY-RANK-DROP](cor-early-rank-drop.md), [R-CAPACITY-WINDOWS](cor-capacity-windows.md) and [T-RESIDUE-WINDOWS](thm-residue-windows.md)
 
-Take a sequence with $\Delta=n^{o(1)}$. Write $q_0$ for
-the right endpoint of the first interval of constancy after
-one and choose $\xi$ from [Theorem XLIX](thm-polynomial-relation.md). For $p$ near one
-inside that interval, [(AE2)](thm-integer-ratios.md) gives an upper exponent for
-the number of exceptional inputs tending to $2-q_0$.
-With [(AG13)](cor-quadratic-exceptions.md) this requires $2-q_0\ge\xi/2$. The first
-possible value $R(1+)/\alpha=4$ would force a later ratio
-two below exponent two, hence $q_0\ge3/2$ by [(AF4)](thm-fourth-hit.md).
-The equality case of the budget requires separate work.
+For $\Delta=n^{o(1)}$, [T-DIAMETER-COEFFICIENTS](thm-diameter-coefficients.md)
+excludes six followed by three. The earlier two-output comparison
+allowed equality at $r_0=3/2$. The saving comes from charging
+[actual mergers](lem-residue-mergers.md) globally while keeping
+[one narrow interval of residues](thm-residue-selection.md)
+separate only locally.
 
-Try to spread the unused row at several points in one
-application of [(AG2)](thm-pair-fans.md). Its proof adds one available neighbour
-at cost $2n+|v|$. Reusing previously separated points could
-lower the factor $h^2$ in [(AG13)](cor-quadratic-exceptions.md). The other route is to
-lower $|v|$ in [(AA13)](cor-quadratic-protection.md), or to get a smaller exceptional set
-than the total variation estimate in [(AD1)](lem-stable-coupling.md). In each case
-check independence after every shared suffix. A favourable
-choice of word for one companion may move all the others.
+Suppose the initial ratio is eight. A strict drop below two
+follows from [R-EARLY-RANK-DROP](cor-early-rank-drop.md).
+The only possible successor there is four by divisibility
+and the factor of three. Its first exponent is at least $3/2$.
+On the first interval [R-CAPACITY-WINDOWS](cor-capacity-windows.md)
+permits at most three unavoidable outputs on a constant
+subinterval. With $p=s\downarrow1$ the strengthened
+[residue estimate](thm-residue-windows.md) gives
+$1+(19/6)(2-r_0)\ge2$ or $r_0\le32/19$.
+
+More specifically, put $k=8\alpha/B(s)$ on this first
+interval. If $k\ge5$ at points arbitrarily close to one,
+then [T-RESIDUE-WINDOWS](thm-residue-windows.md) would give
+$3(2-r_0)\ge2$, impossible. Thus $k$ starts at three or
+four. The bound above uses the unweighted
+[three-output choice](thm-two-remaining-outputs.md) at its
+first step. The [signature argument](thm-three-residues.md)
+reduces the cost when the tolerance times the logarithm of
+the number of exceptions is small. The remaining issue is
+to control successive losses of outputs within the total
+time budget.

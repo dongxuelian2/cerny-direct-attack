@@ -10,12 +10,19 @@ Prove $R_n=o(n^3)$ without restricting the alphabet. By [sink reduction](def-res
 
 The general target is open. [T-SMALL-CORANK](thm-small-corank.md) proves it if $D(L)=o(n)$ for every $L=o(n^2)$. Otherwise [L-STABLE-OBSTRUCTION](lem-stable-obstruction.md) confines a quadratic compression obstruction to a stable image of density $1-a$ with $0<a<1$ and an initial interval of vanishing fast degree. [T-RELAXED-TRANSIT](thm-relaxed-transit.md) gives a separate sufficient condition on low-corank routes and a supply of cheap edges. The general coefficient is below $1/9$ by [kernel averaging](thm-one-ninth.md), with a [draft improvement](thm-five-doublings.md) to $<0.111$. Under cubic delay [a protected point](thm-polynomial-relation.md) and [integer rank ratios](thm-integer-ratios.md) coexist on a suitable subsequence.
 
+At arbitrary diameter the [product of two rank differences](lem-rank-product.md) gives a [finite rank estimate](thm-finite-rank-loss.md) and a [necessary loss near quadratic length](thm-quadratic-rank-gap.md). At cubic length the [initial slope is finite](thm-cubic-slope.md). A [fixed price](cor-cubic-price.md) then gives a strict gap between the [linear and subcubic minimum densities](cor-separated-densities.md) under positive cubic delay.
+
+For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepancy](thm-linear-discrepancy.md) apply on each rank plateau above exponent two. For small diameter [a separate coefficient theorem](thm-diameter-coefficients.md) gives $7/128$ when $\limsup\log_n\Delta<1/10$.
+
 ## Proof Routes
 
+- **Rank comparisons.** [A reference word](lem-rank-product.md) or [a fractional cover](lem-capacity-product.md) → [rank loss](thm-finite-rank-loss.md) → [a finite gap](cor-rank-gap.md). See the [integer comparison on each partition](lem-rank-intersections.md) and [finite controls](calc-rank-product.md).
+- **Three outputs.** [Separate one signature](lem-separate-signature.md) and [limit single hits](thm-singleton-partners.md) → [nearly linear residue cost](thm-three-residues.md).
 - **Transport.** [Compress a word image](lem-image-compression.md) → [phase cap](thm-phase-cap.md) and [fibre-degree deficit](lem-fibre-deficit.md) → [prefix sparsity](thm-prefix-sparsity.md). [Triangle transport](thm-triangle-transport.md) refines degree transport. [Multiscale matching](thm-small-corank.md) would finish from [early positive density](goal-fast-onset.md).
 - **Returns.** [Small rank of bounded returns](thm-short-returns.md), [collapse of a fibre-congruence class](thm-fibre-collapse.md) and [random returns](thm-random-returns.md) are separate sufficient hypotheses.
 - **Two filters.** [Track length and corank together](thm-filtered-doubling.md). [T-RELAXED-TRANSIT](thm-relaxed-transit.md) needs $L$ cheap edges at each relevant scale, allowing expensive edges elsewhere.
 - **General obstruction.** [Protect an output](main-selectors.md) → [grow every separated pair orbit](thm-pair-fans.md) → [prescribe one coordinate](thm-prescribed-coordinate.md) → [many exceptions](cor-quadratic-exceptions.md). Compare [the rank profile](main-rank-ratios.md) and [the early drop for small diameter](cor-early-rank-drop.md).
+- **Capacity and residues.** [Thinning](thm-simultaneous-thinning.md) → [third-capacity bound](thm-third-capacity.md) → [output counts](thm-output-capacity.md). [Two budgets for residues](thm-residue-selection.md) → [improved exponent](thm-residue-windows.md) → [diameter bounds](thm-diameter-coefficients.md).
 - **Other methods.** [Disjoint inverse sets](main-inverse.md) give an equivalent avoidance target. [Cycle counts](main-cycles.md) give subcubic results for restricted alphabets.
 
 ## Obstructions
@@ -24,4 +31,4 @@ The general target is open. [T-SMALL-CORANK](thm-small-corank.md) proves it if $
 
 ## Next Steps
 
-First compare [the two exponents in (AG13)](note-orbit-gap.md) or combine [both orders of extension](note-extension-orders.md) for arbitrary diameter. Independently try to control the onset time in [Q-FAST-ONSET](goal-fast-onset.md) or obtain the low-corank edge supply in [T-RELAXED-TRANSIT](thm-relaxed-transit.md) from structural information. Distinguish the corank needed to move one state from the maximum corank of all short words.
+First examine [the three-output case](note-orbit-gap.md) or combine [both orders of extension](note-extension-orders.md) for arbitrary diameter. Independently try to control the onset time in [Q-FAST-ONSET](goal-fast-onset.md) or obtain the low-corank edge supply in [T-RELAXED-TRANSIT](thm-relaxed-transit.md) from structural information. Distinguish the corank needed to move one state from the maximum corank of all short words.
