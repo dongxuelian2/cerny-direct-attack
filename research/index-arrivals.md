@@ -1,0 +1,22 @@
+# Pair arrivals, first appearances and refill · Node index
+
+[Proof routes](main-arrivals.md) · [All topics](../main.md)
+
+- [T-ARRIVAL-CUTOFF](thm-arrival-cutoff.md) · First appearances of pairs and a finite formula for all defects (proved)
+- [L-ARRIVAL-SUPPORT](lem-arrival-support.md) · A small support for the first appearances of all pairs (proved)
+- [L-RESERVOIR-EXCHANGE](lem-reservoir-exchange.md) · Bypassing simultaneous exchanges (proved)
+- [L-PURE-TRANSFER](lem-pure-transfer.md) · Transferring the pure maximum to protection (proved)
+- [T-SIX-CUTOFF](thm-six-cutoff.md) · Charging first appearances against different short-pair layers (computer-assisted)
+- [T-PAIR-FLAGS](thm-pair-flags.md) · An exact pair and affine flag formula (proved)
+- [L-GENERAL-OMISSION](lem-general-omission.md) · The general automaton in Lemma 3 (proved)
+- [T-STRUGACZ-STRIP](thm-strugacz-strip.md) · Alex Strugacz's calculation and the full binary strip at defect six (computer-assisted)
+- [T-REFILL](thm-refill.md) · A recurrence across defects by restoring missing states (proved)
+- [L-SHORTEST-CUTS](lem-shortest-cuts.md) · How freely can shortest words be spliced? (proved)
+- [L-FRACTIONAL-CLIQUES](lem-fractional-cliques.md) · Fractional occupancy and growth of short-pair cliques (proved)
+- [L-TWO-SIDED](lem-two-sided.md) · Combining prefix and suffix dimensions (proved)
+- [L-COVER-RANK](lem-cover-rank.md) · A sharp rank cost for fractional clique covers (proved)
+- [L-MATCHING-GAIN](lem-matching-gain.md) · From fractional gain to larger compatible sets by majority (proved)
+- [T-MATCHING-OVERLAP](thm-matching-overlap.md) · A second matched pair must appear (proved)
+- [L-UNIFORM-BLOCK](lem-uniform-block.md) · Using a distribution of actual prefixes (proved)
+- [T-ROTATION](thm-rotation.md) · Rotation, forced omissions and the linear bound in every defect (proved)
+- [L-DENSE-ODD-ROTATION](lem-dense-odd-rotation.md) · Dense odd lengths below the sharp cycle (proved)

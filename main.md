@@ -1,0 +1,44 @@
+# Synchronizing automata · Research map
+
+Choose one mathematical target below, read its **Current Result** and **Next Steps**, then open just the linked statements you need. [Conventions](research/def-actions.md) fix right actions, original letter costs and rank. Symbols such as $m$, $d$ and $G$ are local to each route.
+
+A node's four-line interface records its ID, status, statement and direct prerequisites. Use **proved** statements under their stated hypotheses and **computer-assisted** statements within their certified mathematical and computational scope. Read a proof for a revision, a specific conflict, a changed premise or a dedicated review. The [working rules](AGENTS.md) cover the other statuses.
+
+## Global reset time
+
+The [Černý conjecture](research/conj-cerny.md) asks for $\operatorname{rt}\le(n-1)^2$. It remains open. For arbitrary finite alphabets, [Theorem VIII](research/thm-one-ninth.md) gives $\limsup R_n/n^3<1/9$ (computer-assisted). The latest [draft of Theorem XVII](research/thm-five-doublings.md) gives $<111/1000$, with [the arithmetic verified](research/calc-kernel-boxes.md) and the analytic argument awaiting independent review. The uniform $o(n^3)$ problem also remains open.
+
+| Question | Start here | Next distinction |
+|---|---|---|
+| Improve the cubic coefficient | [Stable images and mixing](research/main-reset.md) → [kernel averaging](research/main-kernel.md) | Compare two time budgets after controlling the degrees of word images. |
+| Prove a subcubic bound | [Merge graphs](research/main-subcubic.md) | Force [early positive density](research/goal-fast-onset.md) or supply many cheap edges. |
+| Resume the current obstruction | [Pair orbits](research/main-pair-orbits.md) and [rank ratios](research/main-rank-ratios.md) | Compare [the number of exceptions](research/cor-quadratic-exceptions.md) with the first rank plateau. |
+| Isolate a prescribed output | [Protection and erasure](research/main-selectors.md) | Match the two word orders on the same image. |
+| Use a short selector | [Incidence and communication](research/main-incidence.md) and [joint tests](research/main-joint.md) | Track the same input labels across cuts. |
+| Bypass individual rank drops | [Disjoint inverse sets](research/main-inverse.md) | Find one word missing many blocks. |
+| Exploit a permutation with few cycles | [Cycle counts and flows](research/main-cycles.md) | Check the indegree or common flow hypothesis. |
+| Exploit a short word with trees | [Two or three cycles](research/main-cancellation.md), [long periods](research/main-phases.md), [sparse counts](research/main-records.md) | Check the exceptional support or the integer cone in the fixed-count draft. |
+| Control total cost by rank | [Compression barriers](research/main-compression.md) and [prefix costs](research/main-prefix.md) | Rankwise worst cases need compatible trajectories. |
+
+## Problem 4 · Avoid or compress
+
+For a reachable $S=Qv$ and $\varnothing\ne A\subsetneq S$ in a strongly connected synchronizing DFA, put $m=n-|S|$ and $q=n-|A|$. [The main route](research/main-problem4.md) gives both the binary and arbitrary-alphabet maxima. Through $m=5$ both are $\min(q,B_m)$ with $B_m=1,3,6,9,11,14$ respectively. For $m\ge6$ both are $q$ through $3m-1$. The unresolved range starts at $q=3m$.
+
+| Objective | Read together |
+|---|---|
+| Exact values | [Codimensions zero to three](research/main-low-defect.md) (analytic), [four](research/main-four.md) and [five](research/main-five.md) (computer-assisted) |
+| Attack $m=6$ | [Finite reductions](research/main-arrivals.md) and [ranks across sizes](research/main-budgets.md). The general interval is [17 through 24, capped by $q$](research/thm-six-interval.md). |
+| Replace finite cases by lemmas | [Safe rows](research/main-short-pairs.md), [transversals and exits](research/main-transversals.md), [odd cycles](research/main-odd-cycles.md) and [large covers](research/main-cover.md) |
+| Transfer a near-equality argument | [Mark contraction](research/main-protection.md), [entrance flags](research/main-entrances.md) and [local tests](research/main-binary-flags.md) |
+
+## Other routes to the square
+
+- [Reachable-image extension](research/main-extension.md) has quadratic local obstructions. The [best compatible policy](research/main-policy.md) and [full inverse history](research/main-history.md) questions remain separate.
+- [Congruence lifts](research/main-quotients.md) constrain a state-minimal counterexample. [Residual-core reductions](research/main-rv26.md) lead to [reducible rank-two heads](research/main-e2.md). [Rank-two letters](research/main-rank-two.md) impose a different restriction.
+- For actual letter hypotheses choose [permutations and units](research/main-permutations.md), [moving roots](research/main-roots.md), [one-cluster actions](research/main-clusters.md) or [stationary averages](research/main-stationarity.md).
+
+## Separate extremal questions
+
+[Anchor quotients](research/main-anchors.md) have an exact contiguous-window formula. [Shortest word languages](research/main-anchor-language.md) have a different stabilization threshold. [Figure 3](research/main-marked.md) concerns merging one specified state.
+
+[Paper and code entry points](README.md) · [Computation guide](docs/RUNNING.md) · [PR integration record](docs/integration.md) · [Draft workflow](drafts/README.md)
