@@ -1,6 +1,6 @@
 ---
 id: F-TWO-POINT-MIXING
-status: refuted
+status: computer-assisted
 statement: "A synchronizing seven-state mixed-coset example has gains 0 and 1 on {0,2,4} for the designated returns of costs 10 and 11. A core-staying extension costs exactly 5."
 requires: [T-COSET-PAYMENT]
 ---

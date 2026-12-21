@@ -1,13 +1,13 @@
 ---
 id: F-ANTITONE-TAIL
-status: refuted
+status: proved
 statement: "For a=[1,2,0,0], b=[3,2,0,1], G({0})=5<G({0,3})=6. Four states are minimal for failure of antitonicity."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Inclusion-maximal seeds and antitone policy tails both fail
 
-[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-seed-inclusion-obstructions"></a>
 <a id="direct-attack-seed-inclusion-obstructions--inclusion-maximal-seeds-and-antitone-policy-tails-both-fail"></a>

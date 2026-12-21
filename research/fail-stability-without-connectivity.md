@@ -1,6 +1,6 @@
 ---
 id: F-STABILITY-WITHOUT-CONNECTIVITY
-status: refuted
+status: proved
 statement: "Without strong connectivity f=(0,0,2),g=(0,2,2) have only corank-one kernels but 01 and 12 merge while 02 never merges. The kernel 01 is unstable."
 requires: [D-ACTIONS]
 ---

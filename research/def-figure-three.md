@@ -1,7 +1,7 @@
 ---
 id: D-FIGURE-THREE
 status: proved
-statement: "For the completed Figure 3 transitions below, p≥3, the original word (ba)^p(ab)^p of length 4p identifies states 0 and 2."
+statement: "For p≥3 on 0,…,3p−1 let a fix 0, send 2p→2p+1→3 and swap successive pairs on [1,2p−2] and [2p+2,3p−1], with a(2p−1)=2p. Let b send 2p→2 and swap successive pairs on [0,2p−1] and [2p+1,3p−1]. Fix unpaired tail points. Then (ba)^p(ab)^p merges 0 and 2 in 4p letters."
 requires: [D-AVOID-COMPRESS]
 ---
 

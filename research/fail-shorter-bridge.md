@@ -1,6 +1,6 @@
 ---
 id: F-SHORTER-BRIDGE
-status: refuted
+status: proved
 statement: "For a=[0,0,1,3], b=[3,1,3,2], u=aa and S={0,3}, the shortest v with |Svu|<2 costs 3=n−2+1, so the kernel bridge cannot be shortened by one."
 requires: [L-KERNEL-BRIDGE]
 ---

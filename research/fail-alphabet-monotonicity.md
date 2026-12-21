@@ -1,13 +1,13 @@
 ---
 id: F-ALPHABET-MONOTONICITY
-status: refuted
+status: computer-assisted
 statement: "On four states adding c=b²ab³a to a=[1,0,0,2], b=[1,2,3,0] raises P from 4 to 5 with the same monoid, image family and rt=4. Four states are minimal."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Image policy can become worse when letters or word shortcuts are added
 
-[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-alphabet-policy-obstruction"></a>
 <a id="direct-attack-alphabet-policy-obstruction--image-policy-can-become-worse-when-letters-or-word-shortcuts-are-added"></a>

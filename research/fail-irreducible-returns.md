@@ -1,7 +1,7 @@
 ---
 id: F-IRREDUCIBLE-RETURNS
-status: refuted
-statement: "Even binary simple irreducible E₂ automata can have a stable image of size m=n/2 with ρ_K=m for every K≤m and reset threshold (m−1)(2m−1), for all m≥2."
+status: proved
+statement: "For every m≥2 there exists a binary simple irreducible synchronizing DFA of former rank two on 2m states with stable image A of size m, minimum return rank ρ_K(A)=m for 1≤K≤m and rt=(m−1)(2m−1)."
 requires: [T-SHORT-RETURNS]
 ---
 

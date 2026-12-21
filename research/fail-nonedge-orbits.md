@@ -1,7 +1,7 @@
 ---
 id: F-NONEDGE-ORBITS
-status: refuted
-statement: "The common-hole k=3 example on seven states preserves every nonedge of G under every word and realizes prefixes of sizes 2,3,4, yet two designated edges never merge. Nonedge protection alone cannot realize G=P₇."
+status: proved
+statement: "Let G be the clique on 0,4,5,6 with leaves i attached to i+3 for i=1,2,3. With f=[1,0,2,3,1,1,6] and g=[5,2,1,3,2,0,6], only 04,05,14,45 can ever merge. All nonedges stay unmerged, yet G≠P₇. Starting at {2,3,4}, the numbers of images through depths 1,2,3 are 2,3,4."
 requires: [D-SHORT-PAIRS]
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: T-WEAK-SUPPORT
 status: proved
-statement: "For n≥4 the specified binary family fixing 0 under a and cycling the remaining states has rt=n but optimal maximum support cost ⌈3n/2⌉−1 for full-row stationarity with positive singular-word weight."
+statement: "For n≥4 let a fix 0 and cycle 1,…,n−1, and let b map 0 and n−1 to 1 and all other states to 0. Then rt=n and the minimum maximum support cost for full-row stationarity with positive singular-word weight is ⌈3n/2⌉−1."
 requires: [D-ACTIONS]
 ---
 

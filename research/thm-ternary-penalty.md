@@ -2,12 +2,12 @@
 id: T-TERNARY-PENALTY
 status: proved
 statement: "For every even n≥6 a strongly connected ternary DFA has rt=3, P=n and maximum proper-image extension cost n−1."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # A global shortest-image-policy penalty with reset threshold three
 
-[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-short-reset-policy-penalty"></a>
 <a id="direct-attack-short-reset-policy-penalty--a-global-shortest-image-policy-penalty-with-reset-threshold-three"></a>

@@ -1,13 +1,13 @@
 ---
 id: L-TWO-SIDED
 status: proved
-statement: "Let G_t join seen states not yet seen together and K_t be its clique polytope extended by zero on unseen states. For t<c(S), K_t⊆℘_h iff c(S)>t+h."
-requires: [L-FRACTIONAL-CLIQUES, L-ARRIVAL-SUPPORT]
+statement: "For t<c(S), let U_t=⋃_{|w|≤t}Sw. On U_t join pairs in G_t if no such Sw contains both. Let K_t consist of nonnegative rows supported on U_t with mass ≤1 on each G_t-clique. Then K_t⊆℘_h iff c(S)>t+h."
+requires: [L-FRACTIONAL-CLIQUES, L-ARRIVAL-SUPPORT, D-AVOID-COMPRESS]
 ---
 
 # Combining prefix and suffix dimensions
 
-[Route](main-arrivals.md) · Uses [L-FRACTIONAL-CLIQUES](lem-fractional-cliques.md), [L-ARRIVAL-SUPPORT](lem-arrival-support.md)
+[Route](main-arrivals.md) · Uses [L-FRACTIONAL-CLIQUES](lem-fractional-cliques.md), [L-ARRIVAL-SUPPORT](lem-arrival-support.md), [D-AVOID-COMPRESS](def-avoid-compress.md)
 
 <a id="problem4-two-sided-occupancy"></a>
 

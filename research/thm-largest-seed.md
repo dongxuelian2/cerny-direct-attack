@@ -2,12 +2,12 @@
 id: T-LARGEST-SEED
 status: proved
 statement: "For every n=6h≥6 a strongly connected ternary DFA has rt=P=2, maximum one-letter merge capacity κ=3 and best policy restricted to largest seeds F_κ=n−2."
-requires: [T-FIBRE-ANCHOR]
+requires: [T-FIBRE-ANCHOR, D-IMAGE-EXTENSION]
 ---
 
 # An unbounded penalty for insisting on a largest seed
 
-[Route](main-policy.md) · Uses [T-FIBRE-ANCHOR](thm-fibre-anchor.md)
+[Route](main-policy.md) · Uses [T-FIBRE-ANCHOR](thm-fibre-anchor.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-maximum-seed-penalty-theorem"></a>
 <a id="direct-attack-maximum-seed-penalty-theorem--an-unbounded-penalty-for-insisting-on-a-largest-seed"></a>

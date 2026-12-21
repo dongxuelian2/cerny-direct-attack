@@ -1,13 +1,13 @@
 ---
 id: F-FASTER-ARRIVALS
-status: refuted
-statement: "For every m≥4 there are arbitrarily large strongly connected synchronizing DFAs with reachable S of defect m and delay 3m−4. A unique compatible (s+1)-set B occurs first at 1, and each x first belongs to one at 1+dist(B,x)."
-requires: [L-TWO-SIDED]
+status: proved
+statement: "For every m≥4 there are arbitrarily large strongly connected synchronizing DFAs with reachable S of size s=n−m and c(S)=3m−4. Call a set compatible at t if each pair lies in some Sw with |w|≤t. The first compatible (s+1)-set B is unique at t=1. Each x first belongs to such a set at 1+min{|w|:x∈Bw}."
+requires: [L-TWO-SIDED, D-AVOID-COMPRESS]
 ---
 
 # Can connectivity force a faster arrival?
 
-[Route](main-budgets.md) · Uses [L-TWO-SIDED](lem-two-sided.md)
+[Route](main-budgets.md) · Uses [L-TWO-SIDED](lem-two-sided.md), [D-AVOID-COMPRESS](def-avoid-compress.md)
 
 <a id="problem4-no-state-shortcut"></a>
 

@@ -1,6 +1,6 @@
 ---
 id: F-VIRTUAL-GROUP
-status: refuted
+status: proved
 statement: "For every n≥3 there is a strongly connected binary corank-one example where nearest completions generate S_n, yet the minimum original rank is n−1 and the two virtual completions of the singular letter never occur."
 requires: [T-VIRTUAL-COMPLETIONS]
 ---

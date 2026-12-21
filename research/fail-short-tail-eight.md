@@ -1,7 +1,7 @@
 ---
 id: F-SHORT-TAIL-EIGHT
-status: refuted
-statement: "A retained unpaired short-tail example at M=18 has no positive root-double-weight extension within eight original letters."
+status: computer-assisted
+statement: "Let b cycle 0,…,17 in order and fix 18, and a=[17,10,18,3,13,15,2,14,7,8,1,18,6,12,5,11,16,4,0]. With weight 2 at 18 and 1 elsewhere, the shortest word whose preimage of {1,10} has weight >2 has length 9."
 requires: [D-ACTIONS]
 ---
 

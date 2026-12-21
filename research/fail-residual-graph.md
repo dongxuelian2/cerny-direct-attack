@@ -1,6 +1,6 @@
 ---
 id: F-RESIDUAL-GRAPH
-status: refuted
+status: computer-assisted
 statement: "In the mixed M=24 input the residual graph of triangular three-a words is disconnected in the required direction, yet the root plus even core has exact positive weighted and root-preserving growth cost 9."
 requires: [L-MIXED-ENDPOINTS]
 ---

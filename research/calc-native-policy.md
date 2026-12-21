@@ -2,12 +2,12 @@
 id: C-NATIVE-POLICY
 status: computer-assisted
 statement: "In the complete n=7 permutation plus corank-one binary scan, 453,600 representatives include 177,398 strongly connected synchronizing cases and maximum best policy cost 36."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Exact native image-policy search
 
-[Route](main-extension.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-extension.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-native-image-policy-audit"></a>
 <a id="direct-attack-native-image-policy-audit--exact-native-image-policy-search"></a>

@@ -19,7 +19,7 @@
 - [T-JOHNSON-BOUNDARY](thm-johnson-boundary.md) · Saving one step by separating the external Johnson boundary (proved)
 - [L-JOHNSON-COMPONENT](lem-johnson-component.md) · Connectivity and component closure under actual prefixes (proved)
 - [L-PREFIX-REDUCTIONS](lem-prefix-reductions.md) · Which local arguments follow from the general lemmas? (proved)
-- [F-NONEDGE-ORBITS](fail-nonedge-orbits.md) · Nonedge preservation without realizability (refuted)
+- [F-NONEDGE-ORBITS](fail-nonedge-orbits.md) · Nonedge preservation without realizability (proved)
 - [C-PREFIX-CONTROLS](calc-prefix-controls.md) · Independent controls for the prefix and support arguments (computer-assisted)
 - [L-TRAJECTORY-RANK](lem-trajectory-rank.md) · Trajectory spaces from a fixed initial set and a common entrance (proved)
 - [L-INTERSECTION-CAPACITY](lem-intersection-capacity.md) · Image capacity of the intersection under full support (proved)
@@ -40,7 +40,7 @@
 
 ## Common holes and stars
 
-- [F-FOUR-ROW-CLOSURE](fail-four-row-closure.md) · The four-row obstruction with a common hole (refuted)
+- [F-FOUR-ROW-CLOSURE](fail-four-row-closure.md) · The four-row obstruction with a common hole (proved)
 - [L-PAIR-GEODESIC](lem-pair-geodesic.md) · Shortest-path closure in the short-pair graph (proved)
 - [L-LEAF-ANCHOR](lem-leaf-anchor.md) · The leaf anchor (proved)
 - [T-COMMON-HOLE](thm-common-hole.md) · Two exits for arbitrarily many common holes (proved)

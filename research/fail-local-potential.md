@@ -1,13 +1,13 @@
 ---
 id: F-LOCAL-POTENTIAL
-status: refuted
-statement: "For a=[0,2,3,4,1], b=[1,0,0,4,3], the reachable set {2,3,4} has e=8 and best shortest-extension tail cost 11>10."
-requires: [L-FIRST-DROP]
+status: computer-assisted
+statement: "For a=[0,2,3,4,1], b=[1,0,0,4,3], the reachable image S={2,3,4} has e(S)=8 and G(S)=11>5(5−|S|)."
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Local rank potential and union transfer
 
-[Route](main-extension.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-extension.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-local-image-potential-obstruction"></a>
 <a id="direct-attack-local-image-potential-obstruction--local-rank-potential-and-union-transfer"></a>

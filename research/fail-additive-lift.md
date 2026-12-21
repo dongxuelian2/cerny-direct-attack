@@ -1,6 +1,6 @@
 ---
 id: F-ADDITIVE-LIFT
-status: refuted
+status: proved
 statement: "A strongly connected four-state DFA with classes of size two has rt=3 but quotient threshold 1, refuting the additive lift rt≤rt(quotient)+(max class size−1)²."
 requires: [D-ACTIONS]
 ---

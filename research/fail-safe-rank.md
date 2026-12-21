@@ -1,6 +1,6 @@
 ---
 id: F-SAFE-RANK
-status: refuted
+status: proved
 statement: "For m≥2,n≥4m−1 in the standard Černý DFA, all (n−m)-sets retaining size and point 2m−1 through 2m−2 have collective rational rank n−2m+1 and are reachable."
 requires: [L-CERNY-CYCLE]
 ---

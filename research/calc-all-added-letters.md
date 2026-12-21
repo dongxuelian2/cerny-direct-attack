@@ -2,12 +2,12 @@
 id: C-ALL-ADDED-LETTERS
 status: computer-assisted
 statement: "For 16 retained binary n=5 bases with rt≥14 and four n=6 bases with rt≥23, none of 236,624 single arbitrary letter additions raises P or exceeds the policy square."
-requires: [L-SPARSE-POLICY]
+requires: [L-SPARSE-POLICY, D-IMAGE-EXTENSION]
 ---
 
 # Every single arbitrary letter on the retained near-extremal bases
 
-[Route](main-policy.md) · Uses [L-SPARSE-POLICY](lem-sparse-policy.md)
+[Route](main-policy.md) · Uses [L-SPARSE-POLICY](lem-sparse-policy.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-extremal-arbitrary-letter-search"></a>
 <a id="direct-attack-extremal-arbitrary-letter-search--every-single-arbitrary-letter-on-the-retained-near-extremal-bases"></a>

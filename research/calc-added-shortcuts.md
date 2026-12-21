@@ -2,12 +2,12 @@
 id: C-ADDED-SHORTCUTS
 status: computer-assisted
 statement: "On the retained sixteen n=5 and four n=6 binary bases, adding one generated shortcut in the tested pools gives maximum P of 16 and 25 respectively."
-requires: [L-SPARSE-POLICY]
+requires: [L-SPARSE-POLICY, D-IMAGE-EXTENSION]
 ---
 
 # Exhaustive single-shortcut attack on retained near-extremal bases
 
-[Route](main-policy.md) · Uses [L-SPARSE-POLICY](lem-sparse-policy.md)
+[Route](main-policy.md) · Uses [L-SPARSE-POLICY](lem-sparse-policy.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-extremal-shortcut-search"></a>
 <a id="direct-attack-extremal-shortcut-search--exhaustive-single-shortcut-attack-on-retained-near-extremal-bases"></a>

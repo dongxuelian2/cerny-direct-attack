@@ -1,7 +1,7 @@
 ---
 id: F-ANTIPODAL-SATURATION
-status: refuted
-statement: "For odd m≥3 the simple circular 2m-state automaton with a cycle and the stated antipodal fold f has a square reset but needs ≥2m copies of f in any reset, ≥2m+1 for m≥5."
+status: proved
+statement: "For odd m≥3 on ℤ/(2m), take the cycle +1 and f sending (0,1,m+1,2,m) to (1,m,m,m+1,2) and fixing other states. This simple DFA has rt≤(2m−1)² but every reset uses ≥2m copies of f, and ≥2m+1 for m≥5."
 requires: [D-ACTIONS]
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: F-UNION-EXTENSION
-status: refuted
-statement: "A completely reachable binary DFA on four states has e({0,3})=e({2,3})=3 but e({0,2,3})=2. Four states are minimal."
+status: proved
+statement: "The completely reachable binary DFA a=[2,0,0,1], b=[1,2,3,0] has e({0,3})=e({2,3})=3 but e({0,2,3})=2. Four states are minimal for a proper union to have lower extension cost than both sets."
 requires: [D-IMAGE-EXTENSION]
 ---
 

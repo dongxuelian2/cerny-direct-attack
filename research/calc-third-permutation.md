@@ -2,12 +2,12 @@
 id: C-THIRD-PERMUTATION
 status: computer-assisted
 statement: "For the eight-state one-fixed base and all 40,320 choices of an additional permutation, maximum reachable-image extension cost is 15. The retained peak has rt=P=10."
-requires: [T-ONE-FIXED]
+requires: [T-ONE-FIXED, D-IMAGE-EXTENSION]
 ---
 
 # Complete third-permutation scan on the eight-state one-fixed base
 
-[Route](main-extension.md) · Uses [T-ONE-FIXED](thm-one-fixed.md)
+[Route](main-extension.md) · Uses [T-ONE-FIXED](thm-one-fixed.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-one-fixed-all-permutations"></a>
 <a id="direct-attack-one-fixed-all-permutations--complete-third-permutation-scan-on-the-eight-state-one-fixed-base"></a>

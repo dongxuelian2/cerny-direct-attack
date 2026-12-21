@@ -1,13 +1,13 @@
 ---
 id: F-TERMINAL-STAGNATION
-status: refuted
-statement: "For a=[0,0,3,2], b=[2,0,1,3], pairs merged within b steps have identical component partitions at depths 2 and 3 but connect only at depth 4>n−1. Four states are minimal."
-requires: [D-ACTIONS]
+status: computer-assisted
+statement: "For a=[0,0,3,2], b=[2,0,1,3], the pair graphs P₂ and P₃ have identical component partitions but connectivity first occurs at depth 4>n−1. Four states are minimal."
+requires: [D-ACTIONS, D-SHORT-PAIRS]
 ---
 
 # Terminal-pair components can stagnate and then merge
 
-[Route](main-quotients.md) · Uses [D-ACTIONS](def-actions.md)
+[Route](main-quotients.md) · Uses [D-ACTIONS](def-actions.md), [D-SHORT-PAIRS](def-short-pairs.md)
 
 <a id="direct-attack-terminal-kernel-component-stagnation"></a>
 <a id="direct-attack-terminal-kernel-component-stagnation--terminal-pair-components-can-stagnate-and-then-merge"></a>

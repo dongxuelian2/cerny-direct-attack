@@ -1,7 +1,7 @@
 ---
 id: F-STATIC-RANK
-status: refuted
-statement: "For m≥4,r≥1,q=n−r≥2m−2 some cover-(m−1) graph and r marks admit independent marked (n−m)-rows of rank q."
+status: proved
+statement: "For m≥4, r≥1 and q=n−r≥2m−2, some n-vertex graph of vertex cover number m−1 has an r-set A such that the indicators of all independent (n−m)-sets containing A span a space of dimension q."
 requires: [D-AVOID-COMPRESS]
 ---
 

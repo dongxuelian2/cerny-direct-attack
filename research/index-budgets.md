@@ -28,7 +28,7 @@
 - [L-COMMON-SPLITS](lem-common-splits.md) · One language per depth, including first omissions (proved)
 - [L-LATE-ROW](lem-late-row.md) · Why the late row matters on the sharp family (proved)
 - [L-ARRIVAL-SLACK](lem-arrival-slack.md) · Charging the failure of common arrival languages at arbitrary slack (proved)
-- [F-FASTER-ARRIVALS](fail-faster-arrivals.md) · Can connectivity force a faster arrival? (refuted)
+- [F-FASTER-ARRIVALS](fail-faster-arrivals.md) · Can connectivity force a faster arrival? (proved)
 - [L-UNCOVERED](lem-uncovered.md) · Propagation without a clique partition (proved)
 - [T-OMISSION-RACE](thm-omission-race.md) · Racing an omission against the last pair appearance (proved)
 - [L-UNCOVERED-RANK](lem-uncovered-rank.md) · A second obstruction even when no transversal is known (proved)
@@ -37,7 +37,7 @@
 
 - [T-ALL-SIZE-BUDGET](thm-all-size-budget.md) · One rank budget over all sizes (proved)
 - [T-TWO-BLOCK-REUSE](thm-two-block-reuse.md) · Sharpness requires a linear amount of reuse (proved)
-- [F-SCALAR-DELAY](fail-scalar-delay.md) · A delay of 3m in the numerical constraints, excluded by the fibre budget (refuted)
+- [F-SCALAR-DELAY](fail-scalar-delay.md) · A delay of 3m in the numerical constraints, excluded by the fibre budget (proved)
 - [C-UNIFORM-CONTROLS](calc-uniform-controls.md) · Independent controls for the uniform arguments (computer-assisted)
 - [L-KERNEL-BRIDGE](lem-kernel-bridge.md) · Kernel bridge (independent reconstruction of Pin 1978) (proved)
-- [F-RANK-GAPS](fail-rank-gaps.md) · Rank-length inequalities alone still permit a cubic tail (refuted)
+- [F-RANK-GAPS](fail-rank-gaps.md) · Rank-length inequalities alone still permit a cubic tail (proved)

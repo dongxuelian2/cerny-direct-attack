@@ -1,6 +1,6 @@
 ---
 id: F-PERIOD-MULTISETS
-status: refuted
+status: proved
 statement: "For U={0,1,2} of least period six, {0,3} and {1,4} have equal membership totals on every cyclic shift of U despite distinct residue multisets."
 requires: []
 ---

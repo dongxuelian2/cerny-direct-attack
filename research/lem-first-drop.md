@@ -1,7 +1,7 @@
 ---
 id: L-FIRST-DROP
 status: proved
-statement: "Every shortest transport of a larger reachable T into proper reachable S drops to rank ≤|S| on its first letter. Thus e(S)=1+min_{U∈B_k}d(U,S) over such boundary images for k=|S|."
+statement: "In a strongly connected synchronizing DFA let S be a proper reachable k-set. Every phase attaining e(S) from a larger reachable T drops to size ≤k on its first letter. For B_k={Tx:T reachable, |T|>k, x a letter, |Tx|≤k}, e(S)=1+min{|v|:Uv⊆S for some U∈B_k}."
 requires: [D-IMAGE-EXTENSION]
 ---
 

@@ -1,13 +1,13 @@
 ---
 id: F-OPTIMAL-INDEPENDENCE
-status: refuted
+status: computer-assisted
 statement: "In a completely reachable five-state binary DFA every optimal shortest-extension policy chain has dependent normalized proper growth indicators excluding the initial singleton and Q. Five states are minimal."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Optimal local phases can force dependent growth indicators
 
-[Route](main-history.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-history.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-optimal-phase-independence-refutation"></a>
 <a id="direct-attack-optimal-phase-independence-refutation--optimal-local-phases-can-force-dependent-growth-indicators"></a>

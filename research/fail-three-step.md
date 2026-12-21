@@ -1,6 +1,6 @@
 ---
 id: F-THREE-STEP
-status: refuted
+status: proved
 statement: "A per-machine recursion C_{t+1}≤C_t+3 for worst pure compression length at defect t fails. For each t≥2,p≥4 the unpadded binary two-block DFA on p+2t+1 states has C_t=2t+1 and C_{t+1}≥3t+2, witnessed by reachable images."
 requires: [T-TWO-BLOCK]
 ---

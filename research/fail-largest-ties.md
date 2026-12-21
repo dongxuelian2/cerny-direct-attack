@@ -1,13 +1,13 @@
 ---
 id: F-LARGEST-TIES
-status: refuted
-statement: "In the six-state binary Kari DFA the only largest seed target is 3 with P=rt=25 but its worst shortest-phase tie costs 26. Six states are binary-minimal."
-requires: [T-FIBRE-ANCHOR]
+status: computer-assisted
+statement: "For a=[0,1,2,4,3,3], b=[1,3,5,0,2,4], the largest reachable images collapsed by one letter all collapse to 3. Here P=rt=25 but W({3})=26. Six states are binary-minimal for exceeding (n−1)² this way."
+requires: [T-FIBRE-ANCHOR, D-IMAGE-EXTENSION]
 ---
 
 # Largest seeds, shortest ties and restricted alphabets
 
-[Route](main-policy.md) · Uses [T-FIBRE-ANCHOR](thm-fibre-anchor.md)
+[Route](main-policy.md) · Uses [T-FIBRE-ANCHOR](thm-fibre-anchor.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 | ID | Proposed statement | Status and saved obstruction |
 |---|---|---|

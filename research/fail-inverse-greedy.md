@@ -1,6 +1,6 @@
 ---
 id: F-INVERSE-GREEDY
-status: refuted
+status: proved
 statement: "With a=[0,2,1,1], b=[2,1,3,0] the reset threshold is 8 but even best-tie shortest inverse cardinality growth costs 10>9. No DFA on ≤3 states gives this failure."
 requires: [D-ACTIONS]
 ---

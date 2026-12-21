@@ -1,6 +1,6 @@
 ---
 id: F-SINGLE-COLUMN
-status: refuted
+status: proved
 statement: "For n≥4 the n-cycle with 0→1 fold, S=Q∖{0} and mark n−1 has ac=3 although all mark preimages through n−2 are singletons in S."
 requires: [D-AVOID-COMPRESS]
 ---

@@ -2,12 +2,12 @@
 id: T-BINARY-POLICY-PENALTY
 status: proved
 statement: "For n≥7 and 4≤j≤n−3 there exists an irreducibly synchronizing strongly connected binary DFA with rt=3 and P=j+1."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Binary irreducibly synchronizing short-reset policy penalty
 
-[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-irreducible-short-reset-policy"></a>
 <a id="direct-attack-irreducible-short-reset-policy--binary-irreducibly-synchronizing-short-reset-policy-penalty"></a>

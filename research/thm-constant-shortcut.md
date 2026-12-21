@@ -1,13 +1,13 @@
 ---
 id: T-CONSTANT-SHORTCUT
 status: proved
-statement: "For every n≥6, adding a single original-length-seven shortcut to the stated binary family preserves rt=n, the monoid and images while changing P=n to P≥n+1."
-requires: [L-FIRST-DROP]
+statement: "For n≥6 take a=[1,0,0,2,3,…,n−2] and b the cycle +1 modulo n. Adding c=b²ab³a as one letter preserves rt=n, the monoid and reachable images while raising P from n to at least n+1."
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # A constant-length word shortcut worsens the policy for infinitely many n
 
-[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-word-shortcut-family"></a>
 <a id="direct-attack-word-shortcut-family--a-constant-length-word-shortcut-worsens-the-policy-for-infinitely-many-n"></a>

@@ -9,7 +9,7 @@
 - [Q-LINEAR](goal-linear.md) · The linear conjecture and its singleton reduction (conjectured)
 - [L-SINGLE-MARK](lem-single-mark.md) · Reduction to one protected state (proved)
 - [T-SIX-INTERVAL](thm-six-interval.md) · Bounds at codimension six (computer-assisted)
-- [F-THREE-STEP](fail-three-step.md) · Unbounded jumps disprove the automaton-wise three-step recurrence (refuted)
+- [F-THREE-STEP](fail-three-step.md) · Unbounded jumps disprove the automaton-wise three-step recurrence (proved)
 
 ## Constructions and rigidity
 

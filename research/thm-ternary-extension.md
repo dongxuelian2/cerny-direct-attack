@@ -1,7 +1,7 @@
 ---
 id: T-TERNARY-EXTENSION
 status: proved
-statement: "For every n≥8 the specified ternary family has maximum reachable-image extension cost 2n−1 and reset threshold and best policy cost n+2."
+statement: "For n≥8 let L=n−1, let a cycle 0,…,L−1 and fix L, let b send L to 0, L−1 to L−2 and all others to L, and let c swap 0 and 1. Then max e(S)=2n−1 over proper reachable images and rt=P=n+2."
 requires: [D-IMAGE-EXTENSION]
 ---
 

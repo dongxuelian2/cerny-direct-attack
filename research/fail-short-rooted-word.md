@@ -1,6 +1,6 @@
 ---
 id: F-SHORT-ROOTED-WORD
-status: refuted
+status: computer-assisted
 statement: "The strongly connected synchronizing DFA a=[0,0,1,3], b=[3,1,3,2] has shortest word whose positive power is constant of length 5>n."
 requires: [D-ACTIONS]
 ---

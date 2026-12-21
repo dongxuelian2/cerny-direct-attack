@@ -1,7 +1,7 @@
 ---
 id: F-PAID-RETURNS
-status: refuted
-statement: "For the retained six-state almost-circular example, restricting to c,f costs exactly 25 after entry, hence 26>25 overall. Adding the return A gives 25 including entry."
+status: computer-assisted
+statement: "On {0,…,4}, c=[1,4,3,0,2] and f=[4,0,3,1,3] of costs 2 and 3 have minimum reset cost 25. Adding A=[0,1,2,4,3] of cost 1 lowers it to 24. With one entry letter the six-state totals are 26 and 25."
 requires: [L-ALMOST-CIRCULAR-RETURNS]
 ---
 

@@ -1,13 +1,13 @@
 ---
 id: T-TWO-EXCEPTIONS
 status: proved
-statement: "With a unique maximum as above, strong connectivity, h≥2, cover number ≥3 and β=2, every (α−1)-set compresses within h+4."
-requires: [L-EXCEPTION-CONTAINERS, L-SUPPORT-CLOSURE]
+statement: "In a strongly connected synchronizing DFA suppose h≥2, P_h has vertex cover number ≥3 and a unique maximum independent set M of size α≥3. If exactly two independent (α−1)-sets are not contained in M, every (α−1)-set compresses within h+4 letters."
+requires: [L-EXCEPTION-CONTAINERS, L-SUPPORT-CLOSURE, D-SHORT-PAIRS]
 ---
 
 # Two exceptional rows at a unique maximum
 
-[Route](main-short-pairs.md) · Uses [L-EXCEPTION-CONTAINERS](lem-exception-containers.md), [L-SUPPORT-CLOSURE](lem-support-closure.md)
+[Route](main-short-pairs.md) · Uses [L-EXCEPTION-CONTAINERS](lem-exception-containers.md), [L-SUPPORT-CLOSURE](lem-support-closure.md), [D-SHORT-PAIRS](def-short-pairs.md)
 
 <a id="problem4-two-exception-closure"></a>
 

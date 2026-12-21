@@ -1,6 +1,6 @@
 ---
 id: F-THREE-COLORS
-status: refuted
+status: computer-assisted
 statement: "A six-state rank-three example has connected rainbow triples through depths one and two, yet a collision at depth three. Component stagnation is insufficient for three colors."
 requires: [L-RAINBOW]
 ---

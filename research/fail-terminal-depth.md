@@ -1,6 +1,6 @@
 ---
 id: F-TERMINAL-DEPTH
-status: refuted
+status: computer-assisted
 statement: "A six-state strongly connected synchronizing binary DFA can have rt=19 with state 5 isolated in the graph of pairs merged within six letters. Connectivity first occurs at depth seven."
 requires: [D-ACTIONS]
 ---

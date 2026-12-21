@@ -1,6 +1,6 @@
 ---
 id: F-LOG-HISTORY
-status: refuted
+status: proved
 statement: "For every d≥3 a strongly connected Eulerian completely reachable DFA on 2^d−1 states of reset threshold two admits a unit-cost shortest-step inverse history with n−2 proper growth sets of normalized span dimension d−1."
 requires: [D-IMAGE-EXTENSION]
 ---

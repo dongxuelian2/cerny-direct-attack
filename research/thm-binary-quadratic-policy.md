@@ -2,12 +2,12 @@
 id: T-BINARY-QUADRATIC-POLICY
 status: proved
 statement: "For the direct binary construction on 2p+1 states the best shortest-extension policy costs ≤p²+p−⌈p/2⌉−1 for every p≥3, with P=5 at p=2."
-requires: [T-DIRECT-BINARY, L-FIRST-DROP]
+requires: [T-DIRECT-BINARY, L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # A compatible shortest-phase chain despite binary quadratic local extension
 
-[Route](main-policy.md) · Uses [T-DIRECT-BINARY](thm-direct-binary.md), [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [T-DIRECT-BINARY](thm-direct-binary.md), [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-direct-binary-compatible-policy"></a>
 <a id="direct-attack-direct-binary-compatible-policy--a-compatible-shortest-phase-chain-despite-binary-quadratic-local-extension"></a>

@@ -1,6 +1,6 @@
 ---
 id: F-SHORT-AVERAGING
-status: refuted
+status: proved
 statement: "For n≥6 the adjacent transpositions generate S_n but no nonnegative average supported on words of length ≤n−1 has matrix J/n."
 requires: [D-ACTIONS]
 ---

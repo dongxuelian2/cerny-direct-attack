@@ -1,6 +1,6 @@
 ---
 id: F-MARKED-SQUARE
-status: refuted
+status: proved
 statement: "In the literal Proposition 7 extension with new p fixed by old letters and c mapping p to 0 and the core to ⌊n/2⌋, n≥3, c² resets and the marked cost is exactly two."
 requires: [D-AVOID-COMPRESS]
 ---

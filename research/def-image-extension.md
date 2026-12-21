@@ -1,7 +1,7 @@
 ---
 id: D-IMAGE-EXTENSION
 status: proved
-statement: "For nonempty proper reachable S, ρ(X)=max{|Qv|:Qv⊆X} with empty maximum zero and e(S)=min{|u|:ρ(u⁻¹S)>|S|}. Strict containment and rank skips are allowed."
+statement: "For a proper reachable image S≠∅, let ρ(X)=max({|Qv|:Qv⊆X}∪{0}) and e(S)=min{|u|:ρ(u⁻¹S)>|S|}. A shortest phase replaces S by any reachable T⊆u⁻¹S with |T|>|S| and |u|=e(S). G(S) and W(S) are the minimum and maximum total phase lengths to Q over all ties, both zero at Q. In a strongly connected synchronizing DFA, P=min_q G({q})."
 requires: [D-ACTIONS]
 ---
 

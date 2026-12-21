@@ -1,7 +1,7 @@
 ---
 id: F-SIMPLE-RETURNS
-status: refuted
-statement: "Simplicity and rank stability do not force sublinear minimum rank under bounded returns."
+status: proved
+statement: "For every m≥2 a simple synchronizing DFA of former rank two on 2m+3 states has a rank-stable letter image A with minimum return rank ρ_K(A)=m for 1≤K≤m and rt=(m−1)(m+1)+binom(m,2)−1."
 requires: [T-SHORT-RETURNS]
 ---
 

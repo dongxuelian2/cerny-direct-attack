@@ -1,13 +1,13 @@
 ---
 id: F-COMMUTING-POLICY
-status: refuted
+status: computer-assisted
 statement: "Two commuting permutations and two units on six states can give a strongly connected completely reachable DFA with rt=8<P=9."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Commuting permutations do not rescue shortest-phase policy optimality
 
-[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-commuting-unit-policy-obstruction"></a>
 <a id="direct-attack-commuting-unit-policy-obstruction--commuting-permutations-do-not-rescue-shortest-phase-policy-optimality"></a>

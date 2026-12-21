@@ -2,12 +2,12 @@
 id: Q-POLICY-SQUARE
 status: conjectured
 statement: "For every strongly connected synchronizing n-state DFA, the minimum singleton cost of the reachable-image policy, optimizing all ties between shortest extensions, is at most (n−1)²."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Shortest image-extension policy: a surviving compatibility target
 
-[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-image-extension-policy"></a>
 <a id="direct-attack-image-extension-policy--shortest-image-extension-policy-a-surviving-compatibility-target"></a>

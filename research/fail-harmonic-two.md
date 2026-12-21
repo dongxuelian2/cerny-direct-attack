@@ -1,13 +1,13 @@
 ---
 id: F-HARMONIC-TWO
-status: refuted
-statement: "Reachable sets of size n−3 with c(S)=9 for unbounded n force C≥9/4 in any unrounded bound c(S)≤Cn(n−|S|+1)/(|S|−1). The rounded coefficient 2 is a different claim."
-requires: [T-CYCLE-INSERTION]
+status: proved
+statement: "For arbitrarily large n some strongly connected synchronizing n-state DFA has a reachable (n−3)-set S with c(S)=9. Thus a universal unrounded bound c(S)≤Cn(n−|S|+1)/(|S|−1) requires C≥9/4."
+requires: [T-CYCLE-INSERTION, D-AVOID-COMPRESS]
 ---
 
 # New harmonic coefficient obstruction (2026-09-29)
 
-[Route](main-compression.md) · Uses [T-CYCLE-INSERTION](thm-cycle-insertion.md)
+[Route](main-compression.md) · Uses [T-CYCLE-INSERTION](thm-cycle-insertion.md), [D-AVOID-COMPRESS](def-avoid-compress.md)
 
 <a id="direct-attack-failed-conjectures--new-harmonic-coefficient-obstruction-2026-09-29"></a>
 

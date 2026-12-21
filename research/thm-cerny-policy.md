@@ -2,12 +2,12 @@
 id: T-CERNY-POLICY
 status: proved
 statement: "In the n-state Černý automaton n≥2 with cycle +1 and fold n−1→0, the best and worst shortest-extension policy costs from {q} both equal (n−1)²+q."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Exact image-policy costs on the Cerny family
 
-[Route](main-extension.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-extension.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-circular-image-policy-theorem"></a>
 <a id="direct-attack-circular-image-policy-theorem--exact-image-policy-costs-on-the-cerny-family"></a>

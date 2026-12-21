@@ -1,7 +1,7 @@
 ---
 id: F-SHORT-BIJECTIVE-RETURN
-status: refuted
-statement: "Without strongly connected bijective transport, equal two-class congruences can lack a synchronizing return alphabet with cutoff 2m−1 for arbitrarily large class sizes."
+status: proved
+statement: "For two congruence classes of equal odd size h=2t+1 with t≥1, there are strongly connected synchronizing binary DFAs requiring a return length cutoff of h+1 to synchronize a class. The graph of bijective class transitions lacks strong connectivity."
 requires: [T-RETURN-MONOID]
 ---
 

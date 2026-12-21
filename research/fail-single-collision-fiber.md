@@ -1,7 +1,7 @@
 ---
 id: F-SINGLE-COLLISION-FIBER
-status: refuted
-statement: "For every odd n≥5 a strongly connected binary DFA with a single nontrivial fiber on the specified letter has a nonstable kernel pair and different minimum-rank kernels. Five states are minimal."
+status: proved
+statement: "For each odd n≥5 some strongly connected binary DFA has a letter whose only nonsingleton fibre is a triple containing an unstable pair. Minimum-rank words can have different kernels. Five states are minimal under strong connectivity."
 requires: [T-STABILITY-QUOTIENT]
 ---
 

@@ -1,6 +1,6 @@
 ---
 id: F-HEREDITARY
-status: refuted
+status: proved
 statement: "For every ℓ≥3 a strongly connected synchronizing binary DFA on ℓ+3 states with a permutation and a corank-one letter has reachable Q∖{0} but unreachable Q∖{0,ℓ+2}."
 requires: [D-IMAGE-EXTENSION]
 ---

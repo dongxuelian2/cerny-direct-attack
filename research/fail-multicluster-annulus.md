@@ -1,6 +1,6 @@
 ---
 id: F-MULTICLUSTER-ANNULUS
-status: refuted
+status: proved
 statement: "Using all cyclic states in the one-cluster annular sum fails on C_n for n≥3 with the unit as distinguished letter. At order one M₀=0 but Ω=(n−1)(e₀−e₁)."
 requires: [T-ONE-CLUSTER]
 ---

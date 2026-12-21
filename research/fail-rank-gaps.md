@@ -1,6 +1,6 @@
 ---
 id: F-RANK-GAPS
-status: refuted
+status: proved
 statement: "For even n the nonnegative gap, Pin–Frankl, kernel bridge and singleton-rich plateau inequalities admit abstract rank lengths λ_{n−1}=(7/48)n³−O(n² log n). Realization by a DFA is not claimed."
 requires: [L-KERNEL-BRIDGE]
 ---

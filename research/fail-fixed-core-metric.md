@@ -1,6 +1,6 @@
 ---
 id: F-FIXED-CORE-METRIC
-status: refuted
+status: computer-assisted
 statement: "Allowing arbitrary remaining permutations gives a five-state input where both shortest avoidance of r and minimum maximum stationary support charging a positively cost 8>n+2."
 requires: [T-EXACT-AVOIDANCE]
 ---

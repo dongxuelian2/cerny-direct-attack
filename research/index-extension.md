@@ -18,8 +18,8 @@
 ## Finite searches and special families
 
 - [C-BINARY-EXTENSION](calc-binary-extension.md) · Direct adversarial tests of a precise linear-capacity target (computer-assisted)
-- [F-HEREDITARY](fail-hereditary.md) · Proper images need not be hereditary, even with a unit-defect letter (refuted)
-- [F-LOCAL-POTENTIAL](fail-local-potential.md) · Local rank potential and union transfer (refuted)
+- [F-HEREDITARY](fail-hereditary.md) · Proper images need not be hereditary, even with a unit-defect letter (proved)
+- [F-LOCAL-POTENTIAL](fail-local-potential.md) · Local rank potential and union transfer (computer-assisted)
 - [C-MIXED-RANKS](calc-mixed-ranks.md) · Mixed singular ranks: direct capacity pressure after the return theorem (computer-assisted)
 - [C-NATIVE-POLICY](calc-native-policy.md) · Exact native image-policy search (computer-assisted)
 - [C-PORT-SEARCH](calc-port-search.md) · Follow-up protected-bottleneck searches: negative finite evidence (computer-assisted)
@@ -28,13 +28,13 @@
 
 ## Quadratic obstructions and bypasses
 
-- [F-LINEAR-EXTENSION](fail-linear-extension.md) · Every universal linear actual-image extension bound fails (refuted)
+- [F-LINEAR-EXTENSION](fail-linear-extension.md) · Every universal linear actual-image extension bound fails (proved)
 - [C-SPARSE-EXTENSION](calc-sparse-extension.md) · Direct linear image-extension adversarial tests with sparse exact scoring (computer-assisted)
 - [T-RANK-SKIP](thm-rank-skip.md) · Quadratic exact reaching, linear into-image bypass and linear resets (proved)
 - [C-PERMUTATION-PRESSURE](calc-permutation-pressure.md) · Direct e(S) pressure from multiple permutations and rank three (computer-assisted)
 - [T-RANK-THREE-EXTENSION](thm-rank-three-extension.md) · A sparse rank-three family with exact maximum image extension 2n-4 (proved)
 - [C-THIRD-PERMUTATION](calc-third-permutation.md) · Complete third-permutation scan on the eight-state one-fixed base (computer-assisted)
-- [F-UNION-EXTENSION](fail-union-extension.md) · Complete reachability and modular capacity do not repair union transfer (refuted)
+- [F-UNION-EXTENSION](fail-union-extension.md) · Complete reachability and modular capacity do not repair union transfer (proved)
 - [L-LAYERED-SOUNDNESS](lem-layered-soundness.md) · Lean kernel: abstract layered-certificate soundness (proved)
 - [L-UNION-LOSSES](lem-union-losses.md) · Quantifying the two losses in image-capacity union transfer (proved)
-- [F-CAPACITY-HEURISTICS](fail-capacity-heuristics.md) · Reachable-image capacity and extension heuristics (refuted)
+- [F-CAPACITY-HEURISTICS](fail-capacity-heuristics.md) · Reachable-image capacity and extension heuristics (proved)

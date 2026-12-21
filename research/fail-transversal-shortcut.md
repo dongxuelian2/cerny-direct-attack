@@ -1,6 +1,6 @@
 ---
 id: F-TRANSVERSAL-SHORTCUT
-status: refuted
+status: proved
 statement: "For n=2m with doubleton fibers and 4≤s≤m, partial transversality permits skew-intersecting sequences of length binom(n−s+2,2)−(m+s−2), asymptotically the full Frankl bound."
 requires: [D-ACTIONS]
 ---

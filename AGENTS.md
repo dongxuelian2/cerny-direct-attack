@@ -34,13 +34,17 @@ requires: [D-AVOID-COMPRESS]
 
 Use a unique permanent ID. Quote the statement and escape YAML backslashes and quotes. Give the exact reusable assertion, including the domain, assumptions and strength of the conclusion. List the IDs of direct mathematical prerequisites, or `[]`. A reader should be able to use the statement from these interfaces. Keep the dependency relation acyclic. Navigation pages, execution guides and PR drafts are outside this schema.
 
+Read the header without the title or proof. Define local symbols inline or include the definition node directly in `requires` and link it near the top. Put shared notation in that node’s own statement. Replace “as above” or “the stated family” with the actual hypotheses, a construction or a precise existence claim. Keep the verified range and any minimality claim explicit.
+
+Assign `status` to the literal `statement`. A `fail-*` filename identifies a failed approach. For a counterexample, state what the witness achieves, use `proved` or `computer-assisted` according to the evidence, and name the failed inference in the body. For example, a verified instance with P > rt establishes an existence claim and refutes the universal claim P = rt. Update status labels in the topic indexes when the header changes.
+
 | Status | How to use it |
 |---|---|
 | `proved` | Use the statement directly under its hypotheses. Definitions and proved conditional implications also use this status. Applying a conditional implication requires its antecedent. |
 | `computer-assisted` | Use the result within its precise proved reduction and computational coverage. Keep finite statements finite. |
 | `conjectured` | An explicit unproved target. Identify every use as conditional. |
 | `blocked` | A route with a specific unresolved inference. State the missing step and the strongest available partial result. |
-| `refuted` | The proposed inference fails. Record the actual witness and failed scope. Give separately reusable positive theorems their own established node. |
+| `refuted` | The statement itself is the false conjecture or inference. Give a counterexample in the body and specify which scope it rules out. |
 | `draft` | Provisional reasoning, incomplete checks or exploratory observations. |
 
 Inherit established statuses. A proof whose essential premise is computer-assisted retains that status until an analytic replacement covers the entire needed domain. An independent finite control alongside a complete analytic proof leaves the analytic status intact. Promote a new result after completing its proof or the reduction and verification. If a gap is found, isolate the affected statement, update its dependents and maps, and retain all valid subclaims. Keep a corrected proof and its precise remaining limitations together.

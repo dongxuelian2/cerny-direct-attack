@@ -1,6 +1,6 @@
 ---
 id: F-PAIR-INFORMATION
-status: refuted
+status: proved
 statement: "There are two three-state DFAs with the same three labeled merge distances 1,2,3 but respective reset thresholds 3 and 4."
 requires: [D-ACTIONS]
 ---

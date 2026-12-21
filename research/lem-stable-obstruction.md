@@ -1,13 +1,13 @@
 ---
 id: L-STABLE-OBSTRUCTION
 status: proved
-statement: "If |S|≥εn and c(S)≥Tn² for fixed ε,T>0 in this setting, a subsequence has a stable A=Qv with |v|=o(n²), |A|/n→1−a, 0<a≤1−ε, and sublinear additional rank loss on every subquadratic window."
-requires: [T-SMALL-CORANK]
+statement: "Along a strongly connected synchronizing sequence with sets |S|≥εn and c(S)≥Tn² for fixed ε,T>0, a subsequence has a stable image A=Qv with |v|=o(n²), |A|/n→1−a, 0<a≤1−ε and sublinear additional rank loss on every subquadratic window."
+requires: [T-SMALL-CORANK, D-RESET-PROFILE]
 ---
 
 # Necessary structure for quadratic compression times
 
-[Route](main-subcubic.md) · Uses [T-SMALL-CORANK](thm-small-corank.md)
+[Route](main-subcubic.md) · Uses [T-SMALL-CORANK](thm-small-corank.md), [D-RESET-PROFILE](def-reset-profile.md)
 
 The argument also gives an unconditional restriction. Suppose some
 $S_n$ of size at least $\varepsilon n$ satisfies $c(S_n)\ge Tn^2$

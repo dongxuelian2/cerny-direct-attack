@@ -1,6 +1,6 @@
 ---
 id: F-TERMINAL-WINDOW
-status: refuted
+status: proved
 statement: "On C_n optimizing both window and general-position vectors in the single-class terminal-wedge bound still gives binom(n−k+2,2) at every rank k≥2."
 requires: [L-CERNY-SPECTRUM, L-TERMINAL-WEDGE]
 ---

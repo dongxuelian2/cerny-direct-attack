@@ -1,7 +1,7 @@
 ---
 id: F-LINEAR-PHASES
-status: refuted
-statement: "For a=[0,0,1,3], b=[3,1,3,2] on four states, the attainable length sequence at successive defects is 0,1,2,7. The reachable pair {0,3} costs five to compress and no reset has every phase of cost ≤n."
+status: computer-assisted
+statement: "For a=[0,0,1,3], b=[3,1,3,2], the minimum lengths to reach rank ≤4,3,2,1 are respectively 0,1,2,7. The reachable pair {0,3} costs five to compress. Every reset has a phase longer than four letters between successive rank drops, counting from the start."
 requires: [D-ACTIONS]
 ---
 

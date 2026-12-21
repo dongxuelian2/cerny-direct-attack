@@ -2,12 +2,12 @@
 id: T-UNITARY-POLICY
 status: proved
 statement: "In strongly connected synchronizing DFAs with one permutation and one or more unitary letters, every nonempty S is reachable and both best and worst shortest-extension costs equal its exact reaching distance d(Q,S). Thus P=rt."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Exact policy for one permutation and unitary letters
 
-[Route](main-permutations.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-permutations.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-single-permutation-unit-policy"></a>
 <a id="direct-attack-single-permutation-unit-policy--exact-policy-for-one-permutation-and-unitary-letters"></a>

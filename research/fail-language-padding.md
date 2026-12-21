@@ -1,13 +1,13 @@
 ---
 id: F-LANGUAGE-PADDING
-status: refuted
-statement: "For r=5 the prefixed capacity-two optimal words form a strict subset of capacity-three optima even though B₅(8)=B₅(7)+3. No smaller r≥2 exhibits this failure."
-requires: [T-ANCHOR-DISTANCE, T-OPTIMAL-SPINE]
+status: proved
+statement: "In the anchor quotient with r=5, let Opt(m) be the shortest words at hidden capacity m. Then (baa)Opt(2)⊊Opt(3) although B₅(8)=B₅(7)+3. No smaller r≥2 exhibits this failure."
+requires: [T-ANCHOR-DISTANCE, T-OPTIMAL-SPINE, D-ANCHOR-WINDOW]
 ---
 
 # Distance stabilization does not stabilize the optimal word language
 
-[Route](main-anchor-language.md) · Uses [T-ANCHOR-DISTANCE](thm-anchor-distance.md), [T-OPTIMAL-SPINE](thm-optimal-spine.md)
+[Route](main-anchor-language.md) · Uses [T-ANCHOR-DISTANCE](thm-anchor-distance.md), [T-OPTIMAL-SPINE](thm-optimal-spine.md), [D-ANCHOR-WINDOW](def-anchor-window.md)
 
 <a id="anchors-optimal-language-boundary"></a>
 <a id="anchors-optimal-language-boundary--distance-stabilization-does-not-stabilize-the-optimal-word-language"></a>

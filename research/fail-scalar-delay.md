@@ -1,6 +1,6 @@
 ---
 id: F-SCALAR-DELAY
-status: refuted
+status: proved
 statement: "At every m≥6 the nested numerical relaxation retaining (BR1–3), (RG1–4), (MA3) and (FB6) admits delay 3m even with equal masses and face dimensions at complementary cuts. The fibre-neighbourhood constraint prevents realization."
 requires: [L-FIBRE-BUDGET, L-COVER-RANK, T-MATCHING-OVERLAP]
 ---

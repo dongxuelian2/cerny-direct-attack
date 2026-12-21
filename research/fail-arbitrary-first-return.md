@@ -1,7 +1,7 @@
 ---
 id: F-ARBITRARY-FIRST-RETURN
-status: refuted
-statement: "In C₃ the proper reachable pair Qb={0,1} has only the identity first-return transformation even though baab resets the DFA."
+status: proved
+statement: "For a=[1,2,0], b=[0,1,0], the pair C=Qb={0,1} has only the identity first return. The only nonempty word sending C into C with all nonempty proper prefixes sending C disjointly from C is b. Yet baab resets Q."
 requires: [T-SHORT-CLASS-RETURNS]
 ---
 

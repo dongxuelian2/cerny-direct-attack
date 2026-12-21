@@ -19,7 +19,7 @@
 - [T-SINGLE-EXIT](thm-single-exit.md) · The unique exit state of a transversal family with proper support (proved)
 - [L-TWO-NEIGHBOURS](lem-two-neighbours.md) · Exit and compression with two common short neighbours (proved)
 - [L-EXIT-PREIMAGES](lem-exit-preimages.md) · Exit preimages for an arbitrary safe family (proved)
-- [F-LONG-CYCLE](fail-long-cycle.md) · Testing long cycles with a unique exit (refuted)
+- [F-LONG-CYCLE](fail-long-cycle.md) · Testing long cycles with a unique exit (proved)
 
 ## Petals and displacement
 

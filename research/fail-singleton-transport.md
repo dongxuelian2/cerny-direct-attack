@@ -1,13 +1,13 @@
 ---
 id: F-SINGLETON-TRANSPORT
-status: refuted
+status: computer-assisted
 statement: "With a=[0,0,1,1] and b=[1,2,3,0], G({0b})=4>G({0})+1=3. Four states are binary-minimal in the strongly connected synchronizing class."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Singleton target transport does not preserve greedy policy cost
 
-[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-singleton-transport-obstruction"></a>
 <a id="direct-attack-singleton-transport-obstruction--singleton-target-transport-does-not-preserve-greedy-policy-cost"></a>

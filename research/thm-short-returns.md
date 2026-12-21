@@ -1,13 +1,13 @@
 ---
 id: T-SHORT-RETURNS
 status: proved
-statement: "For such a rank-stable A with D(2|v|+k)−(n−|A|)=o(n) for every k=o(n²), if lim_{K→∞} limsup ρ_K(A)/n=0 for the minimum rank of products of returns of length ≤K, then rt=o(n³)."
-requires: [L-STABLE-OBSTRUCTION]
+statement: "Along a strongly connected synchronizing sequence take A=Qv with |v|=o(n²) and D(2|v|+k)−(n−|A|)=o(n) for every k=o(n²). Let ρ_K(A) be the minimum rank on A of products (including the identity) of words u with 1≤|u|≤K and Au⊆A. If lim_{K→∞} limsup_{n→∞} ρ_K(A)/n=0 then rt=o(n³)."
+requires: [L-STABLE-OBSTRUCTION, D-RESET-PROFILE]
 ---
 
 # Short returns and long excursions
 
-[Route](main-subcubic.md) · Uses [L-STABLE-OBSTRUCTION](lem-stable-obstruction.md)
+[Route](main-subcubic.md) · Uses [L-STABLE-OBSTRUCTION](lem-stable-obstruction.md), [D-RESET-PROFILE](def-reset-profile.md)
 
 Here is a consequence which also applies when short words have linear
 corank. On an image $A=Qv$, take as letters all words of lengths $1$

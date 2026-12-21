@@ -1,7 +1,7 @@
 ---
 id: F-CAPACITY-HEURISTICS
-status: refuted
-statement: "For the three-state constant-plus-cycle automaton the capacity of reachable images fails submodularity on {0,1} and {1,2}, giving 2<4."
+status: proved
+statement: "For a constant letter and a 3-cycle on Q={0,1,2}, let X={0,1} and Y={1,2}. The reachable-image capacity satisfies ρ(X)+ρ(Y)=2<4=ρ(X∪Y)+ρ(X∩Y), violating submodularity."
 requires: [D-IMAGE-EXTENSION]
 ---
 

@@ -2,12 +2,12 @@
 id: T-FIBRE-ANCHOR
 status: proved
 statement: "In a strongly connected synchronizing DFA, n≥2, let κ be the largest reachable image collapsed by one letter, E_k the maximum extension cost at reachable rank k (zero if absent). Then rt≤P≤1+∑_{k=κ}^{n−1}E_k."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # Reachable-fiber anchoring improves the image rank-profile bound
 
-[Route](main-extension.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-extension.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-anchored-image-profile"></a>
 <a id="direct-attack-anchored-image-profile--reachable-fiber-anchoring-improves-the-image-rank-profile-bound"></a>

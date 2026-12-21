@@ -1,6 +1,6 @@
 ---
 id: F-FORWARD-CONNECTIVITY
-status: refuted
+status: proved
 statement: "For every n≥3 a strongly connected synchronizing binary DFA with two corank-one letters has only one forward kernel edge at every depth and rt=n−1."
 requires: [L-FORWARD-KERNELS]
 ---

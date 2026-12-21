@@ -1,7 +1,7 @@
 ---
 id: F-FOUR-ROW-CLOSURE
-status: refuted
-statement: "Safety of the four rows A,C₁,C₂,C₃ in the three-leaf common-hole model alone cannot replace the short-pair hypotheses in the closure argument."
+status: proved
+statement: "Take a clique on 0,4,5,6 with leaves i attached to i+3 for i=1,2,3 and optional isolates J. Let A=J∪{1,2,3} and M=A∪{0}. The map [4,5,1,3,0,1,3] fixing J sends A and each (A∖{i})∪{i+3} to independent sets of size |A|, yet M maps to a set inducing two edges."
 requires: [T-DISJOINT-HOLES]
 ---
 

@@ -7,7 +7,7 @@
 - [T-SINGLETON-OBSERVABILITY](thm-singleton-observability.md) · Full singleton orbit span in a minimal corank-one automaton (proved)
 - [T-STABILITY-QUOTIENT](thm-stability-quotient.md) · Stable kernels and the canonical group quotient (proved)
 - [L-FORWARD-KERNELS](lem-forward-kernels.md) · Forward kernel congruence and terminal merge graphs have different boundaries (proved)
-- [F-TERMINAL-STAGNATION](fail-terminal-stagnation.md) · Terminal-pair components can stagnate and then merge (refuted)
+- [F-TERMINAL-STAGNATION](fail-terminal-stagnation.md) · Terminal-pair components can stagnate and then merge (computer-assisted)
 
 ## Terminal wedges and profile restrictions
 
@@ -28,7 +28,7 @@
 - [L-CLASS-FLOOR](lem-class-floor.md) · A stronger all-profile minimal-counterexample reduction (proved)
 - [L-BOUNDED-FIBER-LIFT](lem-bounded-fiber-lift.md) · A bounded-fiber quotient lift (proved)
 - [L-TRUNCATED-LIFT](lem-truncated-lift.md) · Rank-truncated lift in the strongly connected case (proved)
-- [F-ADDITIVE-LIFT](fail-additive-lift.md) · A stronger additive lift fails at the smallest possible state size (refuted)
+- [F-ADDITIVE-LIFT](fail-additive-lift.md) · A stronger additive lift fails at the smallest possible state size (proved)
 
 ## Local generation and low rank
 
@@ -48,13 +48,13 @@
 
 ## Kernel boundaries and finite obstructions
 
-- [F-SINGLE-COLLISION-FIBER](fail-single-collision-fiber.md) · A single collision fiber does not make the entire kernel stable (refuted)
+- [F-SINGLE-COLLISION-FIBER](fail-single-collision-fiber.md) · A single collision fiber does not make the entire kernel stable (proved)
 - [L-KERNEL-INTERSECTION](lem-kernel-intersection.md) · A general minimum-rank-kernel identity (proved)
 - [T-ODD-MINIMUM](thm-odd-minimum.md) · Exact stability and mergeability, not just one bad pair (proved)
 - [T-WEIGHTED-CLASS-RETURN](thm-weighted-class-return.md) · Exact weighted returns and larger-cycle class-reset pressure (proved)
 - [C-WEIGHTED-RETURNS](calc-weighted-returns.md) · Fresh adaptive pressure (computer-assisted)
-- [F-STABILITY-WITHOUT-CONNECTIVITY](fail-stability-without-connectivity.md) · SK1 — REFUTED, PROVED paper n3, state-minimal for a defect-one kernel (refuted)
-- [F-FORWARD-CONNECTIVITY](fail-forward-connectivity.md) · PC3 — REFUTED, PROVED paper EVERY n>=3 (refuted)
-- [F-TERMINAL-DEPTH](fail-terminal-depth.md) · T3 — REFUTED at a smaller finite n6; no state-minimum claim (refuted)
-- [F-ARBITRARY-FIRST-RETURN](fail-arbitrary-first-return.md) · Q3 — REFUTED, state minimum n3 (refuted)
-- [F-SHORT-BIJECTIVE-RETURN](fail-short-bijective-return.md) · Q4 — REFUTED, infinitely many equal two-class examples (refuted)
+- [F-STABILITY-WITHOUT-CONNECTIVITY](fail-stability-without-connectivity.md) · SK1 — REFUTED, PROVED paper n3, state-minimal for a defect-one kernel (proved)
+- [F-FORWARD-CONNECTIVITY](fail-forward-connectivity.md) · PC3 — REFUTED, PROVED paper EVERY n>=3 (proved)
+- [F-TERMINAL-DEPTH](fail-terminal-depth.md) · T3 — REFUTED at a smaller finite n6; no state-minimum claim (computer-assisted)
+- [F-ARBITRARY-FIRST-RETURN](fail-arbitrary-first-return.md) · Q3 — REFUTED, state minimum n3 (proved)
+- [F-SHORT-BIJECTIVE-RETURN](fail-short-bijective-return.md) · Q4 — REFUTED, infinitely many equal two-class examples (proved)

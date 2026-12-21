@@ -1,6 +1,6 @@
 ---
 id: F-LINEAR-EXTENSION
-status: refuted
+status: proved
 statement: "No constants C,d bound every reachable-image extension by Cn+d, even with symmetric permutation group and one idempotent singular letter."
 requires: [D-IMAGE-EXTENSION]
 ---

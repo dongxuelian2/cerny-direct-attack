@@ -2,12 +2,12 @@
 id: T-PATH-FOLD-POLICY
 status: proved
 statement: "In the fold/path construction giving quadratic local image extension, every r≥1 has a complete legal shortest-extension chain with P=rt=r(r+1)/2."
-requires: [L-FIRST-DROP]
+requires: [L-FIRST-DROP, D-IMAGE-EXTENSION]
 ---
 
 # The quadratic image-extension obstruction still has an optimal global policy
 
-[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md)
+[Route](main-policy.md) · Uses [L-FIRST-DROP](lem-first-drop.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-fold-global-policy-equality"></a>
 <a id="direct-attack-fold-global-policy-equality--the-quadratic-image-extension-obstruction-still-has-an-optimal-global-policy"></a>

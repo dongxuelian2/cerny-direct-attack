@@ -1,13 +1,13 @@
 ---
 id: F-MAXIMAL-SEED
-status: refuted
-statement: "Even permitting every inclusion-maximal actual seed in every single-letter fiber, the best restricted cost can be 4 when P=rt=3. Five states are minimal."
-requires: [T-FIBRE-ANCHOR]
+status: computer-assisted
+statement: "Let M collect the inclusion-maximal reachable sets of size ≥2 within each one-letter fibre. For a=[0,3,1,4,2], b=[0,1,0,4,3], c=[1,3,3,1,1], 1+min_{T∈M}G(T)=4>P=rt=3. Five states are minimal."
+requires: [T-FIBRE-ANCHOR, D-IMAGE-EXTENSION]
 ---
 
 # Even allowing every fiber's inclusion-maximal seed loses optimality
 
-[Route](main-policy.md) · Uses [T-FIBRE-ANCHOR](thm-fibre-anchor.md)
+[Route](main-policy.md) · Uses [T-FIBRE-ANCHOR](thm-fibre-anchor.md), [D-IMAGE-EXTENSION](def-image-extension.md)
 
 <a id="direct-attack-seed-inclusion-obstructions--even-allowing-every-fibers-inclusion-maximal-seed-loses-optimality"></a>
 

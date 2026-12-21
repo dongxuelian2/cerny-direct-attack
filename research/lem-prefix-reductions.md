@@ -1,13 +1,13 @@
 ---
 id: L-PREFIX-REDUCTIONS
 status: proved
-statement: "For a synchronizing DFA with |S|≥2, a plateau R_d=R_{d+1} before compression is impossible. Applying this with the stated Johnson and support conditions discharges the listed local closure steps."
-requires: [L-PREFIX-CAPACITY, L-PREFIX-TARGET, L-ROW-SEPARATION, L-RESET-SUPPORT, T-JOHNSON-BOUNDARY, L-JOHNSON-COMPONENT]
+statement: "In a synchronizing DFA let |S|≥2 and R_d={Sw:|w|≤d}. If R_d=R_{d+1}, then c(S)≤d."
+requires: [L-PREFIX-CAPACITY, L-PREFIX-TARGET, L-ROW-SEPARATION, L-RESET-SUPPORT, T-JOHNSON-BOUNDARY, L-JOHNSON-COMPONENT, L-PREFIX-GROWTH]
 ---
 
 # Which local arguments follow from the general lemmas?
 
-[Route](main-short-pairs.md) · Uses [L-PREFIX-CAPACITY](lem-prefix-capacity.md), [L-PREFIX-TARGET](lem-prefix-target.md), [L-ROW-SEPARATION](lem-row-separation.md), [L-RESET-SUPPORT](lem-reset-support.md), [T-JOHNSON-BOUNDARY](thm-johnson-boundary.md), [L-JOHNSON-COMPONENT](lem-johnson-component.md)
+[Route](main-short-pairs.md) · Uses [L-PREFIX-CAPACITY](lem-prefix-capacity.md), [L-PREFIX-TARGET](lem-prefix-target.md), [L-ROW-SEPARATION](lem-row-separation.md), [L-RESET-SUPPORT](lem-reset-support.md), [T-JOHNSON-BOUNDARY](thm-johnson-boundary.md), [L-JOHNSON-COMPONENT](lem-johnson-component.md), [L-PREFIX-GROWTH](lem-prefix-growth.md)
 
 <a id="problem4-proof-structure-compression"></a>
 

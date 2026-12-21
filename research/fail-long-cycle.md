@@ -1,6 +1,6 @@
 ---
 id: F-LONG-CYCLE
-status: refuted
+status: proved
 statement: "The direct 2k-cycle enlargement of the nine-step family admits the merger a b^(2k−2) a b a b a of length 2k+4 for k≥3, giving only 12 at k=4."
 requires: [T-SINGLE-EXIT]
 ---

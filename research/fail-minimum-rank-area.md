@@ -1,7 +1,7 @@
 ---
 id: F-MINIMUM-RANK-AREA
-status: refuted
-statement: "For every n≥3 and every reset w of C_n, B(w)>(n−1)². Even the minimum rank area over resets is n³/2+O(n²)."
+status: proved
+statement: "In the Černý DFA with cycle +1 modulo n and fold n−1→0, n≥3, every reset w has B(w)>(n−1)². The minimum over resets of the rank area ∑_{k=2}^{n−1}(|w|−max{t:|Qw[1:t]|>k}) is n³/2+O(n²)."
 requires: [L-RANK-TRAJECTORY]
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: F-GREEDY-ORIENTATION
-status: refuted
-statement: "In the retained six-state noncircular extremal of rt=25, minimizing over either shortest forward or inverse growth and even allowing a single meeting of the two policies still costs at least 26."
+status: computer-assisted
+statement: "For a=[0,1,2,4,3,3], b=[1,3,5,0,2,4], rt=25. Optimizing ties among shortest forward rank drops costs 26 and among shortest inverse size increases costs 27. Even allowing one meeting inside phases when the forward image lies in the backward preimage costs at least 26."
 requires: [D-ACTIONS]
 ---
 

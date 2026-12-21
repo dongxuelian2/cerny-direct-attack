@@ -1,6 +1,6 @@
 ---
 id: F-CORE-EXCLUSION
-status: refuted
+status: computer-assisted
 statement: "In a mixed ten-state example a core six-set needs 11 letters for positive growth staying in the core and only 9 if root inclusion is allowed."
 requires: [L-ROOT-GROWTH]
 ---
