@@ -28,6 +28,34 @@ F(n,n−5,r)≤min(n−r,18)；[全部十八步候选排除](#problem4-five-glob
 - [Pair recovery in short images](#global-skew) and [an explicit reset bound](#global-skew-explicit)
 - [Avoidance from intervals of slow rank loss](#global-diameter-avoidance)
 - [Mixing on stable images](#global-pollard), [repeated neighbourhood removal](#global-rooted-thinning) and [the coefficient below 0.121](#global-mixing-coefficient)
+- [Inverse incidence equations](#global-inverse-circuits), [separators](#global-inverse-separators) and [the single-jump criterion](#global-inverse-jump)
+- [Gaps between simultaneous mergers](#global-tuple-gaps), [the earlier stable image](#global-linear-stable-image) and [averaging over small kernel cells](#global-kernel-averaging)
+- [A coefficient below one ninth](#global-kernel-coefficient)
+- [Persistent mass](#global-persistent-mass), [short paths between almost all pairs](#global-dfs-communication), [bounded incidence on a word image](#global-bounded-incidence) and [fixed powers](#global-finite-powers)
+- [A bound at every rank from fibre sizes](#global-rank-interpolation)
+- [Integral comparison of two times](#global-two-times) and [the coefficient below 0.111](#global-doubling-coefficient)
+- [Joint inverse tests](#global-joint-readings), [relations after discarding coordinates](#global-erasure-relations) and [a joint dimension bound](#global-joint-rank)
+- [Persistence at all cuts of one word](#global-persistent-readings) and [subcubic reset for two cycles with unrestricted other letters](#global-cyclic-cancellation)
+- [Finite values on a light cycle](#global-light-reading) and [elimination with several heavy cycles](#global-light-cancellation)
+- [Linear discrepancy from moving truncation levels](#global-moving-caps), [two vanishing densities](#global-two-vanishing) and [a bounded remainder](#global-bounded-remainder)
+- [Subcubic reset for three cycles](#global-three-cycles)
+- [Comparing initial rows by suffixes](#global-suffix-domination), [attainable cycle densities](#global-density-split), [cancellation at several scales](#global-weighted-cancellation) and [separating the phases of periodic sums](#global-phase-separation)
+- [Subcubic reset for a fixed number of cycles with small common divisors](#global-iterated-isolation) and [a power saving including three arbitrary cycles](#global-fixed-cycle-power)
+- [Choosing different reference targets and restricting the gcd condition to long cycles](#global-sparse-references)
+- [Counting large atoms and the mass constraint for four cycles](#global-sparse-large-atoms)
+- [Improving the discrepancy by averaging after truncation](#global-positive-iteration)
+- [A power saving for every fixed number of cycles](#global-few-cycle-power), [fitting small counts](#global-count-adjustment), [recording first visits](#global-record-transport) and [iteration](#global-record-iteration)
+- [Sparse inverse sets on one image without a cycle assumption](#global-universal-records) and [an obstruction for a single row](#global-adaptive-row)
+- [Avoidance and merging at the same time scale](#global-fibre-protection) and [a protected output](#global-unavoidable-fibre), with [a polynomial relation bound over every field](#global-polynomial-circuit)
+- [A power saving with arbitrarily many exceptional cycles](#global-exceptional-cycles), [several main cycles](#global-clean-pivots) and [deleting prescribed inputs from a certificate](#global-forward-erasure)
+- [Coupling to a uniform row on a stable image](#global-common-row-coupling) and [integral upper bounds for inverse sets](#global-quantized-capacity)
+- [Shortening an exact relation by a common prefix](#global-circuit-contraction) and [the mass of a target](#global-two-hits), with [a reduction by one output](#global-losing-one-output)
+- [Integer ratios between rank densities](#global-integer-rank-profile), [concentration of fibre masses](#global-full-fibre-mass) and [comparison at two cuts](#global-rank-comparison)
+- [The length of a selector](#global-selector-exponent) and [three representatives for small diameter](#global-third-representative) and [the width of a constant interval](#global-width-one)
+- [Rounding two exceptional groups](#global-two-group-rounding) and [excluding the first three rank ratios](#global-fourth-representative)
+- [Growth of the orbit of every separated pair](#global-orbit-fans) and [selecting one input from an independent set](#global-small-transversals)
+- [Rounding with any fixed number of outputs](#global-few-exceptions), [a rank drop before quadratic time](#global-first-rank-drop) and [a prescribed output with simultaneous exclusions](#global-prescribed-point)
+- [Averaging with one prescribed coordinate and the quadratic cost in the number of exceptions](#global-conditional-spreading)
 - [All-defect state bound and saturation](#problem4-arrival-cutoff)
 - [Recursion across defects](#problem4-refill) and [shortest-word cuts](#problem4-shortest-cuts)
 - [Fractional occupancy](#problem4-fractional-clique), [prefix and suffix dimensions](#problem4-two-sided-occupancy) and [the sharp rank cost](#problem4-cover-rank-gap)
@@ -62697,6 +62725,6366 @@ resulting inverse size by $b$, proving the indegree bound. $\square$
    (9) also grows rapidly. A sufficient general target in (12) is a
    nonnegative column of norm one with $o(\sqrt n)$ total coefficient
    cost through length $O(n)$ for every such family.
+
+<a id="global-inverse-circuits"></a>
+## Inverse sets on an arbitrary word image
+
+This section relates the global reset problem to *exact* systems
+of equations on small sets. We use right actions on a strongly
+connected synchronizing automaton on $n\ge2$ states. Fix a nonempty
+proper set $F\subset Q$ and write $b_U$ for the indicator column
+of $U$. For an image $X=Qz$ and an integer $h\ge0$ put
+$$
+ \mathcal H_h(X,F)=\{X\cap w^{-1}F: |w|\le h\}.
+$$
+Repeated sets count once. Our equations, over the reals, are
+$$
+                 y(U)=1\qquad(U\in\mathcal H_h(X,F)),               \tag{I1}
+$$
+where $y$ is a row on $X$. A *certificate* is a list of distinct
+members $U_i$ and nonzero coefficients $a_i$ satisfying
+$$
+          \sum_i a_i b_{U_i}=0,\qquad \sum_i a_i\ne0.                \tag{I2}
+$$
+Its size is the number of members. The indicators in (I2) may be
+extended by zero to $Q$.
+
+**Incidence lemma.** For every nonempty $X\subseteq Q$ and $h\ge n$,
+(I1) is inconsistent. A smallest certificate has size $r\le |X|+1$.
+Its columns have rank $r-1$. Its incidence graph on the columns,
+joining intersecting sets, is connected, and each point of the union
+occurs at least twice. The empty column alone has certificate size one.
+
+*Proof.* Extend a proposed solution by zero off $X$. The spans of
+$(M_w-I)b_F$ for $|w|\le i$, with $M_w$ the transition matrix,
+start at dimension zero. An equality at consecutive indices implies
+invariance by
+$(M_{aw}-I)b_F=M_a(M_w-I)b_F+(M_a-I)b_F$ for each letter $a$.
+Thus the span through $n$ contains all differences. The row would
+give count one at every length. Routing a reset state outside $F$
+gives zero. Linear duality gives (I2). For a shortest list any
+second independent relation would allow cancellation of a coefficient
+while retaining a nonzero coefficient sum, by first subtracting a
+multiple of (I2) to give the second relation sum zero. This proves
+the rank bound. Relations split over disjoint components, and a
+coordinate occurring once forces its coefficient to vanish. $\square$
+
+<a id="global-inverse-mass"></a>
+### A common family, uniformly over all short images
+
+We use the design argument for
+[fibre discrepancies](https://github.com/dongxuelian2/cerny-direct-attack/blob/07d6b70fed48e7b0295f427236b8efc4a23ca5f8/PROOF.md#cycle-rank)
+and the
+[inverse antichain](https://github.com/dongxuelian2/cerny-direct-attack/blob/9964352812b6048f057a903197715c53b42b4063/global/PROOF.md#weighted).
+We keep nearly the entire partition and allow an arbitrary common
+suffix $z$ in the choice of the ground set.
+
+For a sequence with $n\to\infty$, pass to a subsequence such that
+the minimum rank divided by $n$ within $\lfloor n^3/i\rfloor$
+letters has a limit for each positive integer $i$. Write $\alpha$
+for the supremum of these limits. Every sequence of words of length
+$o(n^3)$ has lower limiting rank density at least $\alpha$, by
+comparison with each fixed $i$. By choosing $i$ to increase slowly,
+some such sequence has rank density tending to $\alpha$. Thus
+$\alpha\le m$ in the notation of (S5). A positive limiting cubic
+reset ratio requires $\alpha>0$, by the pair bound.
+
+**Proposition I.** Suppose $\alpha>0$. For any fixed
+$0<\epsilon<\alpha$ there are constants $\tau>0$, $L,K<\infty$,
+a nonnegative row $x$ of mass $n$ and a word with a family
+$\mathcal F$ of at least $(\alpha-\epsilon)n$ of its fibres, each
+of cardinality and $x$-mass at most $K$, with the following properties
+for all large $n$.
+
+* For $H=\lfloor\tau n^2\rfloor$ and each $F\in\mathcal F$,
+  $|xw(F)-x(F)|\le L\sqrt{|w|}/n$ for every $|w|\le H$.
+* For every $X=Qz$ each family $\mathcal H_h(X,F)$ consists of
+  nonempty sets forming an antichain whenever $|z|+h+n\le H$.
+  One can take the union over any subfamily whose fibre masses
+  lie in an interval of width $1/4$.
+* If also $h\ge n$, for each selected $F$ the family on $X$ has
+  intersecting members of different sizes, one of size at least
+  three. Its smallest certificate satisfies
+  $$
+     r^{r/2+1}\ \ge\ \frac{n}{2L\sqrt{|z|+h}} .                       \tag{I3}
+  $$
+  In particular for $|z|+h=O(n^{2-\xi})$, with fixed $\xi>0$,
+  $r=\Omega_\xi(\log n/\log\log n)$.
+
+*Proof.* Choose a fixed integer $M$ large enough that all words
+of length at most $n^3/M$ have rank at least
+$(\alpha-\epsilon/3)n$ eventually. With $\lambda=M/n^2$ and
+$\psi(t)=t/(1+t)$ maximize
+$$
+ \min_u\left\{\sum_q\psi((xu)_q)+\lambda |u|\right\}
+ \qquad (x\ge0,\ |x|=n).
+$$
+The empty word gives a cutoff of $n^3/M$, so a maximum exists.
+Call the minimizing words active. There is a law on them for which
+the expected gradient $g$ satisfies $(y-x)g\le0$ for every
+nonnegative row $y$ of mass $n$. Indeed, in the finite game with
+entries $(n e_i-x)g_u$ for the individual gradients $g_u$ and unit
+rows $e_i$, a strictly positive row guarantee would give a feasible
+direction increasing all active values, contradicting maximality.
+The minimax theorem gives the desired law.
+
+For a fibre $F$ of an active word put $m_F=x(F)$ and $t_F=xw(F)$.
+Compare $wu$ with $u$ as in (C3) and take $y=xw$ in the gradient
+inequality. The tangent remainder for $\psi$ gives
+$$
+  \mathbb E_u\sum_F\frac{(t_F-m_F)^2}{(1+m_F)^2(1+t_F)}
+                  \le\lambda |w| .
+$$
+For $1\le|w|\le H$ put $s_w=(xw-x)/\sqrt{|w|}$.
+There is a probability law on these rows for which
+$\max_w |s_w b|^2\le n\,\mathbb E_w |s_w b|^2$ for every column $b$.
+Indeed maximize the determinant of $\mathbb E_w s_w^{\mathsf T}s_w$
+on their span. In positive dimension a basis gives positive determinant.
+Differentiating its logarithm towards each point mass bounds the squared
+norm in the inverse matrix by the dimension, so Cauchy–Schwarz applies.
+In dimension zero the assertion is immediate.
+
+Choose $K\ge6/\epsilon$. At most $\epsilon n/3$ fibres of each
+active word have cardinality or mass exceeding $K$.
+For every remaining fibre put $D_F=\max_w |s_w b_F|$ on this
+window, so $t_F\le K+\sqrt H D_F$. Divide the tangent estimate by
+$|w|$ and average with the design law independently of the active
+word. For $0<\tau\le1$ this gives
+$$
+ \mathbb E_u\sum_{|F|,m_F\le K}
+     \frac{D_F^2}{(1+K)^2(1+K+nD_F)}
+              \le n\lambda=M/n .
+$$
+Choose $L$ with $M(1+K)^2(1+K+L)/L^2<\epsilon/3$ and take
+$\tau$ small enough that $L\sqrt\tau<1/8$. By monotonicity of the
+summand, some active word has at most $\epsilon n/3$ additional
+failures of the bound $D_F\le L/n$. The remaining fibres form
+$\mathcal F$. They are proper for large $n$. Routing an atom of mass
+at least one into each such $F$ in at most $n-1$ letters gives
+$m_F\ge1/2$ for large $n$.
+
+For $X=Qz$, write $U=X\cap v^{-1}F$, $V=X\cap w^{-1}G$ with
+$|v|,|w|\le h$ and $|m_F-m_G|\le1/4$.
+Nonemptiness follows by testing $zv$ or $zw$.
+If $U\subsetneq V$, route the same large atom by $t$ to a preimage
+under $z$ of a point of $V\setminus U$. Then
+$$
+ 1\le xtz(V)-xtz(U)=xtzw(G)-xtzv(F)
+       \le1/4+2L\sqrt\tau ,
+$$
+a contradiction. This argument works for sets from different fibres.
+
+If sizes were constant within each intersection component of a
+fixed family, assigning $1/j$ to every point in a component of
+set size $j$ would solve (I1), contrary to the incidence lemma.
+Singletons are isolated by the antichain property. For (I3) take
+a smallest certificate, select $r-1$ independent rows of its
+incidence matrix and use the signed maximal minors as coefficients.
+The rank statement and Hadamard's inequality give integer coefficients
+with $0<|\sum a_i|$ and $\sum |a_i|\le r^{r/2+1}$. Pair (I2)
+with $xz$. Each term has mass within $L\sqrt{|z|+h}/n$ of $m_F$.
+This gives (I3). $\square$
+
+<a id="global-inverse-elimination"></a>
+### Eliminating intersecting columns by one prefix
+
+Call $v$ a selector for $F$ if $Qv\cap F=\{p\}$ for some $p$.
+The word $v$ may depend on $F$. Set $\ell=|v|$ and $b=\ell+n-1$.
+Suppose all $w^{-1}F$, $|w|\le B$, are nonempty and their distinct
+values form an antichain, with $\ell\le B$. Put $P=v^{-1}F$.
+In particular $P$ is precisely the fibre of $v$ over $p$.
+
+**Proposition II.** For $X=Qz$, $h\ge n$, $h+|z|\le B$, every
+certificate on $\mathcal H_h(X,F)$ has size
+$$
+        r\ \ge\ 3+2\left\lfloor\frac{B-|z|-h}{b}\right\rfloor .     \tag{I4}
+$$
+The union of its columns contains at least
+$1+\lfloor(B-|z|-h)/b\rfloor$ points, no two in one member of
+$\mathcal H_h(X,F)$.
+
+*Proof.* Start with the certificate on $X$ and a point $q$ of
+its union. Route $p$ by a word $t$ of length at most $n-1$ to
+a preimage of $q$ under $z$. Prepend $vt$ to $z$ and put
+$Y=Qvtz\subseteq X$. Whenever $U=X\cap w^{-1}F$ contains $q$,
+$$
+       P\subseteq(vtz w)^{-1}F\quad\Longrightarrow\quad
+       (vtz w)^{-1}F=P ,
+$$
+provided $|z|+h+b\le B$. Thus every such $U$ restricts to exactly
+$\{q\}$ on $Y$. Their coefficients sum to zero by the equation
+at $q$, so all of them can be discarded. Every other column remains
+nonempty. The relation on the new ground set still has the original
+nonzero coefficient sum. Combine identical columns and discard zero
+coefficients. At least two columns have disappeared.
+
+Repeat with the updated suffix. After the indicated number of steps
+a certificate of distinct nonempty columns still has size at least
+three. This proves (I4). Each chosen point belongs to the original
+union, and every member of the entire original family containing it
+meets the new image only there. The remaining columns exclude the
+chosen point. Take one more point of the final union. These points
+prove the last assertion. $\square$
+
+The combination of avoidance and merging for a single state gives an
+example of the hypotheses. Suppose $F=\{p\}$ is hit by every word
+of length at most $B$, and no such word merges $p$ with any other
+input. Here and below a word hits a set if its image of $Q$ meets it.
+For the antichain assertion use the shorter budget $B-n+1$.
+If $u^{-1}F\subsetneq w^{-1}F$, route $p$ to a point of the
+difference $w^{-1}F\setminus u^{-1}F$ in at most $n-1$ letters by
+$t$. Then $(tw)^{-1}F=\{p\}$ by the prohibition of a merger.
+The nonempty set $(tu)^{-1}F$ lies inside it and excludes $p$,
+a contradiction. The empty word is a selector.
+
+<a id="global-inverse-separators"></a>
+### Separators in the graph of a single fibre
+
+Retain the nonempty antichain through $B$, the selector $v$ and
+$P=v^{-1}F$. We have $P\subsetneq Q$, since an inverse equal to
+$Q$ would strictly contain $F$. Put $h_0=n+\ell$ and
+$$
+    J=\left\lfloor\frac{B-|z|-h_0}{b}\right\rfloor\ge0 .
+$$
+On $X=Qz$ form the graph $G$ joining two points in a common member
+of $\mathcal H_n(X,P)$. Every edge merges in at most $h_0$ letters,
+since a word $w$ sending both endpoints into $P$ can be followed by
+$v$. Equations (I1) for this particular family are inconsistent
+by the incidence lemma. Every set in the family belongs to
+$\mathcal H_{h_0}(X,F)$.
+
+**Proposition III.** For each $W\subseteq X$ with $|W|\le J$,
+$G-W$ has a connected component of size at least
+$2+2(J-|W|)$. Moreover $G$ contains at least
+$\lfloor J/3\rfloor+1$ vertex-disjoint triples, each contained in
+a member of $\mathcal H_n(X,P)$.
+
+*Proof.* Process the points of $W$ in any order. Skip absent points.
+For a present point use the prefix of Proposition II with the current
+suffix and $h=h_0$. It keeps the point and excludes all its current
+neighbours. Subsequent images are nested. At the end, for $Y=Qz'$
+we have $Y\subseteq X$ and $|z'|\le|z|+b|W|$. Every remaining point
+of $W$ is isolated in $G[Y]$.
+
+Take a smallest certificate for $\mathcal H_n(Y,P)$. These columns
+belong to $\mathcal H_{h_0}(Y,F)$, so (I4) bounds its size from
+below by $3+2(J-|W|)$. Its rank is one less. Its union belongs to
+one component of $G[Y]$, by connectedness of the intersection graph.
+That component has at least as many points as the rank and avoids
+$W$. For the last assertion take a maximal disjoint family of the
+indicated triples. If their union has size at most $J$, process it
+as above. Every member of $\mathcal H_n(Y,P)$ now has size at most
+two. The antichain follows by pulling a strict inclusion back by
+$z'$ to a strict inclusion on $Q$. Assigning weight one to isolated
+singletons and $1/2$ to the other vertices solves (I1), a contradiction.
+$\square$
+
+<a id="global-inverse-jump"></a>
+### A single jump in the density of fast pairs
+
+**Theorem IV.** Suppose along a sequence as in (S5) that for some
+fixed $\tau>0$ every $w^{-1}F$, $|w|\le\tau n^2$, is nonempty, the
+distinct sets form an antichain and some selector has length $O(n)$.
+The proper target $F$ may vary with $n$. If $m>0$, at every positive
+continuity point of the stable-image profile one has
+$$
+                 f(t)\in\{0,m\}.                                   \tag{I5}
+$$
+Consequently on this sequence
+$$
+       \limsup R/n^3\le m c^2/2\le 2/27 .                            \tag{I6}
+$$
+This includes $m=0$ with value zero. The statement about the coefficient
+uses limits $c,m$ extracted on the sequence in question.
+
+*Proof.* Write $A=Qz$ for the stable image, reserving $v$ for the
+selector. Since $|z|=o(n^2)$ and $b=O(n)$, Proposition III gives
+$J\ge\gamma n$ for some constant $\gamma>0$. All edges of $G$ on
+$A$ merge within $O(n)$ letters.
+
+Suppose that $0<f(t)<m$ at a continuity point. Write $H=H_t$ and
+define the normalized row distance
+$$
+      d_H(x,y)=n^{-1}\sum_{a\in A}|H(x,a)-H(y,a)|.
+$$
+By (M1) and the $o(n)$ missing points of a short return $g=uz$,
+$|u|\le n-1$, we have $d_H(xg,yg)=d_H(x,y)+o(1)$ uniformly in
+$x,y,g$. Also
+$$
+             \max_{xy\in G}d_H(x,y)=o(1).                           \tag{I7}
+$$
+Indeed append $z$ to a word of length at most $h_0$ merging the pair.
+This is a return missing $o(n)$ points of $A$. The proof of (M1)
+applies to all such returns of subquadratic length. The two final
+rows agree.
+
+We claim that for every $\epsilon>0$ there exists $\eta>0$ such
+that every ball of radius $\eta$ in $d_H$ contains at most
+$\epsilon n$ points for all large $n$. Otherwise along a subsequence
+there are balls of radius $o(1)$ containing at least $\epsilon n$
+points. Sending their centres to arbitrary points by short returns
+gives a common radius $\xi_n=o(1)$ with every ball of that radius
+containing at least $\epsilon n/2$ points. Choose a maximal set of
+centres mutually more than $2\xi_n$ apart. Their $\xi_n$-balls are
+disjoint, so there are boundedly many centres, and their
+$2\xi_n$-balls cover $A$. Pass to limits of the number of centres
+and all their pairwise distances. Assign each point to a covering
+centre, and group centres at limiting distance zero. The resulting
+classes have diameter $o(1)$ and different classes have distances
+bounded below by a fixed positive constant. Every short return
+permutes the classes exactly for large $n$ by uniform preservation
+of distance. There are at least two classes since
+$$
+  \frac1{|A|^2}\sum_{x,y\in A}d_H(x,y)
+       \longrightarrow 2 f(t)(m-f(t))/m>0
+$$
+by uniform degrees. The partition contradicts the span argument of
+(S5), proving the claim.
+
+Here the number of edges in $G$ may initially be large. We reduce
+the degrees before using (I7). Choose an integer $D>4/\gamma$.
+As long as some vertex in the current induced graph has more than
+$D$ neighbours, use the prefix from Proposition II to keep it and
+remove those neighbours. This takes fewer than $\gamma n/4$ steps
+because the images are nested. Write $Y$ for the resulting image.
+Its graph is $G[Y]$, since restricting the sets of
+$\mathcal H_n(A,P)$ to $Y$ restricts exactly their pairs.
+Proposition III applies afresh with a remaining budget of at least
+$3\gamma n/4$ steps and maximum degree at most $D$.
+
+Sample $k$ independent uniform points of $A$ and colour $Y$ by the
+$k$ adjacency entries in $H$ at those points. The expected number
+of ordered pairs of equal colour is at most
+$$
+            (\epsilon+\exp(-k\eta))n^2.
+$$
+Indeed for each first vertex at most $\epsilon n$ choices lie in
+its $\eta$-ball. Each other pair is separated in one trial with
+probability at least $\eta$, since $|A|\le n$. Choose
+$\epsilon<\gamma^2/64$ and then a fixed $k$ with
+$\exp(-k\eta)<\gamma^2/64$. With probability at least $1/2$ every
+class has fewer than $\gamma n/2$ points, by Markov's inequality.
+The expected number of edges of $G[Y]$ crossing classes is $o(n)$
+by (I7), $|A|/n\to m>0$ and the bounded degree. Thus one can delete
+$o(n)$ endpoints of crossing edges and leave every component of size
+below $\gamma n/2$. This contradicts Proposition III, proving (I5).
+
+At any continuity point $t>0$ with $f(t)=0$, there is a pair of $A$
+taking more than $tn^2$ letters to merge. Its shortest merger
+supplies $\lfloor tn^2\rfloor$ distinct fast pairs in images of $A$.
+Theorem 3 applies with $h=0$ by lifting fast neighbours in every
+short image to $A$ at a time shifted by $o(n^2)$. Thus $t\le c^2/2$.
+At every continuity point $t>c^2/2$ the complement of $H_t$
+has maximum degree $o(n)$. Starting with $A$, each set of at least
+$\epsilon n$ points compresses within $|z|+\lfloor tn^2\rfloor$
+letters, by first applying $z$ and then using one edge. The remaining
+ranks cost at most $\epsilon n\binom n2$. Let $\epsilon$ decrease
+to zero and $t$ decrease to $c^2/2$, obtaining (I6). For $m=0$
+apply $z$ and the pair bound directly. $\square$
+
+<a id="global-tuple-gaps"></a>
+## Gaps between simultaneous mergers
+
+Fix a strongly connected sequence as in (S5) with $m>0$. Keep the
+subcubic rank density $\alpha$ from Proposition I. We use the
+[simultaneous merger thresholds](https://github.com/dongxuelian2/cerny-direct-attack/blob/688085b93c42e551162da0f646ed25a70d441ed5/PROOF.md#global-common-neighbours).
+For each fixed integer $j\ge1$, let $\mathcal M_j(u)$ be the ordered
+$j$-tuples of distinct elements of $A=Qv$ merged by **one** word
+of length at most $\lfloor un^2\rfloor$. Extract monotone limits of
+the sizes divided by $n^j$ and of the maximum counts at a specified
+first entry divided by $n^{j-1}$. Call positive times regular at
+common continuity points of these profiles and $d,f$. Put
+$$
+ \begin{aligned}
+ \kappa_j&=\inf\{u>0:\ u\text{ regular and }
+               \lim|\mathcal M_j(u)|/n^j>0\},\\
+ \kappa&=\kappa_2,\qquad
+ D_*=\sup_{j\ge1}(\kappa_{j+1}-\kappa_j),\qquad k=c^2/2 .
+ \end{aligned}                                                       \tag{T1}
+$$
+Then $\kappa_1=0$, $\kappa\le k$ by the last-pair argument in
+Theorem IV, and $0\le\kappa_{j+1}-\kappa_j\le1/2$ by projection
+and the pair bound. At a regular time the first-entry counts differ
+by $o(n^{j-1})$ uniformly. Indeed route each entry to a maximizing
+entry at the time with $n+|v|$ letters subtracted, using a return
+$uv$ with $|u|<n$. All but $o(n^{j-1})$ tuples at that entry lift
+since the return misses $o(n)$ points. Hence whenever $js>m$,
+sets of limiting density $s$ compress at normalized cost at most
+$\kappa_j$. Apply $v$ first. If this preserves the set size, a
+uniform tuple at any regular time above $\kappa_j$ meets the
+resulting set in $js/m+o(1)$ entries on average.
+
+We use one increasing function on $0\le h\le m$,
+$$
+ J_c(h)=\min\left\{\frac{c+h-c(m-h-c)_+}{2},\
+               \frac{(c+\min(m,q(m,h)))^2}{2}\right\}.               \tag{T2}
+$$
+Thus $J_c(0)=k$, $J_c(m)=1/2$. For $s\le m/2$, (S6) reads
+$G_c(s)=J_c(m-2s)$, and we put $G_c(s)=k$ above $m/2$.
+At any regular $u$ with $f(u)<m$,
+$$
+                         u\le J_c(f(u)).
+$$
+Indeed some pair of $A$ takes more than $un^2$ letters. Use the last
+$\lfloor un^2\rfloor$ distinct pairs on its shortest merging path
+in the two counts of (M5). This version works independently of the
+supremum $T$ in Lemma 9. In particular if $u<1/2$ then
+$f(u)\ge F_c(u)$, including the case $f(u)=m$.
+
+### Removing the neighbours of a prescribed point
+
+Fix a minimizing word $V$ of length $o(n^3)$ with rank
+$(\alpha+o(1))n$. Its nonempty fibres on $A$ form a partition
+$\mathcal P$ of $A$ into $(\alpha+o(1))n$ cells by minimality.
+For **every** word image $Y=Qz\subseteq A$ with $|z|=o(n^3)$,
+$$
+   \#\{P\in\mathcal P:Y\cap P=\varnothing\}
+       =|AV|-|YV|=o(n).                                               \tag{T3}
+$$
+The estimates are uniform over any specified subcubic budget, by
+applying minimality to a maximizing choice.
+
+**Proposition V.** Suppose $Y=Qz\subseteq A$, $|z|/n^2\to l$,
+$|Y|/n\to b$ and $h>0$ is regular. If
+$l+h<\kappa_{j+1}-\kappa_j$, then for each $y\in Y$ one can prepend
+a word of length at most $(\kappa_j+\epsilon)n^2$ to $z$, for any
+fixed $\epsilon>0$, so that the new image contains $y$ and at most
+$o(n)$ of its neighbours in $H_h$. The error is uniform in $y$.
+
+Let $C_Y$ consist of the points in cells meeting $Y$ exactly once,
+taking just the point in $Y$ from each such cell. If $l+h<D_*$,
+then
+$$
+ \begin{split}
+ |C_Y|&\ge(2\alpha-b-o(1))n,\\
+ \max_{y\in Y}|N_{H_h}(y)\cap C_Y|&=o(n).
+ \end{split}                                                         \tag{T4}
+$$
+Consequently
+$$
+ \begin{gathered}
+   b<2\alpha,\quad f(h)>0
+           \quad\Longrightarrow\quad 2\alpha+f(h)\le m,\\
+   bP_m(b,f(h))\le
+       \min\{b,2(b-\alpha)\}\liminf_n\Delta(H_h[Y])/n
+                          \qquad(b>0).                               \tag{T5}
+ \end{gathered}
+$$
+
+*Proof.* Choose regular $\lambda>\kappa_j$, $t<\kappa_{j+1}$
+with $\lambda<\kappa_j+\epsilon$ and $\lambda+l+h<t$.
+There are $\Omega(n^j)$ tuples in $\mathcal M_j(\lambda)$ and
+$o(n^{j+1})$ in $\mathcal M_{j+1}(t)$. Pick a tuple of the former
+kind admitting $o(n)$ extensions of the latter kind. Let $u$ merge
+this tuple into $p$ within $\lambda n^2$ letters. For each $y$
+choose $r$ with $|r|<n$ and $prz=y$. The image
+$$
+                          Qvurz\subseteq Qz
+$$
+retains $y$. Every retained neighbour contributes a distinct extra
+entry of $A$ by lifting through $urz$. Following $urz$ by a merger
+of that neighbour with $y$ gives an extension within $tn^2$ letters.
+This proves the first assertion, including $j=1$.
+
+For (T4), choose $j$ realizing a gap strictly above $l+h$.
+The original image hits $(\alpha+o(1))n$ cells by (T3), giving
+the singleton count. Each new image still hits all but $o(n)$
+cells. Since it lies inside $Y$, at most $o(n)$ singleton points
+can be missing. This proves the degree estimate. Apply (M2) to
+$C_Y,Y$ with $p$ tending to zero for the first implication of
+(T5), passing to a limit of $|C_Y|/n$ if needed. For the second,
+the points of $C_Y$ contribute $o(n^2)$ to the degree sum by
+symmetry. Use (M2) on $Y,Y$ with the optimizing parameter of
+(M4). $\square$
+
+Two consequences are useful. If $\alpha>m/2$, use $Y=A$ in
+(T5). Every regular $h<D_*$ has $f(h)=0$. Thus
+$$
+      D_*=\kappa,\qquad \kappa_j\le(j-1)\kappa
+                                 \quad(\alpha>m/2).                  \tag{T6}
+$$
+If $0<\alpha\le m/2$ and $b<2\alpha$, then
+$$
+                         D_*\le l+G_c(\alpha).                        \tag{T7}
+$$
+Indeed if $D_*>l$, take regular $h$ increasing to $D_*-l$.
+Equations (T2) and (T5) give $h\le J_c(m-2\alpha)$.
+
+<a id="global-linear-stable-image"></a>
+### A second stable image at linear word lengths
+
+Extract the limits $b_i$ of minimum rank divided by $n$ within
+$in$ letters for every positive integer $i$. Put $b_*=\inf_i b_i$,
+so $m\le b_*\le1$. If $0<f(t)<m$ for some regular time, then
+$$
+                         2\alpha\le b_* .                             \tag{T8}
+$$
+Indeed in case of strict reverse inequality, apply Proposition I
+with $b_i<2(\alpha-\epsilon)$ for a fixed $i$. Its disjoint target
+sets must all meet a minimum image for this $i$. At least one meets
+it in a singleton, giving a selector of length at most $in$.
+Theorem IV gives a contradiction.
+
+There is also a bound on the first merger threshold,
+$$
+       \kappa\le
+        \begin{cases}
+          (1-b_*)^2/2 & b_*<2m,\\
+          1/2-m       & b_*\ge2m .
+        \end{cases}                                                  \tag{T9}
+$$
+Choose $i=i_n\to\infty$ slowly so that $P=i^2n=o(n^2)$ and the
+minimum rank densities at $in$ and $(i^2+2i)n$ both tend to $b_*$.
+Take $B=Qz$ minimizing at $in$. All words of length $\le P+|z|$
+lose $o(n)$ points on $B$. The proofs of (M1) and (M2) apply on
+$B$ with $z$ in place of $v$, since every fixed number of returns
+fits in this window and the final span argument uses $|u|<n$.
+Theorem 3 applies with this $P$, since its proof uses $P/n\to\infty$
+and here the shifts by $P$ are $o(n^2)$. Extract the corresponding
+degree profile $f_B$ and work at common regular times.
+For $0<u<\kappa$, $Az\subseteq B$ has density $m$ and $o(n^2)$
+edges at time $u$, by lifting to $A$ with a shift of $|z|$.
+If $f_B(u)>0$, (M2) gives $2m+f_B(u)\le b_*$. Then (T2) on
+$B$ gives $u\le1/2-m$. If $f_B(u)=0$, the closure count gives
+$u\le(1-b_*)^2/2$, which is at most $1/2-m$ when $b_*\ge2m$.
+Take $u\uparrow\kappa$ to prove (T9).
+
+<a id="global-kernel-averaging"></a>
+## Averaging the positions of small kernel cells
+
+The following averaging argument works on a stable image at a
+regular time $h$. Use $H=H_h$, $f=f(h)$, and for $U\subseteq A$ put
+$$
+          d_U(x)=\frac1n\sum_{y\in U}H(x,y).
+$$
+All Hilbert space norms and averages on $A$ and its powers in the
+next lemma use uniform **probability** measures. Densities of sets
+and degrees elsewhere continue to use $n$ as divisor.
+
+**Lemma VI.** Given $U\subseteq A$ and a fixed continuous real
+function $\phi$ on $[0,1]$, there are probability laws on products
+$g$ of returns of total length $o(n^2)$ such that
+$$
+ \left\|\mathbb E_g\phi(d_{Ug})-
+           \operatorname{avg}_{x\in A}\phi(d_U(x))\right\|_2=o(1).
+                                                                         \tag{T10}
+$$
+
+*Proof.* Write $\mathcal R$ for the returns $uv$, $|u|<n$. By (M1)
+and the $o(n)$ lost points, for every $a\in\mathcal R$,
+$$
+                  d_{Ua}(xa)=d_U(x)+o(1)
+$$
+uniformly in $x,U,a$. This holds for products of length $o(n^2)$
+in original letters by the same lifting argument. Choose
+$L_n\to\infty$ with $L_n(n+|v|)=o(n^2)$. For $i=0,\ldots,L_n$,
+minimize the squared norm over the convex hull of the functions
+$\phi(d_{Ug})$ for products of at most $i$ returns. These minima
+decrease from a bounded value. Choose $i<L_n$ where the decrease
+is $o(1)$, and let $F$ attain the minimum at $i$.
+
+Appending a fixed $a\in\mathcal R$ to each product in the average
+for $F$ gives $F_a$ in the next hull with $F_a(xa)=F(x)+o(1)$
+uniformly, by uniform continuity. The functions are bounded and $a$
+misses $o(n)$ points, so $\|F_a\|_2^2=\|F\|_2^2+o(1)$. Apply the
+next minimum to the midpoint of $F,F_a$. The parallelogram identity
+gives $\|F-F_a\|_2=o(1)$ uniformly in $a$. In particular, with
+$W=F-\operatorname{avg} F$,
+$$
+                       \|W(\cdot\, a)-W\|_2=o(1).
+$$
+
+For fixed $r\ge1$ take the averaging operator $K_r$ from functions
+on $A^r$ to functions on $A$ with kernel
+$\prod_{i=1}^r H(x,y_i)$. The kernel of $K_rK_r^*$ is
+$$
+           L_r(x,z)=
+            \left(\operatorname{avg}_{y\in A}H(x,y)H(z,y)\right)^r .
+$$
+By (M1), $L_r(xa,za)=L_r(x,z)+o(1)$ uniformly. Replacing the average
+over $z$ by one over $za$ costs $o(1)$ for bounded functions.
+The preceding $L^2$ estimate now gives
+$$
+      (K_rK_r^*W)(xa)=(K_rK_r^*W)(x)+o(1)
+$$
+uniformly in $x,a$. Every $x$ can be sent to every point by a
+single return. Hence the oscillation of this function is $o(1)$.
+Pairing with the mean-zero $W$ gives $\|K_r^*W\|_2^2=o(1)$.
+
+For an arbitrary fixed $\eta>0$ approximate $\phi$ uniformly within
+$\eta$ by a polynomial. Each monomial $d_{Ug}^r$ is $K_r$ applied
+to $(|A|/n)^r\mathbf1_{(Ug)^r}$, a function bounded by one.
+Averaging and pairing with $W$ gives
+$\|W\|_2^2=\langle W,F\rangle\le\eta\|W\|_2+o(1)$.
+Let $\eta$ tend to zero. The average of $F$ differs from the average
+of $\phi(d_U)$ by $o(1)$ by the uniform estimate for products.
+This proves (T10). $\square$
+
+### A lower bound for the degree distribution on a word image
+
+For $a\in[0,m]$ let $W_a(U)$ be the $\lfloor an\rfloor$ points
+of $A$ of lowest $d_U$, with an arbitrary tie rule and truncation
+at $|A|$. Suppose $Y=Qz\subseteq A$ with $|z|=o(n^3)$, $|Y|/n\to b$.
+Choose an integer $j\ge1$ with
+$$
+  \frac{m}{j+1}<\alpha\le\frac mj,\qquad
+  \rho=\frac{(j+1)\alpha-m}{m},\qquad w=j\rho\in(0,1].
+$$
+
+**Theorem VII.** Pass to any subsequence on which the empirical
+distributions of $d_U$ on $A$ and $Y$, with mass $1/n$ per point,
+converge weakly. At every common continuity level $t$ put
+$x=\lim|\{p\in A:d_U(p)\le t\}|/n$. Then
+$$
+ \lim\frac1n|\{p\in Y:d_U(p)>t\}|
+ \ \ge\ \max\left\{b-x,\
+            w(m/j-x)_++(1-w)(m/(j+1)-x)_+\right\}.                    \tag{T11}
+$$
+In particular for any such $Y$ and any $U\subseteq A$,
+$$
+ e(U,Y)\ \ge\ w\,e(U,W_{m/j}(U))
+       +(1-w)e(U,W_{m/(j+1)}(U))-o(n^2).                              \tag{T12}
+$$
+If $e(U,Y)=o(n^2)$, then $e(U,W_{m/j}(U))=o(n^2)$.
+
+*Proof.* Pass further so the number of size $r$ cells of $\mathcal P$
+divided by $n$ tends to $\nu_r$ for $1\le r\le j$. Then
+$$
+           \sum_{r=1}^j(j+1-r)\nu_r\ge (j+1)\alpha-m .
+$$
+Use a continuous majorant $\phi$ of $\mathbf1_{[0,t]}$ taking
+values in $[0,1]$ and zero above $t+\eta$, for $0\le t<1$.
+Under (T10) the expected number of size $r$ cells containing a point
+with $d_{Ug}\le t$ is at most the sum of $\mathbb E_g\phi(d_{Ug})$
+over their $r(\nu_r+o(1))n$ points. The $L^2$ error contributes
+$o(n)$ by Cauchy–Schwarz. Each remaining cell forces a point of
+$Yg$ with $d_{Ug}>t$, apart from $o(n)$ exceptions by (T3).
+Lifting back to $Y$ gives distinct points with $d_U>t-o(1)$.
+Use continuity at $t$ and then let $\eta\downarrow0$. The lower
+bound is at least
+$$
+                  \sum_{r=1}^j \nu_r(1-rx/m)_+.
+$$
+The endpoint $t=1$ is immediate. For $m/(j+1)\le x\le m/j$,
+$1-rx/m\ge(j+1-r)(1-jx/m)$ when $r\le j$. This gives the required
+second term. For $x<m/(j+1)$ that term is $\alpha-x\le b-x$.
+The ordinary bound $b-x$ holds throughout. Integrate the tails
+over $0\le t\le1$ to obtain (T12), using subsequence selection
+for arbitrary sequences. $\square$
+
+### Applications when $m/3<\alpha\le m/2$
+
+Here $\rho=(3\alpha-m)/m$ and $w=2\rho$. At each regular time $h$
+write $f=f(h)$. For every subcubic word image $Y\subseteq A$,
+$$
+ \liminf\frac{e(Y,Y)}{n^2}\ge\rho^2 f^2,\qquad
+ \liminf\frac{\Delta(H_h[Y])}{n}\ge\frac{\rho f^2}{m}.                \tag{T13}
+$$
+Indeed put $W=W_{m/2}(Y)$. Successive applications of (T12) give
+$e(Y,Y)\ge 2\rho e(W,Y)-o(n^2)$ and
+$e(W,Y)\ge 2\rho e(W,W_{m/2}(W))-o(n^2)$. The last two half-sized
+sets have at least $(f^2/4-o(1))n^2$ ordered incidences by (M2)
+with $p=f/2$. Also if the normalized maximum degree on $Y$ tends
+to $D$, then all but $o(n)$ points of $W$ have $d_Y\le D+\epsilon$
+for any fixed $\epsilon>0$. Indeed use (T11) just above $D$, where
+the tail on $Y$ vanishes. Thus $e(W,Y)/n^2\le mD/2+o(1)$, proving
+the second assertion along a minimizing subsequence.
+
+For $Y=Qz$ of limiting density $b<2\alpha$ with $|z|/n^2\to l$,
+(T7) improves to
+$$
+        D_*\le l+J_c\left(\min\left\{m-2\alpha,\
+                           \frac{b-\alpha}{\rho}\right\}\right).
+                                                                         \tag{T14}
+$$
+To see this, take regular $0<h<D_*-l$ with $f>0$. Pass to limiting
+distributions for $d_Y$. Let $x_0$ be the mass at zero on $A$.
+By (T4), the mass at zero on $Y$ is at least $2\alpha-b>0$,
+since the sum of $d_Y$ on $C_Y$ is $o(n)$. Thus $x_0>0$ and
+(T11), at continuity levels tending down to zero, gives
+$$
+                 2(b-\alpha)\ge 2\rho(m/2-x_0)_+ .
+$$
+Take $Z$ of density $x_0$ with $e(Z,Y)=o(n^2)$ by choosing a
+threshold tending to zero slowly. By (T12),
+$e(Z,W_{m/2}(Z))=o(n^2)$. Now (M2) with $p\downarrow0$ gives
+$x_0+m/2+f\le m$. Therefore $f\le(b-\alpha)/\rho$.
+Combine with (T5) and (T2), also valid for the required upper
+bound on $h$ if $f=0$, and take $h\uparrow D_*-l$.
+
+<a id="global-kernel-coefficient"></a>
+## A coefficient below one ninth
+
+**Theorem VIII.** For complete synchronizing automata over arbitrary
+finite alphabets,
+$$
+                      \limsup_{n\to\infty} R_n/n^3<1/9 .              \tag{T15}
+$$
+
+*Proof.* It suffices to exclude a strongly connected sequence with
+limiting cubic ratio at least $1/9$, by the sink component reduction
+of Theorem 5. Extract all the profiles and ranks above on that
+sequence. We have $m\ge\alpha>0$, and $c>0$ by the
+[multiscale matching theorem](#direct-attack-multiscale-merge-graphs).
+By (I6) there is a regular time with $0<f(t)<m$. Hence (T8)
+and (T9) are available.
+
+We integrate the rank gaps as in Theorem 5. Only the interval
+$0<s<\alpha$ contributes at cubic scale, since a minimizing word
+reaches $(\alpha+o(1))n$ points in $o(n^3)$ letters. On this
+interval we can use $G_c(s)$ and all bounds $\kappa_j$ with $js>m$
+from (T1). A finite number of endpoints is immaterial.
+
+### Ranks outside the middle range
+
+The integral up to $m/3$ is bounded by
+$$
+                    \int_0^{m/3}(1/2-s)\,ds
+                        =\frac19-\frac{c(1+c)}{18}.                 \tag{T16}
+$$
+This excludes $\alpha\le m/3$.
+
+Suppose $\alpha>m/2$. If $b_*\ge2m$, the integral up to $m/2$
+and the part above it sum to at most
+$$
+                  \frac{1-c^2}{8}+\frac m2(1/2-m)
+                       =\frac m2-\frac{5m^2}8\le1/10
+$$
+by (T9). Otherwise the contribution above $m/2$ is at most
+$$
+      (\alpha-m/2)\kappa\le
+           (b_*-m)(1-b_*)^2/4\le c^3/27 ,
+$$
+by (T8), (T9) and maximization on $m\le b_*\le1$.
+On $(m/3,m/2)$ use $\kappa_3\le2\kappa\le c^2$ from (T6).
+Adding to (T16) gives at most
+$$
+                 \frac19+\frac{c(-3+6c-7c^2)}{54}<\frac19 .
+$$
+
+We are left with $m/3<\alpha\le m/2$. Integrating the linear part
+of (S6) up to $m/2$ gives $(1-c^2-c(1-2c)_+^2)/8$.
+For $1/5\le c\le1/2$ the subtracted quantity
+$c-3c^2+4c^3$ increases from $14/125>1/9$, and for $c\ge1/2$
+the term $c^2$ suffices. Hence $0<c<1/5$.
+
+### The cost of repeated removal
+
+We normalize the rank by $m$ and set
+$$
+ a=\alpha/m=(1+\rho)/3,\qquad 0<\rho\le1/2,\qquad
+ L=\kappa_3,\qquad g=c^2+(1-c^2)(1-2a)/2 .
+$$
+Here $g$ is the linear upper bound on $G_c(\alpha)$.
+For any fixed $j$,
+$$
+                   \kappa_{j+1}\le 2\kappa_j+g.                     \tag{T17}
+$$
+Indeed if the gap exceeds $g$, choose a regular $h$ between them.
+By (T2), $f(h)>m-2\alpha$. Using Proposition V once on $A$
+leaves density at most $m-f(h)<2\alpha$ at cost at most
+$(\kappa_j+\epsilon)n^2+o(n^2)$. Pass to limiting length and size
+and apply (T7). This gives $D_*\le\kappa_j+\epsilon+g$ for every
+$\epsilon>0$. The smaller-gap case is immediate. In particular
+$L\le2k+g\le1/6+11c^2/6<1/4$ and $\kappa_4\le2L+g$.
+
+For $i\ge1$ define
+$$
+    F_i=2(L-(i+2)k)_+,\qquad
+    B_0=1,\qquad B_i=B_{i-1}-P_1(B_{i-1},F_i).
+$$
+For every fixed $i\ge0$ we have
+$$
+ \begin{aligned}
+    B_i&\ge a,\\
+    4\rho(L-(i+3)k)_+^3&\le 3k(B_i-a),\\
+    B_i<2a&\quad\Longrightarrow\quad \kappa_4\le L+ik+g .
+ \end{aligned}                                                       \tag{T18}
+$$
+
+Here is the detailed construction. Start at $Y_0=A$ and, at step
+$j$ with $F_j>0$, take a regular $h_j$ just below $L-jk$.
+On $Y_{j-1}$ select a point of maximum internal degree at $h_j$.
+Prepend the word of Proposition V for the gap $\kappa_3-\kappa_2$
+to keep that point and remove all but $o(n)$ of its neighbours.
+The old word has length at most $((j-1)(k+\epsilon)+o(1))n^2$.
+Thus the strict inequality required there holds for $\epsilon$
+sufficiently small compared with the slack in $h_j$.
+For any fixed number of steps first take limits of the image sizes
+and lengths on a subsequence, then let $h_j\uparrow L-jk$ and
+$\epsilon\downarrow0$, taking joint subsequential limits again.
+After the last positive $F_j$ keep the image unchanged.
+
+Write $b_j$ for the resulting density divided by $m$.
+Equation (T2) gives a lower bound $F_j$ for the limiting
+$f(h_j)/m$ at positive steps. Indeed (M5) gives at least
+$2(L-jk-c^2)/(1-c^2)$ in the limit. By (M4) and (T13),
+$$
+     a\le b_j\le b_{j-1}
+                 -\max\{P_1(b_{j-1},F_j),\rho F_j^2\}.
+$$
+The update using just $P_1$ is nondecreasing in $b_{j-1}$
+as in Lemma 9, and nonincreasing in $F_j$. Thus $b_i\le B_i$.
+If $B_i<2a$, apply (T7) to the actual images in the construction
+before sending the slacks to zero. This gives $D_*\le ik+g$.
+For the second assertion sum the other loss estimate over the
+remaining positive steps. There are finitely many since $k>0$.
+Comparison with the integral of a decreasing function gives
+$$
+ B_i-a\ \ge\ \rho\sum_{j>i} F_j^2
+       \ \ge\ 4\rho\int_{i+1}^\infty(L-(x+2)k)_+^2\,dx
+       =\frac{4\rho}{3k}(L-(i+3)k)_+^3 .
+$$
+This proves (T18).
+
+### Completing the integral
+
+On $[0,m/3]$, the linear correction $c(s-c/2)_+$ to (T16)
+gives a total saving relative to $1/9$ of
+$$
+                A(c)=\frac{c(1+c)}{18}
+                       +\frac c2(1/3-5c/6)^2.
+$$
+Write $y=s/m$. On $m/4\le s\le m/2$ the linear bound equals
+$1/2+c^2/2-(1-c^2)y\ge1/2-y$. Hence on $(m/4,m/3)$ the cap
+$\kappa_4\le H$ saves at least the additional amount
+$$
+      S(c,H)=\frac{1-c}{2}
+              \left((1/4-H)_+^2-(1/6-H)_+^2\right).
+$$
+On $(m/3,\alpha)$ bound the integral separately by the constant $L$
+and by the linear bound. The smaller upper bound is
+$$
+     E(c,\rho,L)=\frac{(1-c)\rho}{3}
+              \min\left\{L,\frac{1+5c^2-(1-c^2)\rho}{6}\right\}.
+$$
+It suffices to prove $E<A+S$ for some available $H$.
+
+For $0<c\le0.0003$ use $H=2L+g$, with $g<0.167$.
+If $L\le0.006$, then $H<0.179$ and $E\le0.001<S$.
+If $L\ge0.006$, (T18) at $i=0$ gives
+$4\rho(L-3k)^3\le c^2$, hence $\rho L\le0.251c^2/L^2$
+since $3k/L\le0.0000225$. For $L\ge0.022$ this is strictly
+less than $c/6$, giving $E<c/18$. For $0.006\le L\le0.022$,
+use $H<0.211$ and $E<0.00021<0.00075<S$.
+
+For the remaining compact box use the exact rational calculation
+in [check_kernel_bound.py](scripts/direct_attack/check_kernel_bound.py).
+We specify the enclosure for independent reproduction. Start with
+$$
+     [0.0003,1/5]\times[0,1/2]\times[0,1/4]
+$$
+in $(c,\rho,L)$. On each box use the following bounds.
+
+1. Bound $k$ from above, $a$ from below, and $g$ from above by
+   using the upper endpoint of $c^2$ in its first term and the
+   lower endpoints of $c^2,a$ in its second. Discard a violation
+   of $L\le2k+g$ using the lower endpoint of $L$.
+2. Enclose (T18) through $i=5$ with the lower endpoint of $L$,
+   upper bound on $k$ and lower endpoint of $\rho$. Each $F_i$
+   is bounded below, so each $B_i$ is bounded above. Discard boxes
+   violating either of the first two inequalities. Use the third
+   whenever the upper bound on $B_i$ is below twice the lower
+   bound on $a$. For $H$ use the minimum of these upper bounds
+   on $\kappa_4$ and the upper bound on $2L+g$. Once the next
+   lower bound on $F_i$ is zero we may stop the iteration.
+3. In $A$ use the lower endpoint of $c$ outside the square and
+   the upper one inside. In $S$ use the upper endpoints of $c,H$.
+   In $E$ use the upper bound on $1-c$, and the upper endpoints
+   of $\rho,L,c^2$ for the remaining factors together. The product
+   $\rho(1+5c^2-(1-c^2)\rho)$ increases on $0\le\rho\le1/2$.
+   Accept if the upper bound on $E$ is strictly below the sum
+   of the two lower bounds. This test can be applied after each
+   update of $H$.
+
+Bisect an unresolved box on the coordinate with largest width
+after multiplying the three widths by $3,1,4$ respectively, using
+the first in a tie. The calculation terminates with $3626$ terminal
+boxes, each excluded or satisfying the strict bound. This excludes
+the proposed limiting sequence and proves (T15). $\square$
+
+<a id="global-persistent-mass"></a>
+## A lower bound on the mass of a short fibre forces a single jump
+
+Here we give a criterion for (I5) which requires a one-sided mass
+bound. The argument distinguishes the word used to choose a target
+from the words used on each elimination step.
+
+**Theorem IX.** On a strongly connected sequence, let $x$ be a
+nonnegative row, and suppose for fixed $C,\delta,\tau>0$ and words
+$v$ of length $O(n)$ with $P=v^{-1}\{p\}$ that
+$$
+ \max_q (xw)_q\le C,\qquad (xw)(P)\ge\delta
+                     \quad (|w|\le\tau n^2).                          \tag{U1}
+$$
+Then (I5) and (I6) hold along every extracted profile.
+
+*Proof.* Call $r$ attainable if some word $u$ has a fibre containing
+$r$ pairwise disjoint sets
+$$
+                        w_1^{-1}P,\ldots,w_r^{-1}P .
+$$
+Count the cost as the maximum of $|u|$ and the $|w_i|$.
+At costs at most $\tau n^2$, (U1) gives $r\delta\le C$ by measuring
+the disjoint sets with $x$ and the containing fibre with $xu$ at
+its output. The value $1$ is attainable using $u=v$.
+
+For $m=0$ the conclusion follows directly from (S5) and the pair
+bound. Take $m>0$. On any subsequence choose the largest $r$ attainable at cost
+$o(n^2)$ along a further subsequence, and retain that subsequence
+with witnesses $u,w_i$. For some constant $\xi>0$ with
+$\xi<\tau$, eventually $r+1$ is impossible at cost $\le\xi n^2$.
+Otherwise diagonal choice would increase $r$. Set $F=w_1^{-1}P$.
+It is nonempty by (U1). It is proper for large $n$, since its containing
+fibre belongs to $u$ of rank at least $(m-o(1))n$.
+
+In fact whenever $y\in Q$ and $t$ of length $<n$ routes $p$ to $y$,
+we have, for $|z|\le \xi n^2/2$,
+$$
+     y\in z^{-1}F\quad\Longrightarrow\quad
+                          (vtz)^{-1}F=P.                             \tag{U2}
+$$
+The left side gives containment of $P$ in the displayed preimage.
+If there were $b$ in that preimage outside $P$, choose $s$ of length
+$<n$ with $ps=b$. Pull the $r$ disjoint sets back by $vsvtz$.
+The first now contains both $(vs)^{-1}P$ and $P$, disjoint since
+$Pvs=\{b\}$. Keep these two and the remaining $r-1$ sets. They
+are nonempty by (U1), and lie in one fibre of $vsvtzu$.
+All the witnessing lengths are $\le\xi n^2$ eventually, contrary
+to maximality.
+
+For each $y\in F$, (U2) with $z$ empty gives $Qvt\cap F=\{y\}$.
+If $z_1^{-1}F\subsetneq z_2^{-1}F$, route $p$ to a point of the
+difference. By (U2) the second inverse pulled back by $vt$ equals
+$P$ while the first is disjoint from $P$ and nonempty by (U1).
+This contradiction gives the antichain. Thus Theorem IV applies
+with a selector of length $O(n)$, even though $w_1$ can have
+length $o(n^2)$. The conclusion holds on the initial profile
+because the argument works on a further subsequence of every
+subsequence. $\square$
+
+<a id="global-dfs-communication"></a>
+## Short communication between almost all pairs
+
+We use an elementary fact about directed distances. It allows paths
+through vertices outside the set on which distances are measured.
+
+**Lemma X.** Let directed graphs have at most $N$ vertices,
+$N\to\infty$, and distinguished subsets $X$ of size $\Omega(N)$. Suppose
+that on every subsequence, for all $U,V\subseteq X$ of sizes
+$\Omega(N)$, the directed distance from $U$ to $V$ is $o(N)$.
+Then there are $X'\subseteq X$ with $|X\setminus X'|=o(N)$ such
+that all ordered pairs in $X'$ have directed distance $o(N)$
+uniformly, measured in the whole graph.
+
+*Proof.* Fix $\epsilon>0$, let $h=\lfloor\epsilon N\rfloor$ and
+take a constant $K$ with $K(h+1)\ge N$ for large $N$.
+We first show that for every $\eta>0$ all but at most $\eta N$
+vertices of $X$ reach at least $\eta N/(8K)$ vertices of $X$
+within $2h$ steps. Otherwise take a set $B\subseteq X$ of at
+least $\eta N$ exceptions. Run depth-first search on the whole
+directed graph, starting new roots as necessary. Stop just when
+$\lfloor |B|/2\rfloor$ vertices of $B$ have finished.
+
+The active stack is a directed path, which we cut into at most $K$
+segments of at most $h+1$ vertices each. In each segment the first
+member of $B$, if present, reaches all subsequent members in at most
+$h$ steps. Thus fewer than $\eta N/8$ members of $B$ are active.
+At least $\eta N/4$ remain undiscovered. No edge goes from a
+finished vertex to an undiscovered vertex, by the search rule.
+
+By hypothesis all but $o(N)$ of the undiscovered members of $B$
+are reachable in $\lfloor h/2\rfloor$ steps from the finished members of $B$.
+Otherwise the exceptions would give a pair of large sets violating
+the hypothesis. Each of these paths visits the stack. For every
+segment visited, choose its earliest vertex in stack order visited
+by any such path and a source reaching it in at most
+$\lfloor h/2\rfloor$ steps.
+From this source one can follow the stack forward to any other
+visited vertex of this segment, then follow the corresponding
+remaining path in at most $2h$ steps altogether. The resulting $K$ or
+fewer sources in $B$ reach at least $\eta N/4-o(N)$ vertices of
+$X$ in $2h$ steps, contradicting the definition of $B$.
+
+Apply the same result to reversed edges. Except for at most
+$2\eta N$ vertices, each vertex of $X$ has both a forward and a
+backward ball of radius $2h$ containing at least $\eta N/(8K)$
+vertices of $X$. For any two retained vertices, link the forward
+ball of the first to the backward ball of the second by an $o(N)$
+path. This estimate is uniform by the subsequence hypothesis.
+Let $\epsilon,\eta$ tend slowly to zero. $\square$
+
+<a id="global-pair-orbit"></a>
+### An alternative for the directed graph on ordered pairs
+
+Use distinct ordered pairs as vertices and letter transitions
+which preserve distinctness as arcs. For an ordered pair $z$ write
+$\mu(z)$ for its shortest merge time. The stable image is $A=Qv$,
+with the notation of (S5).
+
+**Theorem XI.** Suppose $m>0$ and either the hypothesis of Theorem IV
+or (U1) holds. There exist sets $\mathcal C$ of ordered distinct
+pairs of $A$ with the following properties.
+
+1. For every $p\in A$, both the number of pairs starting at $p$
+   and the number ending there in $\mathcal C$ equal $|A|-o(n)$
+   uniformly.
+2. Every member of $\mathcal C$ can be sent to every other member
+   by a word of length $o(n^2)$ uniformly. In particular all lie in
+   one strongly connected component of the ordered pair graph.
+3. Uniformly on $\mathcal C$, $\mu(z)=(\kappa+o(1))n^2$. On a
+   shortest merger of a pair from $\mathcal C$, the last visit
+   to $\mathcal C$ occurs by time $o(n^2)$.
+
+*Proof.* In the case of (U1), use the construction in Theorem IX,
+passing to further subsequences as needed. We first prove the
+distance hypothesis of Lemma X with $N=n^2$ and $X$ the ordered
+distinct pairs of $A$. Suppose there are sets $U,V\subseteq X$
+of positive limiting densities and distance at least $\gamma n^2$
+for a fixed $\gamma>0$. For $0<t<\gamma$ let $B_t$ be the directed
+zero-one relation on $A$ consisting of the members of $X$ reached
+from $U$ in at most $\lfloor tn^2\rfloor$ steps. It contains $U$
+and misses $V$. Extract the two monotone limits of the maximum
+outdegree and maximum indegree divided by $n$, and fix a common
+continuity point $t$.
+
+The rows of $B_t$ have a common size $(d+o(1))n$ uniformly, and so
+do its columns, with $0<d<m$. Indeed route a maximizing vertex at
+the earlier time with $n+|v|$ letters subtracted to any prescribed
+vertex by a return. At most $o(n)$ neighbours are lost since this
+return misses $o(n)$ points of $A$, including the possible loss
+of neighbours mapping to the image of the root. The same argument
+applies to incoming arcs. The two limits agree by counting arcs.
+For any return $g$ of length $o(n^2)$ the analogue of (M1) holds,
+$$
+       \max_{p\in A}\sum_{q\in A}
+              |B_t(p,q)-B_t(pg,qg)|=o(n).
+$$
+Indeed the earlier arcs map forward, apart from the same possible
+losses, and the rows have equal asymptotic sizes.
+
+The proof of (I5) now applies to these rows. The mean row distance
+is $2d(m-d)/m+o(1)$ by the column counts. The short returns
+preserve row distance uniformly, and every edge of the graph in
+Proposition III has row distance $o(1)$ by following its merger by
+$v$. These are precisely the properties used in the ball estimate
+and the sampled colouring in Theorem IV. The resulting contradiction
+proves the hypothesis of Lemma X, giving the second assertion on a
+set $\mathcal C_0$ omitting $o(n^2)$ pairs.
+
+For uniformity in the first assertion choose $l_n=o(n^2)$ bounding
+all the preceding distances and $n+|v|$. Take $\mathcal C$ to
+consist of the pairs reachable from $\mathcal C_0$ and able to
+reach $\mathcal C_0$, in at most $l_n$ steps each way. Given any
+$p$, route a root with $|A|-o(n)$ outgoing pairs in $\mathcal C_0$
+to $p$. All but $o(n)$ partners give pairs in the forward set.
+Conversely route $p$ to such a root and lift the partners, giving
+$|A|-o(n)$ in the backward set. Intersect and repeat with incoming
+pairs. The second assertion still holds, with $3l_n$ as an upper
+bound. The merge times differ by at most $3l_n$ on this set, so
+(T1) identifies their common limit after division by $n^2$.
+Each step of a shortest merger decreases the remaining merge time
+by exactly one, which proves the last assertion. $\square$
+
+<a id="global-bounded-incidence"></a>
+## A bounded number of fast neighbours on a priced image
+
+Fix the hypotheses of Theorem IV, with selector $v$ of length
+$\ell\le L n$, $P=v^{-1}F$ and budget $B=\lfloor\tau n^2\rfloor$.
+For a word image $Y$ let $\mathcal I_h(Y)=\mathcal H_h(Y,P)$.
+The proposition controls the full fast graph, including edges
+whose short mergers end outside the chosen fibre.
+
+**Proposition XII.** Choose a constant $K>8/\tau$ and take $z$
+minimizing
+$$
+                     |Qz|+K|z|/n .
+$$
+Write $Y=Qz$, $H=\lfloor B/2\rfloor$, $D=\lceil K(L+1)\rceil$.
+Then $|z|\le n^2/K$, and for all sufficiently large $n$,
+$$
+ \begin{split}
+   |Q u z w|&\ge |Y|-K(|u|+|w|)/n,\\
+   \Delta(E_H[Y])&\le D,\\
+   |\mathcal I_H(Y)|&\le 2^D |Y|.
+ \end{split}                                                         \tag{U3}
+$$
+Every member of $\mathcal I_H(Y)$ has between $1$ and $D+1$
+points. Every point lies in at most $2^D$ distinct members.
+For some $\gamma>0$ the graph of pairs in common members of
+$\mathcal I_n(Y)$ retains a component of size $\ge\gamma n$
+after deleting any $\gamma n$ vertices, with integer parts
+understood. It contains $\Omega(n)$ vertex-disjoint triples in
+these members. The same conclusions hold on $Yw$ for $|w|\le Cn$
+with $D$ replaced by $\lceil K(L+1+C)\rceil$ for any fixed $C$.
+
+*Proof.* The empty word gives the bound on $|z|$, and comparing
+with $uzw$ gives the first inequality. For any $y\in Yw$, prepend
+$vt$ to $zw$, where $|t|<n$ and $ptzw=y$ for $Qv\cap F=\{p\}$.
+Every fast neighbour of $y$ in $Yw$ at time $H$ belongs with $y$
+to a member of $\mathcal H_{H+n}(Yw,F)$, by following a merger by
+a route into $F$. Proposition II's elimination step excludes all
+these neighbours at once, since
+$|z|+|w|+\ell+n+H+n\le B$ for large $n$. The first inequality
+bounds their number by $K(L+1+C)$, taking $C=0$ for $Y$.
+The argument also works at $H+\ell$ in place of $H$ because
+the slack in the budget is quadratic. Each member of
+$\mathcal I_H(Yw)$ is nonempty and a clique at time $H+\ell$.
+All such cliques through a fixed vertex are obtained by taking
+subsets of its neighbours. Summing the bound over vertices gives
+(U3). Finally Proposition III applies with
+$J\ge \tau n/(2(L+1))$ for large $n$. $\square$
+
+### Adding a point to an incompressible set
+
+For a set $S$ and $h\ge0$, say that $S$ passes the tests through
+$h$ if $|S\cap U|\le1$ for every $U\in\mathcal I_h(Q)$.
+Call $S$ independent through $h$ if every word of length at most
+$h$ acts injectively on $S$. Passing through $h+n$ implies
+independence through $h$ by routing a merged state into $P$.
+Independence through $h+\ell$ implies passing through $h$.
+
+**Proposition XIII.** If $S$ passes through $j\le B-\ell$ and
+$j\ge\ell+2n$, some set of size $|S|+1$ passes through
+$j-\ell-2n$. More explicitly, one can take $Su v\cup\{p\}$ with
+$|u|\le n$.
+
+*Proof.* The incidence lemma gives $|u|\le n$ with
+$|S\cap u^{-1}P|\ne1$, necessarily zero. The word $uv$ acts
+injectively on $S$, and $p\notin Suv$. If $p$ belongs to
+$w^{-1}P$ for $|w|\le j-\ell-2n$, then
+$$
+              P\subseteq (vwv)^{-1}F\quad\Longrightarrow\quad
+                          (vwv)^{-1}F=P
+$$
+by the antichain. Hence $Suv$ misses this test. All other tests
+are passed by lifting through $uv$. $\square$
+
+For a singleton target $P=\{p\}$ with the empty selector, the
+construction has a useful description. If no word through $B$
+avoids $p$ or merges $p$ with another input, then for a word $w$
+of length at most $B$ the set
+$$
+                   U(w)=\{pt:t\text{ is a suffix of }w\}
+$$
+lies in $Qw$. Indeed at the complementary prefix the image contains
+$p$. Each element of $U(w)$ stays separate from every other point
+of $Qw$ under all continuations of length at most $B-|w|$,
+by applying the prohibition at its last visit to $p$. In particular
+$U(wa)=U(w)a\cup\{p\}$ for a letter $a$, and while the budget
+allows it each step preserves its size or increases it by one.
+
+A related transfer uses just one unavoidable state. If every word
+of length $\le n-1$ hits $q$ and no word of length $\le B$ merges
+$p$ with any other input, then no word of length $\le B-n+1$
+merges $q$ with another input. Otherwise route $p$ to that other
+input in at most $n-1$ letters. The image still contains $q$,
+giving a prohibited merger. For a word $t$ with $n|t|\le B$,
+$p$ lies on a cycle of $t$, since a transient point coalesces with
+a cycle point under $t^n$. Branching into this cycle remains
+possible. For example the map $0\mapsto1,\ 1\mapsto0,\ 2\mapsto0$
+keeps the trajectory of $0$ separate from both other trajectories
+at every power, although $0$ has two preimages.
+
+<a id="global-finite-powers"></a>
+## Relations on fixed powers of the stable image
+
+**Theorem XIV.** Assume the hypotheses of Theorem XI and fix
+$j\ge2$. If $U,V\subseteq A^j$ each contain $\Omega(n^j)$ tuples,
+then for some word of length $o(n^2)$ a tuple of $U$ is sent
+coordinatewise into $V$. At every regular $t$ the simultaneous
+merger family $\mathcal M_j(t)$ from (T1) has limiting density
+either zero or $m^j$ with divisor $n^j$. In particular the merge
+time of a uniformly chosen distinct tuple, divided by $n^2$,
+converges in probability to $\kappa_j$. This convergence is uniform
+when one coordinate is specified in advance.
+
+*Proof.* If the first assertion fails, take the relation $B_t$
+of tuples reached from $U$ in $\lfloor tn^2\rfloor$ or fewer
+letters for $t$ in an open interval with $B_t\cap V=\varnothing$
+along a subsequence. For each coordinate, extract the monotone
+profile of the largest slice with that coordinate fixed, divided
+by $n^{j-1}$. Fix a common continuity point $t$ in the interval.
+As in Theorem XI all parallel slices have sizes differing by
+$o(n^{j-1})$, since one can route an earlier maximizing root to
+any chosen one and lose only $o(n^{j-1})$ tuples. For each coordinate
+the normalized Hamming distance between slices at $x,y$ therefore
+changes by $o(1)$ under a return, uniformly in $x,y$. Indeed
+discard $o(n)$ points to make the map injective while retaining a
+prescribed root. The earlier slice maps forward, and all three
+sizes at the shifted and unshifted times agree up to $o(n^{j-1})$.
+For the merger family the same conclusions hold by lifting the
+earlier slices backward, using the uniform rooted counts in (T1).
+
+Whenever the density relative to $|A|^j$ stays bounded away from
+zero and one, at least one coordinate has mean normalized slice
+distance bounded below along a subsequence. To see this, take two
+independent uniform tuples and change one coordinate at a time.
+The probability that the relation changes between the two endpoints
+is twice its density times one minus its density. It is at most the
+sum of the $j$ individual change probabilities, which are the mean
+slice distances using divisor $|A|^{j-1}$. Use such a coordinate
+in Theorem IV. The ball argument is unchanged, and the random
+tests now sample the other $j-1$ coordinates independently and
+uniformly. Edges of Proposition III have slice distance $o(1)$
+since after a short merger followed by the stable word their roots
+coincide. This again contradicts the separator bound.
+
+For the final assertion use regular times on either side of
+$\kappa_j$ and the uniform single-coordinate counts. A zero
+threshold requires just the upper comparison. $\square$
+
+The distance conclusion for individual pairs in Theorem XI uses
+the order $n^2$ of the pair graph in Lemma X. The fixed-power
+conclusion above concerns transfers between sets of positive
+density. The graph on $j$-tuples has order $n^j$.
+
+<a id="global-rank-interpolation"></a>
+## A bound at every rank from the full distribution of fibre sizes
+
+Let $L_n(s)$ be the shortest length to reach rank at most $sn$,
+divided by $n^3$, at $s=i/n$, $1\le i\le n$. Interpolate linearly
+and set $L_n(0)=L_n(1/n)$. The pair bound makes these functions
+$1/2$-Lipschitz. Extract a uniform limit $L(s)$ in addition to the
+preceding profiles. Then $L$ decreases weakly, $L(0)$ is the
+limiting cubic ratio, and
+$$
+                 L(s)=0 \quad\Longleftrightarrow\quad s\ge\alpha .
+$$
+Indeed the minimizing words have length $o(n^3)$, and a zero
+value of $L$ gives such words by uniform convergence.
+
+Fix **any** word $W$ of length $o(n^3)$. For each positive integer
+$r$ let $\nu_r$ be the limiting number, divided by $n$, of fibres
+of $W$ on $A$ of size exactly $r$, after extraction. The rank density
+on $A$ is $\beta=\sum_r\nu_r\ge\alpha$, since fibres of size $>k$
+number at most $n/k$. Put
+$$
+    \Phi_W(x)=\sum_{r=1}^\infty\nu_r\min(1,rx/m),\qquad
+    \chi_W(s)=\min\{x\in[0,m]:\Phi_W(x)\ge s\}
+                           \quad(0\le s\le\alpha).
+                                                                         \tag{V1}
+$$
+We take $m>0$. The series converges uniformly and
+$\sum_r r\nu_r\le m$, so $\chi_W(s)\ge s$.
+Mass in fibres of diverging size can give a strict inequality.
+
+**Theorem XV.** At almost every $0<s<\alpha$,
+$$
+                       -L'(s)\le G_c(\chi_W(s)).                       \tag{V2}
+$$
+One can take the infimum of these upper bounds for any countable
+family of choices of $W$ on a common subsequence, as well as the
+bounds from (T1). Thus any subcubic word with many large fibres
+can reduce the integral at ranks below its own rank.
+
+*Proof.* Call $s$ strict on the left if $L(s-\epsilon)>L(s)$
+for every $0<\epsilon\le s$. For any sequence of sets $S=Qz$ of
+limiting density $s$ with $|z|/n^3\to L(s)$ at such a point, we have
+$$
+          |Su|/n\longrightarrow s
+                       \qquad\text{for all }|u|=o(n^3).               \tag{V3}
+$$
+Otherwise the cost of reaching a strictly smaller rank contradicts
+left strictness. This statement holds uniformly on each prescribed
+subcubic budget. For a positive rank gap at ranks tending to $s$,
+take $z$ achieving the minimum cost at the upper rank of that gap
+and put $Y=Sv$. The set $Y$ has limiting density $s$. For every
+return product $g$ of length $o(n^2)$, $Yg$ hits $(s+o(1))n$
+fibres of $W$ on $A$ by (V3).
+
+For a regular $h$ use $H_h$ and $d_U$ as in Lemma VI.
+For any $U\subseteq A$, pass to limiting distributions of $d_U$
+on $Y$ and $A$. At a common continuity level $t$ with limiting
+mass $x$ on $A$ at or below $t$, the limiting mass on $Y$ above
+$t$ is at least
+$$
+                            (s-\Phi_W(x))_+ .                         \tag{V4}
+$$
+Indeed at most $\nu_r\min(1,rx/m)$ in limiting expected density
+of size $r$ cells contain a point of low degree after translation,
+by the majorant argument in (T11). Count the hit cells minus these
+cells, summing first up to fixed $r\le k$ and allowing at most
+$1/k$ more cells in normalized units. Then let $k$ increase.
+
+It follows that if $e(U,Y)=o(n^2)$, there exists a set of density
+$\chi_W(s)$ with $o(n^2)$ ordered incidences with $U$.
+Indeed the limiting zero level on $A$ has mass at least $\chi_W(s)$
+by (V4) as $t\downarrow0$. Take points of lowest degree.
+If $Y$ is independent at time $h$, apply this observation twice,
+first with $U=Y$ and then with $U$ the resulting set. By (M2)
+the two resulting sets give
+$$
+       f(h)>0\quad\Longrightarrow\quad 2\chi_W(s)+f(h)\le m .
+$$
+Equations (T2) and (S6) now bound the limiting normalized rank gap
+by $G_c(\chi_W(s))$, taking every regular $h$ strictly below the
+gap, since $|v|=o(n^2)$. This applies to every sequence of positive
+gaps at ranks tending to $s$ by further extraction.
+
+At each point of differentiability with $L'(s)<0$, left strictness
+holds. To see the derivative bound explicitly, if the derivative
+in absolute value exceeded the stated upper bound, choose a number
+strictly between them. On arbitrarily small intervals about $s$
+the mean cost per rank exceeds that number. Uniform convergence
+gives individual normalized gaps of $L_n$ exceeding it on a diagonal
+sequence of these intervals, contradicting the preceding estimate.
+At points with zero derivative the bound holds directly. Since $L$
+is Lipschitz, it is the integral of its derivative up to an additive
+constant. This proves (V2). $\square$
+
+For example, take $W$ minimizing at density $\alpha$ with
+$m/3<\alpha\le m/2$. For $m/3\le x\le m/2$, the two smallest cell
+sizes and $\sum_r r\nu_r\le m$ give
+$$
+       \alpha-\Phi_W(x)\ \ge\ 2\rho(m/2-x),\qquad
+                \rho=(3\alpha-m)/m .
+$$
+This is the same estimate as in (T11). Consequently at
+$m/3<s<\alpha$ one can use the upper bound
+$J_c((\alpha-s)/\rho)$ in (V2). More generally let $d$ be the
+limiting density of points in fibres of $W$ on $A$ whose sizes
+diverge, defined by $d=m-\sum_r r\nu_r$. Then
+$\chi_W(s)\ge ms/(m-d)$ if $d<m$, by (V1). In particular the
+envelope detects a positive total mass in large fibres even when
+each such fibre has size $o(n)$.
+
+<a id="global-two-times"></a>
+## An integral comparison between two quadratic time budgets
+
+Write $\omega(t)$ for the monotone subsequential limit of
+$\omega(G_{\lfloor tn^2\rfloor})/n$ on the whole state set, using
+continuity points as in (S5). Set it to zero for $t>1/2$ by the
+pair bound. For $k<t<1/2$ we have $\omega(t)\le1/2-t$ by applying
+(S6) to maximum cliques. Use $x,\ell>0$ with $x,\ell,x+\ell$
+continuity points of $d$. Write
+$$
+ a=d(x),\quad b=1-a,\quad d_0=d(\ell),\quad
+ e=d(x+\ell)-d_0,\quad r(t)=(\omega(t)-b/2)_+ .
+$$
+
+**Theorem XVI.** Suppose $0<\eta<b$, $q=q(1-d_0,e+\eta)<1-d_0$
+with $q$ from (S2), and $U\ge(d_0+q)^2/2$. Put $T=U+\ell+x$.
+For each fixed integer $j\ge2$ and almost every $t>U+\ell$,
+$$
+     2r(t+x)\le(j-1)(r(t)-r(t+x))+b(1-\eta/b)^j.                      \tag{W1}
+$$
+In particular
+$$
+ \begin{split}
+ \int_T^\infty r(t)\,dt\ \le\ \mathcal E
+    &=\tfrac12(j-1)x(a/2-U-\ell)_+\\
+    &\qquad +\tfrac12 b(1-\eta/b)^j(a/2-T)_+ .
+ \end{split}                                                         \tag{W2}
+$$
+
+*Proof.* Choose words $z_x,z_\ell$ of minimum rank in the respective
+time budgets and put $X=Qz_x$, $Y=Qz_\ell$. Take $t,t+x$ regular
+for $\omega$, and assume $r(t+x)>0$. Fix $U<u<t-\ell$. A maximum
+clique at time $\lfloor(t+x)n^2\rfloor+n$ maps under $z_\ell$
+to a set in $Y$ with at least two points and compression time
+exceeding $un^2$ for large $n$. Put $P=\lceil n^{5/4}\rceil$.
+All $Yw$, $|w|\le P$, have size $(1-d_0+o(1))n$ uniformly.
+On some such image the maximum degree in
+$E_{\lfloor un^2\rfloor+P}$ exceeds $(e+\eta)n$ for all large $n$.
+Otherwise along a subsequence Theorem 3 bounds the number of fast
+pairs in all images of $Y$ by $(U+o(1))n^2$. The last
+$\lfloor un^2\rfloor$ distinct pairs on a shortest merger of the
+preceding slow pair in $Y$ contradict this.
+
+For any prescribed $p\in X$ choose a route $v_p$ of length $<n$
+to a preimage of the high-degree vertex under $z_\ell w$.
+Then $Xv_pz_\ell w$ misses at most $(e+o(1))n$ points of $Yw$,
+by continuity at $x+\ell$. Lifting the neighbours that it hits
+shows that each point of $X$ has at least $(\eta-o(1))n$ fast
+neighbours at time $\lfloor tn^2\rfloor$.
+
+Let $C$ be the maximum clique at the shifted time used above.
+For each $p\in X$ some translate $Cvz_x$, $|v|<n$, contains
+$p$ by routing a fixed member of $C$. All these translates are
+cliques on $X$ at time $\lfloor tn^2\rfloor$, of size
+$(\omega(t+x)+o(1))n$. Choose one per $p$, and sample $j$ of them
+independently using uniform points $p$. Hajnal's inequality from
+(S5), with union size at most $|X|$, gives intersection size at
+least
+$$
+       \big(2\omega(t+x)-b-(j-1)(\omega(t)-\omega(t+x))-o(1)\big)n .
+$$
+For a fixed vertex to be in one sampled clique, the sampled point
+must belong to its closed slow neighbourhood in $X$. Hence the
+expected intersection size is at most
+$(b(1-\eta/b)^j+o(1))n$. This proves (W1), also immediate if
+$r(t+x)=0$.
+
+Since $U\ge k$, on $t>U+\ell$ we have $r(t)\le(a/2-t)_+$
+almost everywhere. Integrate (W1) from $U+\ell$ to $a/2-x$ if
+this interval has positive length. The integral of the difference
+on the right is at most $x(a/2-U-\ell)_+$. This proves (W2).
+$\square$
+
+Here is the precise way to charge (W2) against the rank integral.
+For $s_0\in[b/2,m/2]$ the normalized cost from the gaps of
+Theorem 5 on $[0,s_0]$ has limsup at most
+$$
+       \int_0^{s_0}(1/2-s)\,ds
+       -\tfrac12\left((a/2-T)_+^2-(1/2-s_0-T)_+^2\right)
+       +\mathcal E .                                                 \tag{W3}
+$$
+Indeed truncate the heights at $T$ on $[b/2,s_0]$. The linear
+bound of (S6) and reverse Fatou give the first two terms.
+At height $t>T$, every gap above $t$ requires a clique at time
+$\lfloor tn^2\rfloor$ as large as the upper rank of the gap.
+Thus the total horizontal length above $t$ on the truncated
+interval has limsup at most $r(t)$ almost everywhere. Integrating
+in $t$ gives the final term by (W2). This argument works also
+when the gaps above $\alpha$ have been set to zero.
+
+<a id="global-doubling-coefficient"></a>
+## A coefficient from five time doublings
+
+**Theorem XVII.** For complete synchronizing automata over arbitrary
+finite alphabets,
+$$
+                     \limsup_{n\to\infty} R_n/n^3<111/1000 .           \tag{W4}
+$$
+
+*Proof.* Assume a strongly connected sequence has limiting ratio
+at least $111/1000=1/9-\delta$, where $\delta=1/9000$. Use the
+profiles of Theorem VIII and Theorem XVI. Again $0<c<1$,
+$\alpha>0$ and (T8) holds by (I6).
+
+**Reduction to small $c$.** For $\alpha>m/2$ use the bound $1/10$
+in Theorem VIII if $b_*\ge2m$. Otherwise for $c\ge0.01$ use
+$3-6c+7c^2\ge12/7$ in the last bound of that case. For $c<0.01$,
+(T6) caps all single rank costs above $m/4$ by $3k$ in normalized
+units. This gives at most $m/8-m^2/32+3k<0.094$.
+
+For $\alpha\le m/2$ and $c>1/5$, the linear integral in Theorem VIII
+is strictly below $111/1000$ by monotonicity on $[1/5,1/2]$ and
+the $c^2$ term thereafter. For $0.0015\le c\le1/5$ and
+$\alpha\le m/3$ we have $A(c)>\delta$, using $A(c)\ge0.108c$
+up to $0.01$ and $A(c)\ge c/18$ thereafter. For
+$m/3<\alpha\le m/2$ on the same $c$ interval apply the rational
+box argument of Theorem VIII with eight removal steps, initial
+$c$ interval $[0.0015,1/5]$ and the strict test
+$E+\delta<A+S$. The [same checker](scripts/direct_attack/check_kernel_bound.py)
+finishes with $2239$ terminal boxes.
+
+**Forcing a large third threshold.** Now $0<c<0.0015$ and
+$\alpha\le m/2$. Integrating $1/2-s$ up to $\alpha$ gives
+$\alpha>0.332$, so $d(t)\le1-\alpha<0.668$ at every regular time.
+Use $a=\alpha/m$, $\rho=(3a-1)_+$, $L=\kappa_3$ and
+$g=1/2-\alpha-c(\alpha-c/2)$. Then
+$$
+                g\le0.168-0.33\rho .
+$$
+For $\rho>0$ this follows from $g=1/6+5c^2/6-(1-c^2)\rho/3$.
+Equations (T17) and (T18) still apply when $a\le1/3$. The first
+and third assertions of (T18) use (M4) and (T7) alone, and the
+middle one then follows from $B_i\ge a$. In all cases, the cost
+above $m/3$ is at most $\rho L/3$. If $\kappa_4\le H$, the cost
+below $m/3$ is at most $1/9-A(c)-S(c,H)$, allowing zero gaps
+above $\alpha$.
+
+If $L\le0.026$, use $H=2L+g\le0.22-0.33\rho$ by (T17).
+The magnitude of the slope of $S(c,H)/(1-c)$ in $H$ is at least
+$0.03$ for $0\le H\le0.22$. Hence
+$$
+     S(c,H)\ge(1-c)(0.03^2/2+0.03\cdot0.33\rho)
+                           >\delta+0.026\rho/3 ,
+$$
+a contradiction. For $L>0.026$ the first ten removal steps
+have $F_i>0.0518$. Iterating with this common lower bound in
+(T18) gives $B_{10}<0.664<2a$. Thus we can take
+$$
+             H=L+10k+g\le L+0.16802 .
+$$
+Also $3k/L<0.00013$, so (T18) at $i=0$ gives
+$$
+                     \rho L/3\le0.251c^2/(3L^2).                      \tag{W5}
+$$
+For $0.026<L\le0.04$ this is below $0.000279$, while
+$S(c,H)>0.00087$. For $0.04\le L\le0.066$ the right side of
+(W5) is below $0.108c\le A(c)$ and $S(c,H)>\delta$.
+Consequently $L>0.066$ and (W5) is below $0.000044$.
+
+**Five doublings.** The first eight $F_i$ now exceed $0.1318$.
+Iteration with this constant gives $B_8<0.501$. The actual images
+in the proof of (T18) have limiting normalized length at most
+$8k\le0.000009$ as the slacks tend to zero, and limiting rank
+density at most $m B_8$. Thus choose
+$\ell_0\in(0.00000901,0.00000902)$ with all $\ell_i=2^i\ell_0$,
+$0\le i\le5$, regular for $d$. We have $d(\ell_0)>0.499$.
+
+The next table proves $d(\ell_i)\ge a_i$ implies
+$d(\ell_{i+1})>a_{i+1}$.
+
+| $i$ | $a_i$ | $a_{i+1}$ | $\eta$ | $j$ |
+|---:|---:|---:|---:|---:|
+| 0 | 0.499 | 0.549 | 0.005 | 500 |
+| 1 | 0.549 | 0.594 | 0.005 | 500 |
+| 2 | 0.594 | 0.632 | 0.006 | 344 |
+| 3 | 0.632 | 0.662 | 0.008 | 214 |
+| 4 | 0.662 | 0.671 | 0.009 | 154 |
+
+Suppose a row fails, and put $D=d(\ell_i)$, $x=\ell=\ell_i$,
+$\lambda=2^i\cdot0.00000902$. In Theorem XVI we have
+$e\le a_{i+1}-D$. Define
+$$
+ \begin{aligned}
+ q_i&=2(a_{i+1}-a_i+\eta)+(1-a_i)/8,\\
+ T&=(a_i+q_i)^2/2+2\lambda,\quad r_0=a_i/2-T,\\
+ p&=(j-1)\lambda+(1-a_i)(1-\eta/(1-a_i))^j.
+ \end{aligned}
+$$
+Since $q(1-D,e+\eta)\le 2(e+\eta)+(1-D)/8$, we have
+$D+q(1-D,e+\eta)\le a_i+q_i<1$ by cancellation of $D$ against
+the upper bound on $e$. Thus $U=T-2\ell$ is admissible.
+For each row the exact comparisons are
+$$
+    T>1/6,\qquad 2r_0>p,\qquad
+    \tfrac12(r_0^2-p r_0-(j-1)\lambda^2)>0.00016 .
+$$
+They and the two iterations above are verified in the same checker.
+
+Use (W3) with $s_0=1/3$, and write $r=D/2-T\ge r_0$.
+The error term in (W2) is at most
+$(p r+(j-1)\lambda^2)/2$ since $1-D\le1-a_i$.
+The saving from $1/9$ up to $1/3$ is therefore at least
+$(r^2-p r-(j-1)\lambda^2)/2>0.00016$ by monotonicity.
+The contribution above $1/3$ is at most that above $m/3$,
+which is below $0.000044$. Since $0.00016-0.000044>\delta$,
+this contradicts the assumed ratio. Each row follows. The last
+gives $d(\ell_5)>0.671$, contrary to $d(\ell_5)<0.668$.
+The sink component reduction proves (W4). $\square$
+
+<a id="global-joint-readings"></a>
+## Joint inverse tests across many word images
+
+A word acts simultaneously on every state. Consequently the cost
+of storing one label that occurs in many tests can differ from the
+sum of the separate costs of the tests. This question of shared
+labels is motivated by [Arithmetic tensor geometry, Section 1 and
+the section on matrix products](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026)
+and [Simultaneous adelic comparison, Sections 1 and 4](https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026).
+We give direct arguments over an arbitrary field. The dimension
+in this section counts a single linear space for all word cuts.
+
+### A common sparse set of pair coordinates
+
+**Lemma XVIII.** Let $G$ be a simple graph on $n$ points, and
+$\mathcal X$ any family of subsets such that
+$\max_{X\in\mathcal X}|E(G[X])|=o(n^2)$. There is a single
+$R\subseteq E(G)$ of size $o(n^2)$ such that every $X$ admits
+$W_X\subseteq X$, $|W_X|=o(n)$ uniformly, with
+$$
+                    E(G[X\setminus W_X])\subseteq R .                \tag{J1}
+$$
+If every $G[X]$ has maximum degree at most a fixed $D$, each
+$G[X]$ has only $o(n)$ edges outside $R$.
+
+*Proof.* Here is a partition argument including the dependence
+on the family. Fix $0<\epsilon<1$. Use ordered edge densities
+on rectangles, allowing both parts of a rectangle to coincide.
+For a partition of the vertices take the average squared density
+on its rectangles, weighted by their relative areas. It lies
+in $[0,1]$. Call a rectangle $I\times J$ irregular if some
+$S\subseteq I,T\subseteq J$ with relative sizes at least
+$\epsilon$ have density differing from its density by more than
+$\epsilon$. If the total relative area of irregular rectangles
+exceeds $\epsilon$, refine by all the witnessing subsets at once.
+The energy increases by at least $\epsilon^5$, by the mean-square
+deviation from the old average on each rectangle. Starting with
+one part, this terminates with at most $M(\epsilon)$ parts,
+since a step with $m$ parts uses at most $2m^2$ subsets.
+
+Include in $R$ all edges on irregular rectangles and on rectangles
+of density at most $2\epsilon$, using symmetric choices. This
+costs at most $3\epsilon n^2$ edges. For each $X$ discard its
+points in parts of size below $\epsilon n/M(\epsilon)$ and in
+parts occupied by $X$ in proportion below $\epsilon$.
+This costs at most $2\epsilon n$ points. If two surviving points
+give an edge outside $R$, the two corresponding portions of $X$
+have density at least $\epsilon$ between them. This forces at
+least $\epsilon^5 n^2/(2M(\epsilon)^2)$ edges in $G[X]$, impossible
+for large $n$. Let $\epsilon$ decrease sufficiently slowly.
+The bounded degree case follows by counting edges incident to
+the discarded points. $\square$
+
+For example, on a cubic sequence take $0<t<\kappa$ and the images
+$Au$ for any prescribed subquadratic length budget. Use
+$G=E_{\lfloor tn^2\rfloor}$ and lift edges to $A$ at a slightly
+larger regular time below $\kappa$. This gives (J1) uniformly
+over these images. In the setting of (U3) one can take
+$G=E_{\lfloor H/2\rfloor}$ and **all** $Yw$ for $|w|\le H/2$.
+Each vertex has at most $D$ neighbours in its image by lifting
+to $Y$ at time $H$. Every fibre on $Y$ of such a $w$ also has
+size at most $D+1$.
+
+The exceptions in (J1) can carry many different edges over the
+family. Take a common independent set of $\lfloor n/2\rfloor$
+vertices and a complete graph on the remaining vertices. Adjoin
+to the independent set the endpoints of one arbitrary edge at a
+time. Every induced graph has just one edge and the union of the
+induced edge sets has quadratic size. The next argument treats
+exceptional coordinates using actual prefix words.
+
+<a id="global-erasure-relations"></a>
+### Relations after discarding a small set of coordinates
+
+Keep the selector $v$, length $\ell\le Ln$, target $F$, fibre
+$P=v^{-1}F$ and $B=\lfloor\tau n^2\rfloor$ of Proposition XII.
+Take its $Y=Qz$, so $|z|\le n^2/K$, $K>8/\tau$. Put
+$$
+       h=\lfloor B/8\rfloor,\qquad
+       J=\left\lfloor\frac{B}{16(\ell+n)}\right\rfloor,\qquad
+       \mathcal U=\mathcal H_{2h}(Y,P).
+$$
+Thus $J=\Omega(n)$, $|\mathcal U|=O(n)$, and every member of
+$\mathcal U$ has at most $D+1$ points. These follow from (U3)
+and the slack $2h+\ell\le H$ for large $n$.
+
+Fix a field $\mathbb K$. Write $E$ for the vector space with
+basis $e_U$ for $U\in\mathcal U$, and define
+$$
+    \pi e_U=b_U\in\mathbb K^Y,\qquad \theta e_U=1\in\mathbb K .
+$$
+Define $N\subseteq E$ as the span of vectors $c$ satisfying
+the following conditions.
+* $\pi c=0$.
+* For some $W\subseteq Y$ of size at most $J$ there is a finite
+  decomposition $c=\sum_i c_i$ such that $c_i$ uses at most
+  $J$ basis vectors and $\pi c_i$ is supported on $W$.
+
+The set $W$ may depend on $c$. This definition allows the coordinate
+errors of the summands to cancel in the sum.
+
+**Lemma XIX.** We have $N\subseteq\ker\theta$ and
+$N\subseteq\ker\pi$. On $V=E/N$ the two induced maps, denoted
+again by $\theta,\pi$, satisfy
+$$
+                 \theta\big|_{\ker\pi}\ne0 .                         \tag{J2}
+$$
+
+*Proof.* Start with $c,W,(c_i)$ as above. Use Proposition II
+successively for the points of $W$ still present, retaining each
+such point and isolating it in every test containing it.
+Let $Y'\subseteq Y$ be the resulting image. The suffix length
+has increased by at most $J(\ell+n)$. Every test still meets
+$Y'$. Every test meeting $Y'\cap W$ restricts to a singleton.
+The total coefficient of these tests in $c$ is zero by
+$\pi c=0$, summing over $Y'\cap W$.
+
+Remove these terms from every $c_i$ and restrict the remaining
+columns to $Y'$. This gives an actual relation in each summand.
+If its coefficient sum were nonzero, combining repetitions would
+give a certificate of size at most $J$. The proof of (I4) works
+over every field, with tests in $\mathcal H_{2h+\ell}(Y',F)$.
+Indeed $|z|+2J(\ell+n)+2h+\ell\le B$ for large $n$, so at least
+$J$ more elimination steps are available. This is impossible.
+Adding the coefficient sums proves $\theta c=0$.
+Finally the incidence lemma for $\mathcal H_n(Y,P)$ works over
+$\mathbb K$ by the same span and reset argument. Its certificate
+has nonzero total and zero projection, proving (J2). $\square$
+
+<a id="global-joint-rank"></a>
+### A linear dimension bound for simultaneous readings
+
+For $|s|,|t|\le h$ form the three-index array
+$$
+               \mathcal T(s,t)=[e_{Y\cap(st)^{-1}P}]\in V .         \tag{J3}
+$$
+The third index is a coordinate in any basis of $V$. Its
+projection $\pi$ recovers the entire inverse set. The contraction
+by $\theta$ gives one everywhere. Equation (J2) rules out computing
+this last contraction from the incidence entries by a single
+linear functional, even on the column with empty prefix and
+suffix lengths through $n$.
+
+**Theorem XX.** The flattening of (J3) with columns indexed by
+$t$ and rows by $s$ together with a coordinate of $V$ has rank
+$O(n)$. The constant is independent of the field and of the
+alphabet. One may include the additional rows
+$b_{t^{-1}P}\in\mathbb K^Q$ in the same bound.
+
+*Proof.* Choose a constant $\xi>0$ so small that
+$(D+1)\xi n\le J$ for large $n$. Select at most
+$1+1/\xi$ sets $Ys_i$ with $|s_i|\le h$, starting with $Y$,
+adding one whenever it contributes more than $\xi n$ new
+vertices. Write $C$ for their union. Every $Ys$ in the window
+has at most $\xi n$ points outside $C$. Each such point has
+at most $D+1$ preimages in $Y$. Thus
+$$
+                 W_s=\{y\in Y:ys\notin C\},\qquad |W_s|\le J .
+$$
+Every $t^{-1}P$ has at most $d=(D+1)\lceil1+1/\xi\rceil$ points
+in $C$, by lifting through each selected $s_i$.
+
+Work first with the free vector space on suffix words $t$ of
+length at most $h$. Let $L$ be the span of relations among
+$b_{t^{-1}P\cap C}$ supported on at most $J$ words. We claim
+that the quotient by $L$ has dimension $O(n)$. Choose a basis
+of the quotient from the words. Take a uniformly random subset
+$S$ of $C$ of size $\min(|C|,\lfloor J/2\rfloor)$. Every chosen
+basis word has probability at least a fixed positive constant of
+having its entire restricted support in $S$, by the bound $d$.
+There are at most $|S|$ basis words with support inside $S$.
+Otherwise some $|S|+1\le J$ of them are dependent on $C$,
+contradicting their independence modulo $L$. Taking expectations
+proves the claim.
+
+Now intersect $L$ with the kernel of the full incidence map on
+$Q$, at a further cost of at most $n$ dimensions. For an element
+of this intersection write it as a sum of defining relations
+of $L$ and fix any prefix $s$. Send each word $t$ to
+$e_{Y\cap(st)^{-1}P}$. Each summand has incidence supported in
+$W_s$, since it vanished on $C$. The sum has zero incidence
+by the full condition on $Q$. Thus this sum maps to $N$, for
+**every** $s$. This proves the joint rank bound. $\square$
+
+<a id="global-joint-representation"></a>
+### Letter actions and a conserved functional
+
+The joint bound gives an exact linear action on a common space.
+This is useful because it keeps the order of the original letters.
+
+**Corollary XXI.** Under the assumptions of Theorem XX there exist
+a space $Z$ of dimension $r=O(n)$, a vector $b\in Z$, letter
+operators $L_a$ on $Z$, and maps $P_0:Z\to\mathbb K^Q$,
+$P_1:Z\to V$ such that, with $L_w=L_{a_1}\cdots L_{a_k}$
+for $w=a_1\cdots a_k$,
+$$
+ \begin{gathered}
+ P_0L_w b=b_{w^{-1}P} \qquad\text{for every word }w,\\
+ P_1L_w b=[e_{Y\cap w^{-1}P}]\qquad (|w|\le h),\\
+ P_0L_a=M_a P_0,\qquad \pi P_1=(P_0)|_Y,\qquad
+ \lambda L_a=\lambda,\quad \lambda b=1,\quad
+ \lambda|_{\ker P_0}\ne0,\qquad \lambda=\theta P_1 .
+ \end{gathered}                                                       \tag{J4}
+$$
+For $|t_i|\le h$, every relation on at most $J$ full inverse
+columns $b_{t_i^{-1}P}$ holds also among the $L_{t_i} b$.
+All products of length at most $h$ have rank at least
+$J$ for large $n$.
+
+*Proof.* Let $g(t)$ be the full column in Theorem XX, including
+the extra rows on $Q$. Take $Z$ to be the span of these columns
+for $|t|\le h$. Truncate the row set to the extra rows and to
+prefixes $|s|\le i$. Since $r<h$, at some $i\le r$ the ranks at
+$i$ and $i+1$ agree. The two truncations have equal kernels on
+$Z$. In fact one can use $Z$ with rows truncated at $i$, replacing
+$r$ throughout by this smaller dimension. For $|t|<h$ define
+$L_a g(t)=g(at)$ on the truncated columns. This is well defined
+on their span, since a dependence at $i$ holds at $i+1$,
+including every row $sa$ for $|s|\le i$. The full incidence
+rows transform by $M_a$. The spans in order of increasing suffix
+length now stabilize at the first equality, by these very shift
+maps. Thus the columns for $|t|<r$ span the truncated space,
+and the maps act on all of it. Use the dimension of this
+truncated space for $r$ in (J4).
+
+Take $b=g(\varnothing)$ where $\varnothing$ denotes the empty
+word, $P_0$ the extra coordinates and $P_1$ the empty prefix row
+with its $V$ coordinates. All the identities follow on a spanning
+set, with the last nonvanishing assertion given by a certificate
+for $\mathcal H_n(Q,P)$ in the incidence lemma. Every short
+relation on the full inverse columns lifts by applying the same
+prefix to all terms and using the definition of $N$ with
+$W=\varnothing$.
+
+For the rank assertion, let $|w|\le h$. By (J4), the
+image of $P_0$ equals the span of all
+$b_{t^{-1}P}$. Thus $P_0L_w Z$ contains all inverse
+columns $b_{(wt)^{-1}P}$ for $|t|\le n$. Their restriction to
+$Y$ has the same rank as the incidence columns on $Yw$ by
+surjective pullback. By (I4) on $Yw$ the rank there is at
+least $J$, using a smallest certificate and the slack
+$|z|+h+n+\ell+J(\ell+n)\le B$. $\square$
+
+The two quantifiers on word length in (J4) matter. For a reset
+$w$ ending outside $P$ one has $P_0 L_w b=0$ and
+$\lambda L_w b=1$. A proof that the second reading must vanish
+on this input would exclude the selector case. A constant
+coordinate adjoined to the ordinary inverse representation already
+satisfies the conservation equation. The other constraints come
+from the exact local relations, the ranks of products and the
+common actions for all the readings.
+
+<a id="global-persistent-readings"></a>
+## A common set of tests that survives every short continuation
+
+Here a test has its full set of input labels. Its survival means
+that some continuation still realizes exactly that set. Different
+tests can use different continuations. Counting these labels gives
+a two-sided estimate on the cost of a change.
+
+Keep the hypotheses and constants of Proposition XII. For
+$|d|\le H$ put
+$$
+       X_d=Qd,\qquad
+       \mathcal A_d=\mathcal H_{H-|d|}(X_d,P).
+$$
+If $d'=udw$ and $|d'|\le H$, put $X'=Qud\subseteq X_d$.
+The family $\mathcal A_{d'}$ pulls back injectively along the map
+$X'\to X_{d'}$, $x\mapsto xw$, into
+$$
+                     \{U\cap X':U\in\mathcal A_d\}.                \tag{J5}
+$$
+Indeed each word $t$ testing $X_{d'}$ gives the test $wt$ on
+$X_d$. The cut at $d$ is shared by the two words $u,w$.
+In particular both $|X_d|$ and $|\mathcal A_d|$ decrease weakly
+under arbitrary two-sided extension.
+
+**Theorem XXII.** There are constants $C,D_0,\gamma>0$ and a
+word $d$ of length at most $H/2$ such that the following hold
+for all large $n$. Write $X=X_d$ and $\mathcal A=\mathcal A_d$.
+
+1. Each test has size at most $D_0$ and every point lies in at
+   most $D_0$ tests. The graph joining two points in a common
+   test has a component of size at least $\gamma n$ after
+   deletion of any $\gamma n$ vertices. It has $\Omega(n)$
+   disjoint triples contained in tests.
+2. For **every** $u,w$ with $|u|+|w|\le H-|d|$,
+   $$
+     (|X|-|X_{udw}|)+(|\mathcal A|-|\mathcal A_{udw}|)
+                      \le C(|u|+|w|)/n .                            \tag{J6}
+   $$
+   For $|u|+|w|<n/C$, one has $Qud=X$, the map $w$ is
+   injective on $X$, and the pullback in (J5) is a bijection
+   onto $\mathcal A$. Thus each $U\in\mathcal A$ has a witness
+   after **every** such prescribed prefix $w$,
+   $$
+               X\cap(wt)^{-1}P=U,\qquad |t|\le H-|udw|.            \tag{J7}
+   $$
+3. Follow a single word $w$ of length at most $H-|d|$. For each
+   prefix $s$ let $\mathcal B_s$ be the pullback of
+   $\mathcal A_{ds}$ to $X$. The $\mathcal B_s$ decrease by
+   inclusion. There is a set $R_w\subset X$ of at most
+   $(D_0+2)C|w|/n$ points such that at **all** cuts $s$ of $w$,
+   every point of $X\setminus R_w$ is a singleton fibre of
+   $s$ on $X$ and every test incident with that point belongs
+   to $\mathcal B_s$.
+
+*Proof.* Fix the word $z$ of (U3), so $|z|\le n^2/K$ and
+$|\mathcal A_z|\le 2^D n$. Choose $C$ sufficiently large that
+$$
+                     1/K+(1+2^D)/C<\tau/4 .
+$$
+Among words $d$ containing $z$ as a factor and of length at most
+$H$, minimize
+$$
+                     |X_d|+|\mathcal A_d|+C|d|/n .
+$$
+Comparison with $z$ gives $|d|\le H/2$. Every $udw$ in the
+statement still contains $z$, proving (J6). For length less
+than $n/C$ both losses in (J6) vanish by integrality. In this
+case $|X'|=|X|$, so (J5) gives (J7).
+
+Write $d=lzr$ and lift each test on $X$ back through $r$ to
+$Qlz\subseteq Qz$. As in (J5), each lift is the restriction
+of a test on $Qz$ through $H$. For each $x\in X$ fix one
+preimage in $Qlz$. Distinct tests through $x$ lift to distinct
+sets through that preimage. Thus one can take
+$D_0=\max(D+1,2^D)$. Proposition III applies on $X$ since
+$H-|d|\ge n$ and $B-|d|-\ell-n$ is at least a fixed positive
+multiple of $n^2$. This proves the first assertion.
+
+For successive prefixes the next test can be read at the
+preceding cut by including the next letter in the testing word.
+This proves nesting. Take all points of nonsingleton fibres of
+$w$ on $X$, and all points of tests in
+$\mathcal A\setminus\mathcal B_w$. The former number is at most
+$2(|X|-|Xw|)$, the latter at most
+$D_0(|\mathcal A|-|\mathcal A_{dw}|)$. Equation (J6) proves the
+size bound. Coalesced points stay together under every
+continuation, and missing tests stay missing. $\square$
+
+There is a quantitative form for prescribing the destinations
+of many points. Let $I\subset X$ consist of points incident with
+at least two distinct tests. Recall that
+$Qv\cap F=\{p\}$. If $w$ ends in $v$, each test on $Xw$
+containing $p$ is the singleton $\{p\}$. Indeed for $pt\in P$
+we have $P\subseteq(vtv)^{-1}F$, hence equality by the antichain.
+Here $|d|+|w|+|t|\le H$ ensures the required slack for the final
+$v$. In particular a point of $I$ sent to $p$ belongs to $R_w$.
+More generally, along a single $w$ the number of distinct
+points of $I$ sent to $p$ at **some** cut ending in $v$ is at
+most $(D_0+2)C|w|/n$. For the empty selector this counts all
+visits to the distinguished point by distinct marked inputs,
+including visits at different times.
+
+The exceptional set in the third assertion may depend on the
+word. A sufficient step towards excluding the selector case is
+to visit $p$ from an unbounded number of distinct points of $I$
+at cuts ending in $v$ along one word of length $O(n)$. More
+generally one can seek an unbounded ratio of the number visited
+to $1+|w|/n$ within the stated window.
+
+<a id="global-cyclic-cancellation"></a>
+## Subcubic reset with two cycles and arbitrary other letters
+
+We use two ways of reading an integer linear combination of tests.
+The incidence column is transformed by a matrix. The sum of the
+coefficients is transformed by the same construction with one
+additional scalar coordinate. A product will kill the entire
+matrix while keeping a nonzero multiplier on the scalar.
+The last step uses the incidence lemma.
+
+**Theorem XXIII.** Suppose a complete synchronizing automaton on
+$n\ge2$ states admits a word $g$ with $|g|\le d$, $d\ge1$, whose
+transformation has at most two directed cycles, including fixed
+points. Then
+$$
+     \operatorname{rt}\ =\
+        O\!\left(n^3\left(\frac{d^3\log^2(2n)}{n}\right)^{1/29}\right).
+                                                                         \tag{K0}
+$$
+The constant is absolute. In particular the bound is subcubic
+for $d=o((n/\log^2(2n))^{1/3})$. All trees feeding the cycles,
+all finite alphabets and all letter ranks and indegrees are allowed.
+
+The [earlier two-cycle estimate](https://github.com/dongxuelian2/cerny-direct-attack/blob/07d6b70fed48e7b0295f427236b8efc4a23ca5f8/PROOF.md#cycle-two)
+used a maximum indegree bound to control the first change of count.
+Here a large inverse set on the lighter cycle supplies a word for
+moving mass out of that cycle.
+
+### A quantitative form of the extraction in Proposition I
+
+Suppose a strongly connected automaton has reset threshold
+$n^3/S$ with $S\ge1$. There is a nonnegative row $x$ of mass $n$
+and a nonempty set $F$ with $|F|,x(F)\le8S$ such that
+$$
+ |xw(F)-x(F)|\le\gamma\sqrt{|w|},\qquad
+       \gamma=200 S^{3/2}/n,\qquad |w|\le H_0=\lfloor\gamma^{-2}\rfloor .
+                                                                    \tag{K1}
+$$
+We use this when $8S<n$ and $H_0\ge n$. This version follows the
+[fibre rank lemma](https://github.com/dongxuelian2/cerny-direct-attack/blob/07d6b70fed48e7b0295f427236b8efc4a23ca5f8/PROOF.md#cycle-rank).
+
+Indeed use $\psi(t)=St/(S+t)$ and $\lambda=4S/n^2$ in the proof
+of Proposition I. Each active word has length at most $n^3/(4S)$
+and rank at least $n/S$, by the pair bound for finishing a reset.
+The tangent remainder for a fibre of masses $m,t$ now equals
+$(t-m)^2/((1+m/S)^2(S+t))$. Use the same design on words through
+$H_0$, writing $D_F$ for the maximum discrepancy divided by
+the square root of the length. For a fibre with $m\le8S$ and
+$D_F\ge\gamma$ the contribution to the averaged tangent inequality
+after division by the word length is at least
+$$
+        \frac{D_F^2}{81n(9S+\sqrt{H_0}D_F)}
+                 \ge\frac{\gamma^2}{810nS}.
+$$
+Thus the expected number of these fibres is at most
+$810nS\lambda/\gamma^2<n/(4S)$. The mass and size cutoffs discard
+at most another $n/(4S)$ fibres, proving (K1).
+
+### The two counts
+
+*Proof of Theorem XXIII.* It suffices to work in the unique sink
+component. Reaching it costs at most $n(n-1)$, the restricted word
+still has at most two cycles, and the bound in (K0) increases with
+$n$. If the bound fails there is a strongly connected sequence with
+$n\to\infty$ on which, writing $S=n^3/\operatorname{rt}\ge1$,
+$$
+                   S^{29}d^3\log^2(2n)=o(n).                         \tag{K2}
+$$
+Apply (K1). For the rest of this proof call a length short if
+it is $o(\gamma^{-2})$. The estimates hold uniformly up to
+any specified short budget.
+
+Write $C$ for the cyclic points. Apply $g^n$ to $x$ and average
+over further powers of $g$ to get a row constant on each cycle.
+Explicitly take independent integers uniform from zero to one
+less than each cycle length and add them for the additional
+exponent. The cost is at most $2nd$ original letters. The largest
+density $\rho$ is at least one and at most $8S+1$, since any atom
+of $xg^n$ can be routed into $F$ in less than $n$ further steps.
+Divide the averaged row by $\rho$ and call the result $y$. For
+short words $s,t$ we have
+$$
+        |ys(F)-yt(F)|=O(\gamma\sqrt{nd+|s|+|t|}) .                   \tag{K3}
+$$
+This holds for mixtures of words with lengths bounded by the
+respective budgets as well.
+
+The span of the columns $b_{w^{-1}F}-b_F$ through length $n$
+contains the all-ones column, by the stabilization argument of
+the [incidence lemma](#global-inverse-circuits) and resets ending
+inside and outside $F$. For one cycle (K3) gives a constant count
+on that cycle through length $n$ by integrality, contradicting
+the span assertion.
+
+Label the two cycles $H,L$ with sizes $h,l$ so
+$$
+              y=\mathbf1_H+\beta\mathbf1_L,\qquad 0\le\beta\le1 .
+$$
+Rows of ones on a set are extended by zero. Identify the cycles
+with $\mathbb Z/h$ and $\mathbb Z/l$ in the order of $g$. For
+$U=w^{-1}F$ put
+$$
+       A_U=U\cap H,\quad B_U=U\cap L,\quad
+       a_U=|A_U|,\quad j_U=|B_U|,\quad m=a_F,\quad j_0=j_F .
+$$
+In particular $a_U\le K=8S+1$ for every short test by (K3).
+The differences $(a_U-m,j_U-j_0)$ through length $n$ span a
+space containing $(h,l)$. In dimension one every nonzero such
+difference has entries of the same strict sign, contrary to
+(K3). Also $\beta>0$ for large $n$ since otherwise all first
+counts agree. Choose two differences with nonzero determinant.
+Adding $\beta$ times the second row to the first gives entries
+$O(\gamma\sqrt{nd})$ there, while the second row has entries
+$O(S/\beta)$. The determinant is a nonzero integer. Hence
+$$
+             \beta=O(S^{5/2}\sqrt{d/n}),\qquad
+             h=\Omega(n/S),\qquad R:=\beta l=O(S^{5/2}\sqrt{nd}).
+                                                                         \tag{K4}
+$$
+Here $h+\beta l=n/\rho$ and $S\beta=o(1)$ by (K2).
+
+A first count differing from $m$ exists, and it must be smaller
+since $\beta j_0=o(1)$ and (K3) has error $o(1)$. Thus $m\ge1$
+and some $U_*=w_*^{-1}F$ satisfies
+$$
+               |w_*|\le n,\qquad j_{U_*}\ge1/(2\beta),\quad R\ge1/2 .
+$$
+
+### Sending most of the lighter cycle to the heavier one
+
+For a word $s$ sending $C$ into $C$ put
+$$
+       p_s=|\{x\in H:xs\in L\}|,\qquad
+       q_s=|\{x\in L:xs\in H\}|.
+$$
+These are input counts. Apply $s$, average again over powers of
+$g$, and test against $U_*$. The difference from $y(U_*)$ is
+$(p_s-\beta q_s)(j_{U_*}/l-a_{U_*}/h)$. The second factor is
+at least $1/(3R)$ for large $n$ since $SR/h=O(S^2\beta)=o(1)$.
+Consequently for every short $s$ preserving $C$,
+$$
+            |p_s-\beta q_s|=O(R\gamma\sqrt{nd+|s|}),\qquad
+            p_s=O(R).                                                \tag{K5}
+$$
+
+Some point of $F$ receives at least $j_{U_*}/|F|$ inputs from $L$
+under $w_*$. Follow $w_*$ by a route of length less than $n$
+sending that point into $H$, then by $g^n$ to return all inputs
+to $C$. The resulting word $f$ has length $O(nd)$ and
+$q_f\ge1/(16S\beta)$.
+
+Use $\lceil(2l/q_f)\log n\rceil$ independent steps, each an
+averaging power of $g$ followed by $f$. Their total length is
+$$
+        O(nd S R\log(2n))=O(S^{7/2}(nd)^{3/2}\log(2n)).
+$$
+This is short by (K2). Starting at any point of $L$, the chance
+of never reaching $H$ at the end of a step is at most $n^{-2}$.
+Condition on the first step that ends in $H$ and the point
+reached. If steps remain, the next rotation gives a uniform point
+of $H$, independently of the subsequent word $s$, which starts
+with $f$. By (K5) the probability to finish in $L$ is then
+$O(R/h)$. Thus one realization $v$ satisfies
+$$
+           (l-q_v)/l=O(R/h),\qquad p_v=O(R).                         \tag{K6}
+$$
+The first estimate uses the expected fraction starting in $L$
+and ending in $L$, with $n^{-2}=O(R/h)$. The second holds for
+every realization.
+
+### An integer operator cancelling a cycle
+
+From now on use columns restricted to $C=H\cup L$. For
+$U=w^{-1}F$ write $u_w=\mathbf1_{U\cap C}^{\mathsf T}$ and
+$u_0=\mathbf1_{F\cap C}^{\mathsf T}$. For a word $s$ preserving
+$C$ let $M_s$ now denote its transition matrix on $C$, so that
+$M_s u_w=u_{sw}$. Define the integer operator
+$$
+      D z=\sum_{a\in A_F}M_{g^{h-a}}z
+               -\sum_{x\in H} z(x) M_{g^{h-x}}u_0 .                 \tag{K7}
+$$
+The exponents use the representatives $0,\ldots,h-1$ in $H$.
+The restriction of $D z$ to $H$ is zero for every $z$. At $r\in H$
+both terms sum $z(x)$ over $a+x=r$ modulo $h$, with $a\in A_F$.
+
+For $z$ supported on $L$ we can therefore view $D M_v z$ as
+an operator $T$ from $L$ to $L$. Write $\|T\|_{\rm ent}$ for
+the sum of absolute values of all matrix entries. Equation (K7)
+gives
+$$
+       \|T\|_{\rm ent}\le m(l-q_v)+j_0 p_v,\qquad
+       \|T\|_{\rm ent}/l=O(S^2\beta).                                \tag{K8}
+$$
+Indeed the first term uses $m$ permutations on $L$ and the
+$L$-to-$L$ block of $M_v$ has $l-q_v$ ones. The second uses the
+$p_v$ entries mapping $H$ into $L$, each multiplied by a column
+with $j_0$ ones on $L$. Use (K6), $R/h=O(S\beta)$ and
+$p_v/l=O(\beta)$ for the last estimate.
+
+For any fixed column $b$ on $L$, a uniform shift $J$ on this
+cycle gives
+$$
+       \mathbb E\|T M_{g^J} b\|_1
+            \le (\|T\|_{\rm ent}/l)\|b\|_1 .
+$$
+Here the shift is restricted to $L$. Sum over columns and use
+three independent shifts $J_1,J_2,J_3$. The expected entry sum
+of $T M_{g^{J_3}} T M_{g^{J_2}} T M_{g^{J_1}}$ is at most
+$O(n(S^2\beta)^3)=O(S^{27/2}d^{3/2}/\sqrt n)=o(1)$ by (K2), starting with the identity on $L$.
+All matrices are integral, so a single choice makes this product
+zero. On $C$ this gives the identity
+$$
+      D M_{v g^{J_3}}D M_{v g^{J_2}}D M_{v g^{J_1}}D=0 .             \tag{K9}
+$$
+These shifts work simultaneously for every input column.
+
+### Tracking the sum of coefficients
+
+Lift a linear combination $\sum_w c_w u_w$ to
+$(z,t)=(\sum_w c_w u_w,\sum_w c_w)$. Prepending $s$ acts by
+$(M_s z,t)$. Formula (K7) acts by
+$$
+            (z,t)\longmapsto
+               (D z,\,m t-\sum_{x\in H}z(x)).                       \tag{K10}
+$$
+Indeed each term of the second sum in (K7) is itself a multiple
+of an inverse test. Apply the lifted product (K9) to
+$(u_w,1)$ for $|w|\le n$. The result is
+$(0,m^4+\lambda u_w)$ for one row $\lambda$ independent of $w$.
+
+This result has an expression by tests of short words with
+integral coefficients of total absolute value $O(S^4)$. To check
+the bound, start at one and use the displayed expression in (K7)
+at each stage. If the old coefficient norm is $B$, then
+$\sum_{x\in H}|z(x)|\le KB$ since each test has at most $K$
+ones there. The new norm is at most $(m+K)B$. Prepending one
+word costs no increase in this norm. The total word length used
+for any term is at most $3|v|+O(nd)$.
+
+Each such test has $y$-value within
+$O(\gamma\sqrt{|v|+nd})$ of $y(F)\ge m\ge1$ by (K3).
+The final column has $y$-value zero by (K9), so
+$$
+ |m^4+\lambda u_w|
+       =O(S^4\gamma\sqrt{|v|+nd})
+       =O\!\left((S^{29}d^3\log^2(2n)/n)^{1/4}\right)=o(1).
+$$
+Integrality forces $\lambda u_w=-m^4$ for every $|w|\le n$,
+contradicting the incidence lemma after extending $\lambda$
+by zero off $C$. $\square$
+
+<a id="global-light-reading"></a>
+## Making the contribution of a light cycle exact
+
+There is a second way to pass from a real estimate to an exact
+identity. It allows a reference test to contain many light points.
+The main operation replaces a row on the light cycle by one whose
+values on **all** short tests belong to a single fixed finite set.
+
+Use a strongly connected sequence and the row and target from
+Proposition I, assuming a positive lower bound for the reset ratio
+$\operatorname{rt}/n^3$. Take a word $g$ of bounded length with a
+fixed number of cycles. Apply $g^n$ and the averaging powers in
+Theorem XXIII. Keep the resulting row $y$ of mass $n$. Write $C$
+for the cyclic points, $u_w$ for the restriction of the column
+$b_{w^{-1}F}$ to $C$, and $c_n=x(F)$. For any fixed short budget
+$o(n^2)$, uniformly over its words,
+$$
+                yu_w=c_n+o(1),\qquad c_n\to c>0 .                   \tag{L1}
+$$
+We pass to subsequences for all stated limits. Through length
+$O(n)$ the error is $O(n^{-1/2})$. The densities of $y$ are
+bounded by routing each atom into $F$ as in (K3).
+
+For this section suppose that the cycles are
+$H_1,\ldots,H_b,L$, with $b$ fixed, each $h_i=|H_i|=\Omega(n)$,
+and $l=|L|$. Put $H=\bigcup_i H_i$. Suppose also that
+$$
+ y=\sum_i r_i\mathbf1_{H_i}+\beta\mathbf1_L,\qquad
+          r_i\to r_i^*>0,\qquad \beta\to0.                           \tag{L2}
+$$
+Every short test has at most $K$ points on $H$ for some fixed $K$.
+For a short word $s$ preserving $C$, $ysu_w$ abbreviates
+$yM_su_w$ on $C$. The same estimates hold for this expression
+with the combined length.
+
+**Lemma XXIV.** Under (L1)–(L2) there is a short word $a$
+preserving $C$ and a row $d$ on $L$ such that
+$$
+    \big((ya)|_L-d\big)(u_w|_L)=o(1),\qquad
+         d\,(u_w|_L)\in\Lambda                                        \tag{L3}
+$$
+uniformly for $|w|\le n^{7/4}$, where $\Lambda$ is a fixed
+finite subset of the reals. One may take
+$|a|=O(n^{3/2}\log(2n))$. The row $d$ can depend on $n$.
+
+### The two scales on the exceptional cycle
+
+*Proof.* Put $A_i(w)=|H_i\cap w^{-1}F|$ and
+$B(w)=|L\cap w^{-1}F|$. The matrix with rows $A_i$ through
+length $n$ gains one in rank on adjoining the row of ones,
+by the incidence lemma. Thus there is an integral combination
+of at most $b+1$ of these columns killing all $A_i$ and
+having nonzero coefficient sum. Its coefficients are bounded
+since the entries are bounded integers, using maximal minors.
+Pairing with $y$ in (L1) gives
+$$
+       \beta>0,\qquad \beta B(w_*)\ge c_0>0
+                    \quad\text{for some }|w_*|\le n .
+$$
+In the full matrix of differences of counts from the empty
+word, the last row of $B$ differences is independent of the
+$A_i$ differences for large $n$. Take a basis of the $A$
+differences and append the corresponding
+$B$ differences. Under dependence these columns span all full
+differences, including $(h_1,\ldots,h_b,l)^{\mathsf T}$. The
+coefficients expressing this vector are $O(n)$, by restriction
+to independent $A$ rows and bounded minors. The pairing of each
+basis column with $(r_1,\ldots,r_b,\beta)$ is $O(n^{-1/2})$ by
+(L1), whereas the pairing of the size vector is $n$. This is
+impossible. Independence now gives a bounded integral combination
+of differences with zero $A$ entries and a nonzero integer $B$
+entry, again by minors of the $A$ rows. Thus
+$$
+                 \beta=O(n^{-1/2}),\qquad
+                c_0\le R=\beta l=O(\sqrt n).                        \tag{L4}
+$$
+
+For any short word $s$ preserving $C$, let
+$P_s=\{p\in H:ps\in L\}$. Rotate after $s$ and test with
+$u_{w_*}$. Each input of $P_s$ contributes at least a constant
+times $B(w_*)/l$ in expectation. By (L1),
+$$
+                          |P_s|=O(R).                               \tag{L5}
+$$
+Form $f$ of length $O(n)$ using $w_*$, a route from a common
+target to $H_1$, and $g^n$. As in Theorem XXIII this sends
+$\Omega(1/\beta)$ points of $L$ into $H$. Alternate independent
+averaging powers with $f$ for $O(R\log(2n))$ steps, enough to
+make the probability of never entering $H$ at most $n^{-2}$.
+After first entrance the next rotation is uniform on the cycle
+reached, and (L5) bounds the chance of finishing in $L$ by
+$O(R/n)$ since every $h_i=\Omega(n)$. Thus some realization
+$v$ satisfies
+$$
+       |P_v|=O(R),\qquad
+       |\{p\in L:pv\in L\}|/l=O(R/n),\qquad
+       |v|=O(n^{3/2}\log(2n)).                                      \tag{L6}
+$$
+
+### Exposing a bounded total mass
+
+Write $P=P_v$ and start with $z_1=\beta\mathbf1_L M_v$.
+Its total is $R$ and $z_1(L)=O(R^2/n)=O(1)$. In
+$z_2=z_1 M_{g^I v}$ choose an averaging exponent $I$ so that
+the contribution from $L$ to $L$ is $o(1)$ and the contribution
+from $H$ to $L$ is $O(1)$. The respective expectations are
+$O(R/n)$ and $O(R^2/n)$ by (L6). Markov's inequality with
+three times each expectation suffices. The latter contribution
+can be listed as masses $c_j=z_1(j)$ at $jg^I v$ for the
+$j\in H$ sent into $L$. Each short test reads at most $K$ of
+these entries, counting repetitions, by applying the bound
+on $H$ to the word with prefix $g^I v$.
+
+For each $p\in P$ choose a test $u_{t_p}$ with $|t_p|<n$
+containing it, by strong connectivity. Their union on $H$
+is a set $E$ of size $O(R)$ containing $P$. Choose another
+averaging power $g^J$ so that $z_3=z_2 M_{g^J}$ satisfies
+$$
+        z_3(E)=O(1),\qquad
+        z_3(\{p\in L:pv\in L\})=o(1).
+$$
+The expectations are again $O(R^2/n)$ and $O(R/n)$, respectively.
+For the second use $z_2(L)=O(1)$.
+
+Combine the list of entries of $z_3$ on $E$ with the preceding
+list of $c_j$ on $L$, rotating their positions by $g^J$.
+The combined mass is bounded. Each $u_{t_p}$ reads at most
+$2K$ entries from this list, and their sum equals
+$z_3 u_{t_p}+o(1)$. By (L1) it differs by $o(1)$ from a
+number in the fixed finite set
+$$
+            \{c-\textstyle\sum_i r_i^* a_i:0\le a_i\le K,\
+                                           a_i\in\mathbb Z\}.
+$$
+Indeed the remaining part of $yM_{v g^I v g^J}$ comes from
+the original $H_i$, with at most $K$ hits for the combined
+word. Each entry on $P$ occurs in at least one of these sums.
+
+### A finite set of limiting weights
+
+Sort the combined list in decreasing order, pad by zeros, and
+pass to limits $b_j^*$ at every fixed position $j$. Since the
+mass is bounded, the entries are $O(1/j)$ uniformly. In any
+nonnegative sequence tending to zero, only finitely many
+positive entries can occur in sums of at most $2K$ terms
+equal to a member of a given finite set. For any positive
+target a largest summand is at least the target divided by
+$2K$, leaving finitely many choices. Subtract it and induct
+on the number of terms, stopping at remainder zero.
+
+Apply this observation to $(b_j^*)$. For any fixed position
+with positive limit occurring on $P$ infinitely often, take
+one of the displayed sums witnessing that occurrence. On a
+subsequence each other index stays fixed or tends to infinity
+and the target stays fixed. Taking the limit gives an exact
+positive sum of the stated kind containing that entry.
+Consequently every weight of $z_3$ on $P$ can be replaced
+with uniform error $o(1)$ by a member of a fixed finite set,
+using the limiting weights at those finitely many positions
+and zero elsewhere. The uniform tail bound justifies the
+replacement even when $|P|$ grows.
+
+Set $a=v g^I v g^J v$. For $(ya)|_L$ retain the original $H_i$
+inputs ending in $L$ with weights $r_i^*$ in place of $r_i$.
+Add the replaced entries on $P$ at their images under $v$.
+This gives $d$. The omitted mass from $L$ in the last step is
+$o(1)$, and each short test reads at most $K$ entries of
+each of the two retained lists. This proves (L3). $\square$
+
+<a id="global-light-cancellation"></a>
+## Two ways to exclude the light cycle
+
+**Theorem XXV.** Under the hypotheses of Lemma XXIV each of the
+following conditions gives a contradiction to positive cubic delay.
+
+1. The $b$ count rows $A_i(w)$ on words $|w|\le n$ are linearly
+   independent over the reals.
+2. All $\gcd(h_i,l)$ are bounded.
+
+In the first condition one may use all words of length at most
+$n^{3/2}$ for the independence test. The second allows arbitrary
+dependencies of count rows.
+
+*Proof of the first assertion.* Start with the lifted tests
+$(u_w,1)$ for $|w|\le n^{3/2}$. At each stage we have a linear
+operator on lifts and its outputs $(z_w,t_w)$. To eliminate cycle
+$H_i$ choose one output $(z_*,t_*)$ for which
+$m_i=\sum_{x\in H_i}z_*(x)\ne0$. Use the operation
+$$
+ \begin{aligned}
+      z'&=\sum_{q\in H_i} z_*(q) M_{g^{h_i-q}}z
+                   -\sum_{q\in H_i}z(q) M_{g^{h_i-q}}z_*,\\
+      t'&=m_i t-t_*\sum_{q\in H_i} z(q).
+ \end{aligned}                                                       \tag{L7}
+$$
+Use cyclic coordinates on $H_i$ and the representatives of
+(K7). Commutativity of convolution on that cycle kills it
+pointwise. Previously killed cycles stay zero. For each remaining
+cycle $H_j$ its count row becomes $m_i$ times the old row minus
+the old count of $z_*$ there times the pivot row. The remaining
+rows therefore stay independent. This gives a pivot at every step.
+
+The number of operations is fixed. If all current outputs use
+integer combinations of coefficient norm at most $B$ and length
+at most $t$, the next bounds are $2KB^2$ and $t+n|g|$.
+Indeed the absolute sum on a heavy cycle is at most $KB$.
+The final expression thus has bounded coefficient norm and uses
+words of length below $n^{7/4}$. Its column vanishes on $H$,
+and its scalar has the form
+$$
+                      t_w'=m_1\cdots m_b+\lambda u_w
+$$
+with a single row $\lambda$. Write its column as $T u_w$.
+Apply $ya$ to the column, using the word from (L3). By (L1)
+and (L3),
+$$
+                  d\,(T u_w)|_L-c\,t_w'=o(1).
+$$
+The expression on the left ranges in a fixed finite set. Hence
+it vanishes for every $|w|\le n$ for large $n$. This gives a
+row on the cyclic points assigning the same nonzero value
+$c\,m_1\cdots m_b$ to all those tests, a contradiction. $\square$
+
+*Proof of the second assertion.* For each $|w|\le n$ put
+$D_w(j)=d\,(u_{g^j w}|_L)$. This is $l$-periodic and finite
+valued. By (L1) and (L3), for $0\le j\le 2n$ it agrees up
+to uniform $o(1)$ with $c$ minus a sum of $h_i$-periodic
+functions, using the contributions from $(ya)|_{H_i}$.
+With $T$ the forward shift,
+$$
+                  \prod_i (T^{h_i}-1) D_w=0                         \tag{L8}
+$$
+exactly for large $n$. Indeed the left hand side lies in a
+fixed finite set and is $o(1)$ on a full period, since
+$\sum_i h_i+l\le n$. Diagonalizing the shift on the cyclic group
+of order $l$ shows that every frequency present has order
+dividing some $\gcd(h_i,l)$. The period of $D_w$ therefore
+divides the bounded number $\operatorname{lcm}_i\gcd(h_i,l)$.
+
+Average the approximate identity using the independent powers
+of $g$ uniform modulo every cycle length. The mean of $D_w$
+lies in a fixed finite set by the bounded period. Each heavy
+contribution is the count $A_i(w)$ times the average density
+of $ya$ on $H_i$. Pass to limits of these bounded densities
+and replace them with their limits. The resulting equality
+is exact by finiteness. The mean of $D_w$ equals
+$d(L) B(w)/l$, where $d(L)$ is the sum of $d$. We have thus
+obtained a single row constant on each cycle with value $c$
+on every test through length $n$, again impossible. $\square$
+
+<a id="global-moving-caps"></a>
+## A linear discrepancy bound from moving truncation levels
+
+The square root in Proposition I comes from a quadratic tangent
+remainder. We now choose many truncation levels as variables in
+the same maximization as the input row. Two levels can coincide
+at a positive mass. Their different optimality conditions then
+give a linear tangent remainder for many fibres at once.
+
+We state the averaging assumption independently of cycles.
+Partition a set $C\subseteq Q$ into $k$ nonempty sets $C_i$.
+Suppose a probability law on words $p$ of length at most $D$
+has the following properties.
+
+* Each $p$ sends $Q$ into $C$ and permutes each $C_i$.
+* For every nonnegative row $z$, the row $\mathbb E_p zp$ is
+  constant on each $C_i$.
+
+For a word $g$ with $k$ cycles take $C$ to be its cyclic points,
+the $C_i$ its cycles and $p=g^{n+J}$ with $J$ the sum of independent
+uniform residues used in (K3). Here $D=2n|g|$ suffices.
+
+**Theorem XXVI.** Fix $\delta>0$ and $k$. Suppose a strongly
+connected complete synchronizing automaton has
+$\operatorname{rt}\ge\delta n^3$ and the averaging assumption
+holds with $D=o(n^2)$. For large $n$ there are a nonnegative
+row $y$ of mass $n$, supported on $C$ and constant on each $C_i$,
+a word $p$ in the averaging law and a family of $\Omega(n)$
+fibres $F$ of a single word $u$ such that
+$$
+ \begin{gathered}
+    |F|\le K,\quad y(F)=m,\quad c\le m\le K,\qquad
+    U_F=p^{-1}F,\quad |U_F\cap C|\le K,\\
+    \big|yw(U_F)-m\big|\le K\frac{|w|+D+1}{n^2}
+                                \quad\text{for every word }w .       \tag{N1}
+ \end{gathered}
+$$
+The constants, including the one in $\Omega(n)$, depend only on
+$\delta,k$. The same $m$ works for all selected fibres.
+
+### The maximization and its slopes
+
+*Proof.* Decrease $\delta$ if necessary to have $\delta<1/2$.
+Let $J$ be a sufficiently large integer depending only on
+$\delta,k$, with $J\ge4/\delta$. Put $B_j=jn/J$ for
+$1\le j\le J$, and $\lambda=16/(\delta n^2)$. Maximize
+$$
+ \min_u\left[
+  \lambda |u|+\frac1J\sum_{j=1}^J
+     \left(\sum_{q\in Q}\min\{(yu)_q,\theta_j\}-B_j\theta_j\right)
+           \right]                                                   \tag{N2}
+$$
+over the rows just specified and $0\le\theta_j\le 2n/B_j$.
+The empty word gives an upper bound $n$, and the term added to
+$\lambda |u|$ is at least $-2n$. Thus words through $3n/\lambda$
+suffice. At any maximum $\theta_j\le n/B_j$, because above
+that level fewer than $B_j$ entries of a row of mass $n$ reach
+the level, for every word.
+
+Call a minimizing word at a maximum active. Each active $u$
+has $|Cu|\ge\delta n$ for large $n$. Indeed $Qp=C$, so a
+smaller image would give a reset of length at most
+$D+3n/\lambda+\delta n\binom n2<\delta n^3$.
+
+There is a law on active words and choices of slopes
+$s_{jq}\in[0,1]$, depending on the word, for the first argument
+of $\min\{(yu)_q,\theta_j\}$. They equal one below the level and
+zero above. They satisfy, with $m_q=(yu)_q$,
+$$
+ \begin{aligned}
+  \mathbb E\sum_q(1-s_{jq})&\le B_j
+                       &&\text{with equality if }\theta_j>0,\\
+  \mathbb E\sum_{q,j}s_{jq}\big((zu)_q-m_q\big)&\le0
+                       &&\text{for every feasible row }z .
+ \end{aligned}                                                       \tag{N3}
+$$
+Indeed (N2) is the minimum of finitely many affine functions,
+by also choosing an argument of each minimum. Separation of the
+convex hull of the active gradients from the normal cone would
+give a feasible direction raising all active pieces, a
+contradiction. The upper bounds on the levels are slack. Taking
+conditional means of the choices at ties gives (N3).
+
+For $B_j\le\delta n/2$, (N3) implies
+$\mathbb E\sum_{q\in Cu}s_{jq}\ge\delta n/2$. Use the uniform
+row of mass $n$ on $C$ as $z$, so $(zu)_q\ge1$ on $Cu$. Thus
+$$
+          \frac1J\mathbb E\sum_{q,j}m_qs_{jq}\ge a n,\qquad
+                         a=\delta^2/8 .                              \tag{N4}
+$$
+Here at least $\delta J/4$ indices satisfy the cutoff.
+
+### Two coincident levels
+
+The indices $j/J<a/4$ contribute at most $an/4$ to (N4),
+and the terms with $m_q<a/4$ contribute at most another $an/4$.
+For remaining positive summands $m_q\le\theta_j\le4/a$.
+Therefore the expected number of outputs of mass in $[a/4,4/a]$
+is at least $a^2 n/8$. Discard fibres of size greater than
+$K_0=\lceil16/a^2\rceil$. A fibre of size at most $K_0$ has
+one of at most $(K_0+1)^k$ vectors of counts on $C_i$, and each
+vector determines the mass. Thus some number $m\in[a/4,4/a]$
+occurs with expected multiplicity at least
+$$
+                   \eta n,\qquad \eta=a^2/(16(K_0+1)^k).
+$$
+All counts and expectations in this paragraph use the law in
+(N3), including the same law for every level.
+
+Write $N_>,N_{\ge}$ for the expected numbers of output masses
+strictly above $m$ and at least $m$. Whenever
+$N_><B_j<N_{\ge}$ we must have $\theta_j=m$.
+Indeed at a smaller level the left hand side of the first line
+of (N3) is at least $N_{\ge}$. At a larger level equality is
+required and the left hand side is at most $N_>$.
+Choose $J\ge8/\eta$. Two such indices $i<j$ have
+$B_j-B_i\ge\eta n/2$. For $\omega_q=|s_{iq}-s_{jq}|$ we get
+$$
+     \omega_q=0\quad(m_q\ne m),\qquad
+                    \mathbb E\sum_q\omega_q\ge\eta n/2 .              \tag{N5}
+$$
+For any new value $t\ge0$, the two tangent remainders at $m_q$
+sum to at least $\omega_q|t-m_q|$. At a tie a slope $s$ gives
+$s(t-m)_++(1-s)(m-t)_+$. All other remainders are nonnegative.
+
+### From a mean inequality to all prefixes
+
+Compare $u$ with $wpu$ in (N2), averaging over the law of $p$
+independently of $u$. The row $z=\mathbb E_p ywp$ is feasible.
+By (N3) the expected linear term is nonpositive. Hence (N5)
+and the remainders give, with $F_q=u^{-1}\{q\}$,
+$$
+ \mathbb E_{u,p}\sum_q\omega_q
+       |(yw-y) b_{p^{-1}F_q}|
+       \le J\lambda(|w|+D).
+$$
+We used $yp=y$ for each realization. The notation for $F_q$
+includes empty preimages, which have zero weight here.
+
+Choose a basis of maximum absolute determinant in the span
+of the rows $(yw-y)/(|w|+D+1)$ using these rows themselves.
+It exists since there are finitely many transformations and
+the shortest representative maximizes the scale in each
+direction. By Cramer's rule each row is a combination of the
+basis with coefficients bounded by one in absolute value.
+Sum the previous estimate after normalization over the at
+most $n$ basis words. This gives
+$$
+ \mathbb E_{u,p}\sum_q\omega_q
+   \sup_w\frac{|(yw-y)b_{p^{-1}F_q}|}{|w|+D+1}
+                        \le nJ\lambda .
+$$
+Choose $K\ge\max(K_0,8/\eta,4/a)$ so large that
+$16J/(\delta K)\le\eta/8$. Fibres with supremum above $K/n^2$
+have expected weight at most $\eta n/8$, and those of size
+greater than $K$ have weight at most $\eta n/8$. By (N5)
+some common $u,p$ retain at least $\eta n/4$ fibres with
+positive weight. Their masses equal $m$ and $p$ permutes $C$.
+This proves (N1). $\square$
+
+The dependence on $k$ enters only in obtaining a mass of
+positive multiplicity. For any partition satisfying the averaging
+assumption, including the partition into singletons with the
+identity word, the argument from (N5) on works whenever the
+two quantiles enclose a jump of the indicated size.
+
+<a id="global-two-vanishing"></a>
+## Positive cubic delay requires two vanishing densities
+
+**Theorem XXVII.** Suppose a strongly connected sequence has
+$\operatorname{rt}\ge\delta n^3$ with fixed $\delta>0$ and a word
+of bounded length with a fixed number of cycles. Use the row of
+Theorem XXVI for those cycles. On every subsequence on which the
+densities converge, **at least two cycle densities tend to zero**.
+The other cycle lengths may be arbitrary. More generally, the
+following two conditions cannot hold together for the row in
+(N1), with $D=O(n)$, for the averaging by powers of that word.
+
+* The cycles split into $H$ with densities bounded below and
+  $L$ with densities tending to zero.
+* The total mass $y(L)$ is bounded.
+
+Here $H,L$ denote unions of cycles. A union may be empty.
+The second conclusion is useful also with several exceptional
+cycles.
+
+### One vanishing density has bounded total mass
+
+*Proof.* Choose one target $U_F$ in (N1), and denote it by $U$.
+It is nonempty and proper since $|C|=\Omega(n)$ and
+$0<|C\cap U|\le K$. The densities are bounded by routing any
+input to $U$ in fewer than $n$ letters. Each test
+$w^{-1}U$ through a given short budget $o(n^2)$ has at most
+$K'$ hits on $H$ for a fixed $K'$.
+
+Suppose first that $L$ consists of one cycle with density
+$\beta\to0$. Apply the count-difference argument of (L4) to
+these cycles and $U$ through length $n$. For clarity, let $A$
+be the matrix of differences on $H$ and $B$ the one remaining
+row of differences. The span of the full differences contains
+the size vector of all cycles. If $B$ belongs to the row span
+of $A$, a basis of the $A$ columns lifts to a basis of the full
+differences. The size vector is then a combination of these
+columns with coefficients $O(n)$ by bounded integral minors
+of $A$. Its pairing with the density row would be $O(1)$
+by (N1), a contradiction to total mass $n$. Thus there is an
+integral combination of bounded coefficient norm killing $A$
+and giving a nonzero integer on $B$, by the same minors.
+Pairing again gives $\beta=O(1/n)$, hence $y(L)=O(1)$.
+
+### Concentrating the remaining mass
+
+Apply the following general observation with $x=y$, $U=p^{-1}F$
+and $z$ the part of $y$ on $L$. The finite set of positive
+limiting heavy densities supplies the other part of the row.
+It excludes bounded $y(L)$, proving both assertions. $\square$
+
+<a id="global-bounded-remainder"></a>
+**Lemma XXVIII.** On a strongly connected synchronizing sequence
+let $\varnothing\ne U\subsetneq Q$, and suppose a word $p$ of
+length $O(n)$ has $|Up|\le K$ for a fixed $K$. Suppose for some
+nonnegative row $x$ and fixed $c>0$ that
+$$
+                        xw(U)=c+o(1)                                \tag{N6}
+$$
+uniformly through every specified budget $o(n^2)$. Then $x$
+admits no decomposition $a+z$ into nonnegative rows with
+$|z|=O(1)$ and all positive entries of $a$ within uniform
+$o(1)$ of a fixed finite set of strictly positive numbers.
+
+*Proof.* Suppose such a decomposition exists. Choose $v$ maximizing
+$$
+                       \|zv\|_2^2-|v|/n^{3/2}
+$$
+over words. The mass bound implies $|v|=O(n^{3/2})$. Write
+$Z=zv$. For every $|w|\le n$,
+$$
+          0\le\|Zwp\|_2^2-\|Z\|_2^2
+                \le (n+|p|)/n^{3/2}=o(1).                           \tag{N7}
+$$
+The increase is a sum of twice the products of distinct entries
+in the same fibre of $wp$. In a fibre of total mass $s$ with
+largest entry $t$ the increase is at least $s(s-t)$.
+Consequently, on $w^{-1}U$ one can retain at most $K$ entries
+of $Z$ and lose $o(1)$ mass uniformly, taking a largest entry
+of the intersection with each fibre. This uses the same
+product estimate on those intersections. Any specified entry
+bounded below by a positive constant there is retained for
+large $n$.
+
+Each such sum of at most $K$ entries is within $o(1)$ of a
+fixed finite set, by (N6) applied to $vw$ and the bounded
+number of positive entries of $a$ counted by that test.
+Sort $Z$ in decreasing order and pass to coordinatewise
+limits. The uniform tail bound is $O(1/j)$ at position $j$.
+Each positive limiting entry occurs in an exact sum of at most
+$K$ limiting entries from the list with a target in that
+fixed finite set. Indeed route its current point into $U$
+within $n-1$ letters and pass to a subsequence of the other
+retained indices, each fixed or tending to infinity. As in
+Lemma XXIV only finitely many positive entries can occur in
+such sums, by induction on $K$ using nonnegativity.
+
+Replace these finitely many entries of $Z$ by their limits
+and all others by zero. On every test through length $n$ this
+costs $o(1)$ by (N7) and the uniform tail bound. Replace the
+positive entries of $a$ by their nearest permitted values
+before pushing them through $v$. The sum of the two new rows
+has test values in a fixed finite set and all are within $o(1)$
+of $c$. They must equal $c$ exactly, contradicting the
+incidence lemma. $\square$
+
+<a id="global-selector-remainder"></a>
+### A sublinear remainder for a single output
+
+**Lemma XXIX.** In Lemma XXVIII, if $|Up|=1$, one can replace
+$|z|=O(1)$ by $|z|=o(n)$. More generally let
+$(|z|+1)(n+|p|)=o(n^2)$ and $|Up|=1$. Then the same
+decomposition is impossible.
+
+*Proof.* Set $B=1+|z|$, $T=n+|p|$, and choose $\ell$ with
+$BT=o(\ell)$ and $\ell=o(n^2)$. For every $|v|\le2\ell$,
+$\|zv\|_\infty\le c+1$ for large $n$, by routing any atom to
+$U$ and using (N6). Among these words maximize
+$$
+                 \|zv\|_2^2-(c+1)B|v|/\ell .
+$$
+The maximum is nonnegative, so $|v|\le\ell$. Put $Z=zv$.
+The increase in (N7) is now at most $(c+1)BT/\ell=o(1)$.
+Since $Up$ is a singleton, **one** largest entry accounts
+for the whole $Z$ contribution to each test through length
+$n$ up to $o(1)$. This contribution is within $o(1)$ of
+a member of a fixed finite set by (N6) and the finite set
+of permitted weights of $a$. Adjoin zero and discard negative
+members. Every individual $Z$ entry is uniformly close to
+this set. Indeed any exceptional entry would be bounded
+away from zero on a subsequence. Route it into $U$ to make
+it the unique large entry of that test.
+
+Round each $Z$ entry to the nearest member. The total error
+on each test tends uniformly to zero since the entries
+apart from a largest one have total $o(1)$ and round to zero.
+Rounding $a$ before applying $v$ as in Lemma XXVIII now gives
+the same contradiction. $\square$
+
+**Consequence.** For fixed $k$ and $D=O(n)$ in Theorem XXVI,
+the sets $U_F$ themselves have no selectors of length $O(n)$
+under positive cubic delay. Indeed pass to limits of the $k$
+densities and let $z$ be the part of $y$ on classes of limiting
+density zero. Then $|z|=o(n)$. If $Qv\cap U_F$ is a singleton,
+apply Lemma XXIX to $v^{-1}U_F$ with the compressing word $v$,
+using (N1) with suffix $v$. The set is proper for large $n$
+since $yv(U_F)=O(1)$ and $y$ has mass $n$.
+In particular every $U_F$ meets $C$ at least twice.
+
+<a id="global-three-cycles"></a>
+## Subcubic reset with three cycles
+
+**Theorem XXX.** For every fixed $d\ge1$, the reset threshold is
+$o(n^3)$ uniformly over complete synchronizing automata admitting
+a word $g$ of length at most $d$ with at most three directed cycles.
+The other letters and the trees feeding the cycles are unrestricted.
+
+We classify cycles by the number of their points that can reach a
+common state under **one** word. The number of cycles with small
+such counts determines which of two matrix arguments to use.
+The proof uses (N1), the incidence lemma, (K7), (L7) and the
+bounded remainder lemma.
+
+*Proof.* As in Theorem XXIII pass to a strongly connected sequence
+with reset threshold at least $\delta n^3$. Take $y,m,F,p,U=p^{-1}F$
+as in (N1) for the cycles of $g$, so $|p|=O(n)$, $|Up|\le K$,
+$|U\cap C|\le K$ and $m$ stays bounded above and away from zero.
+Work with test columns $u_w=b_{w^{-1}U}|_C$. Each atom of $ys$ for
+$|s|=o(n^2)$ is bounded, by routing the atom into $U$ in fewer
+than $n$ further steps. Choose a cycle $H$ of $y$-mass at least
+$n/3$. Its length is $\Omega(n)$ and its density is at least
+$1/3$. All short tests therefore have bounded count on $H$.
+
+For a cycle $X$ define
+$$
+              W_X(t)=\max_{|s|\le t,\ q\in Q}
+                  |\{x\in X:xs=q\}|.
+$$
+After subsequence extraction the cycles split into two sets of
+indices $I,J$ with these properties.
+
+* For $X\in I$, $W_X(t)=n^{o(1)}$ for every budget
+  $t=n^{1+o(1)}$.
+* For $X\in J$ a word of length $n^{1+o(1)}$ sends at least
+  $n^\epsilon$ inputs of $X$ to a common point, with fixed
+  $\epsilon>0$.
+
+Here and below membership refers to the index of the cycle.
+For each of the finitely many cycles, use the second alternative
+on a further subsequence if possible. Failure to find such a
+subsequence gives the first alternative, including on all further
+subsequences. We have $H\in I$. Also, for $X\in I$, each
+$|w|=n^{1+o(1)}$ or shorter gives
+$$
+          |X\cap w^{-1}U|\le K W_X(|w|+|p|)=n^{o(1)}                \tag{P1}
+$$
+with the right side understood as an upper bound.
+
+### A large inverse count
+
+Let $a_X(w)$ be the count on $X$ and consider all differences
+$a_X(w)-a_X(\varnothing)$ through length $n$. On the rows from
+$I$ the entries are $n^{o(1)}$. If those rows span the row space
+of the full difference matrix, choose a basis of its columns
+using just these rows. The vector of all cycle lengths is in the
+full column span by the incidence lemma. The coefficients for it
+on this basis are at most $n^{1+o(1)}$ in absolute value by
+Cramer's rule, since the dimension is bounded and the determinant
+is a nonzero integer. Every column pairs with the density row to
+$O(1/n)$ by (N1). The length vector pairs to $n$, a contradiction.
+Thus $J$ is nonempty.
+
+If $J$ consists of a single cycle $L$, that last row is independent
+of the others. Take a combination of difference columns killing
+the rows from $I$ with a nonzero integer entry on $L$. Signed
+minors of the rows from $I$ suffice, so the coefficient norm is
+$n^{o(1)}$. Pairing gives
+$$
+                        \beta:=y|_L\text{ per point}
+                              \ \le\ n^{-1+o(1)}.                   \tag{P2}
+$$
+The matrix of **counts** through length $n$ on $I$ gains one
+in rank on adjoining the row of ones. Use signed minors again
+to kill those count rows with nonzero integer coefficient sum.
+By (N1) the pairing of this combination with $y$ has magnitude
+at least $m-o(1)$. Hence some $a_L(w)$ is at least $n^{1-o(1)}$.
+Appending $p$ shows $W_L(n+|p|)\ge n^{1-o(1)}$.
+
+### Several cycles with large inverse counts and one remaining cycle
+
+Suppose $I$ consists of $H$ alone. This argument works for any
+fixed number of cycles in $J$. For $X\in J$ of length $l_X$
+choose a word $s_X$ of length $n^{1+o(1)}$ or less sending
+$W_X\ge n^\epsilon$ inputs to a point. Use $0<\epsilon<1$.
+Follow by a route of length less than $n$ to $H$ and by $g^n$
+to get $f_X$ preserving $C$. For every short word $s$ preserving
+$C$,
+$$
+                   |\{x\in H:xs\in X\}|\le O(l_X/W_X).             \tag{P3}
+$$
+Indeed apply an averaging power after $s$, then $s_X$. The target
+atom has bounded mass, and each indicated input reaches it with
+probability at least $W_X/l_X$.
+
+At each step use an independent averaging power followed by
+$f_X$ with $X$ uniform in $J$. Starting on any cycle of $J$,
+take $O(n^{1-\epsilon}\log(2n))$ steps to make the probability
+of never reaching $H$ at most $n^{-3}$. The length is at most
+$n^{2-\epsilon+o(1)}$. After first entrance to $H$, if another
+step remains the next rotation is uniform on $H$. Equation (P3)
+applies to the **whole** remaining word after that rotation.
+Thus for each $X\in J$ the chance of finishing in $X$ is at most
+$n^{-3}+O(l_X/(nW_X))$. Summing over starting points and using
+(P3) for inputs in $H$, one realization $v$ satisfies
+$$
+                 |\{x\in C:xv\in X\}|=O(l_X n^{-\epsilon})
+                               \qquad (X\in J).                     \tag{P4}
+$$
+Use Markov's inequality simultaneously for the bounded number
+of cycles.
+
+Let $D$ be (K7) with the reference $u_\varnothing$ and cycle
+$H$. Its scalar multiplier $m_H=|H\cap U|$ is positive for
+large $n$, since the densities on $J$ are $O(1/W_X)$ by the
+atom bound and $|C\cap U|\le K$. Set $L=C\setminus H$ in this
+paragraph. On inputs supported in $L$ the matrix $T=D M_v$
+has output in $L$. Its absolute entry sum in the columns from
+$X\in J$ is $O(l_X n^{-\epsilon})$, since every column of $D$
+has bounded absolute sum and (P4) counts the ones of $M_v$
+in that block. Thus for an independent averaging exponent $j$
+and every column $b$ on $L$,
+$$
+                  \mathbb E\|T M_{g^j} b\|_1
+                              \le O(n^{-\epsilon})\|b\|_1 .
+$$
+As in (K9), take a fixed number $r>1/\epsilon$ of factors.
+The expected absolute entry sum of the product on $L$ is
+$o(1)$, so a single integral product is zero. Append $D$ on
+the right to kill the entire space. Its lift on $(u_w,1)$
+has zero column and scalar $m_H^{r+1}+\lambda u_w$ for some
+fixed row $\lambda$. By (K10) the coefficient norm is bounded
+because each short test has bounded count on $H$. The total
+length is $o(n^2)$. Pairing with $y$ in (N1) forces this scalar
+to vanish exactly for every $|w|\le n$, contradicting the
+incidence lemma.
+
+### Two remaining cycles and one large inverse count
+
+Now $I=\{H,B\}$ and $J=\{L\}$. If the count rows on $H,B$
+through length $n$ are dependent, the row on $B$ equals
+$|B|/|H|$ times the row on $H$. Indeed the span contains the
+size vector. The relation holds for all words by stabilization
+of the span of $M_w b_U$. Thus both counts through length
+$n$ are bounded. The minors in (P2) are now bounded as well,
+so $\beta=O(1/n)$. Replace the two densities on $H,B$ by
+one density $y(H\cup B)/|H|$ on $H$ and zero on $B$.
+The resulting row agrees with $y$ on all tests. It has one
+positive limiting density after subsequence extraction and a
+remainder of bounded total mass on $L$. Lemma XXVIII applies
+with $|Up|\le K$, a contradiction.
+
+It remains to handle independent count rows. Pass to a limit
+$\xi=\lim \log|B|/\log n$. We construct a single word $v$
+preserving $C$ with
+$$
+         |v|\le n^{1+o(1)},\qquad
+          |\{x\in L:xv\in L\}|/|L|\le n^{-\sigma}                  \tag{P5}
+$$
+for some fixed $\sigma>0$.
+
+As proved after (P2), a word of length $O(n)$ sends at least
+$n^{1-o(1)}$ points of $L$ to one point. Route this point to
+$H$ and follow by $g^n$, obtaining $f_L$. If $\xi>0$, use
+independent rotations and $f_L$ until the chance of never
+reaching $H\cup B$ at the end of a step is at most $n^{-3}$,
+using $n^{o(1)}$ steps. For every suffix $s$ of a realization
+preserving $C$ and either $X=H$ or $B$, there are at most
+$n^{o(1)}$ inputs in $X$ sent by $s$ into $L$. Indeed rotate
+after $s$ and apply the word with the large inverse on $L$.
+A fraction $n^{-o(1)}$ of those inputs reaches the same point
+in expectation, while (P1)'s bound on $W_X$ applies to every
+realization. After first entrance to $H\cup B$ the next rotation
+therefore gives probability at most $n^{-\xi+o(1)}$ of finishing
+in $L$. If $\xi=0$, make a word $f_B$ of length $O(n)$ sending
+one point of $B$ to $H$ and ending in $g^n$. Choose between
+$f_L,f_B$ uniformly at each step after rotation. Now the chance
+of reaching $H$ from either other cycle is at least $n^{-o(1)}$
+per step. Use $n^{o(1)}$ steps for first entrance to $H$ and
+the same suffix bound there, giving $n^{-1+o(1)}$ for the
+return probability apart from the $n^{-3}$ failure probability.
+In either case the expectation over starting points gives (P5).
+
+Apply (L7) twice to eliminate $H,B$ in that order, with pivots
+from the length-$n$ tests. Their count rows are independent.
+Write the output on $(u_w,1)$ as
+$$
+              (T u_w,t_w),\qquad t_w=M+\lambda u_w,\quad
+                            M\in\mathbb Z\setminus\{0\}.
+$$
+All columns $T u_w$ vanish off $L$ in $C$. By (P1) both
+steps use coefficients of total absolute value $n^{o(1)}$
+and words of length $O(n)$. In particular all $t_w$ and
+entries of $T u_w$ are integers bounded by $n^{o(1)}$ in
+magnitude. For $X=H,B$ put
+$$
+                       a_X'(w)=\mathbf1_X M_v T u_w.
+$$
+These integers are also bounded by $n^{o(1)}$ by (P1)
+applied to the expanded expression with prefix $v$.
+
+Apply $yv$ to the output column. The inputs from $L$ contribute
+at most $\beta |L|n^{-\sigma+o(1)}\le n^{-\sigma+o(1)}$
+in absolute value by (P2) and (P5). The discrepancy on the
+expanded expression is $n^{-1+o(1)}$ by (N1). Writing $\rho_X$
+for the density on $X$, we get, for some $\sigma'>0$,
+$$
+              \left|\sum_{X=H,B}(\rho_X/m) a_X'(w)-t_w\right|
+                        \le n^{-\sigma'}\qquad (|w|\le n).          \tag{P6}
+$$
+This system has an exact real solution in place of the two
+ratios. Otherwise the integer matrix with the two rows $a_X'$
+gains rank on adjoining $t$. A nonzero minor witnessing this
+has absolute value at least one. Subtract the indicated real
+combination from its last row. Expansion on that row bounds
+the determinant by $n^{-\sigma'+o(1)}$, a contradiction.
+The exact solution gives a single row assigning $M$ to every
+$u_w$ through length $n$ after subtracting $\lambda$.
+This is impossible by the incidence lemma and exhausts the
+cases. $\square$
+
+<a id="global-suffix-domination"></a>
+## Comparing two initial rows by a distribution of suffixes
+
+The following comparison works on any strongly connected complete
+automaton. It needs neither synchronization nor a cycle assumption.
+
+**Lemma XXXI.** Let $y,z$ be nonnegative rows, with $|y|=n$
+and $0<|z|=B$. For $1\le T\le n$ there are laws on words $v,u$
+of lengths at most $(T-1)(n-1)$ and $T(n-1)$, respectively, with
+the coordinatewise inequality
+$$
+        \mathbb E\,zv\ \le\
+         \frac{B}{\,n(1-(1-1/n)^T)\,}\mathbb E\,yu
+                       \ \le\ \frac{2B}{T}\mathbb E\,yu .           \tag{Q1}
+$$
+One can let $v$ be a random suffix of $u$. The laws work for
+every nonnegative test column simultaneously.
+
+*Proof.* Start with the unused row $y$. At step $i$ take a
+point of largest unused mass. Remove mass
+$b_i=(1-1/n)^{i-1}$ there, which is possible since the
+remaining total before the removal is $n b_i$. For every target
+$q$ choose a word of length at most $n-1$ sending the point
+to $q$. Let $P_i$ be the average of the associated transition
+matrices with target probabilities $z(q)/B$. Apply $P_i$ to
+the unused row after removal. The next unused row is defined
+by this deterministic average, so all $P_i$ are fixed before
+sampling any word.
+
+Transporting the removed parts as well gives
+$$
+           yP_1\cdots P_T\ \ge\
+                 \sum_{i=1}^T(b_i/B)\,zP_{i+1}\cdots P_T .
+$$
+Choose the $T$ words independently and choose the suffix after
+step $i$ with probability proportional to $b_i$. Summing the
+geometric progression proves (Q1), using
+$1-(1-1/n)^T\ge T/(2n)$ in the stated range. $\square$
+
+For example, if $y$ satisfies (N1), for $T=o(n)$ and all
+$|w|\le n$ we have
+$$
+            \mathbb E\,zvw(U_F)
+                \le (2B/T)\big(m+O((Tn+D+1)/n^2)\big).
+$$
+For $B=o(n)$ take $B=o(T)$ as well. The expectation is then
+$o(1)$ uniformly over all the tests. For a finite list of
+nonnegative columns $b_i$ an individual word $v$ can be selected
+with $zv b_i$ at most the number of columns times their respective
+bounds, by minimizing the sum of ratios and treating zero bounds
+as exact equalities. In particular the statement for laws and the
+statement for individual words have different dependence on the
+number of tests.
+
+<a id="global-density-split"></a>
+## How much mass can reach each cycle?
+
+Keep the setup of Theorem XXVI with fixed $k$, a word $g$ of
+bounded length, cycles $X_i$ of lengths $l_i$, and (N1).
+Use $C$ for the cyclic points, $U=U_F$ for one target and
+$u_w=b_{w^{-1}U}|_C$. Write
+$$
+              R_i(t)=\max_{|w|\le t} \frac{yw(X_i)}{l_i}.
+$$
+These numbers lie between $1/n$ and a constant for $n\le t\le n^2$.
+For the lower bound route an atom of mass at least one into
+$X_i$. For the upper bound use (N1) after routing any atom
+into $U$. Pass to limits of $-\log R_i(cn^2)/\log n$ for every
+$i$ and every positive rational $c\le1$. Each limit is
+nonincreasing in $c$. Let $a_i$ be its limit as $c$ decreases
+to zero, and put
+$$
+                   I_0=\{i:a_i=0\},\qquad J_0=\{i:a_i>0\}.
+$$
+The row $y$ has mass $n$ on $C$, so $I_0$ is nonempty after
+passing to a subsequence fixing an index of mass at least $n/k$.
+The sets here measure attainable densities over quadratic windows.
+The sets $I,J$ of Theorem XXX use one-point inverse counts
+over shorter windows.
+
+For each $\eta>0$ choose a fixed $c>0$ small enough that for
+large $n$ and all $i$,
+$$
+            R_i(c n^2)\ge n^{-a_i-\eta},\qquad
+            R_i(2c n^2)\le n^{-a_i+\eta}.                           \tag{Q2}
+$$
+Follow a word attaining the first maximum by an averaging power
+of $g$. The result on $X_i$ is uniform with that density. Thus
+for all $|w|\le c n^2/2$ we have
+$$
+                   |X_i\cap w^{-1}U|\le O(n^{a_i+\eta}),           \tag{Q3}
+$$
+by (N1). The same bound holds for the number of inputs from
+$X_i$ sent to a single prescribed state, by one extra route.
+All exponents $a_i+o(1)$ in upper bounds below mean that each
+fixed positive tolerance can be used for all sufficiently
+large $n$. In particular (Q3) has that form over every
+specified $o(n^2)$ window.
+
+**Theorem XXXII.** Under positive cubic delay the following
+necessary conditions hold.
+$$
+                  \sum_i a_i\ge1,\qquad |I_0|\ge2 .                 \tag{Q4}
+$$
+More precisely, for any row basis of the matrix of cycle-count
+differences on tests of length at most $n$, the sum of $a_i$ on
+its indices is at least one, on any subsequence with that basis
+of indices fixed.
+
+*Proof of the sum bound.* Choose a column basis of the same
+matrix and solve for the vector of lengths on that square
+minor. By the incidence lemma this expresses the full length
+vector. Cramer's rule and (Q3) bound the coefficients by
+$O(n^{1+\sum_{i\in B} a_i+o(1)})$ on a row basis $B$.
+Pairing with the density row gives $n$ on the length vector
+and $O(1/n)$ per difference by (N1), proving the assertion.
+In fact expanding the replaced column gives the more precise
+necessary inequality
+$$
+     \max_{j\in B}\left(\frac{\log l_j}{\log n}
+                         +\sum_{i\in B\setminus\{j\}}a_i\right)
+                              \ge 2-o(1).                           \tag{Q5}
+$$
+
+### A simultaneous estimate for the exceptional cycles
+
+For any fixed $0<\theta<1$ and any nonnegative input row $z$,
+there is a word $v$ of length $O(n^{2-\theta})$ preserving $C$
+such that
+$$
+      zv(X_i)\le |z|\,l_i\,n^{-1+\theta-a_i+o(1)}
+                              \qquad(1\le i\le k).                  \tag{Q6}
+$$
+Indeed use (Q1) with $T=\lfloor n^{1-\theta}\rfloor$ and append
+$g^n$ to both laws. Apply (Q2) to $ug^n$ and choose one suffix
+for the fixed number of columns. Constants can be absorbed into
+the exponent tolerance.
+
+*Proof of the second part of (Q4).* Suppose $I_0$ consists
+of a single cycle $H$. Then $|H|=\Omega(n)$, and $U$ contains
+at least one point of $H$, since $|U\cap C|=O(1)$ and all
+other densities of $y$ tend to zero. Take
+$\theta=\min_{i\in J_0} a_i/3$, $z=\mathbf1_C$ in (Q6).
+This gives (P4) with $\epsilon=\theta$. The integer product
+argument following (P4) applies directly. Its coefficients
+are bounded since the density on $H$ is bounded below.
+This proves the second assertion. $\square$
+
+<a id="global-weighted-cancellation"></a>
+## Cancelling several cycles at different scales
+
+The point of (Q6) is that one word works for all blocks,
+including blocks of different lengths. The following two tests
+use different parts of the matrix of inverse counts.
+Write $a_*=\min_{j\in J_0}a_j>0$, and set
+$H=\bigcup_{i\in I_0}X_i$, $L=C\setminus H$.
+
+**Theorem XXXIII.** In the setting of Theorem XXXII each of
+the following assumptions gives a contradiction.
+
+1. For some fixed $\xi,\eta>0$ the count rows on $I_0$ are
+   independent on the columns $u_w$ satisfying
+   $$
+        |w|\le n^{2-\xi},\qquad
+        |X_j\cap w^{-1}U|\le n^{a_j-\eta}
+                                   \quad(j\in J_0).                 \tag{Q7}
+   $$
+2. The count rows on $I_0$ are independent on the tests
+   through length $n$, and
+   $$
+               \sum_{j\in J_0} l_j n^{-a_j}
+                                \le n^{1/2-\eta}                    \tag{Q8}
+   $$
+   for some fixed $\eta>0$.
+
+The first assumption allows one to choose a fixed number of
+reference tests with small supports on $L$. The second allows
+arbitrary reference supports, charging the total remaining
+mass directly.
+
+*Proof.* In either case choose $b=|I_0|$ tests witnessing
+independence. Apply (L7) successively to kill the $b$ cycles in
+$H$, choosing pivots from the current outputs of these tests.
+Call the resulting column operator $D$. Its lift has scalar
+$M t+\lambda z$ on $(z,t)$, with nonzero integer $M$.
+For either test, and through any fixed budget $n^{2-\delta'}$
+with $\delta'>0$, these operations on inverse columns use
+coefficient norm $n^{o(1)}$ and add at most $bn|g|$ letters
+to the maximum of the input and reference budgets. This follows
+by the estimate $2KB^2$ after (L7), with $K=n^{o(1)}$ from
+(Q3). All bounds still apply through a fixed number of repetitions
+separated by words of length at most $O(n^{2-\delta'})$.
+
+Under (Q7) the absolute sum of the entries on $X_i$ in
+**each column** of $D$ is at most
+$n^{a_i-\eta+o(1)}$ for $i\in J_0$, decreasing $\eta$ to
+at most $a_*$ if necessary. Indeed a coordinate unit column
+has initial sum at most one on that cycle and each reference
+has the stated bound, also after projecting through earlier
+pivots. At a pivot the absolute sum increases by at most the
+old sum times $n^{o(1)}$ plus the reference sum times the
+old absolute sum on the pivot cycle. The latter multiplier
+is $n^{o(1)}$ by induction on the same rule for cycles in
+$H$, starting with (Q3) on references and one on unit columns.
+
+Use $v$ from (Q6) for $z=\mathbf1_C$ and
+$0<\theta<\min(\eta/2,1)$. For $T=D M_v$ on inputs supported
+on $L$ the sum of absolute entries in the block from $X_j$
+to $X_i$ is at most
+$$
+             l_j n^{a_i-a_j-\eta+\theta+o(1)} .
+$$
+Give a column $b'$ on $L$ the norm
+$\sum_{j\in J_0}n^{-a_j}\|b'|_{X_j}\|_1$. For an independent
+averaging exponent $s$, the expected norm after $T M_{g^s}$
+is at most $n^{-\eta+\theta+o(1)}$ times the original norm,
+by summing that block estimate. The exponent differences cancel
+in the weighted norm. The identity on $L$ has sum of column
+norms at most $n$, and a nonzero integer matrix has sum at
+least $n^{-1}$ since $a_j\le1$. Thus any fixed number
+$r>2/(\eta-\theta)$ of factors suffices for an identically
+zero product with a common choice of rotations. Compose on
+the right with $D$ and use the lift as in (K10). Its integer
+scalar on $(u_w,1)$ has a nonzero constant term $M^{r+1}$
+and differs from zero by at most
+$n^{-\min(\xi,\theta)+o(1)}$ for $|w|\le n$ by (N1).
+This is the incidence contradiction.
+
+Under (Q8) take $z=y|_L$, extended by zero to $C$.
+We have $|z|\le n^{1/2-\eta+o(1)}$ by (Q2).
+With $0<\theta<\min(2\eta,1)$, (Q6) gives
+$$
+                   zv(L)\le n^{-2\eta+\theta+o(1)} .
+$$
+Thus $zM_v D u_w$ has polynomially small magnitude for every
+$|w|\le n$, since $\|D u_w\|_\infty\le n^{o(1)}$. Apply $yv$
+to the lifted columns with $t_w=M+\lambda u_w$.
+By (N1), for some $\delta''>0$,
+$$
+      \left|\sum_{i\in I_0}(\rho_i/m)\,\mathbf1_{X_i} M_v D u_w
+                                        -t_w\right|\le n^{-\delta''},
+$$
+where $\rho_i$ is the density of $y$ on $X_i$. All coefficients
+of the unknown ratios and all right hand sides are integers
+of magnitude $n^{o(1)}$ by (Q3) and the expression bound.
+The minor argument of (P6) with at most $b+1$ rows makes this
+system exactly consistent. Subtracting $\lambda$ again
+contradicts the incidence lemma. $\square$
+
+<a id="global-phase-separation"></a>
+## Separating the phases of sparse periodic sums
+
+We give a way to use dependent count rows. The residual row
+may have growing mass. We transport it to cycles with few hits
+per test and recover its contribution one group of periods at
+a time. Small integer relations between the original densities
+will be imposed exactly in a final change of coefficients.
+
+**Lemma XXXIV.** Let $d$ be fixed and let $\beta\in\mathbb R^d$
+vary with $n$, with bounded entries and first entry bounded away
+from zero. After subsequence extraction there are subspaces
+$V\subset\mathbb R^d$ and a fixed $\gamma>0$ with these properties.
+
+* For integral rows $b$ of norm $n^{o(1)}$ in $V$,
+  $|b\beta|\le n^{-\gamma}$.
+* Outside $V$ such rows satisfy $|b\beta|\ge n^{-o(1)}$.
+* There is a column $\beta'$ annihilated by $V$ whose first entry
+  is nonzero.
+
+The assertions apply uniformly to families with a common
+$n^{o(1)}$ upper bound on their norms. Here and below such bounds
+allow zero entries and zero vectors.
+
+*Proof.* On a further subsequence maximize the number of
+independent integral rows with norms $n^{o(1)}$ and pairings
+bounded by $n^{-c}$ for some common fixed $c>0$. Use the zero
+space if this number is zero. Take their span for $V$. A nonzero
+square minor has absolute value at least one, so expressing any
+row in the first assertion costs $n^{o(1)}$ by Cramer's rule.
+Take $\gamma=c/2$, or any positive constant for the zero space.
+Violation of the second assertion even on a subsequence would
+enlarge the chosen list. The first coordinate row lies outside
+$V$ for large $n$, proving the third assertion. $\square$
+
+**Theorem XXXV.** In the setting of Theorem XXXII the mass of
+$y$ on $L=\bigcup_{i\in J_0} X_i$ must exceed a fixed positive
+power of $n$ eventually. In particular
+$$
+                         |J_0|\ge2 .                               \tag{R1}
+$$
+This applies with arbitrary dependencies among the count rows on
+$H=\bigcup_{i\in I_0}X_i$.
+
+*Proof.* Suppose on a subsequence that $z=y|_L$, extended by
+zero, has $|z|\le n^{o(1)}$. Write
+$y-z=\sum_{i\in I_0}\rho_i\mathbf1_{X_i}$ and apply Lemma XXXIV to the column
+$\beta=(m,(\rho_i)_{i\in I_0})^{\mathsf T}$ of (N1).
+Extract limits of $\log l_i/\log n$. Let $P$ consist of
+the indices in $I_0$ with limit one. For $i\notin P$ the gap
+$1-\lim(\log l_i/\log n)+a_i$ is strictly positive. Choose
+$\theta>0$ smaller than all these gaps and less than $1/2$.
+Take the word $v$ of (Q6) for $z$, and write $Z=zv$. Thus
+$$
+ \begin{gathered}
+             |v|=O(n^{2-\theta}),\qquad |Z|\le n^{o(1)},\\
+             \sum_{i\notin P}Z(X_i)\le n^{-c_1}
+ \end{gathered}                                                      \tag{R2}
+$$
+for some fixed $c_1>0$. With $z=0$ take $v$ empty. The set $P$
+is nonempty by the bounded densities and total mass.
+
+For $|w|\le n$ and $0\le j\le n^{3/2}$ define the integral row
+$$
+ b(j,w)=\left(1,\left(-\mathbf1_{X_i} M_v M_{g^j} u_w
+                                          \right)_{i\in I_0}\right).
+$$
+Its entries have magnitude $n^{o(1)}$ by (Q3). By (N1) and
+(R2), for a fixed $c_2>0$ we have
+$$
+     b(j,w)\beta =
+           \sum_{i\in P} Z|_{X_i}M_{g^j}u_w+O(n^{-c_2}).             \tag{R3}
+$$
+The rows restricted to individual cycles are extended by zero.
+
+### Isolating one group
+
+For $i,i'\in P$ pass to limits of
+$\log(\gcd(l_i,l_{i'}))/\log n$. Group together indices with
+limit one. This is an equivalence relation. Indeed the gcd of
+two divisors $d_1,d_2$ of $l$ is at least $d_1d_2/l$.
+For a group $G$ let $L_G=\operatorname{lcm}_{i\in G}l_i$.
+Then $L_G=n^{1+o(1)}$ and $L_G/l_i=n^{o(1)}$ for $i\in G$,
+by adjoining the bounded number of periods in turn.
+For $i\in P\setminus G$ we have
+$$
+                      l_i/\gcd(l_i,L_G)\ge n^{c_3}                 \tag{R4}
+$$
+for some common $c_3>0$, since $L_G$ is a subpower multiple of
+any one period from $G$.
+
+For $0\le j<L_G$ fix this residue and choose $r$ uniformly from
+$0,\ldots,\lfloor n^{1/4}\rfloor-1$. On a cycle $i$ outside the
+group in $P$, the chance of any prescribed residue of $j+rL_G$
+modulo $l_i$ is $O(n^{-1/4}+n^{-c_3})$ by (R4).
+There are at most $n^{o(1)}$ test points on $X_i$ by (Q3).
+Since $|Z|\le n^{o(1)}$, the expected combined contribution of
+all these outside cycles is polynomially small. Choose $r$
+giving at most this expectation and put $b_G(j,w)=b(j+rL_G,w)$.
+The chosen exponent is at most $n^{3/2}$ for large $n$.
+With a fixed $c_4>0$ we obtain
+$$
+ b_G(j,w)\beta=D_G(j,w)+O(n^{-c_4}),\qquad
+ D_G(j,w)=\sum_{i\in G} Z|_{X_i} M_{g^j}u_w.                        \tag{R5}
+$$
+Extend $b_G$ periodically with period $L_G$. Since $D_G$ has
+that period, (R3) and (R5) imply
+$b(j,w)-\sum_G b_G(j,w)\in V$ throughout the window, by
+Lemma XXXIV. Consequently
+$$
+             b(j,w)\beta'=\sum_G b_G(j,w)\beta'.                    \tag{R6}
+$$
+
+### Summing with a small number of errors
+
+For each $G,w$ let $E$ consist of the residues $j<L_G$ with
+$b_G(j,w)\notin V$. Each has $D_G(j,w)\ge n^{-o(1)}$
+by (R5), nonnegativity and Lemma XXXIV. On the other hand
+$$
+       \sum_{j=0}^{L_G-1}D_G(j,w)=
+          \sum_{i\in G} Z(X_i)(L_G/l_i)\,\mathbf1_{X_i}u_w
+                                     \le n^{o(1)} .
+$$
+Thus $|E|\le n^{o(1)}$. Outside $E$ the values $D_G$ are at
+most $n^{-c_5}$ with a fixed $0<c_5<\min(\gamma,c_4)$.
+
+Delete from $Z$ all entries at most $n^{-c_5/2}$, calling the
+result $Z'$. On the complement of $E$ all its contributions
+to $D_G$ vanish, since the terms are nonnegative. On $E$ the
+change per residue is at most $n^{-c_5/2+o(1)}$ by (Q3).
+Define $B_G(w)=\sum_{j\in E}b_G(j,w)$, of norm at most
+$n^{o(1)}$. Summing (R5) over $E$ now gives, with fixed $c_6>0$,
+$$
+ B_G(w)\beta=\sum_{i\in G} (L_G/l_i) Z'(X_i)\,\mathbf1_{X_i}u_w
+                                                 +O(n^{-c_6}).       \tag{R7}
+$$
+The truncation is common to all tests. It allows summation over
+a period of order $n^{1+o(1)}$ while paying for $n^{o(1)}$
+errors.
+
+### Exact means
+
+The row of values $B_G(w)\beta'$ over $|w|\le n$ belongs to
+the span of the count rows $\mathbf1_{X_i}u_w$ for $i\in G$.
+Indeed choose independent count rows spanning those rows.
+Any minor testing an increase of rank on adjoining
+$B_G(w)\beta'$ expands to $b_*\beta'$ with $b_*$ integral
+of norm $n^{o(1)}$. With $\beta$ in place of $\beta'$ the
+same minor is polynomially small by (R7), by subtracting the
+linear combination of count rows there before expanding.
+Thus $b_*\in V$, and the tested minor vanishes. This also covers
+count rank zero.
+
+Take $j$ to be the sum of independent uniform residues, one for
+each $L_G$. This lies in the window of (R3) and is uniform modulo
+each $L_G$. The mean of $b_G(j,w)\beta'$ is
+$B_G(w)\beta'/L_G$ since the omitted rows lie in $V$.
+The right hand side of (R6) therefore averages to a linear
+functional of $u_w$. On the left, averaging gives the first
+entry of $\beta'$ plus another linear functional of $u_w$.
+The first entry is nonzero, contradicting the incidence lemma.
+This proves the mass assertion. With just one index in $J_0$,
+(Q4) gives $a_i=1$ there and (Q2) gives $|z|\le n^{o(1)}$.
+This proves (R1). $\square$
+
+<a id="global-iterated-isolation"></a>
+## Subcubic reset for a fixed number of cycles with small common divisors
+
+**Theorem XXXVI.** Fix $k,d$. For any sequence of complete
+synchronizing automata with a word $g$ of length at most $d$ and
+at most $k$ cycles, let $l_i$ be the lengths of those cycles.
+If
+$$
+           \max_{i\ne j}\gcd(l_i,l_j)\le n^{o(1)},                  \tag{R8}
+$$
+then $\operatorname{rt}=o(n^3)$. Use one for the maximum over
+an empty list. The trees and the other letters are arbitrary.
+
+Here is the more general criterion proved below. In the setting
+of Theorem XXXII write $a_*=\min_{j\in J_0}a_j$.
+Suppose $I_0$ has a partition into groups $G$ such that
+
+* within each $G$ the count rows on words of length at most $n$
+  are independent,
+* for some fixed $0<\eta<a_*$ we have
+  $$
+          \gcd(l_i,l_j)\le n^{a_*-\eta}
+                      \quad(i\in G,\ j\notin G).                    \tag{R9}
+  $$
+
+Then positive cubic delay is impossible. In (R9) the outside
+indices include $J_0$. For (R8) take singleton groups, since
+each count row is nonzero by strong connectivity. As in Theorem
+XXIII the sink reduction preserves the hypotheses on any
+putative positive cubic subsequence. The sink has linear size
+there by the pair bound, and its cycles are a subset of the
+original list.
+
+The proof transports a signed residual row repeatedly. The
+reading of each group after transport can be recovered to
+polynomial accuracy by an integer combination of readings of
+the whole row. The combinations can depend on the test. We
+use them on **fixed reference columns** to obtain a single
+linear functional that works on all the variable columns.
+
+### The induction statement
+
+*Proof.* Normalize the densities on $H=\bigcup_{i\in I_0}X_i$
+by $m$ and write $\beta=(1,(\rho_i/m)_{i\in I_0})^{\mathsf T}$.
+Put $L=C\setminus H$. Fix $0<\theta<\eta/4$ and
+$N=\lceil n^{2-\theta}\rceil$. Use the following data.
+
+1. A signed row $z$ on $L$, extended by zero to $C$, with
+   $\|z\|_1\le n^{1-a_*+o(1)}$.
+2. A nonzero integer $M$ of magnitude at most $n^{o(1)}$ and
+   an integral matrix $A$ with one row per entry of $\beta$
+   and columns indexed by $C$. On all tests in the current
+   length window we require
+   $$
+      \|A u_w\|_1\le n^{o(1)},\qquad
+      z u_w=M+\beta^{\mathsf T} A u_w+O(n^{-\delta})                \tag{R10}
+   $$
+   for some fixed $\delta>0$.
+
+Initially take $z=y|_L/m$, $M=1$, and rows $0$ and
+$-\mathbf1_{X_i}$ for $A$. The estimates follow from (N1),
+(Q2) and (Q3) on any fixed multiple of the budget $N$.
+Each round will reduce the mass bound by a factor
+$n^{-a_*+\theta+o(1)}$, keeping (R10) with a possibly smaller
+positive exponent. A round consumes at most a fixed multiple
+of $N$ from the window.
+
+### The separated readings
+
+Use (Q6) on the entrywise absolute value of $z$. It gives
+a word $v$ of length at most $2N$ for large $n$. Write
+$Z=zM_v$ and $Z_G$ for its restriction to the union of the
+cycles in $G$, extended by zero. We have
+$$
+ \begin{aligned}
+   \|Z|_{X_i}\|_1
+     &\le \|z\|_1 l_i n^{-1+\theta-a_i+o(1)},\\
+   \|Z|_L\|_1&\le \|z\|_1 n^{-a_*+\theta+o(1)} .                     \tag{R11}
+ \end{aligned}
+$$
+A zero row already gives the final step below.
+
+For every test $u_t$ with $|t|=O(n)$ and every group $G$
+there is an integral column $b_{G,t}$, of norm $n^{o(1)}$,
+such that for a common $\delta_1>0$
+$$
+                        Z_G u_t=\beta^{\mathsf T}b_{G,t}
+                                               +O(n^{-\delta_1}).   \tag{R12}
+$$
+Indeed write $f(s)=Z M_{g^s}u_t$ and $T$ for the forward shift
+in $s$. Take independent $r_j$ uniform on
+$\{1,\ldots,\lfloor n^{1-\theta}\rfloor\}$ for $j\notin G$.
+In
+$$
+                    \left[\prod_{j\notin G}
+                           (1-T^{r_j l_j}) f\right]\!(0)            \tag{R13}
+$$
+all contributions from outside $G$ cancel by periodicity.
+Inside $G$ the term with no shifts is $Z_G u_t$. In any other
+term fix one included $j$ and condition on all the other
+choices. For $i\in G$ the probability of a prescribed residue
+of the total shift modulo $l_i$ is at most
+$$
+                \frac{\gcd(l_i,l_j)}{l_i}+O(n^{-1+\theta}).
+$$
+The test on $X_i$ has $n^{o(1)}$ points by (Q3). Thus by
+(R9) and (R11) the expectation of the absolute contribution
+from that cycle is at most
+$$
+       n^{-a_*+\theta+o(1)}
+                     \big(n^{a_*-\eta}+O(n^\theta)\big).
+$$
+This is polynomially small. Fix choices making the sum of all
+these absolute contributions at most its expectation.
+Apply (R10) to each $v g^s t$ in (R13). The constant $M$ is
+itself an integral multiple of the first entry of $\beta$.
+There are at most $2^k$ terms, all with $s\le N$. This proves
+(R12). The choices need work for just the indicated reference
+and group.
+
+### Removing one group without changing the others
+
+For each group use (L7) on tests through length $n$, pivoting
+on its cycles alone. Acting on a general column $u_w$, the
+result is zero on the group and has the form
+$$
+       P_G u_w+\sum_s u_s \lambda_{G,s} u_w,\qquad
+       P_G=\sum_j c_{G,j} M_{g^j},\qquad
+       m_G=\sum_j c_{G,j}\ne0 .                                    \tag{R14}
+$$
+Here all the coefficients and rows $\lambda_{G,s}$ are integral,
+$|s|=O(n)$, $j=O(n)$, and on all tests up to any fixed multiple
+of $N$,
+$$
+            \sum_j|c_{G,j}|+\sum_s|\lambda_{G,s}u_w|
+                                                   \le n^{o(1)} .   \tag{R15}
+$$
+To see this decomposition, keep the first sum in (L7) as a
+polynomial in the shift acting on the preceding variable term.
+Its value at one multiplies the preceding value by the nonzero
+pivot count. The second sum uses a fixed pivot column expressed
+in shifted references, with multipliers linear in $u_w$.
+The same applies to the previous reference terms in the first
+sum. The absolute sum on the pivot cycle of an expression
+of norm $B$ is at most $n^{o(1)}B$ by (Q3). Thus the bound
+$2KB^2$ following (L7), with $K=n^{o(1)}$, proves (R15) after
+a bounded number of steps. The reference lengths increase by
+at most $n|g|$ at each step. Independence within the group
+supplies all pivots.
+
+By (R12) on the fixed references, (R14) gives an integral
+matrix $A_G$ such that
+$$
+ \begin{split}
+           Z_G P_G u_w &=\beta^{\mathsf T} A_G u_w
+                                            +O(n^{-\delta_1+o(1)}),\\
+           A_G&=-\sum_s b_{G,s}\lambda_{G,s},\qquad
+           \|A_G u_w\|_1\le n^{o(1)} .
+ \end{split}                                                        \tag{R16}
+$$
+Only the polynomial $P_G$ will be applied to the other groups.
+The reference correction goes into the matrix of coefficients.
+In particular its possibly large support in $L$ costs nothing
+in the new bound on the residual mass.
+
+### Closing the iteration
+
+The polynomials in (R14) commute. Set $P=\prod_G P_G$ and
+$P_{\hat G}=\prod_{G'\ne G}P_{G'}$. Apply (R10) to the
+expression $M_v P u_w$ and subtract (R16) applied to
+$P_{\hat G} u_w$ for each $G$. This gives exactly the next
+instance of (R10), with data
+$$
+       z'=(Z|_L) P,\qquad M'=M\prod_G m_G,\qquad
+       A'=A M_v P-\sum_G A_G P_{\hat G}.                            \tag{R17}
+$$
+The norm estimates follow by expanding the polynomials, using
+(R15) and (R16). The new positive error exponent can be taken
+as half the smaller of $\delta$ and $\delta_1$. Each summand
+of $P$ permutes $L$ apart from its scalar coefficient, so
+(R11) proves the claimed decrease of $\|z\|_1$.
+All applications fit if a round reduces the window by
+$(4+2d)N$, since the shifts in (R13) use at most $dN$ letters
+and the fixed number of shifts in the polynomials costs $O(n)$.
+
+Start with window $(1+(4+2d)r)N$ for a fixed integer
+$r>2/(a_*-\theta)$. After at most $r$ rounds the residual
+has polynomially small norm. Thus for every $|w|\le n$,
+the integer row of values constantly equal to $-M$ is within
+a polynomially small error, entrywise, of the combination of
+the integer rows $A u_w$ with coefficients $\beta$.
+All entries are bounded by $n^{o(1)}$. As in (P6), every
+minor testing an increase of rank vanishes, since its size is
+bounded and its absolute value is less than one. Hence an exact
+linear combination gives the constant $-M\ne0$, contradicting
+the incidence lemma. $\square$
+
+<a id="global-fixed-cycle-power"></a>
+### A power saving and longer words
+
+**Theorem XXXVII.** For each fixed $k$ there are $\epsilon>0$
+and $n_0$ such that every complete synchronizing automaton
+of size $n\ge n_0$ admitting a word of length at most $n^\epsilon$
+with at most $k$ cycles satisfies
+$$
+                       \operatorname{rt}\le n^{3-\epsilon}          \tag{R18}
+$$
+under either of the following conditions.
+
+* The word has at most three cycles.
+* The gcd of the lengths of any two distinct cycles, including lengths
+  of equal size on different cycles, is at most $n^\epsilon$.
+
+*Proof.* Otherwise take $\epsilon\downarrow0$ along a sequence
+of failures with $n\to\infty$. Here $S=n^3/\operatorname{rt}$
+and $|g|$ are bounded by $n^{o(1)}$. The sink component has
+$n^{1-o(1)}$ points by pair completion, since reaching the sink
+costs $O(n^2)$. Its reset threshold is at least the original one
+less $O(n^2)$. Thus the same subpower bounds apply on the sink,
+including the gcd bound when assumed. Use $n$ for its size,
+take the number of cycles fixed and pass to one of the two
+cases on a subsequence. We detail the estimates where the
+parameters in earlier arguments varied.
+
+Use the proof of Theorem XXVI with $\delta=1/S$, reducing it
+to $1/3$ if larger. Then $D\le n^{1+o(1)}$,
+$1/a,K_0,1/\eta\le n^{o(1)}$ in (N4)–(N5), since $k$ is
+fixed. One can take $J,K\le n^{o(1)}$ satisfying all the
+inequalities in that proof. The rank contradiction for an
+active word still holds since $D=o(\delta n^3)$.
+The remaining estimates there are finite, yielding a target
+with $|U\cap C|,m,1/m\le n^{o(1)}$ and
+$$
+            |yw(U)-m|\le n^{o(1)} (|w|+D+1)/n^2 .                  \tag{R19}
+$$
+The target is nonempty and proper by this mass and $|y|=n$.
+
+In (Q2) the upper bound on the densities up to time $n^2$
+becomes $n^{o(1)}$, which gives the same limiting exponents.
+The lower bound $1/n$ and (Q3) still hold, since averaging
+costs $n^{1+o(1)}$ and (R19) bounds every tested mass on the
+quadratic window by $n^{o(1)}$. The pairing of each count
+difference through length $n$ is $O(n^{-1+o(1)})$.
+Thus (Q5) and the sum bound in (Q4) still hold. Appending
+$g^n$ in (Q6) costs $n^{1+o(1)}$. For $|I_0|=1$ the count
+on its cycle at the empty test is positive, since $m\ge n^{-o(1)}$
+and the other cycles contribute polynomially little.
+Consequently (Q7) holds on this one reference with, for example,
+$\xi=1/2$ and $\eta=a_*/2$. All expression norms in the proof
+of (Q7) remain $n^{o(1)}$ and the final discrepancy using (R19)
+divided by $m$ is polynomially small. This proves $|I_0|\ge2$.
+
+With at most three cycles, (Q4) now leaves exactly one cycle
+in $J_0$, with $a_i=1$ there. Its mass is bounded by $n^{o(1)}$.
+Apply the proof of Theorem XXXV, dividing (R3) by $m$ and
+using $Z/m$ and the vector with first entry one and other
+entries $\rho_i/m$ throughout. Lemma XXXIV uses just the
+first-entry bound and the integer minors, so this vector is
+allowed even for subpower growth of its other entries.
+All errors through (R3) remain polynomially small by (R19),
+including the $g^j$ cost $n^{3/2+o(1)}$. This is the same
+contradiction by (R7).
+
+Under the gcd hypothesis use the singleton groups of Theorem
+XXXVI. For the growing word length take the $r_j$ in (R13)
+through $\lfloor n^{1-2\theta}\rfloor$ so the total cost of
+the shifts is at most $N$. The final parenthesis in the
+estimate there becomes $n^{a_*-\eta}+O(n^{2\theta})$,
+still giving a polynomial saving. Fixed references now have
+length $n^{1+o(1)}$, also valid for (R12), and each polynomial
+in (R14) uses at most $n^{1+o(1)}$ letters per monomial.
+Each round fits in $6N$ additional letters, and (R19) supplies
+the initial error on any fixed multiple of $N$.
+Equation (R17) and the final minors again give a contradiction.
+$\square$
+
+<a id="global-sparse-references"></a>
+## Choosing different reference targets for different cycles
+
+**Theorem XXXVIII.** Consider a strongly connected sequence as
+in the proof of Theorem XXXVII, with a fixed number of cycles,
+$|g|\le n^{o(1)}$ and $n^3/\operatorname{rt}\le n^{o(1)}$.
+Take the exponents in (Q2), pass to further subsequences to
+take all length and gcd exponents, and write
+$$
+ \xi_i=\lim\frac{\log l_i}{\log n},\qquad
+ b_i=1-\xi_i+a_i,\qquad I=\{i:b_i=0\},\qquad J=\{i:b_i>0\}.
+$$
+Then $J$ contains at least two indices with positive $a_i$.
+With $b=\min_{j\in J} b_j$, there must be two distinct
+indices $i,i'\in I$ with
+$$
+             \lim\frac{\log\gcd(l_i,l_{i'})}{\log n}\ge b .          \tag{R20}
+$$
+In particular both cycles in (R20) have length $n^{1-o(1)}$.
+All periods of cycles in $J$ are allowed in this assertion.
+
+*Proof.* The claim on $J$ follows from (Q4) and the proof with
+a single positive exponent in Theorem XXXVII. Also $I$ is
+nonempty since $y$ has mass $n$ and the mass on $X_i$ is
+at most $n^{1-b_i+o(1)}$. Keep the full family $\mathcal F$
+from the proof of (R19). The bound there holds with common $m$
+for $n^{1-o(1)}$ disjoint targets $U_F$, since the retained
+number is at least $\eta n/4$ in the proof of (N1). Use
+$u_{t,F}=\mathbf1_{t^{-1}U_F}|_C$ as a column. The bounds in
+(Q3) hold uniformly in $F$.
+
+### Finding the reference columns
+
+Choose a fixed $\sigma>0$ with $6\sigma$ less than one,
+$b$, and every positive $1-\xi_j$. For each $i\in I$ there
+is a reference $f_i=u_{t_i,F_i}$ satisfying
+$$
+ \begin{gathered}
+       |t_i|\le n^{2-\sigma},\qquad
+       1\le m_i=\mathbf1_{X_i} f_i\le n^{o(1)},\qquad
+       \|f_i\|_1\le n^{2\sigma},\\
+       f_i|_{X_j}=0\qquad(\xi_j<1).
+ \end{gathered}                                                     \tag{R21}
+$$
+Indeed apply (Q1) with starting row $(n/l_i)\mathbf1_{X_i}$
+in place of $y$, with $z=y$ and $T=\lfloor n^{1-\sigma}\rfloor$.
+Test the comparison on the union of the disjoint targets.
+For every suffix in that comparison, (R19) gives a reading of
+at least $n^{1-o(1)}$ on the union from $y$. Thus some word
+$t$ of length at most $T(n-1)$ sends at least $n^{1-\sigma-o(1)}$
+points of $X_i$ into the union, using $l_i/n=n^{-o(1)}$.
+The same lower bound up to a subpower factor holds for the
+number of distinct targets hit, by (Q3). At most $n^{1-2\sigma}$
+of the columns $u_{t,F}$ have sum greater than $n^{2\sigma}$,
+since their supports are disjoint. At most $\sum_{\xi_j<1}l_j$
+meet any of the shorter cycles. Removing both lists leaves
+a choice as required.
+
+### An error row in the induction
+
+Suppose (R20) fails for every pair in $I$. Fix $0<\eta<b$
+such that $\gcd(l_i,l_{i'})\le n^{b-\eta}$ for distinct
+indices in $I$ eventually. Use $0<\theta<\min(\sigma/4,\eta/5)$,
+$N=\lceil n^{2-\theta}\rceil$. Put $H=\bigcup_{i\in I} X_i$
+and $L=C\setminus H$. Use (R10) with three changes.
+
+* Use $\beta=(1,(\rho_i/m)_{i\in I})^{\mathsf T}$, starting
+  with $z=y|_L/m$ of norm at most $n^{1-b+o(1)}$.
+* Require (R10) on all $u_{w,F}$ with the same $M,A$.
+* Allow $z$ to have support anywhere in $C$ at later steps.
+
+The initial estimates follow from (R19) and (Q3). Given the
+current $z$, take $v$ as in (R11) and put $Z=zM_v$,
+$Z_i=Z|_{X_i}$, extending restrictions by zero. In particular
+$$
+       \|Z_i\|_1\le\|z\|_1 l_i n^{-1+\theta-a_i+o(1)},\qquad
+       \|Z|_L\|_1\le\|z\|_1 n^{-b+\theta+o(1)}.                     \tag{R22}
+$$
+For $x=0,\ldots,l_i-1$ on $X_i$, $i\in I$, we will obtain
+$$
+ Z_i M_{g^{l_i-x}} f_i
+       =\beta^{\mathsf T}d_{i,x}+e_i(x)+O(n^{-c}),\qquad
+ \sum_{x=0}^{l_i-1}|e_i(x)|\le \|z\|_1 n^{-b+\theta+2\sigma+o(1)}     \tag{R23}
+$$
+for a fixed $c>0$ and integral columns $d_{i,x}$ of norm
+$n^{o(1)}$. The first error is estimated by its sum over the
+cycle and the second uniformly at each point.
+
+Apply (R13) to $s\mapsto Z M_{g^{s+l_i-x}} f_i$ using the
+factors indexed by $I\setminus\{i\}$ and independent $r_j$
+through $\lfloor n^{1-2\theta}\rfloor$. The empty product
+is the identity. All other cycles in $I$ cancel. The expected
+sum of the absolute contributions of $X_i$ from nonempty
+subsets of shifts is bounded by
+$$
+           n^{-b+\theta+o(1)}(n^{b-\eta}+O(n^{2\theta})),
+$$
+by the residue estimate in (R13), (R21), (R22) and the
+current bound on $\|z\|_1$. This is polynomially small.
+
+For $j\in J$ with $\xi_j<1$, all contributions vanish by
+(R21). For $j\in J$ with $\xi_j=1$ and any fixed shift $s$
+we have
+$$
+ \begin{split}
+   \sum_{x=0}^{l_i-1}|Z_j M_{g^{s+l_i-x}} f_i|
+       &\le (1+l_i/l_j)\|Z_j\|_1\,\mathbf1_{X_j}f_i\\
+       &\le \|z\|_1 n^{-b+\theta+2\sigma+o(1)} .
+ \end{split}                                                        \tag{R24}
+$$
+Indeed $a_j=b_j\ge b$ here. Sum this over all subsets of
+shifts, including the empty one, and take expectations with
+the same distribution of shifts at every $x$. For each $x$
+separately choose the shifts making both the absolute sum from
+the nonempty shifts on $X_i$ and the absolute sum from $J$
+at most three times their respective expectations at that $x$.
+Zero expectations require equality. The total bound from
+(R24) still holds up to a constant. Apply (R10) to the
+chosen terms, absorbing $M$ into the first entry of $\beta$.
+Moving the signed contribution from $J$ to the other side
+gives precisely (R23).
+
+### Iterating on all cyclic points
+
+Set $P_i=\sum_{a\in X_i} f_i(a)M_{g^{l_i-a}}$, and let $D_i$
+have columns $d_{i,x}$ on $X_i$ and zero elsewhere. Extend
+$e_i$ by zero in the same way. By the convolution in (K7),
+for any test column $u=u_{w,F}$,
+$$
+  Z_iP_i u
+    =\sum_{x\in X_i}u(x)Z_i M_{g^{l_i-x}} f_i
+    =\beta^{\mathsf T}D_i u+e_i u+O(n^{-c+o(1)}).
+$$
+Both the error estimate and $\|D_i u\|_1\le n^{o(1)}$
+follow from (Q3). The choices in (R23) have now been fixed
+independently of $u$. Put $P=\prod_{i\in I}P_i$ and
+$P_{\hat i}=\prod_{i'\in I\setminus\{i\}}P_{i'}$.
+In place of (R17) use
+$$
+ \begin{split}
+    z'&=(Z|_L)P+\sum_{i\in I} e_i P_{\hat i},\\
+    M'&=M\prod_{i\in I}m_i,\qquad
+    A'=A M_v P-\sum_{i\in I}D_i P_{\hat i}.
+ \end{split}                                                        \tag{R25}
+$$
+Thus $\|z'\|_1\le\|z\|_1 n^{-b+\theta+2\sigma+o(1)}$, since
+the polynomials have subpower coefficient norm. The new error
+exponent can again be half the smaller of $c$ and the previous
+one. All terms fit in $6N$ additional letters per round by
+(R21) and the choice of shifts. A fixed number of rounds
+greater than $2/(b-\theta-2\sigma)$ makes the residual
+polynomially small, and the minors after (R17) give the
+contradiction using any one target. $\square$
+
+**Corollary.** Fix $k$ and $\tau>0$. There is $\epsilon>0$
+such that (R18) holds for all large $n$ if a word of length
+at most $n^\epsilon$ has at most $k$ cycles and the lengths of
+any two distinct cycles of size at least $n^{1-\tau}$ have
+gcd at most $n^\epsilon$. This includes a word with at most
+one such long cycle. In a sequence of failures with
+$\epsilon\downarrow0$, each cycle selected by (R20) on the
+sink component has length $n^{1-o(1)}$ in the original size,
+since the sink itself has that size. This contradicts the
+assumed gcd bound.
+
+<a id="global-sparse-large-atoms"></a>
+## Counting large atoms by reading a whole period
+
+**Theorem XXXIX.** Use the setting and notation of Theorem
+XXXVIII. Write $H=\bigcup_{i\in I}X_i$, $L=C\setminus H$.
+Define two exponents, extracting the indicated limit,
+$$
+  \gamma=\lim\frac{\log(1+y(L))}{\log n},\qquad
+  \alpha_L=\max\big(\{0\}\cup\{\xi_j-a_j:j\in J\}\big).
+$$
+We have $0\le\gamma\le\alpha_L<1$. Choose any one target
+$U=U_F$ with $U\cap X_j=\varnothing$ whenever $\xi_j<1$.
+Such targets exist by disjointness and the size of $\mathcal F$.
+Write $u_w=\mathbf1_{w^{-1}U}|_C$ and
+$c_i(w)=\mathbf1_{X_i}u_w$. If the rows $(c_i(w))_{|w|\le n}$
+for $i\in I$ are independent or have rank one, then
+$$
+                         \gamma+\alpha_L\ge1 .                       \tag{R26}
+$$
+
+In particular (R26) holds whenever $|I|=2$. With four cycles
+we must have exactly two indices in $I$ and two in $J$, both
+of the latter with $a_j>0$. Their two exponents $a_j$ have
+sum at least one. At least one of them satisfies
+$\xi_j-a_j\ge1/2$. These conclusions use (Q4), (R20) and (R26).
+The distinction between the actual mass and the upper bound
+on attainable mass will be useful when the two differ.
+
+### Two consequences of the density estimates
+
+*Proof.* Write $B=1+y(L)$. For every fixed subquadratic
+window and any word $s$ in it,
+$$
+           ys(L)\le n^{\alpha_L+o(1)},\qquad
+    |\{x\in X_i:xs\in L\}|\le n^{\alpha_L+o(1)}
+                                      \quad(i\in I).                \tag{R27}
+$$
+The first bound follows from (Q2), also giving the bounds
+on the two exponents. For the second, attain the first
+maximum in (Q2) on $X_i$ and average on the cycles before
+applying $s$. This supplies uniform density at least
+$n^{-\eta}$ there. The resulting mass on $L$ is at most
+$n^{\alpha_L+\eta+o(1)}$ by the upper bounds in (Q2).
+Let $\eta$ decrease to zero.
+
+Suppose $\gamma+\alpha_L<1$ and fix
+$\alpha_L<t<1-\gamma$. For every nonnegative row $r$ on
+$C$ there is a word $s$ preserving $C$, of length at most
+$2 n^{1+t}$, with
+$$
+                    rs(L)\le |r|n^{\alpha_L-t+o(1)} .              \tag{R28}
+$$
+Use (Q1) with $T=\lfloor n^t\rfloor$ and append $g^n$,
+as in (Q6). Zero rows require no comparison.
+
+If the count rows are independent, apply (Q6) directly to
+$y|_L$ with $0<\theta<1-\gamma-\alpha_L$. The remaining
+mass on $L$ is at most $n^{\gamma+\alpha_L-1+\theta+o(1)}$.
+Apply the second proof in Theorem XXXIII with these indices
+$I,J$ and this bound. All inputs from $H$ have subpower counts
+by (Q3), and the pivots fit in $n^{1+o(1)}$ letters. Thus the
+same argument using (R19) and the minors in (P6) applies.
+
+### The integral reading for proportional counts
+
+Suppose the count rank is one. Fix $i_0\in I$ and abbreviate
+$c=c_{i_0}$ and $h=l_{i_0}$. Then for every word
+$$
+                     c_i(w)=(l_i/h)c(w)\qquad (i\in I).             \tag{R29}
+$$
+Indeed the column span contains the length vector by the
+incidence lemma and the relation extends by stabilization of
+the full inverse columns through length $n$. The quantity
+$q=c(\varnothing)$ is positive. In fact $z=y|_L$ satisfies
+$$
+                  z u_\varnothing\le Bn^{-1+o(1)}
+$$
+by the choice of $U$, uniform densities, and the subpower size
+of $U\cap C$. The reading on $H$ at the empty word is
+$m-z u_\varnothing>0$ by (R19), using $y(U)=m$.
+All $c_i(\varnothing)$ on $I$ are positive integers at most
+$n^{o(1)}$. Thus the periods in $I$ have a common multiple
+$P=n^{1+o(1)}$, for instance $h\prod_{i\in I}c_i(\varnothing)$.
+
+By (R29) the contribution from $H$ to $y u_w$ equals
+$(m-z u_\varnothing)c(w)/q$. Consequently
+$$
+ d(w):=q-c(w)=\frac q m z u_w+O(n^{-1+t+o(1)})
+                      \qquad(|w|\le C_0 n^{1+t}) .                 \tag{R30}
+$$
+Here $C_0$ can be any fixed constant. Indeed $t>\gamma$,
+so both the empty-word error and the discrepancy in (R19)
+fit in this estimate. The number $d(w)$ is a nonnegative
+integer throughout this window. Whenever $s$ preserves $C$,
+we use $zM_s u_w$ for $z u_{sw}$.
+
+Choose constants
+$$
+                      \gamma<d_2<d_1<1-t .
+$$
+For every prefix $v$ preserving $C$ in a fixed multiple of
+this window, the number of entries of $zM_v$ on $H$ greater
+than $n^{-d_1}$ is at most
+$$
+                               Bn^{o(1)} .                         \tag{R31}
+$$
+To prove this, average the readings $zM_v M_{g^j}u_\varnothing$
+over the sum $j$ of independent uniform residues for **all**
+cycles. Their mean is at most $Bn^{-1+o(1)}$ by the choice
+of $U$. Whenever such a reading includes a specified large
+entry it has $d(vg^j)>0$ by (R30), so the reading is at least
+$n^{-o(1)}$. The probability of including any large entry is
+therefore at most $Bn^{-1+o(1)}$. Each large entry on $H$ is
+included with probability at least $1/n$ by (R29). Each
+reading includes at most $n^{o(1)}$ such entries. Counting
+their expected number proves (R31). This avoids the factor
+$n^{d_1}$ in the bound obtained from total mass alone.
+
+### Keeping the large entries on the long cycles
+
+We construct a prefix $v$ of length $O(n^{1+t})$ and a row
+$Z$ supported on $H$, $0\le Z\le zM_v$, such that
+$$
+                 0\le zM_v u_w-Zu_w\le n^{-d_1+o(1)}
+                    \qquad (|w|\le 2P|g|+2n) .                    \tag{R32}
+$$
+At the start take the empty prefix and the whole row $z$ as
+unprocessed mass on $L$. At each step keep a row on $H$
+of entries greater than $n^{-d_1}$ and a row $r$ of unprocessed
+mass on $L$. Other mass has been discarded. Choose $s$ by
+(R28) for $\mathbb E_j rM_{g^j}$, with $j$ distributed as in
+(R31). Thus the expected unprocessed mass remaining on $L$
+after $g^js$ is at most $|r|n^{\alpha_L-t+o(1)}$.
+
+For this fixed $s$, the probability that any kept entry lands
+in $L$ is at most
+$$
+         B n^{o(1)}\, n^{\alpha_L-1+o(1)}=o(1)
+$$
+by (R31) on the full current row, (R27) and $l_i=n^{1-o(1)}$
+on $I$. Choose $j$ keeping all those entries in $H$ and with
+at most twice the expected remaining mass on $L$. Append
+$g^js$ to the prefix. Combine the arrivals on $H$, discarding
+entries at most $n^{-d_1}$ there. Each discard step costs
+at most $n^{-d_1+o(1)}$ on **every** subsequent test in (R32)
+by (Q3) applied to the entire remaining suffix. The estimate
+counts inputs at the time of discard, so it allows arbitrary
+later mergers. After any fixed number of steps greater than
+$(\gamma+d_1)/(t-\alpha_L)$ the mass still unprocessed is at
+most $n^{-d_1+o(1)}$. Discard this row as well. This proves
+(R32), taking $C_0$ in (R30) large enough for the fixed
+number of steps.
+
+### Summing the discrete readings
+
+For $|w|\le n$, $0\le j<P$, (R30) and (R32) give
+$$
+          d(vg^j w)=\frac q m Z M_{g^j}u_w+O(n^{-d_1+o(1)}).
+$$
+There are at most $Bn^{o(1)}$ nonzero integers on the left
+for each $w$, since the sum of the nonnegative readings
+$Z M_{g^j}u_w$ over the period is at most
+$\sum_{i\in I}Z(X_i)(P/l_i)c_i(w)\le Bn^{o(1)}$.
+Delete from $Z$ all entries at most $n^{-d_2}$ to get $Z'$.
+Its reading vanishes wherever the integer is zero. Elsewhere
+the error per reading after deletion is at most $n^{-d_2+o(1)}$
+by (Q3). We obtain
+$$
+ \begin{split}
+  D(w)&=\sum_{j=0}^{P-1}d(vg^j w)\\
+      &=\frac{q}{m}\sum_{i\in I} Z'(X_i)(P/l_i)c_i(w)
+                               +O(n^{\gamma-d_2+o(1)}).
+ \end{split}                                                        \tag{R33}
+$$
+By (R29) the sum on the right is proportional to $c(w)$.
+The integer $qD(w)-c(w)D(\varnothing)$ is therefore
+polynomially small and vanishes. Hence $D(w)$ is a linear
+functional of $u_w$. Its defining expression on the left
+is $Pq$ minus a fixed linear functional of $u_w$.
+This contradicts the incidence lemma. $\square$
+
+<a id="global-positive-iteration"></a>
+## Improving the discrepancy by averaging after truncation
+
+The next argument can be used with residual mass greater than
+$\sqrt n$. The integral quantity in the proof is the value
+before a random suffix is averaged. Truncation makes the error
+exactly zero whenever this integer vanishes. The expected
+error then decreases by the probability of a nonzero reading.
+
+Use Theorem XXXVIII and the split $H,L$ in Theorem XXXIX.
+Choose any nonempty subfamily of the targets from (R19). For
+a test $u=u_{w,F}$ in this subfamily write
+$$
+         h(u)=(\mathbf1_{X_i}u)_{i\in I},\qquad
+         l(u)=(\mathbf1_{X_j}u)_{j\in J}.
+$$
+Let $W$ be the span of the $h(u)$ for these targets through
+length $n$. It also contains the $h(u)$ for arbitrary lengths
+by stabilization of the full inverse columns for each target.
+
+**Theorem XL.** The following reference condition is impossible.
+There is a basis of $W$ of the form
+$$
+     h_r=\sum_u d_{ru} h(u),\qquad
+          \sum_u d_{ru} l(u)=0,\qquad
+          \sum_u |d_{ru}|\le n^{o(1)},\quad d_{ru}\in\mathbb Z ,      \tag{R34}
+$$
+using tests with $|w|\le n^{2-\zeta}$ for some fixed $\zeta>0$.
+The coefficients may have either sign and combine different
+targets. In particular, if the long-cycle counts have rank one,
+a single test meeting $H$ and missing $L$ suffices for a
+contradiction. In this statement the long cycles mean those
+indexed by $I$.
+
+### Keeping the zero readings fixed
+
+*Proof.* Let $\alpha_L$ be as in Theorem XXXIX.
+Take $\alpha_L<t<1$ with $1+t>2-\zeta$ and set
+$N=\lceil n^{1+t}\rceil$. We use fixed multiples of $N$ as
+windows and spend a fixed multiple at each step. Write
+$\tau_r=\sum_u d_{ru}$. By (R19),
+$$
+              (\rho_i/m)_{i\in I}\cdot h_r
+                       =\tau_r+O(n^{-1+t+o(1)}).
+$$
+Here $\rho_i$ is the density of $y$ on $X_i$. There is an
+exact nonnegative rational solution to the equations with
+right sides $\tau_r$, with numerators and common denominator
+at most $n^{o(1)}$. To see this, reduce the nonnegative
+combination on the left to one on independent columns of the
+matrix with rows $h_r^{\mathsf T}$, by subtracting dependencies
+until one coefficient vanishes at each step. The right side
+lies in their span by integral minors, since the entries are
+$n^{o(1)}$ by (Q3) and the error is polynomially small.
+The exact coefficients differ from those in the reduced
+combination by at most $n^{-1+t+o(1)}$, again by minors.
+Cramer's rule gives the size bound, so a strictly negative
+coefficient is impossible.
+
+Clear denominators. This gives $M\ge1$ and $a_i\ge0$, all
+subpower integers, with $\sum_i a_i h_{r,i}=M\tau_r$.
+Put $A=\sum_{i\in I}a_i\mathbf1_{X_i}$ and define
+$$
+                d(u)=M-Au,\qquad z=(M/m)y|_L .
+$$
+The functionals $A$ and $(M/m)y|_H$ differ by at most
+$n^{-1+t+o(1)}$ on every test in the window. Indeed the
+coordinates of $h(u)$ in the basis (R34) are at most
+$n^{o(1)}$ by (Q3) and integral minors. Thus $d(u)$ is
+a nonnegative integer and initially
+$$
+       d(u)=zu+O(n^{-\delta+o(1)}),\qquad
+       z\ge0,\quad |z|\le n^{\alpha_L+o(1)},\quad
+       \operatorname{supp}(z)\subseteq L,                           \tag{R35}
+$$
+with $\delta=1-t$. In subsequent rounds $A,M,d$ stay fixed
+and $\delta$ increases.
+
+### Bounding the number of entries read
+
+Given (R35), first choose a single prefix $v_0$ preserving
+$C$ by using (R28) repeatedly on the part of $z$ which has
+yet to enter $H$ at a step boundary. At each step the mass
+of this part decreases by a factor at most
+$n^{\alpha_L-t+o(1)}$. Record the row first arriving on
+$H$ at this step, at the time of arrival. Carry the recorded
+mass forward under every further word. After any fixed
+number of steps greater than $(\alpha_L+\delta+1)/(t-\alpha_L)$
+the part never recorded has mass at most $n^{-\delta-1}$
+for large $n$. The cost is $O(N)$.
+
+For a later test, including all the words after each recording,
+the number of nonzero entries read from the recorded rows is
+at most $n^{o(1)}$ by (Q3), since they start on $H$.
+This counts the original entries even when many have since
+coalesced. Delete from every record the entries at most
+$2n^{-\delta+\epsilon_n}$, where $\epsilon_n=o(1)$ is chosen
+so that $n^{-\delta+\epsilon_n}$ bounds the error in (R35).
+Also delete the unrecorded part. Write $z_0$ for the resulting
+row at the end of $v_0$, and $r=zM_{v_0}$ for the full row.
+For every further word $v$ preserving $C$ and every test
+$u$ within the combined budget we have
+$$
+ \left|d(M_{v_0v}u)-z_0M_v u\right|
+       \le n^{-\delta+o(1)}
+                        \mathbf1_{\{d(M_{v_0v}u)>0\}} .             \tag{R36}
+$$
+Indeed a zero reading excludes every retained entry by positivity.
+The loss on the other tests is bounded by the number of entries
+read times the cutoff, plus the unrecorded mass.
+
+### Gaining a power at each round
+
+Apply (Q1) with $T=\lfloor n^t\rfloor$ to $y$ and $r$,
+appending the same independent $g^{n+j}$ to both laws with $j$
+the sum of uniform residues for all the cycles. Write $v$ for
+the resulting suffix. In case $r=0$ use just the averaging
+power. By (R19), uniformly over the remaining tests,
+$$
+                \mathbb E\,r M_v u\le n^{\alpha_L-t+o(1)} .
+$$
+Every positive $d(M_{v_0v}u)$ requires $rM_vu\ge1/2$ by (R35).
+Average (R36) using this bound on the probability of a
+positive integer. The nonnegative row
+$$
+         Y=\mathbb E\,(A M_{v_0}+z_0)M_v
+$$
+is constant on every cycle and satisfies
+$$
+                  |M-Yu|\le n^{-\delta+\alpha_L-t+o(1)} .           \tag{R37}
+$$
+It has $Y(L)\le n^{\alpha_L+o(1)}$ by (R27) on the original
+inputs of $A$, and the mass bound on $z_0$.
+
+Evaluate (R37) on the combinations in (R34). The row $Y|_L$
+contributes exactly zero by uniformity on each cycle. Thus
+$Y|_H-A$ evaluated on the reference combinations is bounded
+by $n^{-\delta+\alpha_L-t+o(1)}$. Use their subpower basis
+coordinates once more. We obtain (R35) with $z'=Y|_L$ and
+new exponent $\delta+t-\alpha_L$. In particular the residual
+remains nonnegative, a condition used in (R36).
+
+Choose in advance a fixed number of rounds making the final
+exponent greater than $k+2$. At each round the number of steps
+defining $v_0$ is bounded in terms of this final exponent and
+$t-\alpha_L$. Thus a sufficiently large fixed initial multiple
+of $N$ permits all rounds with the reference tests still
+available at the end. On words through length $n$ for any one
+target the count rows have integer entries at most $n$.
+In a minor testing an increase of rank on adjoining the
+constant row $M$, subtract the linear combination given by
+$A+z'$ in the final (R35). The resulting determinant has
+magnitude at most $O_k(n^k)n^{-k-2+o(1)}$. Integrality gives
+exact consistency and the incidence lemma gives the
+contradiction. $\square$
+
+<a id="global-few-cycle-power"></a>
+## A power saving for every fixed number of cycles
+
+**Theorem XLI.** Fix $0<\eta\le1$. For a positive integer $k$ put
+$$
+  B=100(k+1),\qquad A=B^{k+5},\qquad
+  \nu=\frac{\eta}{4A^{k+1}} .                                      \tag{Z1}
+$$
+For all sufficiently large $n$, if a complete synchronizing
+automaton admits a word of length at most $n^{1-\eta}$ with at
+most $k$ directed cycles, then
+$$
+                  \operatorname{rt}\le n^{3-\nu/1000}.             \tag{Z2}
+$$
+All cycle lengths, trees, other letters and finite alphabets
+are allowed. The conclusion holds also along sequences with
+$k^2\log(2k)=o(\log\log n)$, using (Z1) at the current $k$.
+In this range (Z2) gives $o(n^3)$.
+
+We prove a more general result about averages of transition
+matrices. The only earlier ingredients needed are the
+[incidence lemma](#global-inverse-circuits),
+[the single target estimate (K1)](#global-cyclic-cancellation)
+and [the suffix comparison (Q1)](#global-suffix-domination).
+
+**Theorem XLII.** Take the same parameters, including the
+option of growing $k$. Suppose that on a strongly connected
+complete synchronizing automaton there is a law on words $p$
+with $|p|\le n^{2-\eta/2}$ such that every row of
+$P=\mathbb E M_p$ lies in the nonnegative cone generated by
+$k$ nonnegative integer rows $b_1,\ldots,b_k$ on $Q$ with
+entries at most $n^{\nu/100}$. Then for all sufficiently large $n$,
+$$
+                  \operatorname{rt}<n^{3-\nu/100}.                 \tag{Z3}
+$$
+
+Here is the idea of the proof. A test is an inverse image of
+one fixed target. Its $k$ counts are the sums of the respective
+$b_i$ on it. We improve the accuracy of a single nonnegative
+linear functional of the counts on all tests at once.
+
+* First move the starting points through a common word. Mark
+  each starting point the first time it is in a region where
+  every test has few hits. Each mark records all the original
+  weights arriving together. Any later test reads few records,
+  even if its original counts are large.
+* The counts up to a suitable threshold admit an exact
+  nonnegative solution to the incidence equations. Each
+  individual record of such a test needs a small adjustment.
+  Make just the small adjustments, using the same rule on
+  all records. Every other test still has a controlled error
+  since it too reads few records.
+* Average after a random suffix. For each test separately,
+  the chance of large counts is small under this **same law**.
+  This multiplies the error by a small factor. Appending the
+  averaging law restores the form of the functional, so the
+  step repeats.
+
+<a id="global-count-adjustment"></a>
+### Fitting small counts while controlling every part of a count
+
+**Lemma XLIII.** Let $\mathcal S$ be a finite set of nonnegative
+integral columns of height $k$, with entries at most $K\ge1$.
+Suppose $x\ge0$ and $|x\cdot c-1|\le e$ for all $c\in\mathcal S$.
+With $C_k=(10(k+1))^{4(k+1)}$, suppose $C_k K^{2k}e<1$.
+There is an $x^*\ge0$ solving $x^*\cdot c=1$ on $\mathcal S$
+with
+$$
+              \|x^*-x\|_\infty\le C_k K^k e .                      \tag{Z4}
+$$
+Furthermore, for any nonnegative column $c$ such that
+$(c,1)$ belongs to the span of the $(c',1)$ for $c'\in\mathcal S$
+and $|x\cdot c-1|\le e$,
+$$
+      x^*\cdot c=1,\qquad
+       \sum_i |x_i^*-x_i|c_i\le (2k+2)C_k^2 K^{2k}e .               \tag{Z5}
+$$
+This controls the change on every $0\le p\le c$ even when
+some entries of $c$ exceed $K$.
+
+*Proof.* The empty family permits $x^*=x$. Otherwise write
+$D$ for the matrix with rows $c^{\mathsf T}$ from $\mathcal S$.
+Express $Dx$ using independent columns of $D$ with nonnegative
+coefficients. This is possible by reducing positive supports
+along dependencies until independent. The vector $\mathbf1$
+belongs to their span. A minor witnessing the opposite, of
+size $r+1$ for $r$ independent columns, has absolute value
+at most $(r+1)! K^r e$ by subtracting $Dx$ in its last column.
+This is less than one. On a nonsingular $r$-row restriction
+the exact coefficients for $\mathbf1$ differ from the
+nonnegative ones by at most $r! K^{r-1} e$ by Cramer's rule.
+A nonzero exact coefficient has magnitude at least
+$1/(r! K^r)$, so all are nonnegative. The case $r=0$
+would give $e\ge1$.
+
+Take $x^*$ nearest to $x$ in Euclidean norm among nonnegative
+solutions. Then $v=x-x^*$ is in the cone of the signed rows
+$\pm c^{\mathsf T}$ and the normals $-e_i$ for $x_i^*=0$,
+identifying rows and columns here. Indeed a separating vector
+would be a feasible direction from $x^*$ with positive scalar
+product with $v$. Take an independent subfamily of these
+normals with nonnegative coefficients for $v$ by the same
+support reduction. Each coefficient is at most
+$k! K^{k-1}\|v\|_2$ by integral minors. Pair with $x-x^*$.
+The coordinate normals contribute nonpositively and the other
+scalar products are at most $e$, giving (Z4).
+
+Let $G$ be the set of coordinates positive in at least one
+nonnegative solution. For each $i\in G$ some such solution
+has entry at least $1/(k!K^k)$ there. An unused coordinate
+can be set to one. After deleting unused coordinates the
+solution polytope is bounded since each remaining coordinate
+occurs with a positive integer coefficient. Maximize the
+coordinate at a vertex and use integral minors. Every solution
+satisfies the additional equation at $c$ by the augmented span
+condition. Hence $c_i\le k!K^k$ on $G$. On the complement
+$x_i^*=0$ and all changes have the same sign. Their absolute
+contribution is at most $e$ plus the absolute sum of the
+changes on $G$. This proves (Z5). $\square$
+
+<a id="global-record-transport"></a>
+### The common word and its records
+
+*Proof of Theorem XLII.* Suppose (Z3) fails along a sequence.
+All estimates below are uniform along that sequence. We have
+$\log(1/\nu)=o(\log\log n)$, so each fixed polynomial in
+$1/\nu,k,C_k$ is $n^{o(\nu)}$. This observation will also
+bound the number of concatenations. Set
+$S=n^3/\operatorname{rt}\le n^{\nu/100}$ and use (K1) to obtain a row $x$ of mass
+$n$ and a proper nonempty target $F$. Put $m=x(F)$,
+$u_w=M_w\mathbf1_F^{\mathsf T}$ and $c_i(w)=b_i u_w$.
+For $N_0=\lceil n^{2-\nu}\rceil$ we have
+$$
+ \tfrac12\le m\le 8S,\qquad
+ |x u_w-m|\le 200 S^{3/2}\sqrt{|w|}/n
+                                      \qquad(|w|\le 5N_0).         \tag{Z6}
+$$
+Indeed $5N_0$ fits in (K1), and one can route an atom of mass
+at least one to $F$ in fewer than $n$ letters.
+
+Set $W_i=\max_{|w|\le N_0}c_i(w)$. Among the $k+1$ disjoint
+intervals
+$$
+          (n^{A^j\nu},n^{A^{j+1}\nu}]
+                                   \qquad (0\le j\le k)
+$$
+one contains no $W_i$. Write $p_0=A^j\nu$, $b=A p_0$ for
+the chosen exponents and put
+$$
+ \begin{gathered}
+    I=\{i:W_i\le n^{p_0}\},\quad J=\{i:W_i>n^b\},
+    \quad H=\bigcup_{i\in I}\operatorname{supp}(b_i),\quad L=Q\setminus H,\\
+    \theta=Bp_0,\qquad N=\lceil n^{2-\theta}\rceil .
+ \end{gathered}                                                     \tag{Z7}
+$$
+We have $b\le\eta/4$, $\nu\le p_0\ll\theta<b$ with the
+ratios specified above. For all $|w|\le N_0$,
+$$
+                    |H\cap w^{-1}F|\le k n^{p_0} .                 \tag{Z8}
+$$
+This uses integrality of the $b_i$, including when their
+supports overlap.
+
+For every $|s|\le N$ write $xM_sP=\sum_i\lambda_i b_i$
+with $\lambda_i\ge0$. Pair with a maximizing test for $W_i$.
+By (Z6) we have $\lambda_i W_i\le n^{\nu/50}$ for large $n$.
+Thus
+$$
+            (xM_sP)(L)\le n^{1-b+\nu/20}.                          \tag{Z9}
+$$
+Indeed the rows from $I$ vanish on $L$, and each other row
+has mass at most $n^{1+\nu/100}$. In particular $H$ is nonempty.
+
+For any set of currently unmarked starting points, use their
+current positions with multiplicities as a row $r$. Apply
+(Q1) with initial rows $x,r$, $T=\lfloor n^{1-\theta}\rfloor$,
+and append the independent law $P$ to both words. By (Z9)
+some resulting suffix, of length at most $2N$, leaves at most
+$$
+                (2|r|/T)n^{1-b+\nu/20}\le |r|n^{-b/2}
+$$
+in $L$. Start at the empty word, mark the points of $H$,
+and append such a suffix at each step, marking every remaining
+starting point now in $H$. After at most $\lceil 3/b\rceil$
+steps the number unmarked is less than one. Write $v_0$ for
+this common word.
+
+At each marking time and each occupied position in $H$, make
+one record consisting of the position, time and column $p$
+whose $i$-th entry is the sum of $b_i(q)$ over the starting
+points $q$ newly marked there. Carry this record to its
+position at the end of $v_0$. A test $u_{vw}$ reads each
+record whose final position goes to $F$ under $vw$. Then
+$$
+          c(v_0vw)=\sum_{\text{records read}}p,\qquad
+          \#\{\text{records read}\}\le n^{p_0+o(\nu)}               \tag{Z10}
+$$
+whenever $|v_0vw|\le N_0$. The first identity accounts for
+every starting point once. The second follows from (Z8) at
+each marking time applied with the remaining part of $v_0$
+followed by $vw$. The count includes records that later have
+the same position.
+
+### A law controlling the original counts
+
+Let $r=(\sum_i b_i)M_{v_0}$, of mass at most $kn^{1+\nu/100}$.
+Use (Q1) once more with $x,r$ and the same $T$, appending the
+law $P$ independently. Denote the resulting suffix by $v$, so
+$|v|\le2N$ and its last factor has law $P$ independently of
+the preceding part. By (Z6), for every $|w|\le N_0$,
+$$
+              \mathbb E\,\|c(v_0vw)\|_1
+                   \le (2|r|/T)n^{\nu/50}
+                   \le n^{\theta+\nu/20}.                          \tag{Z11}
+$$
+This law and all the records are fixed throughout the proof.
+
+<a id="global-record-iteration"></a>
+### One improvement step
+
+Suppose $\beta\ge0$ satisfies
+$$
+                 |\beta\cdot c(w)-1|\le e
+                              \qquad (|w|\le R),\quad R\le N_0 .     \tag{Z12}
+$$
+Suppose also that on the tests of this window with
+$\|c(w)\|_1\le n^s$ there is an exact nonnegative solution
+$\beta^*$ such that
+$$
+                      \sum_i|\beta_i^*-\beta_i|c_i(w)\le D .         \tag{Z13}
+$$
+Make a row $r'$ at the end of $v_0$ by assigning to each
+record $p$ the mass
+$$
+   \begin{cases}
+       \beta^*\cdot p,& |(\beta^*-\beta)\cdot p|\le D,\\
+       \beta\cdot p,&\text{otherwise}.
+   \end{cases}
+$$
+Sum the assigned masses at common positions. If $|v_0vw|\le R$
+and $\|c(v_0vw)\|_1\le n^s$, every record read is corrected,
+since $0\le p\le c(v_0vw)$ and (Z13) holds. Thus $r'M_v u_w=1$
+exactly. For all other tests within the length bound the error
+is at most $e+n^{p_0+o(\nu)}D$ by (Z10).
+
+Take the row $\mathbb E\,r'M_v$. Its last independent factor
+puts it in the cone of the $b_i$, so choose nonnegative
+coefficients $\beta'$ for it. Markov's inequality in (Z11)
+gives
+$$
+   |\beta'\cdot c(w)-1|
+         \le n^{\theta+\nu/20-s}\big(e+n^{p_0+o(\nu)}D\big)
+                 \qquad (|w|\le R-|v_0|-2N).                       \tag{Z14}
+$$
+The assignment to a record uses just its own column and the
+two solutions, and precedes the choice of $v$. Thus (Z14)
+uses one row for every $w$.
+
+### Starting the iteration
+
+Let $r_*=1+\lceil(k+4)/\theta\rceil$ and
+$R_0=n+r_*(|v_0|+2N)$. We have $R_0\le N_0$ for large $n$,
+since $r_*,1/b=n^{o(\nu)}$ and $\theta\ge B\nu$.
+Use as $\beta$ coefficients of $xP/m$. Equation (Z6) gives
+(Z12) on $R_0$ with $e=n^{-\theta/3}$, because
+$R_0+ n^{2-\eta/2}\le n^{2-\theta+o(\nu)}$.
+
+On the tests with $\|c(w)\|_1\le n^{b/2}$ the terms from $J$
+contribute at most $n^{-b/2+\nu/20}$ by the coefficient
+estimate before (Z9), including the division by $m$.
+Apply Lemma XLIII on the remaining coordinates $I$ with
+$K=n^{p_0}$ and error $n^{-\theta/4}$. The hypothesis holds
+since $\theta=100(k+1)p_0$. Set the exact solution to zero
+on $J$. By (Z4), the bound $c_i(w)\le n^{p_0}$ on $I$ and
+the estimate on $J$, (Z13) holds with $D=n^{-\theta/5}$.
+Equation (Z14) with $s=b/2$ now gives error at most $n^{-b/3}$.
+
+### All later steps
+
+Suppose $e=n^{-\delta}$ with $\delta\ge b/3$. Use the thresholds
+$$
+ s_j=\frac{b}{4B^{k+2-j}}\quad(0\le j\le k+2),\qquad
+ s_0=B^3p_0/4,\qquad s_{k+2}=b/4 .
+$$
+The spans of the augmented vectors $(c(w),1)$ in the current
+window with $\|c(w)\|_1\le n^{s_j}$ increase with $j$. There
+are $k+2$ inclusions in dimension $k+1$. Choose an equality
+at consecutive exponents $a,s$ with $s=Ba$. Use Lemma XLIII
+on the smaller family with $K=n^a$, valid since
+$2ka\le 2ks/B$ and $\delta\ge b/3$. By (Z5) this solves the
+larger family exactly and gives
+$$
+                         D\le e\,n^{2ka+o(\nu)}.
+$$
+Hence (Z14) gives error at most $e n^{-s/2}\le e n^{-\theta}$.
+Indeed $\theta+\nu/20+p_0+2ka+o(\nu)\le s/2$ by (Z1) and
+$s\ge B s_0$. The spans and the adjustment can be chosen anew
+at each round.
+
+After $r_*$ rounds the errors are at most $n^{-k-4}$ on all
+$|w|\le n$. The integer count matrix has at most $k$ rows and
+entries at most $n^{1+\nu/100}$. Any minor witnessing an increase
+of rank on adjoining the row of ones is bounded in absolute
+value by
+$$
+                  (k+1)!\,n^{k(1+\nu/100)} n^{-k-4}<1
+$$
+by subtracting the approximate solution. Therefore a row on
+$Q$ reads one exactly on all those inverse columns. This
+contradicts the incidence lemma and proves Theorem XLII.
+$\square$
+
+### Returning to cycles and the sink component
+
+*Proof of Theorem XLI.* The unique sink component has size
+$n'\le n$ and can be reached from the whole automaton in at
+most $n(n-1)$ letters. If (Z2) fails, its own reset threshold
+is at least $n^{3-\nu/1000}-n^2$. The pair bound therefore gives
+$n'\ge n^{1-\nu/1000}$ for large $n$. The same growth
+assumption on $k$ holds in size $n'$. The given word restricts
+to a transformation whose cycles are among the original ones.
+Use the cycle indicators as the $b_i$, padding by zero rows if
+needed. Take $p=g^{n'+j}$ with $j$ a sum of independent uniform
+residues, one per cycle. Each state reaches its cycle and then
+has uniform distribution on it. Each row of $P$ belongs to
+the required cone. The word cost is at most
+$2n'n^{1-\eta}\le (n')^{2-\eta/2}$ for large $n$, by (Z1).
+Theorem XLII gives a reset of length below
+$n^2+(n')^{3-\nu/100}\le n^{3-\nu/1000}$ for large $n$.
+This proves (Z2). $\square$
+
+<a id="global-universal-records"></a>
+## Sparse inverse sets on one image without a cycle assumption
+
+The first-visit argument admits a version for arbitrary transition
+matrices. At each cut a new row determines the positions to mark.
+One may include many targets and also every singleton as a target.
+
+**Theorem XLIV.** Let a strongly connected complete automaton on
+$n\ge2$ states have a nonnegative row $x$ of mass $n$, a nonempty
+family $\mathcal F$ of sets of states and constants $H,M$ with
+$$
+                    xM_w b_F\le M
+          \qquad(F\in\mathcal F,\ |w|\le H).                       \tag{AA1}
+$$
+Here $b_F$ denotes an indicator column. Set
+$D=\lceil\log_2(n+1)\rceil$. For any integer $1\le T\le n$
+with $D T(n-1)\le H$, there are a word $d$ of length at most
+$DT(n-1)$ and a row $y$ in the convex hull of the $xM_s$ with
+$|s|\le DT(n-1)$ such that
+$$
+         y(q)\ \ge\ \frac{T}{4nD}\qquad(q\in Qd).                   \tag{AA2}
+$$
+For every $|w|\le H-DT(n-1)$ and $F\in\mathcal F$ this gives
+$$
+          |Qd\cap w^{-1}F|\le 4MnD/T.                              \tag{AA3}
+$$
+In fact the starting points admit a partition into groups, each
+merging at a specified cut of $d$, such that at most $4MnD/T$
+groups reach $F$ under $dw$. Distinct groups may merge later.
+
+*Proof.* At the beginning of a step let $r$ count with multiplicity
+the current positions of the as yet unmarked starting points. As
+long as $|r|>0$, use (Q1) with the two rows $x,r$. Write
+$y_i=\mathbb E x M_u$ for its long-word average and put
+$$
+                 H_i=\{q:y_i(q)\ge T/(4n)\}.
+$$
+Then
+$$
+    \mathbb E (r M_v)(Q\setminus H_i)
+      \le (2|r|/T)y_i(Q\setminus H_i)\le |r|/2 .
+$$
+Choose a realization $v_i$ of this suffix leaving at most half
+the points unmarked, appending it to the current word. Mark every
+remaining input now in $H_i$, grouping the newly marked inputs at
+each common position. After $j\le D$ steps all inputs are marked,
+since $n2^{-D}<1$. Take $d=v_1\cdots v_j$ and
+$$
+                  y=\frac1j\sum_{i=1}^j y_i M_{v_{i+1}\cdots v_j}.
+$$
+Each summand is an average within the length bound. Each group
+contributes at least $T/(4nj)$ at its final position, since its
+position at the marking cut has this much mass after scaling by
+$1/j$. Contributions add even when final positions agree. This
+proves (AA2), and (AA1) applied to the average proves (AA3) and
+the group assertion. $\square$
+
+For a sequence with $\operatorname{rt}\ge\delta n^3$, use
+[Proposition I](#global-inverse-mass). It gives (AA1) for a family
+of $\Omega(n)$ disjoint targets of bounded size, $M=O_\delta(1)$
+and $H=\lfloor\tau n^2\rfloor$ with $0<\tau\le1$. After subtracting
+$n$ from $H$, add every singleton to the upper bound (AA1) by
+routing its point into a fixed target. Taking
+$T=\lfloor\tau n/(4D)\rfloor$ gives one image of size $\Omega(n)$
+in at most $\tau n^2/4$ letters on which
+$$
+ \max_{\substack{|w|\le\tau n^2/2\\F\in\mathcal F\ \text{or}\ |F|=1}}
+            |Qd\cap w^{-1}F|=O_\delta(\log^2(2n)).                  \tag{AA4}
+$$
+Its size follows either from the rank lower bound or by hitting
+every original target. For the original targets the same $y$
+also has the two-sided accuracy of Proposition I with word length
+increased by at most $DT(n-1)$. One can trade accuracy for sparsity
+by changing $T$. For example $T=\lfloor n^{1-\xi}/D\rfloor$,
+$0<\xi<1$, gives discrepancy $O_\delta(n^{-\xi/2})$ through
+$n^{2-\xi}$ letters and lower mass
+$\Omega(n^{-\xi}/\log^2(2n))$ at every point of $Qd$.
+
+<a id="global-adaptive-row"></a>
+## An obstruction for a single row and a single family of inverse columns
+
+The common averaging matrix in Theorem XLII can be replaced by a
+choice made anew for one row at each stage. We allow signed
+combinations of words and measure approximation on the inverse
+columns of just one target. The total mass of each integer row,
+including the multiplicities of repeated inputs, is the relevant
+size bound.
+
+Use (Z1) and set
+$$
+ N_0=\lceil n^{2-\nu}\rceil,\quad L=\lfloor n^{2-\eta/2}\rfloor,
+ \quad U_w=M_w b_F .
+$$
+Write $\mathcal B$ for the union of all cones generated by at
+most $k$ nonnegative integral rows of mass at most $n^{1+\nu/100}$
+each. In particular one may use a new list of generators each
+time one chooses an element of $\mathcal B$.
+
+**Theorem XLV.** Assume the parameter range of Theorem XLII,
+strong connectivity, synchronization and
+$\operatorname{rt}\ge n^{3-\nu/100}$. For all sufficiently large
+$n$ there are a nonempty proper $F$ of size at most $8n^{\nu/100}$
+and a nonnegative row $z$ with
+$$
+ \max_{|w|\le n+L}|zU_w-1|\le n^{-2\nu},\qquad
+             \|z\|_\infty\le 2                                       \tag{AA5}
+$$
+such that for **every** $a\in\mathcal B$ and every real family
+$(t_p)_{|p|\le L}$ with $\sum_p t_p=1$ and $\sum_p|t_p|\le n^\nu$,
+$$
+   \max_{|w|\le N_0}
+     \left|\left(a-\sum_{|p|\le L}t_p zM_p\right)U_w\right|
+                                    > n^{-k-6}.                     \tag{AA6}
+$$
+Consequently (Z3) holds whenever every nonnegative row of
+maximum entry at most two can be brought within $n^{-k-6}$
+in $\ell^1$ of $\mathcal B$ by such a combination. The words,
+coefficients and generators may all depend on the row.
+
+*Proof.* Suppose that for the $F$ furnished by (Z6) every
+$z\ge0$ satisfying (AA5) admits $a$ and $(t_p)$ with the
+maximum in (AA6) at most $n^{-k-6}$. We use this supposition
+first on $x/m$ from (Z6), then on the new row produced by each
+averaging step. In each application the maximum entry condition
+follows from the first condition of (AA5) by routing each state
+to $F$ in fewer than $n$ steps. The first application satisfies
+(AA5) since $L+n=O(n^{2-\eta/2})$ and $\eta/4\gg\nu$.
+
+Write $a=\sum_{i=1}^k\beta_i b_i$ for the first choice, using
+zeros for padding. Keep this list for the first step alone.
+Put $c_i(w)=b_i U_w$. For every $|w|\le N_0$,
+$$
+ \left|\beta\cdot c(w)-1\right|
+     \le n^{-k-6}+400 n^\nu S^{3/2}\sqrt{|w|+L}/n .                  \tag{AA7}
+$$
+Use the $k+1$ intervals preceding (Z7) on the numbers $1/\beta_i$
+for $\beta_i>0$. With $p_0,b,\theta,N$ as in that choice,
+each positive coefficient is either at least $n^{-p_0}$ or
+less than $n^{-b}$. On the former indices (AA7) gives
+$c_i(w)\le 2 n^{p_0}$ on every window where its right hand
+side is at most one. We will use this estimate on the initial
+window $R_0$ below.
+
+Here are the two changes to the iteration. Let
+$D_0=\lceil\log_2(n+1)\rceil$ and $T=\lfloor n^{1-\theta}\rfloor$.
+Apply Theorem XLIV with the original $x$, $H=5N_0$ and
+$M=8S+1$ from (Z6). For the word $d$ and its groups in that
+theorem, the counterparts of (Z10) are
+$$
+ \begin{gathered}
+   |d|\le D_0N,\qquad c(dvw)=\sum_{\text{groups read}}p,\qquad
+   \#\{\text{groups read}\}\le n^{\theta+\nu/30} ,
+                                                  \quad |vw|\le N_0 .
+ \end{gathered}                                                       \tag{AA8}
+$$
+For each current list $b_i$ put $p_i=\sum_{q\text{ in group}}b_i(q)$
+in the column $p$ for that group. The estimate uses
+$4MnD_0/T\le n^{\theta+\nu/30}$ since $\log n=n^{o(\nu)}$.
+Use (Q1) with $x$ and $(\sum_i b_i)M_d$ to choose a fresh
+law of $v$, $|v|\le N$, for this list, giving
+$$
+            \mathbb E\|c(dvw)\|_1\le n^{\theta+\nu/20}
+                                                 \quad(|w|\le N_0) .
+$$
+This uses $2k n^{1+\nu/100}(8S+1)/T\le n^{\theta+\nu/20}$.
+Every current list is nonzero because its readings approximate
+one with error less than one.
+
+Assume (Z12)–(Z13) for the current list on a window $R\le N_0$.
+Carry out the adjustment in (Z14) on the groups of (AA8).
+Before choosing any new generators the nonnegative row
+$z=\mathbb E\,r'M_v$ satisfies
+$$
+  |zU_w-1|\le E:=n^{\theta+\nu/20-s}
+                       (e+n^{\theta+\nu/30}D)
+                        \qquad (|w|\le R-|d|-N).                    \tag{AA9}
+$$
+Whenever $E\le n^{-2\nu}$ and this window includes $n+L$,
+the supposition gives a new $a\in\mathcal B$. On the window
+$R-|d|-N-L$ the new error is at most
+$$
+                          n^\nu E+n^{-k-6}.                         \tag{AA10}
+$$
+Indeed every $pw$ fits in (AA9), and the signed coefficients
+sum to one. This is where the choice for a single row suffices.
+
+For clarity, take $r_*=1+\lceil(k+4)/\theta\rceil$ as before and
+$R_0=n+r_*(|d|+N+L)\le N_0$. In (AA7) the error on $R_0$ is at
+most $n^{-\theta/3}$, since $R_0+L\le n^{2-\theta+o(\nu)}$
+and $\theta\ge 200\nu$. On $\|c(w)\|_1\le n^{b/2}$ the small
+coefficients together contribute at most $n^{-b/2}$. Apply
+Lemma XLIII to the other indices with $K=2n^{p_0}$ and
+error $n^{-\theta/4}$, setting the small coefficients to zero.
+As in the first step of Theorem XLII this gives $D=n^{-\theta/5}$.
+With $s=b/2$, (AA9) gives $E\le n^{-b/3-2\nu}$ since
+$2\theta+\nu\le b/6-2\nu$. Thus (AA10) gives error at most
+$n^{-b/3}$.
+
+At each later step, if $n^{-k-4}<e\le n^{-b/3}$, choose the
+equal consecutive augmented spans for the **current** counts
+as after (Z14). Using $s=Ba$ for the two exponents there
+(the smaller exponent here denoted by $a$), we again have
+$D\le e n^{2ka+o(\nu)}$. Since $s\ge B^4p_0/4$,
+$$
+             2\theta+\nu+2ks/B < s/2 .
+$$
+This gives $E\le e n^{-s/2}$, so (AA10) is bounded by
+$\max\{e n^{-\theta},n^{-k-4}\}$ for all sufficiently large $n$.
+Each step spends at most $|d|+N+L$. Within $r_*$ steps we reach
+error at most $n^{-k-4}$ through length $n$. The final integral
+minor argument of Theorem XLII applies since the entries of
+each generator are at most its mass. The contradiction proves
+(AA6). The $\ell^1$ consequence follows because $U_w$ has
+entries zero and one. $\square$
+
+<a id="global-fibre-protection"></a>
+## Avoidance and merging at the same time scale
+
+A single use of (Q1) puts positive mass simultaneously on
+**every** set hit by all short words. We apply this to the two
+thresholds in [Szykuła, Sections 2.2 and 2.3](https://arxiv.org/abs/2608.24245).
+For a word $v$ and $p\in Qv$, the state $p$ has to stay separate
+from every other member of $Qv$ if its input fibre is hard to avoid.
+The case of an empty word concerns a specified state and all other
+states.
+
+**Lemma XLVI.** Suppose a strongly connected complete automaton
+has a row $x\ge0$ of mass $n$ satisfying
+$$
+          \|xM_w\|_\infty\le M \qquad(|w|\le H),\quad
+                       4n\le H\le n^2 .
+$$
+Set $T=\lfloor H/(2n)\rfloor$, $D=H-T(n-1)$ and
+$G=\lfloor 2nM/T\rfloor$. Let $\mathcal P$ be the family of all
+$P\subseteq Q$ with $Qw\cap P\ne\varnothing$ for $|w|\le H$.
+There is one nonnegative row $y$ of mass $n$ such that
+$$
+ \|y M_s\|_\infty\le M,\qquad
+             yM_s b_P\ge T/(2n)
+                    \qquad(P\in\mathcal P,\ |s|\le D).              \tag{AA11}
+$$
+Consequently a fibre of any word of length at most $D$
+contains at most $G$ pairwise disjoint sets of the form
+$s^{-1}P$ with $P\in\mathcal P$, $|s|\le D$.
+
+*Proof.* In (Q1) take the rows $x$ and $\mathbf1$, both of mass
+$n$, and let $y=\mathbb E xM_u$. The word lengths in $us$ and
+in the corresponding suffix followed by $s$ are at most $H$.
+The former gives the upper bound. Each suffix followed by $s$
+sends at least one point into $P$, so (Q1) gives the lower bound.
+Sum it on disjoint sets and apply the upper bound at the common
+output. $\square$
+
+**Theorem XLVII.** In Lemma XLVI suppose $P=v^{-1}\{p\}$
+belongs to $\mathcal P$. For every $q\in Qv\setminus\{p\}$,
+$$
+   |v|+G\big(2|v|+2(n-1)+\mu(p,q)\big)> D.                          \tag{AA12}
+$$
+Here an infinite merge time satisfies the inequality. In particular
+for $v$ empty the minimum time to merge $p$ with another input
+is greater than $H^2/(16 n^2 M)-2(n-1)$.
+
+*Proof.* Take a word $t$ merging $p,q$, a point $b$ with $bv=q$,
+a route $s$ taking $p$ to $b$, and a route $r$ taking $pt$ into
+$P$, both routes of length at most $n-1$. Define
+$$
+                    g=v s v t r,\qquad E=(vs)^{-1}P .
+$$
+Since $b\notin P$, the sets $P,E$ are disjoint. Inputs in $P$
+reach $q$ under $vsv$, while inputs in $E$ reach $p$. Thus
+$Pg\subseteq P$ and $Eg\subseteq P$. It follows that
+$$
+                P,\ E,\ g^{-1}E,\ldots,(g^{G-1})^{-1}E
+$$
+are pairwise disjoint subsets of $(g^G)^{-1}P$. A point entering
+$E$ at any of the indicated times stays in $P$ from the next
+time onwards. If the left side of (AA12) were at most $D$, taking
+$t$ shortest would give $G|g|+|v|\le D$. The displayed $G+1$
+sets would then all be inverse images of $P$ by words of length
+at most $D$, since $|vs|\le |g|$. All lie in one fibre of $g^Gv$,
+contradicting Lemma XLVI. For the final estimate use $D\ge H/2$
+and $T\ge H/(4n)$. $\square$
+
+<a id="global-unavoidable-fibre"></a>
+### A protected output without a linear selector assumption
+
+**Corollary XLVIII.** On every strongly connected sequence with
+$\operatorname{rt}\ge\delta n^3$ there are words $v$ of length
+$o(n^2)$, points $p\in Qv$ and a constant $\sigma>0$ such that,
+for $P=v^{-1}\{p\}$,
+$$
+ \begin{aligned}
+      Qwv&\ni p &&(|w|\le \sigma n^2),\\
+      pw&\notin (Qv\setminus\{p\})w &&(|w|\le \sigma n^2).
+ \end{aligned}                                                       \tag{AA13}
+$$
+One may pass to a subsequence in this assertion. More precisely,
+on a subsequence take the smallest fixed cardinality $j$ for which
+some $j$-set requires $\Omega(n^2)$ letters to avoid. One can
+choose $v$ to hit any prescribed point $p$ of such a set and miss
+all its other points. If $j=1$ take $v$ empty.
+
+*Proof.* Estimate (K1), followed by routing any point into its
+target in at most $n-1$ further letters, gives the hypothesis
+of Lemma XLVI with $M=O_\delta(1)$ and $H$ a sufficiently small
+fixed multiple of $n^2$. The same estimate gives an unavoidable
+set of bounded size throughout a quadratic window. For this
+last observation the target mass is at least $1-o(1)$ by
+routing a largest atom into it, and we decrease the window so
+that the discrepancy is below $1/4$.
+
+For each size from one to this fixed bound pass to limits of the
+maximum avoidance time divided by $n^2$, truncated at one.
+Let $j$ be the first size with positive limit. Choose a witnessing
+set $F$ and take a word $v$ avoiding $F\setminus\{p\}$ in $o(n^2)$
+letters. Then $Qv\cap F=\{p\}$ and $v^{-1}F=P$. Any word
+avoiding $P$ followed by $v$ avoids $F$. Thus by decreasing $H$
+by a fixed factor if necessary, $P\in\mathcal P$. In (AA12),
+$G$ is bounded, $D=\Omega(n^2)$ and $|v|=o(n^2)$, giving
+(AA13). The estimate is uniform over the choices of $p$ and
+over witnesses with a common positive lower bound for the
+normalized avoidance time. $\square$
+
+A consequence of (AA13) is that the distinct inverse sets
+$w^{-1}P$ through $\sigma n^2/2$ form an antichain. In fact for
+any $y\in Q$ choose $t$ of length at most $n-1$ with $pt=y$.
+For every such $w$ with $yw\in P$ we have
+$$
+                           (vtw)^{-1}P=P.                            \tag{AA14}
+$$
+Otherwise $twv$ would merge $p$ with a second point of $Qv$.
+A strict inclusion between two inverse sets is impossible by
+routing $p$ to a point of the difference and using the first
+part of (AA13) on the smaller set. In particular each $y\in P$
+admits a selector $vt$ for $P$ of length at most $|v|+n-1$.
+In (I4) this gives a lower bound of order $n^2/(|v|+n)$ on
+the number of columns of an inconsistent relation on an image
+of length $o(n^2)$ through tests of length $n$. For $|v|=O(n)$
+it gives the full linear bound and hence (I5).
+
+<a id="global-polynomial-circuit"></a>
+### A polynomial lower bound for the size of a relation over every field
+
+**Theorem XLIX.** On a subsequence of every strongly connected
+sequence with $\operatorname{rt}\ge\delta n^3$ there are
+$\xi>0$, $B=n^{2-o(1)}$, a word $v$ of length at most
+$n^{2-\xi}$ and an output $p\in Qv$ satisfying (AA13) with
+$B$ in place of $\sigma n^2$. For $P=v^{-1}\{p\}$, every
+relation over any field
+$$
+ \sum_{i=1}^s a_i\, b_{w_i^{-1}P}|_X=0,\qquad
+ X=Qz,\quad |z|+\max_i|w_i|\le B/4,\quad
+                          s\le n^{\xi/2}                           \tag{AA15}
+$$
+has $\sum_i a_i=0$. On all these windows each inverse
+$w_i^{-1}P$ lies in a single fibre of a word of length
+$|w_i|+|v|$. There is also a choice of $X$ with $|z|\le B/8$
+and $|X|=\Omega_\delta(n)$ on which every inverse through
+$B/8$ has size $n^{o(1)}$ or less.
+
+*Proof.* As in Corollary XLVIII choose a bounded size at which
+the maximum avoidance time is $\Omega(n^2)$. For each $i$ up
+to this size, let $A_i$ be the maximum for size $i$, with $A_0=0$.
+Pass to limits of
+$$
+         \frac{\log(\max\{n,\min(A_i,n^2)\})}{\log n}.
+$$
+Choose the first $j$ at which the limit equals two. Fix $\xi>0$
+small enough that $\max(n,A_{j-1})\le n^{2-\xi}$. Choose a set
+attaining $A_j$, a point $p$ in it, and a word $v$ avoiding the
+other points as above. Apply Lemma XLVI with $H$ the smaller
+of its available quadratic mass window and
+$\lfloor\min(A_j,n^2)/2\rfloor$. Thus $P$ is hit throughout
+$H=n^{2-o(1)}$, $D\ge H/2$ and $G=n^{o(1)}$. Inequality (AA12)
+gives separation through $B=\lfloor D/(2G)\rfloor$, since
+$|v|+2G(|v|+n)=o(D)$.
+
+Use (AA14) with this budget. The selector for $P$ there
+has length at most $|v|+n-1$. Apply the elimination proof of
+(I4), which uses addition and restriction over the given field.
+At least $\Omega(B/(|v|+n))\ge n^{\xi-o(1)}$ eliminations
+are available with the indicated slack. This proves (AA15).
+Each inverse is the full fibre of $w_i v$ at $p$. Apply
+Theorem XLIV with the singleton targets, the original mass
+bound from (K1) and
+$T=\lfloor B/(8n\lceil\log_2(n+1)\rceil)\rfloor$. Then (AA3)
+applies to $w_i v$ for $|w_i|\le B/8$ and has right hand
+side $n^{o(1)}$. The rank lower bound follows from the pair
+bound for finishing a reset. $\square$
+
+The choices of $j$ in the two constructions serve different
+purposes. The first keeps a fixed positive fraction of $n^2$.
+The second gives a polynomial number of uses of the selector.
+Its lifting rule is independent of the sizes of the coefficients
+and of the characteristic of the field.
+
+<a id="global-exceptional-cycles"></a>
+## A power saving with arbitrarily many exceptional cycles
+
+The total number of points on the other cycles can replace
+the number of cycles in a different argument. We allow arbitrary
+trees. All lengths below count letters of the original automaton.
+
+**Theorem L.** Let $0<\eta\le1$ be fixed, or allow $\eta=\eta(n)$
+with $\eta^2\log n\to\infty$. On a complete synchronizing automaton
+suppose some word $g$ of length at most $n^{1-\eta}$ has a cycle
+$H$ such that the **total** number of points on all its other
+cycles is at most $n^{1-\eta}$. Then for all sufficiently large $n$,
+$$
+                   \operatorname{rt}\le n^{3-\eta^2/10000}.         \tag{AB1}
+$$
+In particular this gives $o(n^3)$ if the two bounds on the word
+length and the exceptional cyclic points are
+$n\exp(-\omega(\sqrt{\log n}))$. One can take the worse of the
+two bounds. On a strongly connected automaton the denominator
+$10000$ in (AB1) can be replaced by $1000$.
+
+We use a positive integer matrix on the exceptional points.
+Its column sums are controlled on average by (Q1). The matrix
+on the main cycle cancels exactly. A reference target disjoint
+from every exceptional point makes the two statements compatible.
+
+### A reference supported on the main cycle
+
+*Proof in the strongly connected case.* Put $a=\eta^2/1000$
+and suppose $S=n^3/\operatorname{rt}\le n^a$. Set $C$ equal
+to the cyclic points and $L=C\setminus H$, $l=|L|$, $h=|H|$.
+Use the proof of (K1), retaining all its good fibres. There
+are at least $n/(2S)$ of them on one word, since the rank is
+at least $n/S$ and the two discards together cost at most
+$n/(2S)$ in expectation. They are disjoint and $l<n/(2S)$.
+Choose a good fibre $F$ disjoint from $L$.
+
+Put
+$$
+       N=\lceil n^{2-\eta/2}\rceil,\qquad r=\lceil4/\eta\rceil,
+       \qquad R=10(r+2)N .
+$$
+Since $\eta^2\log n\to\infty$, $\log(r+2)=o(\eta\log n)$.
+All lengths up to $2R$ fit in (K1).
+In this window every atom of $xM_w$ for $|w|\le R$ has mass
+at most $9S$ by one more route into $F$ and (K1).
+Also $x(F)\ge 1-o(1)$. Take the row $y$ from $x$ by averaging
+$g^{n+J}$ with $J$ the sum of uniform independent residues,
+one for every cycle. The cost is at most $2n^{2-\eta}$.
+The row $y$ is supported on $C$ and constant on each cycle.
+We have $y(L)\le9Sl=o(n)$, so the density $\rho$ on $H$
+is at least $1/2$. For $u_w=b_{w^{-1}F}|_C$ let
+$m=|F\cap H|$. The row $y/\rho$ on $C$ satisfies
+$$
+      \left|(y/\rho)u_w-m\right|\le e,\qquad
+      e=1000 S^{3/2}\sqrt{R}/n,\qquad |w|\le R/2 .                  \tag{AB2}
+$$
+Indeed $yu_{\varnothing}=\rho m$ by the choice of $F$.
+Comparison with $x(F)$ gives $1\le m\le 8S$. As $e=o(1)$
+and $y/\rho$ has density one on $H$, every such $u_w$ has at
+most $m$ entries on $H$ equal to one.
+
+### Integer cancellation with a small exceptional set
+
+Use (K7) on $C$ with this $F$ and write $D$ for the resulting
+matrix. All word matrices below act on $C$ whenever their words
+preserve $C$. With the coordinates ordered as $H,L$,
+$$
+                  D=\begin{pmatrix}0&0\\0&D_L\end{pmatrix},
+       \qquad D_L=\sum_{b\in F\cap H} M_{g^{h-b}}\big|_L .           \tag{AB3}
+$$
+Here $b$ is the cyclic index in $\{0,\ldots,h-1\}$.
+The upper row of blocks vanishes by convolution. The lower
+left block vanishes because $u_{\varnothing}$ is supported on
+$H$. In particular $D_L$ is a sum of $m$ permutation matrices,
+regardless of the number or the periods of the other cycles.
+
+Suppose $l>0$. Use (Q1) on the full state space with $x$ and
+$\mathbf1_L$ and $T=\lfloor n^{1-\eta/2}\rfloor$, appending
+$g^n$ to both words. Write $v$ for the suffix with this ending,
+so $|v|\le 2N$ and $Qv\subseteq C$. By the atom bound, for
+every column $b$ supported on $L$,
+$$
+ \mathbb E\|D M_v b\|_1
+          \le m\,\mathbb E\,\mathbf1_L M_v |b|
+          \le (18mSl/T)\|b\|_1 .                                   \tag{AB4}
+$$
+The absolute value inside the product is entrywise. For (Q1)
+extend the column by zero outside $C$. The factor in parentheses
+is at most $288 n^{2a-\eta/2}$ for large $n$.
+
+Start with the identity on $L$ and apply $r$ independent factors
+$D M_v$, using (AB4) conditionally on the preceding columns.
+The expected sum of the absolute entries is at most
+$$
+                l(288 n^{2a-\eta/2})^r=o(1).
+$$
+Indeed $2a\le\eta/500$ and $r\log 288=o(\log n)$.
+The matrices are integral, so a realization annihilates all
+columns supported on $L$ simultaneously. Appending $D$ on the
+right gives
+$$
+                D M_{v_r} D\cdots D M_{v_1}D=0
+                             \qquad\text{on }\mathbb R^C.           \tag{AB5}
+$$
+For $l=0$ one can use arbitrary $v_i=g^n$ since $D=0$.
+
+Lift (AB5) by (K10). On every $(u_w,1)$ through length $n$
+the output is $(0,m^{r+1}+\lambda u_w)$ for a single row
+$\lambda$ independent of $w$. Each use of $D$ multiplies the
+sum of absolute coefficients in the expression by inverse
+tests by at most $2m$, since all tests have at most $m$ hits
+on $H$. Each use of $M_{v_i}$ preserves this upper bound.
+The longest resulting word has length at most
+$n+2rN+(r+1)n|g|\le R/2$. Pairing with (AB2) yields
+$$
+                m\,|m^{r+1}+\lambda u_w|\le (2m)^{r+1}e=o(1).
+$$
+For the last estimate the exponent of $n$ is at most
+$(r+5/2)a-\eta/4+o(\eta)$, which is less than $-\eta/5$
+for large $n$. In particular $(r+1)\log 16=o(\eta\log n)$
+by the assumption on $\eta$. The scalar is integral and
+must vanish on all these words. Since $m\ne0$, this contradicts
+the incidence lemma. This proves the stronger bound in the
+strongly connected case. $\square$
+
+### The sink component
+
+If (AB1) fails, its unique sink component has size
+$n'\ge n^{1-\eta^2/10000}$ by the pair bound after spending at
+most $n(n-1)$ letters to enter it. The restriction of $g^n$
+has rank at least $n^{1-\eta^2/10000}$ for large $n$, since
+otherwise applying it and the pair bound would finish a reset
+within (AB1). Hence $H$ occurs in this component, all other
+cyclic points together numbering at most $n^{1-\eta}$.
+Use $\eta/2$ in size $n'$, since
+$n^{1-\eta}\le(n')^{1-\eta/2}$. The reset costs at most
+$n^2+(n')^{3-\eta^2/4000}\le n^{3-\eta^2/10000}$ for large $n$.
+This proves Theorem L. $\square$
+
+<a id="global-clean-pivots"></a>
+### Several main cycles and a rank test on references
+
+**Proposition LI.** Consider a strongly connected sequence with
+$\operatorname{rt}\ge n^{3-o(1)}$. Fix $k$ and $\eta>0$ and
+suppose a word $g$ of length at most $n^{1-\eta}$ has cyclic
+points $C=H_1\cup\cdots\cup H_k\cup L$, where the $H_i$ are
+cycles and $|L|\le n^{1-\eta}$. Use any common $x$ and family
+$\mathcal F$ of good fibres from (K1), and put
+$u_{w,F}=b_{w^{-1}F}|_C$. Assume for some fixed $0<\zeta<\eta/2$
+that
+$$
+       \max_{i,F,\ |w|\le n^{2-\zeta}}\mathbf1_{H_i}u_{w,F}
+                                 \le n^{o(1)}.                      \tag{AB6}
+$$
+For example, (AB6) holds if the average of $x$ on reaching
+the cycles as in Theorem L has density at least $n^{-o(1)}$
+on each $H_i$. For any fixed $\zeta'>\zeta$, the vectors
+$$
+     \big(\mathbf1_{H_i}u_{w,F}\big)_{i=1}^k,\quad
+     |w|\le n^{2-\zeta'},\quad F\in\mathcal F,\qquad
+                          u_{w,F}|_L=0                              \tag{AB7}
+$$
+have rank strictly below $k$ for large $n$. Thus full rank
+in (AB7) excludes such a sequence. All the periods in this
+statement may have common factors.
+
+*Proof.* Average $x$ on $C$ as in (AB2) and call the result
+$y$. Each $y u_{w,F}$ differs from $m_F=x(F)$ by
+$n^{-\zeta/2+o(1)}$ through $n^{2-\zeta}$ by (K1). Suppose
+on a subsequence the rank is $k$, and fix $k$ independent
+references from (AB7). Apply the successive convolution
+eliminations (L7) to the columns on $C$. Carry a formal
+coordinate $e_F$ for each target $F$ in place of the scalar
+one, applying the very same linear combinations to the
+coordinates. At each step take a pivot from the current
+outputs on the chosen references. On the other cycles the
+count rows undergo elimination with a nonzero integer pivot,
+so independence supplies all $k$ pivots. Every reference and
+every subsequent pivot vanishes on $L$, since the rotations
+preserve $L$.
+
+Write $D$ for the resulting operator on the incidence column.
+The lifted action has the form
+$$
+       (u,t)\longmapsto(Du,\ \Delta t+\Lambda u),\qquad
+       D=\begin{pmatrix}0&0\\0&D_L\end{pmatrix},\qquad
+       \Delta\in\mathbb Z\setminus\{0\}.
+$$
+The integer $\Delta$ is the product of the pivots. The matrix
+$D_L$ is a signed integral combination of permutations with
+sum of absolute coefficients $n^{o(1)}$. Indeed at each step
+the shift polynomial is specified by a pivot whose absolute
+sum on its cycle is $n^{o(1)}$. As after (L7) the coefficient
+norm in a test expression increases from $K$ to at most
+$2n^{o(1)}K^2$ when both inputs have norm at most $K$,
+by (AB6). Here and in a fixed number of subsequent repetitions
+all expressions remain of subpower norm. The shifts cost at
+most $kn|g|$ per application of $D$.
+
+Now take $T=\lfloor n^{1-\eta/2}\rfloor$ in (AB4). Its factor
+is at most $n^{-\eta/2+o(1)}$, using the absolute coefficient
+sum of $D_L$ and the bound $9S$ on each output mass.
+Consequently (AB5) holds with $r=\lceil4/\eta\rceil$ on
+this space. The initial reference lengths, the $O(rkn|g|)$
+shifts and the $O(r n^{2-\eta/2})$ other letters fit within
+$n^{2-\zeta}$. On $(u_{w,F},e_F)$ for $|w|\le n$, the lifted
+output has first coordinate zero and second coordinate
+$\Delta^{r+1}e_F+\Lambda' u_{w,F}$. Fix $F$ among the references.
+All target coordinates used are among those $k$ references.
+Pairing the output with the list of their masses gives
+$$
+           |\Delta^{r+1}m_F+\lambda u_{w,F}|
+                                \le n^{-\zeta/2+o(1)} .
+$$
+Here the scalar product of $\Lambda' u_{w,F}$ with
+the list of masses is the row $\lambda u_{w,F}$. The matrix
+of the remaining target coordinates on these tests is integral
+with at most $k$ rows and absolute entries $n^{o(1)}$ or less.
+Each of
+its columns after inclusion of $\Delta^{r+1}e_F$ pairs with
+the mass vector to within $n^{-\zeta/2+o(1)}$ of zero.
+If $e_F$ belonged to the span of these columns, integral
+minors in fixed dimension would express it with coefficients
+$n^{o(1)}$, contradicting $m_F\ge1-o(1)$. Therefore a linear
+functional on the target space vanishes on all these columns
+and is one at $e_F$. Applying it gives an exact nonzero
+constant reading of the inverse columns of $F$, contrary
+to the incidence lemma. $\square$
+
+<a id="global-forward-erasure"></a>
+## Deleting prescribed inputs from all tests of a certificate
+
+The prefix argument (I4) removes intersecting tests after
+passing to a smaller image. There is a second operation in
+the other word order. It produces a relation on the original
+ground set and all its tests avoid the prescribed inputs.
+
+**Theorem LII.** Suppose $P=v^{-1}\{p\}$, $|Qv|\ge2$, and (AA13) holds
+through $B$ on a strongly connected synchronizing automaton.
+Let $X=Qz$ and $E\subseteq X$. Suppose
+$$
+                |z|+|E|(|v|+n-1)+n+|v|\le B.                       \tag{AC1}
+$$
+Then over every field the equations
+$$
+          a(U)=1,\qquad U=X\cap w^{-1}P,\qquad U\cap E=\varnothing,
+                    \quad |w|\le |E|(|v|+n-1)+n                   \tag{AC2}
+$$
+are inconsistent. One can take all words of a witnessing
+certificate to have a common prefix $d$ of length at most
+$|E|(|v|+n-1)$ and subsequent lengths at most $n$.
+
+*Proof.* Successively route the current position of each member
+of $E$ into $P$ within $n-1$ letters and apply $v$. Call the
+resulting word $d$. At its own cut each routed input occupies $p$
+in an image contained in $Qv$. By the second part of (AA13) it
+stays separate from all other positions present at that cut
+during the rest of $d$ and any continuation of length $n+|v|$.
+In particular a test $Xd\cap t^{-1}P$ with $|t|\le n$ meeting
+$Ed$ is a singleton. Indeed any two distinct members would
+coalesce under $tv$. The argument uses positions in $Xd$ and allows input
+coincidences before the routing cuts.
+
+By the first part of (AA13) all these tests on $Xd$ are
+nonempty. The incidence lemma supplies a certificate there
+for the target $P$, which is proper since $|Qv|\ge2$. Every test through a point of
+$Ed$ is the same singleton at that point. Its coefficient
+in a relation among distinct columns must vanish. Thus all
+members of the certificate miss $Ed$. Pull back along the
+surjection $X\to Xd$ given by $d$. The relation and its
+coefficient sum are preserved, and all pulled back sets
+miss $E$. This proves (AC2). $\square$
+
+In particular in the setting of (AA15) one can delete any
+$n^{\xi/2}$ input points on an image with $|z|\le B/8$ and
+still find an inconsistent relation using tests of length
+at most $B/8$. All these relations have more than $n^{\xi/2}$
+members. If $B=\Omega(n^2)$ and $|v|=O(n)$, both lower
+bounds are linear. Equivalently, for any row $a$ on $X$,
+over any field, the tests where $a(U)\ne1$ have transversal
+number greater than the permitted deletion size. Take the
+same length cutoff as in (AC2) for that deletion size.
+
+### Rounding a row outside a prescribed exception
+
+For example, suppose $B=\Omega(n^2)$, $|v|=O(n)$, $|z|=o(n^2)$,
+and a nonnegative row $y$ on $X$ satisfies $y(U)=1+o(1)$
+uniformly on tests of any prescribed subquadratic length.
+Suppose outside $E$ with $|E|=o(n)$ all its positive entries
+are within uniform $o(1)$ of a fixed finite set of positive
+numbers. This is impossible. Use (AC2) for $E$. Each such
+test has bounded size on the positive support of $y$, so
+rounding those entries to the finite set changes its value
+by $o(1)$. The rounded values belong to a fixed finite set
+and hence equal one exactly, contradicting (AC2). In this
+application the exceptional coordinates can carry arbitrary
+weights.
+
+<a id="global-common-row-coupling"></a>
+## Approximating a uniform row on a stable image
+
+Let $\Delta$ be the directed diameter of the state graph of a
+strongly connected complete automaton. For two rows of mass $n$,
+the geometric construction in (Q1) permits a comparison in both
+directions in the norm of total mass. The words on the two sides
+can have different laws. The following estimate includes the
+cost of returning to a specified image.
+
+**Lemma LIII.** Let $A=Qa$, $r=|A|$, $\rho=n/r$, and
+$x\ge0$ have mass $n$. For any positive integer $T$ put
+$$
+       l=T\Delta,\qquad
+       b=\max_{|v|\le l}\big(r-|Ava|\big).
+$$
+There is a row $y$ in the convex hull of the $x M_{ua}$,
+$|u|\le l$, supported on $A$, with
+$$
+       \|y-\rho\mathbf1_A\|_1
+          \le 2n(1-1/n)^T+2\rho b.                                 \tag{AD1}
+$$
+
+*Proof.* Use (Q1) with second row $\rho\mathbf1_A$, allowing
+$T$ steps even for $T>n$ and using routes of length at most
+$\Delta$. At every step the unused mass is $n$ times the
+next parcel size, so the choice remains possible for all $T$.
+Use the first factor in (Q1), from the geometric sum. After
+appending $a$ this gives
+$$
+       y=\mathbb E xM_{ua}
+          \ \ge\ (1-(1-1/n)^T)\,\mathbb E \rho\mathbf1_A M_{va}.
+$$
+The two rows before scaling have equal mass. Their distance
+in $\ell^1$ is at most $2n(1-1/n)^T$. Each individual map
+$va$ sends $A$ into $A$. The number of missing points equals
+the total excess multiplicity on the occupied points, so
+$\|\rho\mathbf1_A M_{va}-\rho\mathbf1_A\|_1\le2\rho b$.
+This proves (AD1). $\square$
+
+The exponential term is small compared with $n$ as soon as
+$T/n\to\infty$. The second term only needs the lower bound on
+the rank of the **single word** $ava$ for every allowed $v$.
+
+<a id="global-quantized-capacity"></a>
+### Integral upper bounds for all inverse sets at once
+
+**Theorem LIV.** On a strongly connected sequence with
+$\operatorname{rt}\ge\delta n^3$ and $\Delta=o(n)$, take
+$A=Qa$ with $|a|=o(n^2)$ and $|A|/n\to m$, the minimum limiting
+rank density for subquadratic words. Use the common $x$ and
+$\mathcal F$ from Proposition I. There are $G\subseteq A$
+with $|A\setminus G|=o(n)$, a subfamily $\mathcal F'$ omitting
+$o(n)$ targets, and $\sigma>0$ with the following properties.
+Writing $\rho=n/|A|$ and $k_F=|A\cap F|$, we have
+$$
+ \begin{aligned}
+   x(F)&=\rho k_F+o(1),\qquad 1\le k_F\le K
+                                               &&(F\in\mathcal F'),\\
+   |G\cap w^{-1}F|&\le k_F
+                &&(F\in\mathcal F',\ |w|\le\sigma n^2).
+ \end{aligned}                                                       \tag{AD2}
+$$
+If $A\cap w^{-1}F\subseteq G$, equality holds in the second
+line. One can in addition choose a single law on words $s$ of
+length $o(n^2)$ such that
+$$
+          \mathbb P\{|G\cap(sw)^{-1}F|=k_F\}=1-o(1)
+                 \qquad(F\in\mathcal F',\ |w|=o(n^2))               \tag{AD3}
+$$
+uniformly up to any specified subquadratic budget. The
+probability estimate concerns each test under the same law.
+
+*Proof.* Here $m\ge\alpha>0$. Take $T/n\to\infty$ sufficiently
+slowly that $T\Delta=o(n^2)$. In (AD1) the rank bound for $ava$
+gives $b=o(n)$, whence
+$$
+       \|y-\rho\mathbf1_A\|_1=o(n),\qquad
+       |yM_w b_F-x(F)|\le L\sqrt{|a|+T\Delta+|w|}/n                 \tag{AD4}
+$$
+within the budget of Proposition I. Choose $\epsilon_n\downarrow0$
+slowly enough that $G=\{q\in A:|y(q)-\rho|\le\epsilon_n\}$
+misses $o(n)$ points of $A$. Remove the targets meeting
+$A\setminus G$. Disjointness bounds their number by $o(n)$.
+Each remaining target has nonempty intersection with $A$
+and size at most $K$. The empty word in (AD4) gives the first
+line of (AD2). Choose $\sigma$ so small that the right side
+of (AD4) is at most $1/4$ throughout the indicated window.
+A count of $k_F+1$ on $G$ would give mass at least
+$(k_F+1)(\rho-\epsilon_n)$, impossible since $\rho\ge1$.
+If the entire test on $A$ lies in $G$, a count of at most
+$k_F-1$ would give mass at most $(k_F-1)(\rho+\epsilon_n)$,
+again impossible.
+
+Write $y=(\rho-\epsilon_n)\mathbf1_G+z$, where $z\ge0$ has
+mass $o(n)$. For positive $|z|$ use (Q1) with $x,z$ and
+$|z|=o(T')$, $T'=o(n)$. This gives a law on suffixes $s$ of
+length $o(n^2)$ satisfying
+$$
+                \mathbb E z M_{sw}b_F=o(1)
+$$
+uniformly by Proposition I. For $z=0$ use the empty word.
+The left side of (AD4) for $sw$ is $o(1)$. Whenever the count
+in (AD3) is below $k_F$, the residual contributes at least
+$\rho-o(1)$. Apply Markov's inequality and (AD2). $\square$
+
+The same proof applies on any sequence with (AD1) of order
+$o(n)$ at a subquadratic cost. It suffices more generally to
+have a convex combination of $xM_u$ supported on $A$, with
+$|u|=o(n^2)$ and $\ell^1$ distance $o(n)$ to $\rho\mathbf1_A$.
+
+### Consequences for the ranks and for selectors
+
+**Corollary LV.** Under Theorem LIV the following hold.
+
+1. For every fixed $C$ and all large $n$, each $F\in\mathcal F'$
+   meets every image of length at most $Cn$ in at least two
+   points. In particular $b_*\ge2\alpha$.
+2. If some $k_F=1$, then $G$ is independent through
+   $\sigma n^2-n$. The minimum rank density is $m$ throughout
+   a fixed positive interval of quadratic budgets. In this case
+   (AA13) with $B=\Omega(n^2)$ and $|v|=O(n)$ is impossible even
+   for an unrelated target.
+3. If (AA13) holds with these last two bounds, or the rank density
+   falls strictly below $m$ at arbitrarily small positive quadratic
+   budgets, then $m\ge2\alpha$.
+
+*Proof.* A contrary selector for the first assertion would give
+$Qv\cap F=\{p\}$ with $|v|\le Cn$. By Proposition I its fibre
+$P=v^{-1}F$ is unavoidable through a fixed quadratic window.
+By (AA12) with the atom bound from Proposition I it satisfies
+(AA13) through a possibly smaller fixed quadratic window.
+The image rank is at least two. Now apply (AC2) with $X=A$,
+$E=A\setminus G$. All the tests of that certificate have length
+$o(n^2)$ even after appending $v$. Since they miss $E$, each
+has exactly $k_F$ points by (AD2) applied to the word ending
+in $v$. The real row constant $1/k_F$ on $A$ solves those
+equations, a contradiction. Counting the targets from
+Proposition I and letting its $\epsilon$ decrease proves
+$b_*\ge2\alpha$.
+
+If $k_F=1$, follow any merger in $G$ by a route into $F$ in
+at most $n-1$ letters. This contradicts (AD2). The rank lower
+bound $|G|$ and the word $a$ give the plateau. If (AA13) holds
+for any $P$ with a linear selector and a quadratic window,
+Proposition III on $A$ gives a linear number of disjoint
+triples merged in $O(n)$ letters. This contradicts independence
+after deleting $o(n)$ points. Finally, when the second case is
+excluded, counting the disjoint sets $A\cap F$ gives the third
+assertion, again letting $\epsilon$ decrease. $\square$
+
+<a id="global-circuit-contraction"></a>
+## Shortening an exact relation by a common random prefix
+
+There is a way to use (Q1) directly on a certificate. The law
+needs to give a small **mean** number of hits on each column.
+An entire relation then shortens in one step. Its coefficients
+belong to an arbitrary field, independently of the real numbers
+used to select the prefix.
+
+**Theorem LVI.** Let $F$ be a nonempty proper target on a
+strongly connected synchronizing automaton, $X=Qa$, $b\ge1$
+an integer, and $0<\theta<1$. Suppose $s$ is a random word
+of length at most $l$ satisfying $Xs\subseteq X$ for every
+realization. Put $U_t=X\cap t^{-1}F$. Suppose all $U_t$
+through $n+bl$ are nonempty and the distinct sets form an
+antichain. Each of the following conditions implies
+$$
+                       3\le\theta^b (|X|+1).                        \tag{AD5}
+$$
+
+* For every $|w|\le n+(b-1)l$, $\mathbb E|U_{sw}|\le1+\theta$.
+* There is an $E\subseteq X$ with $|U_t\setminus E|\le1$
+  for $|t|\le n+bl$ and $\mathbb E|E\cap U_{sw}|\le\theta$
+  for $|w|\le n+(b-1)l$.
+
+*Proof.* Work over any field. Take an initial certificate through
+length $n$ by the incidence lemma. For a current certificate of
+$r$ terms, use one common $s$ on all terms. The relation pulls
+back on $X$ by $q\mapsto qs$, preserving the sum of the
+coefficients. Repeated columns are allowed in this calculation.
+
+In both cases the probability that a given column has at least
+two points after pullback is at most $\theta$. The first case
+uses nonemptiness, the second uses the necessary hit on $E$.
+Select $s$ so at most $\theta r$ terms have this property.
+Every singleton drops out when repetitions are combined, since
+its point belongs to no other distinct column by the antichain.
+The new certificate therefore has at most $\theta r$ terms.
+After $b$ steps at most $\theta^b(|X|+1)$ remain. Two distinct
+nonempty indicator columns are independent. This proves (AD5).
+$\square$
+
+There is also a version using just nonemptiness, for the first
+condition. Every point in the pulled back relation occurs at
+least twice, by its coordinate equation. Choose a realization
+with total incidence at most $(1+\theta)r$. Then the union has
+size at most $(1+\theta)r/2$. A smallest certificate among
+these columns has at most $(1+\theta)r/2+1$ terms by the rank
+argument of the incidence lemma. This recurrence gives a
+bounded certificate after $O_\theta(\log(2n))$ steps. An
+independent lower bound tending to infinity, such as (I3)
+with a subquadratic budget, suffices in that case.
+
+### Two ways to choose the common prefix
+
+Suppose $x\ge0$ has mass $n$ with $x M_w b_F\le M$ through $H$.
+Put $l=|a|+T\Delta$ and require $n+bl+|a|\le H$.
+Use (Q1) for $x$ and $\mathbf1_X$, allowing arbitrary positive
+integers $T$ as in (AD1). Append $a$ to the two words.
+For the suffix $s$ with this ending,
+$$
+     \mathbb E|U_{sw}|
+            \le\frac{|X| M}{n(1-(1-1/n)^T)}
+                                   \qquad (|w|\le n+(b-1)l).       \tag{AD6}
+$$
+In the second case use $\mathbf1_E$ in place of $\mathbf1_X$
+to obtain the same estimate with $|E|$ in the numerator,
+for the expected count on $E$. The case $E=\varnothing$
+would give all singletons immediately.
+
+In particular in Proposition I fix $F$ and any $X=Qa$.
+Let $G\subseteq X$ meet every $w^{-1}F$ through
+$\tau n^2/2$ in at most one point. There are constants $c_0,c_1>0$ depending only on the
+constants in that proposition such that
+$$
+      |X|-|G|\ge c_1 n
+             \qquad\text{or}\qquad
+      |a|+\Delta\,(|X|-|G|)\ge c_0 n^2/\log(2n).                    \tag{AD7}
+$$
+Indeed take $b=\lceil\log_2(n+1)\rceil+1$, $\theta=1/2$,
+$E=X\setminus G$ and $T=\lceil 4(K+1)|E|\rceil$.
+For $T\le n$ the second version of (AD6) is at most $1/2$,
+using $M=K+1$. For $T\le n$, if the length in the second alternative is
+smaller, the required budgets and antichain follow from
+Proposition I by taking $c_0$ sufficiently small, contradicting
+(AD5). The first alternative covers $T>n$. This proves (AD7).
+
+<a id="global-two-hits"></a>
+### An obstruction for a single unavoidable output
+
+**Corollary LVII.** Under Proposition I suppose
+$\Delta=o(n/\log(2n))$. For every $X=Qa$ with
+$|a|=o(n^2/\log(2n))$,
+$$
+          \min_{F\in\mathcal F}\frac{|X|\,x(F)}{n}\ge 2-o(1).       \tag{AD8}
+$$
+Write $m_0$ for the minimum limiting rank density at this
+length scale, on an extracted subsequence. Then
+$m_0\ge2\alpha$. Moreover in Theorem LIV with this shorter
+scale in place of $o(n^2)$ for choosing $A$ and approximating
+the uniform row, one has $k_F\ge2$ for every retained target.
+
+*Proof.* If (AD8) fails by a fixed positive amount, choose
+$T=\lceil Cn\rceil$ with $C$ a sufficiently large fixed
+constant. Use $l=|a|+T\Delta$ and $b=\lceil C'\log(2n)\rceil$.
+The cost $n+bl+|a|$ is $o(n^2)$, so $M=x(F)+o(1)$ in
+(AD6). Its right side is at most $1+\theta$ with a fixed
+$\theta<1$, uniformly for each fixed $C'$. The antichain
+follows from Proposition I. Taking $C'$ sufficiently large
+contradicts (AD5). Summing (AD8) over the disjoint family
+and using $\sum_F x(F)\le n$ gives $m_0\ge2\alpha$ by
+letting the tolerance in Proposition I tend to zero.
+For the last assertion take $T/n\to\infty$ sufficiently slowly
+in (AD1), with $T\Delta=o(n^2/\log(2n))$. Then (AD2) and
+(AD8) give the claim. $\square$
+
+<a id="global-losing-one-output"></a>
+### Reducing the number of occupied outputs
+
+The following form has no hypothesis on the number of
+representatives except for an upper bound on a mean. An
+avoidance need only lose one of the current outputs.
+
+**Theorem LVIII.** Let $X=Qa$, $|X|\ge2$, and $\varnothing\ne F\subsetneq Q$
+on a strongly connected synchronizing automaton. Put
+$k=|X\cap F|\ge1$, and suppose $s$ is a random word of length
+at most $l$ mapping $X$ into $X$. Set
+$b=10\lceil\log_2(n+1)\rceil$. Suppose
+$$
+       \mathbb E |X\cap(sw a)^{-1}F|\le k+1/16
+                                  \qquad (|w|\le n+bl).             \tag{AD9}
+$$
+There exists a word $v$ of length at most $2|a|+n+bl$ with
+$Qv\subseteq X$ and $|Qv\cap F|<k$.
+
+*Proof.* Suppose every $Qawa$ for $|w|\le n+bl$ contains $X\cap F$.
+For each $q\in X\cap F$ put $P_q=a^{-1}\{q\}$. These sets
+are disjoint and each is proper. Every test
+$X\cap t^{-1}P_q$ through length $n+bl$ is nonempty. For
+$|w|\le n+(b-1)l$, subtracting the other $k-1$ lower bounds
+from (AD9) gives
+$$
+           \mathbb E |X\cap(sw)^{-1}P_q|\le 1+1/16 .                \tag{AD10}
+$$
+Use the incidence lemma for $P_q$ and the nonemptiness
+version after (AD5). Every step takes $r$ to at most
+$17r/32+1$. After $b-1$ steps this is strictly below three,
+since $(17/32)^{b-1}(n+1)+32/15<3$ for $n\ge2$.
+This already contradicts the lower bound of three terms
+for distinct nonempty columns. This proves the claim with $v=awa$. $\square$
+
+In particular let $M$ bound $xM_t b_F$ for a nonnegative
+row of mass $n$ through
+$n+bl+2|a|$, with $l=|a|+T\Delta$. A sufficient condition for (AD9) is
+$$
+               \frac{|X|M}{n(1-(1-1/n)^T)}\le k+1/16               \tag{AD11}
+$$
+by (AD6) applied to $wa$. Under Proposition I with
+$\Delta=o(n/\log(2n))$, the family retained in (AD2) on
+the shorter scale of Corollary LVII satisfies (AD11) with
+$T=\lceil Cn\rceil$ and a fixed $C$ depending only on $K$.
+Indeed $M=x(F)+o(1)$ there and $|X|x(F)/n=k+o(1)$.
+Thus one can lower the number of hits in
+$O_K((|a|+n\Delta)\log(2n))$ letters. For $k=2$ this is a
+selector by Proposition I. The ratio in (AD11) must be
+checked afresh for any further decrease.
+
+<a id="global-integer-rank-profile"></a>
+## Integer ratios between rank densities at different lengths
+
+In this section $r(t)$ is the minimum rank of a word of length
+at most $\lfloor t\rfloor$. We allow subcubic time budgets on
+both sides of the quadratic scale. The state graph has directed
+diameter $\Delta$. Throughout the section take a strongly
+connected synchronizing sequence with
+$\operatorname{rt}\ge\delta n^3$, for a fixed $\delta>0$.
+Take limits on a subsequence, including
+$$
+   \gamma=\lim\frac{\log\Delta}{\log n},\qquad
+   R(p)=\lim \frac{r(n^p)}{n}\quad(0<p<3).
+$$
+One may take all these limits by monotonicity in $p$, using
+a countable dense set and then the possible discontinuities.
+Use $\alpha$ of Proposition I as the minimum limiting rank
+density attainable in $o(n^3)$ letters. In particular
+$R(p)\ge\alpha>0$.
+
+**Theorem LIX.** For any continuity point $1+\gamma<p<3$,
+$$
+                  R(p)/\alpha\ \in\ \mathbb Z_{>0}.                \tag{AE1}
+$$
+If $p<q<3$ are continuity points with $p>1+\gamma$, then
+$R(p)/R(q)$ is also a positive integer. Thus the successive
+values on the open intervals of constancy form a divisibility
+chain in units of $\alpha$, with at most
+$\lfloor\log_2(1/\alpha)\rfloor$ strict decreases. For arbitrary
+state diameter this applies on the entire interval $(2,3)$.
+A value exactly at a discontinuity is left free by this assertion.
+
+There is also a restriction on how fast the rank can decrease
+inside an interval of constancy. For $1+\gamma<p<q<3$ in the
+same open interval of constancy,
+$$
+           r(n^p)-r(2n^p)
+              \ \le\ n^{\max\{1-q+p,\,(p-1)/2\}+o(1)} .             \tag{AE2}
+$$
+For this estimate it is enough that $q$ be an upper endpoint of
+that interval, by taking limits from below.
+
+The proof first obtains many fibres of nearly equal mass. The
+total mass outside them is negligible. At a cut of length $t$,
+the average discrepancies on those fibres cost only
+$n^{o(1)}\sqrt{t/n}$. The coupling (AD1) then compares the same
+masses with integer counts on the image. The costs on the two
+sides of a comparison have opposite signs. Keeping track of the
+two signs is essential for the exponent in (AE2).
+
+<a id="global-full-fibre-mass"></a>
+### A partition with almost all the mass at one level
+
+**Lemma LX.** There is a row $x\ge0$ of mass $n$ and a law on
+words $u$ with partitions $\mathcal P_u$ into their nonempty
+fibres. Put $m_F=x(F)$. The law and row satisfy
+$$
+   \mathbb E_u\sum_{F\in\mathcal P_u}|m_F-1/\alpha|=o(n),
+       \qquad \mathbb E_u|\mathcal P_u|=(\alpha+o(1))n.             \tag{AE3}
+$$
+For each fixed $K$ and every word $w$,
+$$
+    \mathbb E_u\sum_{F\in\mathcal P_u,\ m_F\le K}
+              |xM_w b_F-m_F|
+              \le C_K\sqrt{n\lambda |w|},
+                 \qquad \lambda=n^{-2+o(1)} .                       \tag{AE4}
+$$
+The same estimate holds for a convex combination of words $w$
+of bounded length, using the length bound, provided the
+combination is independent of $u$.
+
+More generally, for a continuity point $q\in(0,3)$ one can use
+$R(q)$ in place of $\alpha$ in (AE3), with
+$\lambda=n^{1-q+o(1)}$ in (AE4).
+
+*Proof.* For the first version fix a word $a_*$ with
+$|a_*|=o(n^3)$ and $|Qa_*|/n\to\alpha$. Choose $b\to\infty$
+so slowly that $b=n^{o(1)}$ and $b^2|a_*|=o(n^3)$.
+Set $\lambda=b^2/n^2$. Write $\psi(t)=t/(1+t)$ and
+$\Phi(z)=\sum_i\psi(z_i)$. Maximize
+$$
+     \min_u\big\{b\,|Qu|+\Phi(xM_u)+\lambda|u|\big\}
+                                     \qquad(x\ge0,\ |x|=n).        \tag{AE5}
+$$
+This uses the rank price and the distribution of gradients of
+the [weighted formulation](https://github.com/dongxuelian2/cerny-direct-attack/blob/9964352812b6048f057a903197715c53b42b4063/global/PROOF.md#weighted).
+The empty word gives a cutoff $(b+1)n/\lambda=o(n^3)$.
+An active word at a maximum has rank at most
+$|Qa_*|+(n+\lambda|a_*|)/b$, by comparison with $a_*$.
+Its rank is also at least $(\alpha-o(1))n$, uniformly by the
+definition of $\alpha$.
+
+As in Proposition I choose a law on active words with expected
+input gradient $g$ satisfying $(z-x)g\le0$ for every feasible
+$z$. On $F$ the gradient of the individual term is
+$\psi'(m_F)$. For $z_*$ uniform of mass $n$ on $Qa_*$, every
+$z_*M_u$ has all but $o(n)$ of its output mass on points of
+multiplicity one. Indeed $|Qa_*u|=(\alpha+o(1))n$ uniformly.
+Its entries on occupied points of multiplicity one equal
+$n/|Qa_*|$. Thus
+$$
+        \Phi(z_*M_u)=n\alpha\psi(1/\alpha)+o(n),\qquad
+        \Phi(xM_u)\le n\alpha\psi(1/\alpha)+o(n)
+$$
+by concavity on the $|Qu|$ occupied positions for the latter
+bound. Taking expectations and applying the gradient inequality
+to $z_*$ also gives
+$\mathbb E\Phi(xM_u)\ge\mathbb E\Phi(z_*M_u)$. Consequently the
+expected Jensen deficit at the common level $a=1/\alpha$ is
+$o(n)$,
+$$
+      \mathbb E\sum_{F\in\mathcal P_u}
+             \frac{(m_F-a)^2}{(1+a)^2(1+m_F)}
+        =\mathbb E\sum_{F\in\mathcal P_u}
+             \big(\psi(a)+\psi'(a)(m_F-a)-\psi(m_F)\big)
+        =o(n).
+$$
+Cauchy–Schwarz and $\sum_F(1+m_F)\le2n$ give (AE3).
+
+Comparison of $wu$ with $u$ and the gradient inequality for
+$xM_w$ give, with $t_F=xM_w b_F$,
+$$
+       \mathbb E\sum_{F\in\mathcal P_u}
+             \frac{(t_F-m_F)^2}{(1+m_F)^2(1+t_F)}
+                                       \le\lambda|w|.              \tag{AE6}
+$$
+Here a rank decrease contributes with favourable sign. Use
+Cauchy–Schwarz again, now on $m_F\le K$, proving (AE4).
+
+For the second version take $a_*$ attaining $r(n^q)$,
+$b=\log(2n)$ and $\lambda=n^{1-q}$. The upper estimate for
+the rank still gives $(R(q)+o(1))n$. All lengths used for
+the lower rank bounds are at most $(b+2)n^q$. Continuity at
+$q$ gives the same lower bound by comparison with $n^{q+\epsilon}$
+for each fixed $\epsilon>0$. This proves the lemma. $\square$
+
+<a id="global-rank-comparison"></a>
+### A comparison at two cuts
+
+Fix lengths $t\ge n^{1+\gamma+\epsilon}$ for some fixed
+$\epsilon>0$. Let $a_t$ attain $r_t=r(t)$, $A_t=Qa_t$ and
+$c_t(F)=|A_t\cap F|$. Fix a real $D>2$ and write
+$d_t=r_t-r(Dt)$. In (AD1) take
+$T=\lceil 6n\log(2n)\rceil$. Then $T\Delta=o(t)$ and
+$|a_t v a_t|\le Dt$ whenever $|v|\le T\Delta$. The row $y_t$
+given by that lemma is independent of $u$ in Lemma LX.
+Thus for **each sign** $\pm$,
+$$
+ \mathbb E_u\sum_{F\in\mathcal P_u,\ m_F\le K}
+        \big[\pm(c_t(F)-r_t m_F/n)\big]_+
+           \ \le\ d_t+C'_K\sqrt{n\lambda t}+n^{-4}.                 \tag{AE7}
+$$
+Indeed $y_t$ and $(n/r_t)\mathbf1_{A_t}$ have equal mass.
+The positive and negative parts of their difference have equal
+norm, each at most $(n/r_t)d_t+n^{-4}$ by (AD1). Sum on
+disjoint sets and use (AE4) with $|a_t|+T\Delta\le2t$.
+The notation $[x]_+$ means $\max(x,0)$.
+
+*Proof of (AE1).* Use Lemma LX at $\alpha$ and take $K>2/\alpha$.
+For $t=n^p$ at a continuity point, $d_t=o(n)$ and
+$\sqrt{n\lambda t}=o(n)$. By (AE3) and (AE7), all but $o(n)$
+fibres in expectation have counts $c_t(F)$ within $o(1)$
+of $R(p)/\alpha$, taking the tolerance to zero sufficiently
+slowly. The number of fibres in expectation is of linear order.
+The count is an integer, proving (AE1). Use the version at $q$
+to get $R(p)/R(q)$, since $\sqrt{n\lambda t}=n^{1+(p-q)/2}$.
+Monotonicity and the finiteness of the possible integers give
+the assertion about the intervals. $\square$
+
+Now work in a closed subinterval of an open interval of constancy
+in $(1+\gamma,3)$. For arbitrary $s\le t$ with both logarithms
+to base $n$ in this subinterval, the preceding estimates are
+uniform, by comparison with two fixed interior powers just
+outside it. Use the first version of Lemma LX. Apart from
+$o(n)$ fibres in expectation, $c_s(F)=c_t(F)$ and $m_F\le K$.
+The **total** expected mass on the excluded fibres is $o(n)$
+by (AE3). On the retained fibres,
+$$
+        (r_s-r_t)m_F/n
+                =(r_s m_F/n-c_s(F))+(c_t(F)-r_t m_F/n).
+$$
+Using one sign at $s$ and the other at $t$ in (AE7) gives
+$$
+       (1-o(1))(r_s-r_t)
+               \le d_s+d_t+n^{o(1)}\sqrt{t/n}.                     \tag{AE8}
+$$
+The leading coefficient of each rank difference on the right
+is one. The law on partitions is common to both cuts.
+
+### Growth of a rank loss inside an interval
+
+*Proof of (AE2).* Fix $2<D<4$. Choose $\epsilon>0$ so
+$[p-2\epsilon,q+\epsilon]$ lies in the open interval.
+Use $t_j=D^j n^p$, $r_j=r(t_j)$ and $d_j=r_j-r_{j+1}$
+for $-I\le j\le J$, where
+$$
+       I=\lfloor\epsilon\log_D n\rfloor,\qquad
+       J=\lfloor(q-p)\log_D n\rfloor .
+$$
+All uses of (AE8) are within its uniform range. It suffices
+to treat $d_0\ge1$. Choose a fixed $C$ with
+$(1+C)^I>n$ for large $n$. Some $-I\le i<0$ satisfies
+$$
+                          d_i\le C\sum_{h=i+1}^0 d_h .
+$$
+Otherwise the successive backward sums from $d_0$ grow by
+a factor greater than $1+C$ at each step, exceeding $n$.
+Write $S_j=\sum_{h=i+1}^j d_h$ for $j\ge0$. Apply (AE8) to
+$t_i,t_{j+1}$ for $0\le j<J$. Its left side is
+$(1-o(1))(d_i+S_j)$ and $d_i\le C S_j$. Thus for
+some $a_n=2-o(1)$, uniformly in $j$,
+$$
+             S_{j+1}\ge a_n S_j
+                    - n^{o(1)} n^{(p-1)/2}D^{(j+1)/2}.
+$$
+Solve backwards using $S_J\le n$. The error series is
+geometric with ratio $\sqrt D/a_n$ bounded below one for
+large $n$. It follows that
+$$
+        d_0\le S_0\le
+          n^{\,1-(q-p)\log_D 2+o(1)}
+                       +n^{(p-1)/2+o(1)} .
+$$
+Since $r(n^p)-r(2n^p)\le d_0$, letting $D$ decrease to two
+proves (AE2). $\square$
+
+<a id="global-selector-exponent"></a>
+## The width of a constant interval bounds selector lengths
+
+**Theorem LXI.** Keep the hypotheses of Theorem LIX.
+Suppose $1+\gamma<p<2$, $p<q<3$ and $p,q$ are in a common
+open interval of constancy of $R$. Write
+$$
+                    \beta=\min\{q-p,(3-p)/2\}.                      \tag{AE9}
+$$
+For any fixed $0<\eta<\beta$, no target of Proposition I admits a
+selector of length at most $n^{1+\eta}$ for large $n$.
+The same conclusion holds for any nonempty proper target $F$
+with a row $x\ge0$ of mass $n$ and constants $M,L,\sigma>0$
+independent of $n$ satisfying
+$$
+       x(F)\le M,\qquad |xM_w b_F-x(F)|\le L\sqrt{|w|}/n
+                                  \qquad(|w|\le\sigma n^2).         \tag{AE10}
+$$
+In particular the target and row used to test a selector may be
+different from those used to obtain (AE2).
+
+*Proof.* Take $X=Qa$ of minimum rank within $n^p$ letters.
+By the proof of (AE2), for any fixed $D$ sufficiently close
+to two from above the loss $r(n^p)-r(Dn^p)$ is at most
+$n^{1-\beta'}$ with some $\eta<\beta'<\beta$ for large $n$.
+Apply (AD1) to the row in (AE10), using
+$T=\lceil 6n\log(2n)\rceil$. With $\rho=n/|X|$ the row $y$
+is supported on $X$ and satisfies
+$$
+             \|y-\rho\mathbf1_X\|_1=O(n^{1-\beta'}).
+$$
+For $E=\{i\in X:|y(i)-\rho|>1/\log(2n)\}$ this gives
+$|E|=O(n^{1-\beta'}\log(2n))$. On tests
+$X\cap w^{-1}F$ of any prescribed subquadratic length
+that miss $E$, the count is bounded and
+$$
+                 \rho\,|X\cap w^{-1}F|=x(F)+o(1).
+$$
+Indeed (AE10) applies to the mixture defining $y$ and all
+the entries used in the count are at least $1-o(1)$.
+The counts are therefore identical whenever such tests exist.
+
+Suppose $Qv\cap F=\{p_*\}$ for $|v|\le n^{1+\eta}$.
+Routing a largest atom into $F$ gives $x(F)\ge1-o(1)$,
+and routing any atom after a word into $F$ gives a bounded
+maximum mass throughout a fixed quadratic window. Thus
+$P=v^{-1}F=v^{-1}\{p_*\}$ is unavoidable through a fixed
+quadratic window and (AA12) gives (AA13) there after a
+possible constant reduction. The rank of $v$ is at least two.
+Since $|E|(|v|+n)=o(n^2)$, (AC2) gives an inconsistent
+certificate on $X$ missing $E$ with all lengths $o(n^2)$.
+Appending $v$ to those tests gives tests of $F$. Their common
+count is positive, so a constant row solves the equations,
+a contradiction. $\square$
+
+<a id="global-third-representative"></a>
+### Three representatives in the first interval for small diameter
+
+**Corollary LXII.** Suppose $\Delta=n^{o(1)}$. On the first
+open interval of constancy just to the right of $1$,
+$$
+                            R(1+)\ge3\alpha .                       \tag{AE11}
+$$
+In fact for all sufficiently small fixed $\xi>0$, every target
+satisfying (AE10) meets every image of length at most $n^{1+\xi}$
+in at least two points. On an image attaining $r(n^{1+\xi})$,
+all but $o(n)$ of the targets from Proposition I meet it in at
+least three points.
+
+*Proof.* The first interval exists by (AE1) and monotonicity.
+Fix $p,q$ in it with $p<2$, and fix $0<\eta<\beta$ in (AE9).
+Take $0<\xi<\eta$ with $1+\xi$ in the interval. Apply (AE10)
+and Theorem LXI for the first assertion about the targets.
+For the minimum image $X=Qa$ at $n^{1+\xi}$, (AD1) with
+$T=\lceil 6n\log(2n)\rceil$ has right hand side $o(n)$
+by continuity of the rank density. Apply (AD2) to get
+$|X|x(F)/n=|X\cap F|+o(1)$ except on $o(n)$ targets.
+If this count is two, (AD11) holds with $T=\lceil Cn\rceil$
+for a sufficiently large fixed $C$. By Theorem LVIII some
+word of length $O(n^{1+\xi}\log(2n))\le n^{1+\eta}$ hits $F$
+in fewer than two points. This contradicts (AE10) or
+Theorem LXI. Now sum the counts over the disjoint family
+and let the tolerance in Proposition I decrease. $\square$
+
+<a id="global-width-one"></a>
+### The possible length of a constant interval
+
+**Corollary LXIII.** For continuity points
+$1+\gamma<p<q-1$ with $q<3$,
+$$
+                         R(p)\ge2R(q).                               \tag{AE12}
+$$
+In particular every open interval of constancy in $(1+\gamma,3)$
+has length at most one.
+
+*Proof.* Take the version of Lemma LX at $q$, with
+$K>2/\alpha$. On any prescribed window of length
+$H=n^{p+o(1)}$, the discrepancy of some nonempty proper
+target $F$ with $m_F=1/R(q)+o(1)$ satisfies
+$$
+                  \max_{|w|\le H}|xM_w b_F-m_F|=o(1).
+$$
+To see this use the common determinant design of Proposition I
+for the rows $xM_w-x$. By (AE6), for any fixed $e>0$ a fibre
+with $m_F\le K$ and maximum discrepancy $D_F\ge e$ contributes
+at least
+$$
+                 \frac{D_F^2}{n(1+K)^2(1+K+D_F)}
+$$
+to the left side averaged over the design, before averaging
+over $u$. Hence the expected number of these fibres is at
+most $O_{K,e}(n\lambda H)=o(n)$. Use (AE3) with tolerances
+decreasing slowly. The mass is bounded away from zero and
+properness follows also from the rank lower bound for $u$.
+
+Take $X=Qa$ attaining $r(n^p)$, $T=\lceil 6n\log(2n)\rceil$
+and $l=|a|+T\Delta$. The window can include $n+bl+2|a|$
+for $b=10\lceil\log_2(n+1)\rceil$. If $R(p)=R(q)$ then
+(AD6) gives $\mathbb E |U_{sw}|\le 1+1/16$ for large $n$.
+Every $U_t$ through $n+bl$ is nonempty by testing $at$.
+The contraction without the antichain, as in (AD10), is
+impossible. The integer ratio in Theorem LIX now gives
+(AE12). $\square$
+
+<a id="global-two-group-rounding"></a>
+## Simultaneous rounding when a test reads at most two exceptional groups
+
+The deletion argument in (AC2) handles a selector. For a
+word retaining two outputs we instead combine exceptional
+inputs until every further test reads at most two resulting
+groups. A second threshold makes the rounding consistent
+between tests. For a real number $z$ put
+$\|z\|_{\mathbb R/\mathbb Z}=\min_{m\in\mathbb Z}|z-m|$.
+
+**Lemma LXIV.** Let $D\ge1$ and let a finite list of nonnegative
+numbers $z_i$ satisfy $\sum_i\|z_i\|_{\mathbb R/\mathbb Z}\le D$.
+There is a single rounding $z_i\mapsto z'_i$ into nonnegative
+half-integers with the following property. For every set $I$
+of at most two indices and every integer $h$,
+$$
+       \left|\sum_{i\in I}z_i-h\right|\le 1/(1000D)
+                   \quad\Longrightarrow\quad
+                        \sum_{i\in I}z'_i=h .                       \tag{AF1}
+$$
+
+*Proof.* Put $\epsilon=1/(1000D)$. Of the numbers
+$d_i=\|z_i\|_{\mathbb R/\mathbb Z}$ at most $10D$ are at least
+$1/10$. Choose $t\in[1/8,1/5]$ at distance greater than
+$\epsilon$ from all $d_i$. The excluded length in that
+interval is at most $20D\epsilon<1/5-1/8$. For $d_i<t$
+take the nearest integer, and otherwise take
+$\lfloor z_i\rfloor+1/2$. This handles a singleton in (AF1).
+For a pair satisfying the hypothesis, $|d_i-d_j|\le\epsilon$,
+so both use the same rule. In the first case the sum of the
+nearest integers is within $2t+\epsilon<1$ of $h$. In the second
+case both fractional parts lie in $[t,1-t]$ and their sum can
+be within $\epsilon$ of just the integer one. This proves (AF1).
+$\square$
+
+**Theorem LXV.** Consider a strongly connected synchronizing
+sequence and nonempty proper targets $F$. Suppose $x\ge0$ of
+mass $n$ satisfies (AE10). Let $X=Qa$ with
+$\rho=n/|X|=O(1)$ and let $y$ be a convex combination of
+$xM_s$ for $|s|\le L$, supported on $X$, with
+$$
+                 \|y/\rho-\mathbf1_X\|_1\le D,\quad D\ge1.
+$$
+Suppose $b\ge n$ and
+$$
+             D^2 L+D^4 b=o(n^2).                \tag{AF2}
+$$
+Then for all large $n$, for **every** $v,t$ with $|v|,|t|\le b$,
+$$
+                           |(Qv\cap F)t|\ge3.
+$$
+Either word may be empty.
+
+*Proof.* Write $Y=y/\rho$ and $\mu=x(F)/\rho$. Routing a
+largest atom of $x$ to $F$ gives $\mu$ bounded below by a
+positive constant. Fix
+$$
+       \epsilon=\frac{1}{1000D},\qquad
+       \tau=\frac{\epsilon}{100(M+2)},\qquad
+       E=\{q\in X:|Y(q)-1|>\tau\}.
+$$
+Then $|E|\le D/\tau=O_M(D^2)$. Uniformly for words $w$
+of length $O_M(D^2 b)$ we have
+$$
+                |YM_w b_F-\mu|=o(\epsilon) .                        \tag{AF3}
+$$
+Indeed the budget in (AE10) includes the initial $L$.
+By (AF2), $D\sqrt{L+O_M(D^2 b)}/n=o(1)$.
+
+To specify that integer, if $E$ is nonempty use (Q1) for
+$x,\mathbf1_E$ with $T=\lceil4(M+1)|E|\rceil$. Here
+$T=O_M(D^2)\le n$ for large $n$. Some suffix $s$ of length
+at most $T\Delta$ has $E\cap s^{-1}F=\varnothing$, because
+the expected count is at most $2|E|(M+1)/T\le1/2$.
+Use the empty word for empty $E$. The count
+$k=|X\cap s^{-1}F|$ is bounded by $2(M+1)$ by (AF3) and
+the lower bound $1-\tau$ on the entries used. Thus
+$|k-\mu|\le 2(M+1)\tau+o(\epsilon)$. The count $k$ is positive for
+large $n$ by (AF3) and the positive lower bound for $\mu$.
+
+Suppose now $|(Qv\cap F)t|\le2$ with $|v|,|t|\le b$.
+The set $P=v^{-1}F$ is nonempty by (AE10).
+It is proper for large $n$ whenever $Qvt$ has rank greater
+than two. This last condition follows directly from (AE10).
+Every atom of $xM_{vt}$ has bounded mass by routing it into
+$F$ in at most $n-1$ more letters. Its total mass is $n$.
+
+Construct $d$ starting at the empty word. As long as some
+word of length at most $n+2b$ strictly reduces the current
+image of $E$, append it. There are at most $|E|$ such steps
+and $|d|=O_M(D^2 b)$. Partition $E$ according to the positions
+in $Ed$. Any test with word $dwv$, $|w|\le n$, reads at most
+two of these groups. Indeed the distinct positions of $Ed$
+remain distinct under $wvt$, and each group read reaches
+$(Qv\cap F)t$. Put $z_i$ equal to the sum of the $Y$-weights
+in group $i$. Then
+$$
+       \sum_i \|z_i\|_{\mathbb R/\mathbb Z}
+           \le\sum_{q\in E}|Y(q)-1|\le D .
+$$
+Use Lemma LXIV once for this list.
+
+For each $w$ let $j$ be the number of inputs outside $E$
+in $X$ read by $dwv$, and $I$ the set of groups read.
+Again $j\le 2(M+1)$. Thus
+$$
+        \left|\sum_{i\in I}z_i-(k-j)\right|
+                    \le 4(M+1)\tau+o(\epsilon)\le\epsilon.
+$$
+It follows that $j+\sum_{i\in I}z'_i=k$ exactly. On $Xd$ put
+one unit for each input of $X\setminus E$ at its final
+position, and add $z'_i$ at the position of group $i$.
+After division by $k$ this row solves the incidence equations
+for $P$ through length $n$, a contradiction. $\square$
+
+<a id="global-fourth-representative"></a>
+### Ruling out the first three integer ratios
+
+**Theorem LXVI.** In Theorem LIX take a continuity point
+$1+\gamma<p<2$. The following restrictions hold.
+$$
+  \begin{array}{c|c}
+     \text{range} & \text{necessary rank density}\\ \hline
+     p<2     & R(p)\ge 2\alpha\\
+     p<3/2   & R(p)\ge 3\alpha\\
+     p<6/5   & R(p)\ge 4\alpha .
+  \end{array}                                                       \tag{AF4}
+$$
+In particular for $\Delta=n^{o(1)}$ the factor in (AE11)
+can be raised to four.
+
+*Proof.* By (AE12) and monotonicity the first row holds, taking
+any continuity point $q$ with $p+1<q<3$.
+Suppose $R(p)/\alpha=k\in\{2,3\}$. At every later continuity
+point below $2$ the ratio is a divisor of $k$ and is at least
+two. Hence $R$ is constant from $p$ up to $2$, and $p$ lies
+in the interior of this interval of constancy on the left as
+well. For $X=Qa$ attaining $r(n^p)$ the argument of (AE2),
+using $q$ arbitrarily close to $2$, gives the following.
+For each sufficiently small fixed $\xi>0$, (AD1) applied to
+any row $x\ge0$ of mass $n$ gives a row $y$ with
+$$
+            L\le 2 n^p,\qquad
+            \|y/\rho-\mathbf1_X\|_1\le n^{p-1+\xi},
+                        \qquad \rho=n/|X|.                          \tag{AF5}
+$$
+Use the factor $D>2$ of (AE7) sufficiently close to two
+and $T=\lceil 6n\log(2n)\rceil$ in (AD1). In this range
+$1-2+p=p-1>(p-1)/2$.
+
+For the particular count $k$ take the law in the first part
+of Lemma LX,
+using the determinant design as in (AE12) through any
+prescribed length $n^{2-\xi}$. It gives a target with
+$x(F)=1/\alpha+o(1)$ and
+$$
+      |xM_w b_F-x(F)|\le n^{-1+o(1)}\sqrt{|w|}
+                                  \qquad(|w|\le n^{2-\xi}).        \tag{AF6}
+$$
+Here is the choice in detail. Apply the design to
+$(xM_w-x)/\sqrt{|w|}$ on nonempty words in this window.
+As in (K1) a bounded-mass fibre whose maximum normalized
+discrepancy is at least $g=n^{-1+\xi/4}$ contributes at
+least $c g^2/n$ to (AE6) divided by length and averaged
+over the design, since $\sqrt{n^{2-\xi}}g\le1$.
+The expected number of these fibres is $O(n\lambda/g^2)=o(n)$.
+One can take $g=n^{-1+o(1)}$ with $g^2/\lambda\to\infty$
+and the same window. By (AE3) a positive density of fibres
+of one partition has (AF6) and mass $1/\alpha+o(1)$.
+Apply (AF5) to this same row. All but $o(n)$ of these
+disjoint fibres have
+$|X\cap F|=k$, by summing the absolute errors on $X$
+and using (AF6) on the words defining $y$.
+
+For any one of these targets, (AD11) holds with
+$T=\lceil Cn\rceil$ for sufficiently large fixed $C$, since
+$|X|x(F)/n=k+o(1)$. Thus a word $v$ of length $n^{p+o(1)}$
+hits $F$ in at most $k-1$ points. It hits at least one by
+(AF6). For $k=2$ and $p<3/2$ use the same grouping argument
+as in Theorem LXV with a single output. From (AF5) at most
+$O(n^{p-1+\xi}\log n)$ inputs have weight
+differing from one by more than $1/\log n$ after division
+by $\rho$. Stabilize their positions at cost
+$n^{2p-1+\xi+o(1)}$ as in Theorem LXV. A test ending in
+$v$ sees at most one group. Round each group weight to
+the nearest integer. The sum on each test before rounding
+differs from $k$ by $o(1)$, and its other contributions
+are within $o(1)$ of a bounded integer count. The rounded
+row therefore gives exactly $k$ on every test, contradicting
+the incidence lemma as before.
+For $k=3$ and $p<6/5$ apply the proof of Theorem LXV with
+$D=n^{p-1+\xi}$, $b=\lceil n^{p+\xi}\rceil$ and $t$ empty.
+Here $D^4 b=O(n^{5p-4+5\xi})$. The two strict conditions
+$2p-1<2$ and $5p-4<2$ in the respective cases give a
+power of slack. In each application choose $\xi$ so small
+that all costs are at most $n^{2-2\xi}$. Then (AF6) supplies
+all the required estimates in place of (AE10). This proves (AF4). $\square$
+
+<a id="global-orbit-fans"></a>
+## Growth of the orbit of every pair that stays separate
+
+The next argument uses a protected output as a possible **new**
+neighbour of a point. Saturation of the number of independent
+neighbours gives a linear identity for every word through length
+$2n$. Testing that identity at a reset gives a contradiction.
+Only the separation part of (AA13) is required.
+
+**Theorem LXVII.** Let a strongly connected synchronizing automaton
+have a word $v$, a point $p\in Qv$, and a positive integer $B$ with
+$$
+              pw\notin(Qv\setminus\{p\})w\qquad(|w|\le B).          \tag{AG1}
+$$
+Put $l=2n+|v|$. Let $a,b$ be any two states with $\mu(a,b)>B$.
+For every $0\le i\le\lfloor B/l\rfloor$ there are a state $x$
+and $i+1$ different states $y_j$ with
+$$
+   (x,y_j)=(aw_j,bw_j),\qquad |w_j|\le il,
+   \qquad \{x,y_1,\ldots,y_{i+1}\}
+       \text{ independent through }B-il .                           \tag{AG2}
+$$
+Independence through $h$ means injectivity under each word of
+length at most $h$. One can prescribe $x$ at the cost of adding
+$\Delta$ to the length and subtracting $\Delta$ from the
+independence horizon whenever $il+\Delta\le B$.
+
+*Proof.* Let $E_i$ be the directed relation of all $(aw,bw)$
+with $|w|\le il$. It has no loops. Let $d_i$ be the largest
+size of a set $S$ of outneighbours of one $x$ in $E_i$ such
+that $\{x\}\cup S$ is independent through $B-il$. Then
+$d_0=1$ and the numbers are nondecreasing. Suppose
+$d_i=d_{i+1}$ and take a maximizing $x,S$ at time $i$.
+Write $P=\{q:(q,p)\in E_{i+1}\}$. Every word $u$ of
+length at most $2n$ satisfies
+$$
+        \mathbf1_S M_{uv} b_{\{p\}}= e_x M_{uv} b_P .               \tag{AG3}
+$$
+Indeed the left side is zero or one by independence. If one,
+the corresponding pair gives $xuv\in P$. Conversely if
+$xuv\in P$ but $p\notin Suv$, then $p\ne xuv$ by the absence
+of loops. Adjoin $p$ to $Suv$. The old points, including
+$xuv$, stay separate through $B-(i+1)l$, and (AG1) keeps
+$p$ separate from all of them. This contradicts maximality
+at time $i+1$.
+
+The rows $(\mathbf1_S M_u,e_x M_u)$ span a space of dimension
+at most $2n$. Starting with one row at length zero, equality
+of consecutive spans gives invariance under all letters acting
+on both factors. The rows through $2n$ therefore span all rows.
+Equation (AG3) extends to all $u$. Take $u$ resetting to any
+preimage of $p$ under $v$. The two sides are $|S|$ and zero,
+respectively. This proves strict growth, hence (AG2). A common
+route starting at $x$ gives the prescribed first coordinate.
+$\square$
+
+In particular Theorem XLIX gives some $\xi>0$ on a subsequence of
+every cubic family such that every pair with $\mu>B$ has at
+least $n^{\xi-o(1)}$ independent partners at **each** prescribed
+first coordinate, reachable in at most $B/2$ letters and still
+independent through $B/2$. Here $B=n^{2-o(1)}$ is the horizon
+in Theorem XLIX. With a linear $|v|$ and quadratic $B$ the
+number is linear. The words reaching the different partners
+can be different.
+
+<a id="global-small-transversals"></a>
+### A bound for the possible companions of one point
+
+**Lemma LXVIII.** In a finite family of sets of size at most
+$k\ge1$, the union of all inclusion-minimal transversals of
+size at most $h\ge1$ has size at most
+$$
+                    D(k,h)=(2k-1)\binom{k+h-1}{k}.                  \tag{AG4}
+$$
+A transversal meets every member of the family.
+
+*Proof.* For each point $z$ of the union take such a transversal
+$C_z$ and a witness $A_z$ with $A_z\cap C_z=\{z\}$. Join
+two points if either lies in the witness of the other. Every
+induced subgraph has average degree at most $2(k-1)$ by counting
+the witnesses, so a greedy colouring uses $2k-1$ colours. In
+one colour class the pairs $(A_z,C_z\setminus\{z\})$ are
+disjoint within each pair and intersect across every two
+pairs in both orders. In a uniform random ordering the events
+that all points of $A_z$ precede all points of
+$C_z\setminus\{z\}$ are therefore disjoint. Each probability
+is at least $1/\binom{k+h-1}{k}$. Sum and then take all colours.
+$\square$
+
+**Theorem LXIX.** Assume (AG1). Let $Y=Qd$ and $A,F$ be
+nonempty. Suppose every set $Y\cap w^{-1}F$ through length
+$H$ has size at most $k$, with $k\ge1$. Let $h\ge1$ and put
+$$
+      L=|d|+D(k,h)(2n+|v|),\qquad
+                \Delta+hL\le H\le B .                              \tag{AG5}
+$$
+For every set $Z$ of at most $h+1$ points independent through
+$H$, and every $a\in Z$, there is a word $w$ with
+$$
+            |w|\le\Delta+hL,\quad aw\in A,\quad (Z\setminus\{a\})w\cap F=\varnothing. \tag{AG6}
+$$
+Here $Z$ may start anywhere in $Q$. Taking $A=F$ selects
+one input, while $A=\{q\}$ prescribes the output of that input.
+
+*Proof.* Suppose (AG6) fails. Then $C=Z\setminus\{a\}$
+has the following property for $R=\Delta+hL$,
+$$
+       au\in A\quad\Longrightarrow\quad Cu\cap F\ne\varnothing
+                                      \qquad(|u|\le R).             \tag{AG7}
+$$
+The set $C$ is nonempty by a route into $A$. Whenever
+$|s|\le L$, the point $as$ and the set $Cs$ have (AG7)
+through $R-L$. If some such $s$ allows a proper subset of
+$Cs$ in this assertion, replace the point and set by that
+pair and decrease $R$ by $L$. Independence through the
+remaining horizon is preserved. Each step removes at least
+one companion. A route of length at most $\Delta$ always
+excludes an empty set. Thus after at most $h-1$ steps we have
+a pair, again written $a,C$, with $R\ge\Delta+L$ for which
+every $Cs$ is inclusion-minimal at its new point $as$ for
+the **same** remaining length $R-L$, for all $|s|\le L$.
+
+Fix $b\in C$. Use (AG2) with horizon $R$ and $i=D(k,h)$
+on this pair, and append $d$ to every word. This gives
+$D(k,h)+1$ choices of $s$ of length at most $L$, with a
+common first point $x=as$ and different second points $bs$.
+Distinctness after $d$ follows from the remaining independence.
+Now $Cs\subseteq Y\setminus\{x\}$ is an inclusion-minimal
+transversal of the one family
+$$
+ \left\{ (Y\cap u^{-1}F)\setminus\{x\}:
+                      xu\in A,\quad |u|\le R-L\right\}.
+$$
+Its members have size at most $k$. For $A\subseteq F$ a bound
+of $k+1$ on the original tests suffices. All the different points
+$bs$ belong to the union in (AG4), a contradiction. $\square$
+
+<a id="global-few-exceptions"></a>
+### Removing an arbitrary fixed bound on the number of outputs
+
+**Theorem LXX.** On a strongly connected synchronizing sequence
+assume (AG1), and take nonempty proper $F$ with $|F|\le j$ for
+some fixed $j$. Let $X=Qa$, and let a nonnegative row $y$
+supported on $X$ satisfy, for fixed $0<c_0\le M$,
+$$
+       yM_w b_F=c+o(1),\qquad c_0\le c\le M,\qquad |w|\le B,        \tag{AG8}
+$$
+uniformly. Suppose outside $E\subseteq X$ every entry of $y$
+is within uniform $o(1)$ of a **positive integer**. Put
+$h=\max(1,|E|)$ and $k=j+\lceil 2(M+1)\rceil$. Then
+$$
+                h|a|+h^{k+1}(n+|v|)=o(B)                          \tag{AG9}
+$$
+is impossible. In particular if $B=n^{2-o(1)}$ and
+$|a|+|v|\le n^{2-\xi}$ for a fixed $\xi>0$, a subpower
+number of exceptions is impossible. The conclusion also
+holds with a fixed output bound $|Ft|\le j$ for a word $t$
+of length $o(B)$.
+
+*Proof.* Use a shorter horizon, say $\lfloor B/3\rfloor$.
+As in (AC2), successively route each current position of an
+exceptional input into $v^{-1}\{p\}$ and apply $v$. Let $s$
+be the resulting word of length at most $h(\Delta+|v|)$.
+Distinct points of $Z=Es$ stay separate from all other
+points of $Y=Xs=Qas$ through the shorter horizon by (AG1).
+The same holds after an extra $|t|$ letters, taking $t$ empty
+when $|F|\le j$. Thus every test on $Y$ through the shorter
+horizon has at most $j$ hits on $Z$, since the hits go to
+$Ft$ after appending $t$. The other points of $Y$ have
+mass at least $1-o(1)$ in $yM_s$. There are at most
+$2(M+1)$ of them in any such test by (AG8). Their masses
+are uniformly within $o(1)$ of integers. Indeed each point
+of $Y$ receives bounded total mass by routing it to $F$
+in at most $\Delta$ letters, hence at most $2(M+1)$
+contributions from $X\setminus E$.
+
+First $c$ is within $o(1)$ of a positive integer $m$. If
+$Z$ is empty, use the empty test word. Otherwise put $P=v^{-1}\{p\}$.
+It is proper, since a reset $v$ followed by a route outside
+$F$ contradicts (AG8). Through length $n$ each inverse of
+$P$ contains at most one point of $Z$, by independence
+after appending $v$. The incidence lemma applied to
+$\mathbf1_Z$ on $Z$ gives a word $r$ of length at most $n$ with
+$Zr\cap P=\varnothing$. Thus $Zrv\cup\{p\}$ is independent
+through $\lfloor B/4\rfloor$ by (AG1). Apply Theorem LXIX
+to this set with $A=F$, image $Y=Qas$ and horizon
+$\lfloor B/4\rfloor$, selecting $p$. Indeed (AG9) and
+$D(k,h)=O_k(h^k)$ give (AG5) also with $d=as$. The
+resulting word after $rv$ misses $Z$ on the test of $F$.
+In both cases (AG8) gives the assertion about $m$.
+
+For each point of $Z$ separately, use Theorem LXIX on $Z$
+itself with the same $Y$ to select that point. By (AG8)
+its mass in $yM_s$ must be within uniform $o(1)$ of an
+integer, by subtracting the other contributions from the
+test value. This proves the estimate on all of $Y$. Round
+every mass there to a nearest integer. Each test through
+length $n$ reads at most $k$ such entries, so its new sum
+equals $m$ exactly. Divide by $m$ and apply the incidence
+lemma. $\square$
+
+<a id="global-first-rank-drop"></a>
+### A strict rank drop before quadratic time at small diameter
+
+**Corollary LXXI.** If a strongly connected cubic sequence has
+$\Delta=n^{o(1)}$, then on the extracted profile of Theorem LIX
+there are continuity points $1<p<q<2$ with
+$$
+                          R(p)\ge 2R(q).                            \tag{AG10}
+$$
+In particular $R(1+)/\alpha$ is a composite integer.
+
+*Proof.* Otherwise $R$ is constant on $(1,2)$ by (AE1).
+Take (AG1) from Theorem XLIX with $B=n^{2-o(1)}$ and
+$|v|\le n^{2-\xi}$ for some fixed $\xi>0$. Decrease $B$ to
+a smaller $n^{2-o(1)}=o(n^2)$ if necessary. Take a row $x$
+and a target $F$ of bounded size and mass from Proposition I.
+The diameter hypothesis and (AF5) give an image $X=Qa$
+at a power $p>1$ as close to one as desired, and a convex
+combination $y$ of the rows $xM_u/\rho$ with $|u|\le 2n^p$,
+$\rho=n/|X|$, such that
+$$
+                \|y-\mathbf1_X\|_1\le n^{p-1+\epsilon}
+$$
+for any sufficiently small fixed $\epsilon>0$ and all large
+$n$. Only constancy from $p$ up to $2$ is used in deriving
+(AF5). The hypothesis (AG8) holds with $c=x(F)/\rho$,
+bounded below by a positive constant by routing a largest
+atom into $F$ and using $\rho\le 2/\alpha$ for large $n$.
+Use threshold $1/\log(2n)$ for the exceptional coordinates.
+Here $h\le 1+n^{p-1+\epsilon}\log(2n)$ and $k$ is bounded
+independently of $p$. Choose $p-1,\epsilon$ so small that
+$(k+1)(p-1+\epsilon)<\min(\xi,1/2)$ and $p<3/2$.
+Then (AG9) holds, a contradiction. Thus two distinct values
+occur. The latter is at least $2\alpha$ by (AE12) and divides
+the former, proving the last assertion. $\square$
+
+<a id="global-prescribed-point"></a>
+### A prescribed output with simultaneous exclusions in arbitrary diameter
+
+**Corollary LXXII.** On every strongly connected cubic sequence
+pass to the subsequence of Theorem XLIX with parameter
+$0<\xi\le1$. For each fixed $h\ge1$ put $\eta=\xi/(4h+4)$.
+For all sufficiently large $n$ let $Z$ be any set of at most
+$h+1$ points independent through $N=\lfloor n^{2-\eta}\rfloor$.
+For every $a\in Z$, $q\in Q$ and $F\subseteq Q$ of size
+at most $n^\eta$ there is a word $w$ with
+$$
+              |w|\le N,\qquad aw=q,\qquad
+                     (Z\setminus\{a\})w\cap F=\varnothing.         \tag{AG11}
+$$
+One may give each of the other inputs its own forbidden set
+of size at most $n^\eta$.
+
+*Proof.* Use the atom bound in (K1), as in (AA4). Take the
+union of the forbidden sets, adjoining one arbitrary point
+if empty. In Theorem XLIV use singleton targets and
+$T=\lfloor n^{1-3\eta/2}\rfloor$. This gives $Y=Qd$
+with $|d|=o(N)$ and all inverse tests of the union through
+$N$ have size at most $k=n^{5\eta/2+o(1)}$ on $Y$, using
+the sum of the singleton bounds. For fixed $h$,
+$D(k,h)=O_h(k^h)$ and
+$$
+          D(k,h)(2n+|v|)
+                  \le n^{2-\xi+(5h/2)\eta+o(1)}=o(N).
+$$
+Thus (AG5) holds with $H=N$, using $N\le B$ for large $n$.
+Take $A=\{q\}$ in (AG6). $\square$
+
+<a id="global-conditional-spreading"></a>
+### Averaging with one prescribed coordinate
+
+The same growth argument allows a simpler budget for a bounded
+output set. Work with a distribution of prefixes for which the
+first input has **one deterministic image**. Each use of (AG2)
+spreads one part of the remaining row while keeping this
+property. The spread previously obtained persists under every
+allowed continuation.
+
+**Theorem LXXIII.** Assume (AG1), put $l=2n+|v|$, and let
+$a,q\in Q$, $C\subseteq Q\setminus\{a\}$, $|C|\le h$,
+$h\ge1$. Let $F$ be nonempty and $|Ft|\le j$ for some word $t$
+and integer $j\ge1$. Set
+$$
+             L=(2hj+1)(\Delta+|t|+4hj l).
+$$
+If $L+|t|\le H\le B$ and $\mu(a,b)>H$ for each $b\in C$,
+there is a word $w$ with
+$$
+                 |w|\le L,\qquad aw=q,\qquad Cw\cap F=\varnothing. \tag{AG12}
+$$
+The points of $C$ may merge with one another.
+
+*Proof.* Suppose every word of the stated length taking $a$ to $q$
+sends at least one companion into $F$. Start with the empty word
+and the row $\mathbf1_C$. As the prefix law changes, keep its
+expected companion row split into an unused part and portions
+already spread. All prefix choices in a given law take $a$ to the
+same point. Track an upper bound $s$ on the lengths used so far.
+A portion of mass $b$ already spread contributes at most
+$b j/m$ to $F$ after **any** further word of length at most
+$L-s$, where $m=4hj$. The property is preserved by appending
+any independent random word, increasing $s$ by its length bound.
+Initially the unused row has mass $|C|$.
+
+Route the common first point to $q$ in at most $\Delta$ letters.
+By the supposition the total expected count in $F$ is at least
+one. The spread portions contribute at most $h j/m=1/4$.
+Since $|Ft|\le j$, one fibre of $t$ on $F$ carries unused mass
+at least $3/(4j)$.
+Append $t$ to all prefixes and add its cost to $s$. At the
+point $z$ receiving that mass set aside $1/(2j)$ units of the
+unused row. The pair $(qt,z)$ occurs for at least one original
+companion in a realization of this law. Thus its merge time
+exceeds $H-s$.
+
+Use (AG2) with horizon $H-s$ and $i=m-1$ on $(qt,z)$. Append
+an independent uniform choice from its $m$ words, charging
+$(m-1)l$ letters. All new first images coincide. The part
+set aside is now uniform on $m$ points independent through
+the remaining horizon. For every allowed continuation followed
+by $t$ these points still have distinct images, since
+$L+|t|\le H$. At most $j$ can therefore reach $F$ before the
+final $t$. This proves the required bound on the new spread
+portion. The use of a common independent choice transports
+the whole row and preserves all earlier bounds.
+
+The budget permits $2hj+1$ steps, each setting aside
+$1/(2j)$ unused mass, exceeding the initial mass at most $h$.
+This contradiction proves (AG12). $\square$
+
+**Consequence for Theorem LXX.** For fixed $j$ one may replace
+(AG9) by
+$$
+                  h^2(n+|v|)+h|t|=o(B).                            \tag{AG13}
+$$
+Keep the routing of $E$ and the extra point in the proof of
+Theorem LXX. Each time (AG6) was used to select one point,
+apply (AG12) to it with any $q\in F$ and the other points as
+$C$. Their separation through $\lfloor B/4\rfloor$ suffices
+by (AG13). The cost of constructing $X$ has already been
+accounted for in (AG8). In particular when $B=n^{2-o(1)}$,
+$|v|\le n^{2-\xi}$, $t$ empty and $0<\xi\le1$, a row as in
+(AG8) requires at least $n^{\xi/2-o(1)}$ exceptions.
 
 <a id="direct-attack-multiscale-merge-graphs"></a>
 ## Subcubic synchronization from compression on several time scales
