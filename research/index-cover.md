@@ -1,0 +1,20 @@
+# Cover bounds at high codimension · Node index
+
+[Proof routes](main-cover.md) · [All topics](../main.md)
+
+- [L-CRITICAL-CYCLE](lem-critical-cycle.md) · A graph classification used in the general reduction (proved)
+- [T-UNIFORM-COVER](thm-uniform-cover.md) · Uniform compression consequence (proved)
+- [L-RESET-SEPARATION](lem-reset-separation.md) · Separating the reset row from maximum independent sets at half density (proved)
+- [L-PRESERVED-RANK](lem-preserved-rank.md) · Preserved row rank and letter corank for maximum independent sets (proved)
+- [T-SATURATED-DEFECT](thm-saturated-defect.md) · Nested odd-cycle images exclude saturated corank at large codimension (proved)
+- [L-ODD-IMAGE](lem-odd-image.md) · A spanning odd cycle in a short-word image (proved)
+- [T-NEAR-RANK](thm-near-rank.md) · Four core types at next-to-maximum independent-set rank (proved)
+- [T-SUBDIVISION-REDUCTION](thm-subdivision-reduction.md) · Removing three cycle types from the near-maximum rank classification (proved)
+- [L-SUBDIVISION-RANK](lem-subdivision-rank.md) · Missing outputs in fully odd subdivisions of K₄ (proved)
+- [T-LARGE-COVER](thm-large-cover.md) · A stronger cover bound at every codimension m ≥ 13 (proved)
+- [L-COMMON-ESCAPE](lem-common-escape.md) · Polynomial exit from a common image core (proved)
+- [T-UNBOUNDED-DEFICIT](thm-unbounded-deficit.md) · An unbounded additive improvement in the cover bound (proved)
+- [F-STATIC-RANK](fail-static-rank.md) · Static rank one cover level below saturation (refuted)
+- [F-SAFE-RANK](fail-safe-rank.md) · Rank of full safe families in Černý automata (refuted)
+- [F-SINGLE-COLUMN](fail-single-column.md) · What a single protected preimage column misses (refuted)
+- [T-FIVE-COVER](thm-five-cover.md) · A four-cover at codimension five after excluding twenty-seven cores (computer-assisted)

@@ -1,0 +1,20 @@
+# Anchors and slow synchronization · Node index
+
+[Proof routes](main-anchors.md) · [All topics](../main.md)
+
+- [T-AFFINE-CERTIFICATES](thm-affine-certificates.md) · Binary-depth formulas: finite symbolic certificates for infinite n (computer-assisted)
+- [T-ANCHOR-DISTANCE](thm-anchor-distance.md) · Exact contiguous-anchor quotient formula (proved)
+- [D-ANCHOR-WINDOW](def-anchor-window.md) · The contiguous anchor quotient (proved)
+- [T-THREE-ANCHORS](thm-three-anchors.md) · Lower bound (proved)
+- [L-GENEALOGY-BOUND](lem-genealogy-bound.md) · A general genealogy lower bound (proved)
+- [L-LATEST-SCHEDULE](lem-latest-schedule.md) · Canonical latest schedules and rigidity of every optimum (proved)
+- [T-OPTIMAL-SPINE](thm-optimal-spine.md) · A forced actual genealogy spine, and no wasted b in any optimum (proved)
+- [L-PADDING](lem-padding.md) · A theorem for every fixed number of anchors (proved)
+- [R-ANCHOR-INCREMENTS](cor-anchor-increments.md) · Information increments, boundary regimes, and anchor placement (proved)
+- [L-HIDDEN-ORBITS](lem-hidden-orbits.md) · General orbit interpretation (any finite DFA) (proved)
+- [T-SINGLE-ANCHOR](thm-single-anchor.md) · A complete classification of one-anchor placements (proved)
+- [T-LINEAR-LAYOUT](thm-linear-layout.md) · Placement can change the asymptotic order at the same anchor count (proved)
+- [L-RESIDUE-SIMULATION](lem-residue-simulation.md) · Monotone simulation resolved by features (proved)
+- [N-ANCHOR-PRIORITY](note-anchor-priority.md) · Prior work and novelty audit (2026-09-28) (draft)
+- [C-ANCHOR-REPRODUCTION](calc-anchor-reproduction.md) · Reproduction and status map for the all-parameter sprint (computer-assisted)
+- [C-ANCHOR-EDGES](calc-anchor-edges.md) · Reproducing the structural research (computer-assisted)

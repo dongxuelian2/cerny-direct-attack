@@ -1,0 +1,20 @@
+# Compression barriers and pair profiles · Node index
+
+[Proof routes](main-compression.md) · [All topics](../main.md)
+
+- [L-CERNY-PAIR-POTENTIAL](lem-cerny-pair-potential.md) · Independent attack on the subsequent Cerny-family barrier (proved)
+- [T-CERNY-RANK-MAX](thm-cerny-rank-max.md) · Independent audit of the exact rankwise maxima (proved)
+- [T-EXCESS-BRIDGE](thm-excess-bridge.md) · Exact quadratic bridge costs for every fixed rank excess (proved)
+- [F-PAIR-INFORMATION](fail-pair-information.md) · Pair information and the direction of the Bellman dual (refuted)
+- [L-BELLMAN-DIRECTION](lem-bellman-direction.md) · Bellman LP orientation (standard reconstruction) (proved)
+- [T-THREE-POINT-BRIDGE](thm-three-point-bridge.md) · One extra state already forces a quadratic kernel bridge (proved)
+- [L-CERNY-SPECTRUM](lem-cerny-spectrum.md) · Exact barrier to terminal-window and rankwise worst-case budgets (proved)
+- [F-TERMINAL-WINDOW](fail-terminal-window.md) · Optimizing the new terminal-wedge window gives NO improvement (refuted)
+- [T-RANK-BUDGET-OBSTRUCTION](thm-rank-budget-obstruction.md) · Even exact terminal graphs cannot rescue separate worst-rank sums (proved)
+- [C-EXTREMAL-CLASSES](calc-extremal-classes.md) · Exact extremal profiles: what survives comparison (computer-assisted)
+- [F-GREEDY-ORIENTATION](fail-greedy-orientation.md) · Failures of greedy orientation and single meetings (refuted)
+- [F-LINEAR-PHASES](fail-linear-phases.md) · Rank gaps and phase lengths (refuted)
+- [F-SHORTER-BRIDGE](fail-shorter-bridge.md) · Shorter partition bridges and extremal tests (refuted)
+- [F-HARMONIC-TWO](fail-harmonic-two.md) · New harmonic coefficient obstruction (2026-09-29) (refuted)
+- [D-ACTIONS](def-actions.md) · Actions, images, kernels and reset time (proved)
+- [Q-CERNY](conj-cerny.md) · The Černý conjecture (conjectured)
