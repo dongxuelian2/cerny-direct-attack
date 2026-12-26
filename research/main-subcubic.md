@@ -31,4 +31,9 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+The [current handoff](../HANDOFF.md) gives the precise logarithmic
+gap in the [new rank comparison](../drafts/pr-subcubic-obstructions.md#first-passage-below-twice-the-limiting-rank).
+The [marked tuple construction](../drafts/pr-subcubic-obstructions.md#kernels-on-marked-tuples)
+is a separate draft route through word ranks and invariant subspaces.
+
 First examine [the three-output case](note-orbit-gap.md) or combine [both orders of extension](note-extension-orders.md) for arbitrary diameter. Independently try to control the onset time in [Q-FAST-ONSET](goal-fast-onset.md) or obtain the low-corank edge supply in [T-RELAXED-TRANSIT](thm-relaxed-transit.md) from structural information. Distinguish the corank needed to move one state from the maximum corank of all short words.

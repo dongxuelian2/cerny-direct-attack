@@ -6,6 +6,10 @@ A node's four-line interface records its ID, status, statement and direct prereq
 
 ## Global reset time
 
+For the latest work in review, start with the [research handoff](HANDOFF.md)
+and the [paper draft on cubic obstructions](drafts/pr-subcubic-obstructions.md).
+The table below lists the baseline research nodes.
+
 The [Černý conjecture](research/conj-cerny.md) asks for $\operatorname{rt}\le(n-1)^2$. It remains open. For arbitrary finite alphabets, [Theorem VIII](research/thm-one-ninth.md) gives $\limsup R_n/n^3<1/9$ (computer-assisted). The latest [draft of Theorem XVII](research/thm-five-doublings.md) gives $<111/1000$, with [the arithmetic verified](research/calc-kernel-boxes.md) and the analytic argument awaiting independent review. The uniform $o(n^3)$ problem also remains open.
 
 | Question | Start here | Next distinction |

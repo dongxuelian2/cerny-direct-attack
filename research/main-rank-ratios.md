@@ -36,4 +36,10 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The [draft on compulsory pairs](../drafts/pr-subcubic-obstructions.md#compulsory-pairs-and-rank-intervals)
+proposes an exclusion of eight followed by four. For arbitrary diameter
+see the [first passage estimate](../drafts/pr-subcubic-obstructions.md#first-passage-below-twice-the-limiting-rank)
+and the [current handoff](../HANDOFF.md). The tasks below record the
+baseline before review of that draft.
+
 For arbitrary diameter seek [a uniform comparison](note-uniform-partitions.md) below quadratic length. For subpolynomial diameter study [eight followed by four](note-orbit-gap.md) and the joint action on the two remaining outputs.

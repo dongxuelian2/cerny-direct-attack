@@ -1,6 +1,105 @@
 # Subcubic reset time · Research handoff
 
-Read [the subcubic map](research/main-subcubic.md) first. For the unrestricted target $R_n=o(n^3)$ the main missing estimate is the number of exceptional entries in a nearly integral row. The [pair-orbit map](research/main-pair-orbits.md) and [rank profile](research/main-rank-ratios.md) give the two sides of that comparison. The target remains open.
+## Resume here · 26 December 2026
+
+The unrestricted $R_n=o(n^3)$ target is open. The
+[paper draft](drafts/pr-subcubic-obstructions.md) contains eight
+arguments awaiting independent review. Its table of contents gives
+the dependency order. The earlier roadmap below records the baseline
+at revision 22d96c0. Keep draft claims separate from the established
+nodes. Work on paper first. No enumeration or formalization is needed
+for the next step.
+
+### First task for the next session
+
+Read [First passage below twice the limiting rank](drafts/pr-subcubic-obstructions.md#first-passage-below-twice-the-limiting-rank),
+especially (2), (4) and (5). The new unrestricted-diameter conclusion
+in the draft is
+$$
+     r(s)\ge (2\alpha-o(1))n \qquad (s=o(n^2/\log n))
+$$
+on an extracted strongly connected sequence with positive cubic
+ratio. Here $\alpha$ is the minimum subcubic rank density. Try to
+replace $o(n^2/\log n)$ by $o(n^2)$. Even that improvement would
+still leave the unrestricted reset problem open.
+
+1. Take the [fixed-price word](research/cor-cubic-price.md) $u$,
+   $Z=Qu$, $R=|Z|$ and $e=P|u|/n^2$ for sufficiently large fixed
+   $P$. Assume a word $a$ of length $s=o(n^2)$ leaves a linear
+   number of fibres of $u$ with one representative in $Qa$.
+   This follows if $r(s)/n$ stays strictly below $2\alpha$.
+2. The draft gives $e=O(1+(s+n\Delta)\log n/n^2)$ by contracting
+   against the nonsingleton fibres and applying
+   [finite rank loss](research/thm-finite-rank-loss.md). On the other
+   side, [adding points](research/prop-add-passing-point.md) followed
+   by [suffix domination](research/lem-suffix-domination.md) forces
+   $1+e=\Omega(n^2/(s+n))$. The original $Z$ must follow every
+   enlargement. Under the common extension each extra point that
+   lands in a singleton fibre forces the old image to miss it.
+3. The remaining case has $s$ close to $n^2$ on the logarithmic
+   scale. A sufficient next lemma is $1+e=o(n^2/(s+n))$ under the
+   singleton hypothesis. Alternatively, add $\omega(1+e)$ points
+   within one fixed quadratic protection budget while retaining
+   the old image. A selector of length $o(n^2/\log n)$ protected
+   for a fixed positive multiple of $n^2$ would suffice. The
+   [polynomial selector](research/thm-polynomial-relation.md) may
+   only be protected through $n^{2-o(1)}$, which can be shorter
+   than $s$. Do not use it past that horizon.
+4. Another possible test is to reuse the newly added points after
+   a return to $Qa$. An added point landing on a protected output
+   can be protected again. One would need a bound on the losses
+   of the other added points under the **same** return. The
+   argument of [Perera on free triples](https://doi.org/10.5281/zenodo.25438188)
+   transports mass on a remaining set by filling its complement
+   from matched representatives. Here a comparable transport
+   would need to control all edges between the representatives
+   and the remaining set. That control is missing.
+
+### Other entry points and checks
+
+* [Small diameter](drafts/pr-subcubic-obstructions.md#compulsory-pairs-and-rank-intervals).
+  Check the two implications on the same subimage and the two
+  residue budgets. The proposed cost is $k+3(j-1)$ instead of
+  $k+2(j-1)$. The draft rules out $8\to4$ and gives $4/81$ for
+  $\limsup\log_n\Delta<1/10$. For subpolynomial diameter the next
+  profile to test is $9\to3$. The matrix iteration takes place
+  on a fixed image. It consumes no further letters.
+* [Relative rank](drafts/pr-subcubic-obstructions.md#slow-implications-and-relative-rank)
+  and [overlapping classes](drafts/pr-subcubic-obstructions.md#overlapping-congruence-classes).
+  The proposed reduction leaves relative rank two and bounded
+  quotient order. Minimizing this order across cubic sequences
+  rules out bounded cross-class cycles if it exceeds one. The
+  argument does not force simplicity.
+* [Marked tuples](drafts/pr-subcubic-obstructions.md#kernels-on-marked-tuples)
+  and [local monoids](drafts/pr-subcubic-obstructions.md#full-local-transformation-monoids).
+  Check that tuple families remain distinct under a common future
+  word, including the decreasing horizon in (4). Then check the
+  conditional sampling estimates (7)–(10). Under positive cubic
+  delay the draft gets every rank up to a positive power of $n$
+  and a full local transformation monoid of that degree. The
+  prefix depends on the tuple. The cost of the common suffix
+  recurs at each rank drop. Controlling the length of the
+  idempotent remains open.
+* [Singleton cuts](drafts/pr-subcubic-obstructions.md#singleton-cuts-and-invariant-subspaces)
+  and [sparse maps](drafts/pr-subcubic-obstructions.md#sparse-maps-and-ordered-tuples).
+  Check the first large matching level and the single sample
+  shrinking its lists. An unconditional $O(n^3/\log\log n)$
+  word is proposed for simultaneous annihilation of invariant
+  row spaces containing no state difference. Its image can still
+  have linear size. The remaining action on state differences is
+  precisely where a reset proof needs more.
+
+The comparison with the
+[former-rank-three preprint](https://www.alphaxiv.org/abs/2612.subcubic-reset-bound-synchronizing-automata)
+uses its abstract only. The draft proves its own implication and
+sampling lemmas. The
+[independent subcubic project](https://github.com/tomato414941/truth-mines/pull/481)
+also records a kernel formulation and a long optimal word with
+constraints on segment replacements. Neither is assumed in the proofs.
+
+## Earlier roadmap
+
+Read [the subcubic map](research/main-subcubic.md) first. For the unrestricted target $R_n=o(n^3)$ one missing estimate concerns the number of exceptional entries in a nearly integral row. The [pair-orbit map](research/main-pair-orbits.md) and [rank profile](research/main-rank-ratios.md) give the two sides of that comparison. The target remains open.
 
 ## Rank comparisons at arbitrary diameter
 
