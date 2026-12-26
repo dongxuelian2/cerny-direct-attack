@@ -2,8 +2,12 @@
 
 ## Resume here · 26 December 2026
 
+If [PR #41](https://github.com/dongxuelian2/cerny-direct-attack/pull/41)
+is still open, resume on the latest commit of
+`research/subcubic-window-transport`. After merge, start from `main`.
+
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-subcubic-obstructions.md) contains eight
+[paper draft](drafts/pr-41.md) contains eight
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
@@ -12,7 +16,7 @@ for the next step.
 
 ### First task for the next session
 
-Read [First passage below twice the limiting rank](drafts/pr-subcubic-obstructions.md#first-passage-below-twice-the-limiting-rank),
+Read [First passage below twice the limiting rank](drafts/pr-41.md#first-passage-below-twice-the-limiting-rank),
 especially (2), (4) and (5). The new unrestricted-diameter conclusion
 in the draft is
 $$
@@ -57,21 +61,21 @@ still leave the unrestricted reset problem open.
 
 ### Other entry points and checks
 
-* [Small diameter](drafts/pr-subcubic-obstructions.md#compulsory-pairs-and-rank-intervals).
+* [Small diameter](drafts/pr-41.md#compulsory-pairs-and-rank-intervals).
   Check the two implications on the same subimage and the two
   residue budgets. The proposed cost is $k+3(j-1)$ instead of
   $k+2(j-1)$. The draft rules out $8\to4$ and gives $4/81$ for
   $\limsup\log_n\Delta<1/10$. For subpolynomial diameter the next
   profile to test is $9\to3$. The matrix iteration takes place
   on a fixed image. It consumes no further letters.
-* [Relative rank](drafts/pr-subcubic-obstructions.md#slow-implications-and-relative-rank)
-  and [overlapping classes](drafts/pr-subcubic-obstructions.md#overlapping-congruence-classes).
+* [Relative rank](drafts/pr-41.md#slow-implications-and-relative-rank)
+  and [overlapping classes](drafts/pr-41.md#overlapping-congruence-classes).
   The proposed reduction leaves relative rank two and bounded
   quotient order. Minimizing this order across cubic sequences
   rules out bounded cross-class cycles if it exceeds one. The
   argument does not force simplicity.
-* [Marked tuples](drafts/pr-subcubic-obstructions.md#kernels-on-marked-tuples)
-  and [local monoids](drafts/pr-subcubic-obstructions.md#full-local-transformation-monoids).
+* [Marked tuples](drafts/pr-41.md#kernels-on-marked-tuples)
+  and [local monoids](drafts/pr-41.md#full-local-transformation-monoids).
   Check that tuple families remain distinct under a common future
   word, including the decreasing horizon in (4). Then check the
   conditional sampling estimates (7)–(10). Under positive cubic
@@ -80,8 +84,8 @@ still leave the unrestricted reset problem open.
   prefix depends on the tuple. The cost of the common suffix
   recurs at each rank drop. Controlling the length of the
   idempotent remains open.
-* [Singleton cuts](drafts/pr-subcubic-obstructions.md#singleton-cuts-and-invariant-subspaces)
-  and [sparse maps](drafts/pr-subcubic-obstructions.md#sparse-maps-and-ordered-tuples).
+* [Singleton cuts](drafts/pr-41.md#singleton-cuts-and-invariant-subspaces)
+  and [sparse maps](drafts/pr-41.md#sparse-maps-and-ordered-tuples).
   Check the first large matching level and the single sample
   shrinking its lists. An unconditional $O(n^3/\log\log n)$
   word is proposed for simultaneous annihilation of invariant

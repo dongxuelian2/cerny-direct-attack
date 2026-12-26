@@ -36,9 +36,9 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
-The [draft on compulsory pairs](../drafts/pr-subcubic-obstructions.md#compulsory-pairs-and-rank-intervals)
+The [draft on compulsory pairs](../drafts/pr-41.md#compulsory-pairs-and-rank-intervals)
 proposes an exclusion of eight followed by four. For arbitrary diameter
-see the [first passage estimate](../drafts/pr-subcubic-obstructions.md#first-passage-below-twice-the-limiting-rank)
+see the [first passage estimate](../drafts/pr-41.md#first-passage-below-twice-the-limiting-rank)
 and the [current handoff](../HANDOFF.md). The tasks below record the
 baseline before review of that draft.
 
