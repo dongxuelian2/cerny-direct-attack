@@ -36,6 +36,13 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The [draft comparison at quadratic length](../drafts/pr-41.md#transporting-clique-weights-through-quadratic-time)
+gives a finite set of limiting values for the clique program
+under positive cubic delay at arbitrary state diameter. It uses
+a rank defined by repeated returns to a sparse image. The
+[capacity ratios](thm-capacity-quantization.md) above concern
+actual fibres and a different range of lengths.
+
 The [common suffix argument](../drafts/pr-41.md#required-pairs-after-a-common-suffix)
 proposes $b_*\ge3\alpha$ for every state diameter. The separate
 [matching argument](../drafts/pr-41.md#multiplying-vertex-weights-along-one-word)

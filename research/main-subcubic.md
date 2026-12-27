@@ -31,6 +31,12 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+The draft on [clique weights at quadratic length](../drafts/pr-41.md#transporting-clique-weights-through-quadratic-time)
+uses periodic returns to a sparse image. It transports clique
+constraints through each fixed number of quadratic intervals at
+a loss of $o(n)$ total mass. A bound uniform over longer products
+would be useful for comparison with the fixed-price image.
+
 Two further draft arguments on [required pairs](../drafts/pr-41.md#required-pairs-after-a-common-suffix)
 and [vertex weights](../drafts/pr-41.md#multiplying-vertex-weights-along-one-word)
 give a comparison at linear length and a large matching on

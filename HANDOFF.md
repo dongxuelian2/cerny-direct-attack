@@ -7,14 +7,25 @@ is still open, resume on the latest commit of
 `research/subcubic-window-transport`. After merge, start from `main`.
 
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-41.md) contains eleven
+[paper draft](drafts/pr-41.md) contains twelve
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
-### Three new arguments for review
+### Four new arguments for review
+
+* [Transporting clique weights through quadratic time](drafts/pr-41.md#transporting-clique-weights-through-quadratic-time).
+  At small positive quadratic horizons, the limiting clique
+  program has the form $\rho/k$ at each continuity point.
+  Here $\rho$ is the limiting minimum rank density for words
+  with periodic returns to a sparse image, and $\rho/\alpha$
+  is an integer. Check the weighted matching before the first
+  cut, the deletion across pieces and the suffix law with the
+  inserted factors. The error is $o(n)$ per fixed number of
+  quadratic intervals. Extending this comparison to the full
+  time of a subcubic reference word is open.
 
 * [Comparing two images by cancelling their common points](drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points).
   Under positive cubic delay consider a small power $n^\eta$ of
