@@ -36,6 +36,13 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The [tuple law](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
+bounds every prescribed input marginal on every short fibre
+under one law. When the normalized fibre capacity is constant
+across two power scales, (6) gives the same limiting mass per
+state in aggregate on subsets of isolated outputs on the earlier
+scale. The test length in (1) still limits the number of inputs.
+
 The draft on [total rounding error](../drafts/pr-41.md#dispersing-visits-and-reducing-the-distance-to-integer-rows)
 uses the quantitative fibre lemma to give a single mass row
 whose short shifts stay at least a power of $n$ from integer

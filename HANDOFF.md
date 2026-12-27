@@ -7,14 +7,22 @@ is still open, resume on the latest commit of
 `research/subcubic-window-transport`. After merge, start from `main`.
 
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-41.md) contains seventeen
+[paper draft](drafts/pr-41.md) contains eighteen
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
-### Nine new arguments for review
+### Ten new arguments for review
+
+* [One law for many prescribed inputs](drafts/pr-41.md#one-law-for-many-prescribed-inputs).
+  Test a measure on reachable tuples by products of fibres.
+  Restricting to a fibre in one coordinate makes it possible to
+  move that coordinate to any state. This bounds every marginal
+  under the same law. Check the weights in (4) and the distinction
+  between the separate tests in (3) and the common word in (7).
+  The exponent in (1) still charges the length of the tests.
 
 * [Dispersing visits and reducing the distance to integer rows](drafts/pr-41.md#dispersing-visits-and-reducing-the-distance-to-integer-rows).
   A law sends one input to a prescribed state outside a bounded

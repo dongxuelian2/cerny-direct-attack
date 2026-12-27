@@ -31,6 +31,14 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
+uses weights on reachable tuples with a unit bound on each
+product of short fibres. Under cubic delay, any list of
+$o(n/\log n)$ initial states admits a common law of subquadratic
+length with each marginal of order $1/n$ on every fibre through
+$O(n)$. A joint test can also be imposed if one word realizes
+all its coordinates.
+
 Under cubic delay the draft on [dispersing visits](../drafts/pr-41.md#dispersing-visits-and-reducing-the-distance-to-integer-rows)
 gives a law directing one input to a specified output outside
 a bounded forbidden set. Every input has polynomially small
