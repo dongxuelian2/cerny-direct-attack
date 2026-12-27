@@ -36,6 +36,14 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
+assumes a linear supply of unique representatives after a
+subquadratic word. With a prefix law of length $O(n^2\log(2m))$
+it bounds expected misses on any $m$ bounded fibres of the
+fixed-price word after a further word $w$ by
+$O(\log(2m)+|w|/n^2)$. The family and $w$ must be fixed
+independently of the sample.
+
 The draft on [successive protected visits](../drafts/pr-41.md#renewing-protection-at-successive-cuts)
 gives $s+\Delta d=\Omega(n^2/\log\log n)$ for words of length
 $s$ with a linear number of singleton intersections, where

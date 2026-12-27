@@ -7,14 +7,25 @@ is still open, resume on the latest commit of
 `research/subcubic-window-transport`. After merge, start from `main`.
 
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-41.md) contains thirteen
+[paper draft](drafts/pr-41.md) contains fourteen
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
-### Five new arguments for review
+### Six new arguments for review
+
+* [Hitting several required sets with one image](drafts/pr-41.md#hitting-several-required-sets-with-one-image).
+  Assume a subquadratic word leaves at least $\sigma n$ unique
+  representatives. Then one short prefix law hits each bounded
+  list of required sets admitting a short reduction to bounded
+  size with probability bounded below. It gives a loss bound
+  $O(|t|/n^2)$ on persistent outputs under every word $t$.
+  Check the conditioning in (5) and the multiplicity in (9).
+  Section 4 uses a longer law to control misses on an arbitrary
+  small subfamily chosen after the law. The estimates are for
+  tests fixed independently of the realized prefix.
 
 * [Renewing protection at successive cuts](drafts/pr-41.md#renewing-protection-at-successive-cuts).
   For the finite reference rank $R$ the draft gives

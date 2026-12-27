@@ -31,6 +31,12 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
+uses a law chosen before the targets. Given a linear supply
+of unique representatives after a subquadratic word, the loss
+of persistent outputs along any word $t$ is $O(|t|/n^2)$.
+It remains to control mergers across different times of entry.
+
 The draft on [successive protected visits](../drafts/pr-41.md#renewing-protection-at-successive-cuts)
 keeps the old image and records the last time each extra
 label visited a protected point. It gives a necessary rank
