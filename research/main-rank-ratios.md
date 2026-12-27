@@ -36,6 +36,11 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The draft on [counting near-transversals](../drafts/pr-41.md#counting-sets-that-pass-the-same-partition-tests)
+gives a bound of $\exp(o(n))$ on their number on any one
+independent carrier. It assumes a small power bound on the
+cost of the reference, as holds in particular if $m<2\alpha$.
+
 The draft on [repeated visits](../drafts/pr-41.md#repeated-visits-to-one-point-while-fixing-another)
 gives a consequence of $m<2\alpha$ under cubic delay. At any
 fixed positive quadratic merger horizon, the minimum number

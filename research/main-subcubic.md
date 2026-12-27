@@ -31,6 +31,12 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+The draft on [counting near-transversals](../drafts/pr-41.md#counting-sets-that-pass-the-same-partition-tests)
+uses linear equations from multiple suffixes. With a small
+power bound on the price cost, a common list of $\exp(o(n))$
+sets describes all independent sets passing the tests up to
+short mergers. It remains to use the list to bound rank loss.
+
 The draft on [repeated visits](../drafts/pr-41.md#repeated-visits-to-one-point-while-fixing-another)
 uses returns fixing one state to place disjoint required sets
 in the fast neighbourhood of every prescribed root.

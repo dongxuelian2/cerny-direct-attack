@@ -7,14 +7,25 @@ is still open, resume on the latest commit of
 `research/subcubic-window-transport`. After merge, start from `main`.
 
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-41.md) contains fifteen
+[paper draft](drafts/pr-41.md) contains sixteen
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
-### Seven new arguments for review
+### Eight new arguments for review
+
+* [Counting sets that pass the same partition tests](drafts/pr-41.md#counting-sets-that-pass-the-same-partition-tests).
+  With small price cost $e$, describe all sets that are almost
+  transversals after every prescribed short prefix. A list of
+  size $\exp(o(n))$ gives a set between each independent one
+  and its closed fast neighbourhood. Intersecting the list
+  with any one independent carrier recovers the corresponding
+  sets exactly. Check the tuple estimate for specified pairs,
+  the use of one law per group of rows in (7), and the final
+  pullback in (3). The list does not count arbitrary subsets
+  of a large independent set.
 
 * [Repeated visits to one point while fixing another](drafts/pr-41.md#repeated-visits-to-one-point-while-fixing-another).
   If the smallest fast neighbourhood in a short image has bounded
