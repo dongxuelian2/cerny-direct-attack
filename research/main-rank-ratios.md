@@ -36,6 +36,14 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The draft on [successive protected visits](../drafts/pr-41.md#renewing-protection-at-successive-cuts)
+gives $s+\Delta d=\Omega(n^2/\log\log n)$ for words of length
+$s$ with a linear number of singleton intersections, where
+$d$ counts the nonsingleton intersections with the fixed-price
+fibres. In particular if $\Delta=o(n/\log\log n)$ then ranks
+through $o(n^2/\log\log n)$ have lower limiting density at
+least $2\alpha$.
+
 The [draft comparison at quadratic length](../drafts/pr-41.md#transporting-clique-weights-through-quadratic-time)
 gives a finite set of limiting values for the clique program
 under positive cubic delay at arbitrary state diameter. It uses

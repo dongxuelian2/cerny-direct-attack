@@ -31,6 +31,13 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+The draft on [successive protected visits](../drafts/pr-41.md#renewing-protection-at-successive-cuts)
+keeps the old image and records the last time each extra
+label visited a protected point. It gives a necessary rank
+gap of order $n/\log\log n$ through $c n^2/\log\log n$.
+The gap is measured from the finite fixed-price rank and is
+still sublinear.
+
 The draft on [clique weights at quadratic length](../drafts/pr-41.md#transporting-clique-weights-through-quadratic-time)
 uses periodic returns to a sparse image. It transports clique
 constraints through each fixed number of quadratic intervals at

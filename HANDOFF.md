@@ -7,14 +7,26 @@ is still open, resume on the latest commit of
 `research/subcubic-window-transport`. After merge, start from `main`.
 
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-41.md) contains twelve
+[paper draft](drafts/pr-41.md) contains thirteen
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
-### Four new arguments for review
+### Five new arguments for review
+
+* [Renewing protection at successive cuts](drafts/pr-41.md#renewing-protection-at-successive-cuts).
+  For the finite reference rank $R$ the draft gives
+  $r(c n^2/\log\log n)\ge R+c n/\log\log n$ for some fixed
+  $c>0$ at arbitrary diameter. More generally a word of length
+  $s$ with a linear number of singleton intersections and $d$
+  nonsingleton intersections satisfies
+  $s+\Delta d=\Omega(n^2/\log\log n)$. Check the later of
+  the two last protected visits, the timing through the check
+  that discards a label and the use of price on a word longer
+  than the protection interval. The open issue is the cost
+  of repeated visits when $\Delta$ and $d$ are both linear.
 
 * [Transporting clique weights through quadratic time](drafts/pr-41.md#transporting-clique-weights-through-quadratic-time).
   At small positive quadratic horizons, the limiting clique
