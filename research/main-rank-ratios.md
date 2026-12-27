@@ -36,4 +36,70 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The [tuple law](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
+bounds every prescribed input marginal on every short fibre
+under one law. When the normalized fibre capacity is constant
+across two power scales, (6) gives the same limiting mass per
+state in aggregate on subsets of isolated outputs on the earlier
+scale. The test length in (1) still limits the number of inputs.
+
+The draft on [total rounding error](../drafts/pr-41.md#dispersing-visits-and-reducing-the-distance-to-integer-rows)
+uses the quantitative fibre lemma to give a single mass row
+whose short shifts stay at least a power of $n$ from integer
+rows in total distance. The estimate holds over a range of real
+multipliers with a corresponding time budget.
+
+The draft on [counting near-transversals](../drafts/pr-41.md#counting-sets-that-pass-the-same-partition-tests)
+gives a bound of $\exp(o(n))$ on their number on any one
+independent carrier. It assumes a small power bound on the
+cost of the reference, as holds in particular if $m<2\alpha$.
+
+The draft on [repeated visits](../drafts/pr-41.md#repeated-visits-to-one-point-while-fixing-another)
+gives a consequence of $m<2\alpha$ under cubic delay. At any
+fixed positive quadratic merger horizon, the minimum number
+of neighbours of a state in an image of length $o(n^2/\log n)$
+tends to infinity. The root need not be in the image.
+
+The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
+assumes a linear supply of unique representatives after a
+subquadratic word. With a prefix law of length $O(n^2\log(2m))$
+it bounds expected misses on any $m$ bounded fibres of the
+fixed-price word after a further word $w$ by
+$O(\log(2m)+|w|/n^2)$. The family and $w$ must be fixed
+independently of the sample.
+
+The draft on [successive protected visits](../drafts/pr-41.md#renewing-protection-at-successive-cuts)
+gives $s+\Delta d=\Omega(n^2/\log\log n)$ for words of length
+$s$ with a linear number of singleton intersections, where
+$d$ counts the nonsingleton intersections with the fixed-price
+fibres. In particular if $\Delta=o(n/\log\log n)$ then ranks
+through $o(n^2/\log\log n)$ have lower limiting density at
+least $2\alpha$.
+
+The [draft comparison at quadratic length](../drafts/pr-41.md#transporting-clique-weights-through-quadratic-time)
+gives a finite set of limiting values for the clique program
+under positive cubic delay at arbitrary state diameter. It uses
+a rank defined by repeated returns to a sparse image. The
+[capacity ratios](thm-capacity-quantization.md) above concern
+actual fibres and a different range of lengths.
+
+The [common suffix argument](../drafts/pr-41.md#required-pairs-after-a-common-suffix)
+proposes $b_*\ge3\alpha$ for every state diameter. The separate
+[matching argument](../drafts/pr-41.md#multiplying-vertex-weights-along-one-word)
+proposes a gap of $n^{1-o(1)}$ between every subquadratic rank
+and the finite fixed-price rank. This still permits equality of
+the two limiting densities.
+
+The draft [comparison of two images](../drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points)
+uses a short common continuation, then tests only the symmetric
+difference of two images of the reference set. With a small power
+of $n$ in rank surplus it improves the cost of using two copies
+of the initial word to using just one.
+
+The [draft on compulsory pairs](../drafts/pr-41.md#compulsory-pairs-and-rank-intervals)
+proposes an exclusion of eight followed by four. For arbitrary diameter
+see the [first passage estimate](../drafts/pr-41.md#first-passage-below-twice-the-limiting-rank)
+and the [current handoff](../HANDOFF.md). The tasks below record the
+baseline before review of that draft.
+
 For arbitrary diameter seek [a uniform comparison](note-uniform-partitions.md) below quadratic length. For subpolynomial diameter study [eight followed by four](note-orbit-gap.md) and the joint action on the two remaining outputs.

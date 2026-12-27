@@ -31,4 +31,61 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
+uses weights on reachable tuples with a unit bound on each
+product of short fibres. Under cubic delay, any list of
+$o(n/\log n)$ initial states admits a common law of subquadratic
+length with each marginal of order $1/n$ on every fibre through
+$O(n)$. A joint test can also be imposed if one word realizes
+all its coordinates.
+
+Under cubic delay the draft on [dispersing visits](../drafts/pr-41.md#dispersing-visits-and-reducing-the-distance-to-integer-rows)
+gives a law directing one input to a specified output outside
+a bounded forbidden set. Every input has polynomially small
+risk of hitting the set. The same argument gives a lower
+bound on the total distance to integers for approximately
+constant readings, even for signed rows.
+
+The draft on [counting near-transversals](../drafts/pr-41.md#counting-sets-that-pass-the-same-partition-tests)
+uses linear equations from multiple suffixes. With a small
+power bound on the price cost, a common list of $\exp(o(n))$
+sets describes all independent sets passing the tests up to
+short mergers. It remains to use the list to bound rank loss.
+
+The draft on [repeated visits](../drafts/pr-41.md#repeated-visits-to-one-point-while-fixing-another)
+uses returns fixing one state to place disjoint required sets
+in the fast neighbourhood of every prescribed root.
+A bounded neighbourhood at a short image instead gives an
+isolated output on another image with a constant factor in cost.
+
+The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
+uses a law chosen before the targets. Given a linear supply
+of unique representatives after a subquadratic word, the loss
+of persistent outputs along any word $t$ is $O(|t|/n^2)$.
+It remains to control mergers across different times of entry.
+
+The draft on [successive protected visits](../drafts/pr-41.md#renewing-protection-at-successive-cuts)
+keeps the old image and records the last time each extra
+label visited a protected point. It gives a necessary rank
+gap of order $n/\log\log n$ through $c n^2/\log\log n$.
+The gap is measured from the finite fixed-price rank and is
+still sublinear.
+
+The draft on [clique weights at quadratic length](../drafts/pr-41.md#transporting-clique-weights-through-quadratic-time)
+uses periodic returns to a sparse image. It transports clique
+constraints through each fixed number of quadratic intervals at
+a loss of $o(n)$ total mass. A bound uniform over longer products
+would be useful for comparison with the fixed-price image.
+
+Two further draft arguments on [required pairs](../drafts/pr-41.md#required-pairs-after-a-common-suffix)
+and [vertex weights](../drafts/pr-41.md#multiplying-vertex-weights-along-one-word)
+give a comparison at linear length and a large matching on
+subquadratic images under cubic delay. The individual merger
+words of that matching can be different.
+
+The [current handoff](../HANDOFF.md) gives the precise logarithmic
+gap in the [new rank comparison](../drafts/pr-41.md#first-passage-below-twice-the-limiting-rank).
+The [marked tuple construction](../drafts/pr-41.md#kernels-on-marked-tuples)
+is a separate draft route through word ranks and invariant subspaces.
+
 First examine [the three-output case](note-orbit-gap.md) or combine [both orders of extension](note-extension-orders.md) for arbitrary diameter. Independently try to control the onset time in [Q-FAST-ONSET](goal-fast-onset.md) or obtain the low-corank edge supply in [T-RELAXED-TRANSIT](thm-relaxed-transit.md) from structural information. Distinguish the corank needed to move one state from the maximum corank of all short words.

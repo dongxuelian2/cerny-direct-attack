@@ -1,6 +1,260 @@
 # Subcubic reset time · Research handoff
 
-Read [the subcubic map](research/main-subcubic.md) first. For the unrestricted target $R_n=o(n^3)$ the main missing estimate is the number of exceptional entries in a nearly integral row. The [pair-orbit map](research/main-pair-orbits.md) and [rank profile](research/main-rank-ratios.md) give the two sides of that comparison. The target remains open.
+## Resume here · 27 December 2026
+
+If [PR #41](https://github.com/dongxuelian2/cerny-direct-attack/pull/41)
+is still open, resume on the latest commit of
+`research/subcubic-window-transport`. After merge, start from `main`.
+
+The unrestricted $R_n=o(n^3)$ target is open. The
+[paper draft](drafts/pr-41.md) contains eighteen
+arguments awaiting independent review. Its table of contents gives
+the dependency order. The earlier roadmap below records the baseline
+at revision 22d96c0. Keep draft claims separate from the established
+nodes. Work on paper first. No enumeration or formalization is needed
+for the next step.
+
+### Last stopping point on PR 41
+
+The last proof commit is `ec1e696` (Part 18). Parts 9–18 are
+the additions to review. The notes here describe an **unproved**
+continuation. There is no Part 19.
+
+For the unrestricted question start from the [packing equivalence](research/thm-packing.md).
+A possible change of representation is to track the disjoint sets
+missed by one image over the full word. The bound in
+[Part 18](drafts/pr-41.md#one-law-for-many-prescribed-inputs)
+controls individual coordinates under a common law. It gives no
+independence between them. In particular a bound on each
+coordinate's chance of entering a fibre does not determine the
+probability that the whole image misses it.
+
+A separate, conditional question is whether the factor two in
+[Part 1](drafts/pr-41.md#first-passage-below-twice-the-limiting-rank)
+holds for every $s=o(n^2)$. The last attempt combined
+[renewal in Part 13](drafts/pr-41.md#renewing-protection-at-successive-cuts)
+with [joint hits in Part 14](drafts/pr-41.md#hitting-several-required-sets-with-one-image).
+It assumed linearly many unique representatives. The missing step
+concerns labels introduced at **different cuts** of one word.
+
+For a fixed continuation $w$, write $w_i$ for its prefix of length
+$i$. At a first merger in letter $i+1$, record the distinct states
+$x,y$ at cut $i$. A sufficient certificate for counting many such
+mergers would be one law on prefixes $f$ of length $O(n^2)$ and
+a fixed $p>0$ with
+$$
+                    \Pr(\{x,y\}\subseteq Zf w_i)\ge p
+$$
+for each recorded pair. At each letter count only a forest of
+pairs in each fibre. In each realization the covered edges then
+cost at most the actual rank drop at that letter. Summing and
+using Part 13, (4), bounds the number of records by
+$O((1+|w|/n^2)/p)$. The records must be fixed independently
+of the sample. Establishing these joint hits, or controlling the
+uncovered records separately, is open.
+
+The attempted split into time intervals tested the labels at
+the **end** of each interval. Once $x$ and $y$ have merged, a
+single trajectory covers their common endpoint even if it never
+visited $y$. Thus terminal coverage cannot justify the displayed
+inequality. Part 14, (2), still applies to a common set $U_b$ at
+one cut. No improvement to the length range in Part 1 follows
+from the attempted split.
+
+### Ten new arguments for review
+
+* [One law for many prescribed inputs](drafts/pr-41.md#one-law-for-many-prescribed-inputs).
+  Test a measure on reachable tuples by products of fibres.
+  Restricting to a fibre in one coordinate makes it possible to
+  move that coordinate to any state. This bounds every marginal
+  under the same law. Check the weights in (4) and the distinction
+  between the separate tests in (3) and the common word in (7).
+  The exponent in (1) still charges the length of the tests.
+
+* [Dispersing visits and reducing the distance to integer rows](drafts/pr-41.md#dispersing-visits-and-reducing-the-distance-to-integer-rows).
+  A law sends one input to a prescribed state outside a bounded
+  set and keeps the hitting probability polynomially small at
+  every input. Under cubic delay, a real row reading nearly the
+  same nonzero value on all short inverses of a bounded target
+  must have total distance to integers at least a power of $n$,
+  with the precision and normalization in (1). Check the common
+  time scale for all returns, the unused mass in (3), and the
+  concentration of rounding errors in (5). Section 4 gives a
+  common list of local sums without a price cost assumption.
+
+* [Counting sets that pass the same partition tests](drafts/pr-41.md#counting-sets-that-pass-the-same-partition-tests).
+  With small price cost $e$, describe all sets that are almost
+  transversals after every prescribed short prefix. A list of
+  size $\exp(o(n))$ gives a set between each independent one
+  and its closed fast neighbourhood. Intersecting the list
+  with any one independent carrier recovers the corresponding
+  sets exactly. Check the tuple estimate for specified pairs,
+  the use of one law per group of rows in (7), and the final
+  pullback in (3). The list does not count arbitrary subsets
+  of a large independent set.
+
+* [Repeated visits to one point while fixing another](drafts/pr-41.md#repeated-visits-to-one-point-while-fixing-another).
+  If the smallest fast neighbourhood in a short image has bounded
+  size, another word of length $O(s+n)$ has an isolated output
+  at half the merger budget. The constant depends on the degree
+  bound and the size of a required set. Under the singleton
+  hypothesis the minimum degree into any image of length
+  $o(n^2/\log n)$ therefore diverges. Check disjointness at the
+  earlier cuts even in the case when all visits have one final
+  image. In (7) the law works for every root but a single
+  realization need not do so.
+
+* [Hitting several required sets with one image](drafts/pr-41.md#hitting-several-required-sets-with-one-image).
+  Assume a subquadratic word leaves at least $\sigma n$ unique
+  representatives. Then one short prefix law hits each bounded
+  list of required sets admitting a short reduction to bounded
+  size with probability bounded below. It gives a loss bound
+  $O(|t|/n^2)$ on persistent outputs under every word $t$.
+  Check the conditioning in (5) and the multiplicity in (9).
+  Section 4 uses a longer law to control misses on an arbitrary
+  small subfamily chosen after the law. The estimates are for
+  tests fixed independently of the realized prefix.
+
+* [Renewing protection at successive cuts](drafts/pr-41.md#renewing-protection-at-successive-cuts).
+  For the finite reference rank $R$ the draft gives
+  $r(c n^2/\log\log n)\ge R+c n/\log\log n$ for some fixed
+  $c>0$ at arbitrary diameter. More generally a word of length
+  $s$ with a linear number of singleton intersections and $d$
+  nonsingleton intersections satisfies
+  $s+\Delta d=\Omega(n^2/\log\log n)$. Check the later of
+  the two last protected visits, the timing through the check
+  that discards a label and the use of price on a word longer
+  than the protection interval. The open issue is the cost
+  of repeated visits when $\Delta$ and $d$ are both linear.
+
+* [Transporting clique weights through quadratic time](drafts/pr-41.md#transporting-clique-weights-through-quadratic-time).
+  At small positive quadratic horizons, the limiting clique
+  program has the form $\rho/k$ at each continuity point.
+  Here $\rho$ is the limiting minimum rank density for words
+  with periodic returns to a sparse image, and $\rho/\alpha$
+  is an integer. Check the weighted matching before the first
+  cut, the deletion across pieces and the suffix law with the
+  inserted factors. The error is $o(n)$ per fixed number of
+  quadratic intervals. Extending this comparison to the full
+  time of a subcubic reference word is open.
+
+* [Comparing two images by cancelling their common points](drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points).
+  Under positive cubic delay consider a small power $n^\eta$ of
+  rank surplus above $R=r(h)$. With $e=R-r(2h+s+3n^2)$,
+  the draft reaches rank $R+O(en/T)$ by adding only
+  $n^{2-6\eta}+T\Delta$ letters to the initial length $s$.
+  The comparison word can vary with the two images. Check that
+  the common continuation before (5) and the exceptional set
+  in (6) stay fixed. This gives a short interval containing
+  many first-passage times when the fixed-price word has length
+  $O(n^2\log n)$.
+
+* [Required pairs after a common suffix](drafts/pr-41.md#required-pairs-after-a-common-suffix).
+  For every $|d|=O(n)$ the union of pairs hit by all $Qwd$ with
+  $|w|\le\gamma n^2$ has size $o(n)$ if a linear set is independent
+  through that horizon. This would give $b_*\ge3\alpha$. Check
+  the histories ending in $d$ and the pulls of marked neighbours
+  through returns. Su's full-state result is the case of empty $d$.
+* [Multiplying vertex weights along one word](drafts/pr-41.md#multiplying-vertex-weights-along-one-word).
+  For every subquadratic image and each fixed positive quadratic
+  merger budget there must be $n^{1-o(1)}$ pairwise disjoint
+  mergeable pairs under cubic delay. The finite estimate gives
+  $r(cn^2)-|Qu|>n^{1-\varepsilon}$ for each fixed $\varepsilon>0$
+  and a sufficiently small $c>0$. It compares actual ranks.
+  The matching only guarantees a separate short merger per pair.
+  A common word preserving many of the other opportunities after
+  one merger would be stronger.
+
+### Earlier first-passage question
+
+Read [First passage below twice the limiting rank](drafts/pr-41.md#first-passage-below-twice-the-limiting-rank),
+especially (2), (4) and (5). The new unrestricted-diameter conclusion
+in the draft is
+$$
+     r(s)\ge (2\alpha-o(1))n \qquad (s=o(n^2/\log n))
+$$
+on an extracted strongly connected sequence with positive cubic
+ratio. Here $\alpha$ is the minimum subcubic rank density. Try to
+replace $o(n^2/\log n)$ by $o(n^2)$. Even that improvement would
+still leave the unrestricted reset problem open.
+
+1. Take the [fixed-price word](research/cor-cubic-price.md) $u$,
+   $Z=Qu$, $R=|Z|$ and $e=P|u|/n^2$ for sufficiently large fixed
+   $P$. Assume a word $a$ of length $s=o(n^2)$ leaves a linear
+   number of fibres of $u$ with one representative in $Qa$.
+   This follows if $r(s)/n$ stays strictly below $2\alpha$.
+2. The draft gives $e=O(1+(s+n\Delta)\log n/n^2)$ by contracting
+   against the nonsingleton fibres and applying
+   [finite rank loss](research/thm-finite-rank-loss.md). On the other
+   side, [adding points](research/prop-add-passing-point.md) followed
+   by [suffix domination](research/lem-suffix-domination.md) forces
+   $1+e=\Omega(n^2/(s+n))$. The original $Z$ must follow every
+   enlargement. Under the common extension each extra point that
+   lands in a singleton fibre forces the old image to miss it.
+3. The remaining case has $s$ close to $n^2$ on the logarithmic
+   scale. A sufficient next lemma is $1+e=o(n^2/(s+n))$ under the
+   singleton hypothesis. Alternatively, add $\omega(1+e)$ points
+   within one fixed quadratic protection budget while retaining
+   the old image. A selector of length $o(n^2/\log n)$ protected
+   for a fixed positive multiple of $n^2$ would suffice. The
+   [polynomial selector](research/thm-polynomial-relation.md) may
+   only be protected through $n^{2-o(1)}$, which can be shorter
+   than $s$. Do not use it past that horizon.
+4. Another possible test is to reuse the newly added points after
+   a return to $Qa$. An added point landing on a protected output
+   can be protected again. One would need a bound on the losses
+   of the other added points under the **same** return. The
+   argument of [Perera on free triples](https://doi.org/10.5281/zenodo.25438188)
+   transports mass on a remaining set by filling its complement
+   from matched representatives. Here a comparable transport
+   would need to control all edges between the representatives
+   and the remaining set. That control is missing.
+
+### Other entry points and checks
+
+* [Small diameter](drafts/pr-41.md#compulsory-pairs-and-rank-intervals).
+  Check the two implications on the same subimage and the two
+  residue budgets. The proposed cost is $k+3(j-1)$ instead of
+  $k+2(j-1)$. The draft rules out $8\to4$ and gives $4/81$ for
+  $\limsup\log_n\Delta<1/10$. For subpolynomial diameter the next
+  profile to test is $9\to3$. The matrix iteration takes place
+  on a fixed image. It consumes no further letters.
+* [Relative rank](drafts/pr-41.md#slow-implications-and-relative-rank)
+  and [overlapping classes](drafts/pr-41.md#overlapping-congruence-classes).
+  The proposed reduction leaves relative rank two and bounded
+  quotient order. Minimizing this order across cubic sequences
+  rules out bounded cross-class cycles if it exceeds one. The
+  argument does not force simplicity.
+* [Marked tuples](drafts/pr-41.md#kernels-on-marked-tuples)
+  and [local monoids](drafts/pr-41.md#full-local-transformation-monoids).
+  Check that tuple families remain distinct under a common future
+  word, including the decreasing horizon in (4). Then check the
+  conditional sampling estimates (7)–(10). Under positive cubic
+  delay the draft gets every rank up to a positive power of $n$
+  and a full local transformation monoid of that degree. The
+  prefix depends on the tuple. The cost of the common suffix
+  recurs at each rank drop. Controlling the length of the
+  idempotent remains open.
+* [Singleton cuts](drafts/pr-41.md#singleton-cuts-and-invariant-subspaces)
+  and [sparse maps](drafts/pr-41.md#sparse-maps-and-ordered-tuples).
+  Check the first large matching level and the single sample
+  shrinking its lists. An unconditional $O(n^3/\log\log n)$
+  word is proposed for simultaneous annihilation of invariant
+  row spaces containing no state difference. Its image can still
+  have linear size. The remaining action on state differences is
+  precisely where a reset proof needs more.
+
+The comparison with the
+[former-rank-three preprint](https://www.alphaxiv.org/abs/2612.subcubic-reset-bound-synchronizing-automata)
+uses its abstract only. The draft proves its own implication and
+sampling lemmas. The
+[independent subcubic project](https://github.com/tomato414941/truth-mines/pull/481)
+also records a kernel formulation and a long optimal word with
+constraints on segment replacements. Neither is assumed in the proofs.
+
+## Earlier roadmap
+
+Read [the subcubic map](research/main-subcubic.md) first. For the unrestricted target $R_n=o(n^3)$ one missing estimate concerns the number of exceptional entries in a nearly integral row. The [pair-orbit map](research/main-pair-orbits.md) and [rank profile](research/main-rank-ratios.md) give the two sides of that comparison. The target remains open.
 
 ## Rank comparisons at arbitrary diameter
 
