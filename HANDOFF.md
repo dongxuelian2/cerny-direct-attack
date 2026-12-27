@@ -14,6 +14,53 @@ at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
+### Last stopping point on PR 41
+
+The last proof commit is `ec1e696` (Part 18). Parts 9–18 are
+the additions to review. The notes here describe an **unproved**
+continuation. There is no Part 19.
+
+For the unrestricted question start from the [packing equivalence](research/thm-packing.md).
+A possible change of representation is to track the disjoint sets
+missed by one image over the full word. The bound in
+[Part 18](drafts/pr-41.md#one-law-for-many-prescribed-inputs)
+controls individual coordinates under a common law. It gives no
+independence between them. In particular a bound on each
+coordinate's chance of entering a fibre does not determine the
+probability that the whole image misses it.
+
+A separate, conditional question is whether the factor two in
+[Part 1](drafts/pr-41.md#first-passage-below-twice-the-limiting-rank)
+holds for every $s=o(n^2)$. The last attempt combined
+[renewal in Part 13](drafts/pr-41.md#renewing-protection-at-successive-cuts)
+with [joint hits in Part 14](drafts/pr-41.md#hitting-several-required-sets-with-one-image).
+It assumed linearly many unique representatives. The missing step
+concerns labels introduced at **different cuts** of one word.
+
+For a fixed continuation $w$, write $w_i$ for its prefix of length
+$i$. At a first merger in letter $i+1$, record the distinct states
+$x,y$ at cut $i$. A sufficient certificate for counting many such
+mergers would be one law on prefixes $f$ of length $O(n^2)$ and
+a fixed $p>0$ with
+$$
+                    \Pr(\{x,y\}\subseteq Zf w_i)\ge p
+$$
+for each recorded pair. At each letter count only a forest of
+pairs in each fibre. In each realization the covered edges then
+cost at most the actual rank drop at that letter. Summing and
+using Part 13, (4), bounds the number of records by
+$O((1+|w|/n^2)/p)$. The records must be fixed independently
+of the sample. Establishing these joint hits, or controlling the
+uncovered records separately, is open.
+
+The attempted split into time intervals tested the labels at
+the **end** of each interval. Once $x$ and $y$ have merged, a
+single trajectory covers their common endpoint even if it never
+visited $y$. Thus terminal coverage cannot justify the displayed
+inequality. Part 14, (2), still applies to a common set $U_b$ at
+one cut. No improvement to the length range in Part 1 follows
+from the attempted split.
+
 ### Ten new arguments for review
 
 * [One law for many prescribed inputs](drafts/pr-41.md#one-law-for-many-prescribed-inputs).
