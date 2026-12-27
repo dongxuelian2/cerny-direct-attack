@@ -36,6 +36,12 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The draft on [repeated visits](../drafts/pr-41.md#repeated-visits-to-one-point-while-fixing-another)
+gives a consequence of $m<2\alpha$ under cubic delay. At any
+fixed positive quadratic merger horizon, the minimum number
+of neighbours of a state in an image of length $o(n^2/\log n)$
+tends to infinity. The root need not be in the image.
+
 The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
 assumes a linear supply of unique representatives after a
 subquadratic word. With a prefix law of length $O(n^2\log(2m))$

@@ -31,6 +31,12 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+The draft on [repeated visits](../drafts/pr-41.md#repeated-visits-to-one-point-while-fixing-another)
+uses returns fixing one state to place disjoint required sets
+in the fast neighbourhood of every prescribed root.
+A bounded neighbourhood at a short image instead gives an
+isolated output on another image with a constant factor in cost.
+
 The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
 uses a law chosen before the targets. Given a linear supply
 of unique representatives after a subquadratic word, the loss

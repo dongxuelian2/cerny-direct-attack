@@ -7,14 +7,25 @@ is still open, resume on the latest commit of
 `research/subcubic-window-transport`. After merge, start from `main`.
 
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-41.md) contains fourteen
+[paper draft](drafts/pr-41.md) contains fifteen
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
-### Six new arguments for review
+### Seven new arguments for review
+
+* [Repeated visits to one point while fixing another](drafts/pr-41.md#repeated-visits-to-one-point-while-fixing-another).
+  If the smallest fast neighbourhood in a short image has bounded
+  size, another word of length $O(s+n)$ has an isolated output
+  at half the merger budget. The constant depends on the degree
+  bound and the size of a required set. Under the singleton
+  hypothesis the minimum degree into any image of length
+  $o(n^2/\log n)$ therefore diverges. Check disjointness at the
+  earlier cuts even in the case when all visits have one final
+  image. In (7) the law works for every root but a single
+  realization need not do so.
 
 * [Hitting several required sets with one image](drafts/pr-41.md#hitting-several-required-sets-with-one-image).
   Assume a subquadratic word leaves at least $\sigma n$ unique
