@@ -7,14 +7,25 @@ is still open, resume on the latest commit of
 `research/subcubic-window-transport`. After merge, start from `main`.
 
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-41.md) contains sixteen
+[paper draft](drafts/pr-41.md) contains seventeen
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
-### Eight new arguments for review
+### Nine new arguments for review
+
+* [Dispersing visits and reducing the distance to integer rows](drafts/pr-41.md#dispersing-visits-and-reducing-the-distance-to-integer-rows).
+  A law sends one input to a prescribed state outside a bounded
+  set and keeps the hitting probability polynomially small at
+  every input. Under cubic delay, a real row reading nearly the
+  same nonzero value on all short inverses of a bounded target
+  must have total distance to integers at least a power of $n$,
+  with the precision and normalization in (1). Check the common
+  time scale for all returns, the unused mass in (3), and the
+  concentration of rounding errors in (5). Section 4 gives a
+  common list of local sums without a price cost assumption.
 
 * [Counting sets that pass the same partition tests](drafts/pr-41.md#counting-sets-that-pass-the-same-partition-tests).
   With small price cost $e$, describe all sets that are almost

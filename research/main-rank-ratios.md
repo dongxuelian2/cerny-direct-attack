@@ -36,6 +36,12 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The draft on [total rounding error](../drafts/pr-41.md#dispersing-visits-and-reducing-the-distance-to-integer-rows)
+uses the quantitative fibre lemma to give a single mass row
+whose short shifts stay at least a power of $n$ from integer
+rows in total distance. The estimate holds over a range of real
+multipliers with a corresponding time budget.
+
 The draft on [counting near-transversals](../drafts/pr-41.md#counting-sets-that-pass-the-same-partition-tests)
 gives a bound of $\exp(o(n))$ on their number on any one
 independent carrier. It assumes a small power bound on the

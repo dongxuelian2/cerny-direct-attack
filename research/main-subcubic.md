@@ -31,6 +31,13 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+Under cubic delay the draft on [dispersing visits](../drafts/pr-41.md#dispersing-visits-and-reducing-the-distance-to-integer-rows)
+gives a law directing one input to a specified output outside
+a bounded forbidden set. Every input has polynomially small
+risk of hitting the set. The same argument gives a lower
+bound on the total distance to integers for approximately
+constant readings, even for signed rows.
+
 The draft on [counting near-transversals](../drafts/pr-41.md#counting-sets-that-pass-the-same-partition-tests)
 uses linear equations from multiple suffixes. With a small
 power bound on the price cost, a common list of $\exp(o(n))$
