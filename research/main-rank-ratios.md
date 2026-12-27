@@ -36,6 +36,13 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+The [common suffix argument](../drafts/pr-41.md#required-pairs-after-a-common-suffix)
+proposes $b_*\ge3\alpha$ for every state diameter. The separate
+[matching argument](../drafts/pr-41.md#multiplying-vertex-weights-along-one-word)
+proposes a gap of $n^{1-o(1)}$ between every subquadratic rank
+and the finite fixed-price rank. This still permits equality of
+the two limiting densities.
+
 The [draft on compulsory pairs](../drafts/pr-41.md#compulsory-pairs-and-rank-intervals)
 proposes an exclusion of eight followed by four. For arbitrary diameter
 see the [first passage estimate](../drafts/pr-41.md#first-passage-below-twice-the-limiting-rank)

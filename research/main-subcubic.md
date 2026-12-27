@@ -31,6 +31,12 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+Two further draft arguments on [required pairs](../drafts/pr-41.md#required-pairs-after-a-common-suffix)
+and [vertex weights](../drafts/pr-41.md#multiplying-vertex-weights-along-one-word)
+give a comparison at linear length and a large matching on
+subquadratic images under cubic delay. The individual merger
+words of that matching can be different.
+
 The [current handoff](../HANDOFF.md) gives the precise logarithmic
 gap in the [new rank comparison](../drafts/pr-41.md#first-passage-below-twice-the-limiting-rank).
 The [marked tuple construction](../drafts/pr-41.md#kernels-on-marked-tuples)

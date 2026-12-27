@@ -1,20 +1,38 @@
 # Subcubic reset time · Research handoff
 
-## Resume here · 26 December 2026
+## Resume here · 27 December 2026
 
 If [PR #41](https://github.com/dongxuelian2/cerny-direct-attack/pull/41)
 is still open, resume on the latest commit of
 `research/subcubic-window-transport`. After merge, start from `main`.
 
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-41.md) contains eight
+[paper draft](drafts/pr-41.md) contains ten
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
-### First task for the next session
+### Two new arguments for review
+
+* [Required pairs after a common suffix](drafts/pr-41.md#required-pairs-after-a-common-suffix).
+  For every $|d|=O(n)$ the union of pairs hit by all $Qwd$ with
+  $|w|\le\gamma n^2$ has size $o(n)$ if a linear set is independent
+  through that horizon. This would give $b_*\ge3\alpha$. Check
+  the histories ending in $d$ and the pulls of marked neighbours
+  through returns. Su's full-state result is the case of empty $d$.
+* [Multiplying vertex weights along one word](drafts/pr-41.md#multiplying-vertex-weights-along-one-word).
+  For every subquadratic image and each fixed positive quadratic
+  merger budget there must be $n^{1-o(1)}$ pairwise disjoint
+  mergeable pairs under cubic delay. The finite estimate gives
+  $r(cn^2)-|Qu|>n^{1-\varepsilon}$ for each fixed $\varepsilon>0$
+  and a sufficiently small $c>0$. It compares actual ranks.
+  The matching only guarantees a separate short merger per pair.
+  A common word preserving many of the other opportunities after
+  one merger would be stronger.
+
+### Earlier first-passage question
 
 Read [First passage below twice the limiting rank](drafts/pr-41.md#first-passage-below-twice-the-limiting-rank),
 especially (2), (4) and (5). The new unrestricted-diameter conclusion
