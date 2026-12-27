@@ -7,14 +7,25 @@ is still open, resume on the latest commit of
 `research/subcubic-window-transport`. After merge, start from `main`.
 
 The unrestricted $R_n=o(n^3)$ target is open. The
-[paper draft](drafts/pr-41.md) contains ten
+[paper draft](drafts/pr-41.md) contains eleven
 arguments awaiting independent review. Its table of contents gives
 the dependency order. The earlier roadmap below records the baseline
 at revision 22d96c0. Keep draft claims separate from the established
 nodes. Work on paper first. No enumeration or formalization is needed
 for the next step.
 
-### Two new arguments for review
+### Three new arguments for review
+
+* [Comparing two images by cancelling their common points](drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points).
+  Under positive cubic delay consider a small power $n^\eta$ of
+  rank surplus above $R=r(h)$. With $e=R-r(2h+s+3n^2)$,
+  the draft reaches rank $R+O(en/T)$ by adding only
+  $n^{2-6\eta}+T\Delta$ letters to the initial length $s$.
+  The comparison word can vary with the two images. Check that
+  the common continuation before (5) and the exceptional set
+  in (6) stay fixed. This gives a short interval containing
+  many first-passage times when the fixed-price word has length
+  $O(n^2\log n)$.
 
 * [Required pairs after a common suffix](drafts/pr-41.md#required-pairs-after-a-common-suffix).
   For every $|d|=O(n)$ the union of pairs hit by all $Qwd$ with

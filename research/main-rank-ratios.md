@@ -43,6 +43,12 @@ proposes a gap of $n^{1-o(1)}$ between every subquadratic rank
 and the finite fixed-price rank. This still permits equality of
 the two limiting densities.
 
+The draft [comparison of two images](../drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points)
+uses a short common continuation, then tests only the symmetric
+difference of two images of the reference set. With a small power
+of $n$ in rank surplus it improves the cost of using two copies
+of the initial word to using just one.
+
 The [draft on compulsory pairs](../drafts/pr-41.md#compulsory-pairs-and-rank-intervals)
 proposes an exclusion of eight followed by four. For arbitrary diameter
 see the [first passage estimate](../drafts/pr-41.md#first-passage-below-twice-the-limiting-rank)
