@@ -79,6 +79,13 @@ losses after protection expires.
    any subquadratic continuation losing $o(n)$ points.
    The same count yields $b_*\ge3 C_0$ when $\Delta=o(n)$.
    Verify the two costs in (49) before using the consequences.
+9. [Section 19](drafts/pr-persistent-images.md#19-preserving-the-three-inputs-under-two-other-words)
+   allows two prescribed words of linear length. Every
+   triple in a linear packing on $Qq$, $|q|=O(n)$, can
+   be kept injective under both words. Select a whole
+   block before paying for its coalescing word. Check the
+   distinction between separation inside one triple and
+   separation across different triples.
 
 <a id="resume-here--27-december-2026"></a>
 

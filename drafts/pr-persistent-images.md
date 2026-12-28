@@ -1701,6 +1701,92 @@ $(s+n\Delta)\log n=o(h)$. Here the starting length is
 linear, and (52) uses the two-representative argument to
 avoid the logarithm in the diameter cost.
 
+### 19. Preserving the three inputs under two other words
+
+Equation (49) has the following stronger form, with the same
+$\lambda$. For each fixed $K$, eventually for all
+$|q|\le Kn$ and $|w|\le\lambda n^2$,
+$$
+ \begin{gathered}
+       U=Qq\cap w^{-1}F\quad\text{cannot be covered by two
+       fibres of words of length at most }Kn .                    \tag{54}
+ \end{gathered}
+$$
+The words of the two fibres may differ. Consequently any
+three-point $U$ in this assertion remains injective under
+**every** word of length at most $Kn$.
+
+Here is the modification of the
+[two-representative proof](pr-41.md#2-the-two-representative-argument).
+We retain its conflicts between blocks of initial labels
+and the separate length budgets of Section 18. Suppose that
+$U=U_1\sqcup U_2$ and that $h_e$ of length at most $Kn$
+maps $U_e$ to at most one point, for $e=1,2$. One obtains
+such a partition from a cover by assigning the intersection
+to one part. Empty parts are allowed.
+
+At a step with word $z$ and old endpoints $S$, first choose
+$|u|\le n$ such that $Suq$ misses $w^{-1}F$. Indeed at most
+one old endpoint can hit this set under any $uq$, by the
+coalescence cost $|wv|$ as in Section 18. The test
+$(qw)^{-1}F$ is nonempty by (32), and proper since $qwv$
+cannot be a reset by (6). Apply
+[L-INCIDENCE](../research/lem-incidence.md) if $S$ is nonempty.
+At $z'=zuq$ consider the two **entire** blocks
+$$
+                      D_e=(z')^{-1}U_e,\qquad e=1,2 .
+$$
+All histories in the conflict test hold their union, since
+$z'$ ends in $q$ and $w^{-1}F$ is required. If an old block
+$I$ is joined to $D_1$ and an old block $J$ is joined to
+$D_2$, a history holding $I$ excludes $D_1$. It therefore
+holds $D_2$ and excludes $J$. The reverse implication gives
+a forbidden join between $I$ and $J$, including the case
+$I=J$. Thus some nonempty $D_e$ is unrelated to every old
+block. If there are no old blocks, nonemptiness of the union
+suffices.
+
+**Only now** append $h_e$. The new block $D_e$ has a single
+endpoint after $z'h_e$. This endpoint is distinct from all
+the old ones, since a coincidence would coalesce two unrelated
+blocks within the conflict time. The same applies to two old
+endpoints. Keep $D_e$ as the new block. No exclusion is
+needed for the unchosen branch.
+
+The increase in length per gain is at most $(2K+1)n$.
+Take the constant $\theta>0$ of that proof small enough
+that $\lfloor\theta n\rfloor(2K+1)n\le L/8$. The selection
+of the conflict interval, the lift of disjoint endpoint pairs
+and the triangle removal argument are unchanged. They use
+only that each block maps to its one endpoint at the time
+it is added, that the blocks remain unrelated and that the
+total length of the gains stays within $L/8$. This proves
+(54). For a three-point trace, merging any pair would give
+a cover by the merging fibre and the remaining singleton.
+
+For arbitrary $|h_1|,|h_2|\le Kn$, the set $U$ therefore
+contains a triple on which **both** $h_1$ and $h_2$ are
+injective. Form the bipartite graph with edges
+$(x h_1,x h_2)$ for $x\in U$ on two copies of $Q$.
+A vertex cover of size at most two contradicts (54). By
+the bipartite matching theorem there is a matching of size
+three, and one input for each matched edge gives the triple.
+
+Fix $h_1,h_2$ before choosing the packing. With $X=Qq$,
+$T\Delta\le\lambda n^2$, $j=T\Delta+|v|$, let $\mathcal T$
+consist of triples on $X$ sent to $p$ by some $fv$,
+$|f|\le T\Delta$, and kept injective by both $h_i$.
+Every fractional vertex cover $z$ of $\mathcal T$ satisfies
+$$
+                          z(X)\ge C(j)d_T .                       \tag{55}
+$$
+Indeed the bipartite argument gives $z M_f b_F\ge1$ for
+each such $f$. Apply (8) as in (50). Thus for every fixed
+$\gamma>0$ there are $\Omega_\gamma(n)$ disjoint triples
+with these two further injectivity conditions and merger
+cost at most $\gamma n^2$. The injectivity assertion applies
+within each triple. It need not hold on the union.
+
 ## Computations
 
 Run the [neighbourhood check](../scripts/direct_attack/check_neighbour_deletion.py)
