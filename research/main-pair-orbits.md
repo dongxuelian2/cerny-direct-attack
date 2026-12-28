@@ -26,4 +26,10 @@ With two available companion outputs a hit from the alternate prefix can coexist
 
 ## Next Steps
 
+For a forbidden set of bounded pairwise merger time and
+a prescribed output outside it, a [draft extension](../drafts/pr-persistent-images.md#10-disjoint-inverse-sets-on-a-single-word)
+of the two-prefix argument drops the separation assumption
+on all inputs. It gives $h$ disjoint inverse sets at successive
+cuts with cost at most $h^2(2n+|v|)$.
+
 See [the first remaining rank profile](note-orbit-gap.md). At four outputs a pair of other signatures can supply a prescribed sum. Control those pairs while retaining the common first image and a bound on the total word length.

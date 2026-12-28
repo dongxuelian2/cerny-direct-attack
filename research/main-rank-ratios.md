@@ -59,6 +59,13 @@ gives a consequence of $m<2\alpha$ under cubic delay. At any
 fixed positive quadratic merger horizon, the minimum number
 of neighbours of a state in an image of length $o(n^2/\log n)$
 tends to infinity. The root need not be in the image.
+Under the same hypothesis and for $s\le n^{2-\gamma}$,
+$\gamma>0$ fixed, [candidate deletion](../drafts/pr-persistent-images.md#9-counting-neighbours-by-deleting-candidates)
+improves the lower bound to order $(n^2/(s+n))^{1/k}$
+for images of length through $s$. Here $k$ bounds the smallest
+fibre size of the fixed-price word. For a common distribution
+of large independent subsets the exponent in expectation
+is $1/(2^k-1)$.
 
 The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
 assumes a linear supply of unique representatives after a

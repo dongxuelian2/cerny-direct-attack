@@ -93,7 +93,7 @@ point. No intervening segment between two selected cuts returns
 that point to itself. Here $h=n^2/(n+|v|)\to\infty$. Under
 (2) we get an upper bound of order $(1+e)^2$ for this count.
 
-The [last reduction](#8-restarting-the-same-image-on-equal-length-blocks)
+The [block reduction](#8-restarting-the-same-image-on-equal-length-blocks)
 also works without (2). Start with $Q$ and after each block
 add every missing output from a fixed reference set that is
 both required and protected on that block. For some fixed
@@ -101,6 +101,12 @@ $\eta>0$ cubic delay forces at least $n^{1+\eta-o(1)}$
 additions in $O(n^{1-\eta})$ blocks of length
 $\lfloor n^{2-\eta}\rfloor$, using just
 $\lfloor n^{1-\eta}\rfloor$ reference points.
+
+[Section 9](#9-counting-neighbours-by-deleting-candidates) gives
+a finite alternative to the disjoint-set construction in
+[Part 15](pr-41.md#repeated-visits-to-one-point-while-fixing-another).
+For degree alone the cost per candidate is linear in $n+|v|$.
+The argument needs no separation at the selected output.
 
 ## Proof in progress
 
@@ -691,7 +697,298 @@ of rank drops from single blocks to adjacent pairs. This
 counts losses again when starting at each new block and
 gives no such bound.
 
+### 9. Counting neighbours by deleting candidates
+
+Use any strongly connected complete synchronizing automaton on
+$n\ge2$ states. Write $\mu(x,y)$ for the least cost of merging
+$x,y$, including $\mu(x,x)=0$. Put
+$$
+             N_b(x)=\{y\ne x:\mu(x,y)\le b\}.
+$$
+Call $F$ required through $J$ if $Qw$ meets $F$ for all $|w|\le J$.
+Let $L(b)$ be the minimum length of a word whose image contains
+a point with no neighbour in that image through $b$. Singleton
+images qualify.
+
+**A single output.** Fix words $a,v$, distinct $p,q\in Qv$ and
+$h\ge1$. Put $\ell=2n+|v|$ and $d=\mu(p,q)$. Then
+$$
+ \begin{aligned}
+    &p\in Qayv\quad\text{for all } |y|\le (h-1)\ell+\Delta\\
+    &\qquad\Longrightarrow\
+      |Qa\cap N_{d+h\ell}(x)|\ge h\quad\text{for every } x\in Q .
+ \end{aligned}
+                                                                    \tag{20}
+$$
+In particular the initial root $x$ need not lie in $Qa$.
+Only the words following $a$ are charged to the neighbourhood.
+
+Suppose some root has at most $h-1$ neighbours. After $i$
+steps with concatenation $w$, $|w|\le i\ell$, keep the root
+$b=xw$ and the candidates
+$$
+        S=Qaw\cap N_R(b),\qquad R=d+(h-i)\ell.
+$$
+Debit the full $\ell$ for any step $s$ with $|s|\le\ell$.
+Its new candidates belong to $Ss\setminus\{bs\}$. Pull a merger
+of cost at most $R-\ell$ back through $s$ to see this. A point
+discarded for excessive merger cost can never become eligible
+again within the remaining budget.
+
+If $S$ is nonempty we decrease its size in at most $\ell$
+letters. We need this step only after at most $h-2$ previous
+decreases. If any pair in $\{b\}\cup S$ merges within $\ell$,
+use such a merger. Otherwise the
+[two-prefix argument](../research/thm-one-remaining-output.md#two-prefixes-with-the-same-first-image)
+gives $s_1,s_0$ of length at most $\ell$, both ending in $v$,
+with
+$$
+             bs_1=bs_0=z,\qquad p\in Ss_1,\quad p\notin Ss_0 .
+$$
+Here $p\ne z$ by independence on $s_1$. The hypothesis puts
+$p$ in $Qaws_0$, since deleting its final $v$ leaves at most
+$(h-1)\ell$ letters after $a$. Thus $\mu(z,p)>R-\ell$,
+or else $p$ would belong to $Ss_0$ by pullback. Choose $s_1$.
+It loses at least one candidate since $p$ fails the same
+distance test on that branch.
+
+We reach $S=\varnothing$ with $R\ge d+\ell$. Route $b$ to a
+preimage of $q$ under $v$ in at most $\Delta$ letters and
+append $v$. The new image contains $p$ by hypothesis. Pulling
+back the merger of $q,p$ gives a member of $S$, a contradiction.
+
+Two finite refinements will be useful for checking the
+argument. First, one can start with any nonempty set $A$
+in place of $Qa$. Second, for fixed $v,p$ define $c$ as
+follows. For every root $b$ and nonempty $S\subseteq Q\setminus\{b\}$
+take the lesser of the shortest merger time on $\{b\}\cup S$
+and the minimum possible $\max(|s_0|,|s_1|)$ for the displayed
+two-prefix test with both words ending in $v$. Use infinity
+if the test has no solution. Maximize this lesser cost over
+$b,S$. Then $1\le c\le\ell$ by the same two-prefix argument.
+Whenever the test is cheaper than a merger, $p\ne bs_1$.
+Let $\delta$ bound the cost from each state to a preimage
+under $v$ of some $q'\ne p$ with $\mu(p,q')\le d$.
+Debit $c$ per decrease and reserve $\delta+|v|$ for the
+last route. In (20) one can use $(h-1)c+\delta$ for the
+bound on $|y|$ and $d+(h-1)c+\delta+|v|$ for the radius.
+
+**Descent from a required set.** Suppose a $k$-set is required
+through $J$, with $k\ge1$. Choose integers $T_0,\ldots,T_k$,
+$H,s\ge0$ and $h_i\ge1$ for $1\le i\le k$ satisfying
+$$
+ \begin{aligned}
+       T_0&\ge s+n,\qquad 6h_i T_{i-1}\le T_i,\\
+       T_k&\le\min\{J,\lfloor H/2\rfloor\},\qquad
+       T_{k-1}< L(\lfloor H/2\rfloor).
+ \end{aligned}                                                       \tag{21}
+$$
+There is a **single** index $i\in\{1,\ldots,k\}$ such that
+$$
+       |Qa\cap N_H(x)|\ge h_i
+                \qquad(x\in Q,\ |a|\le T_i/2).                     \tag{22}
+$$
+Indeed start at level $k$ with the given set. At level $i$ take
+a point $p$ of the current $i$-set $F$, required through $T_i$.
+If $F\setminus\{p\}$ is required through $T_{i-1}$, descend to it.
+Otherwise some $|v|\le T_{i-1}$ has $Qv\cap F=\{p\}$.
+The descent stops since the empty set is never required.
+By (21) there is $q\in Qv\setminus\{p\}$ with
+$d=\mu(p,q)\le\lfloor H/2\rfloor$. Now
+$h_i\ell\le3h_iT_{i-1}\le T_i/2$. For $|a|\le T_i/2$,
+$|ayv|\le T_i$ in (20), so its image meets $F$ and must
+contain $p$. This proves (22).
+
+For example, taking $T_i=(6h)^i(s+n)$ gives degree at least
+$h$ for every $|a|\le s$ whenever
+$$
+    (6h)^k(s+n)\le\min\{J,\lfloor H/2\rfloor\},
+          \qquad (6h)^{k-1}(s+n)<L(\lfloor H/2\rfloor).             \tag{23}
+$$
+This improves the exponent of $h$ for degree in Part 15.
+It does not assert the existence of $h$ disjoint required sets.
+
+**Consequence under (2).** Return to the cubic sequence and
+the fixed price, writing $H_0=\lceil n^2/P\rceil-1$ for its
+horizon to distinguish it from $H=\lfloor\beta n^2\rfloor$,
+$\beta>0$ fixed. Take any fixed $k$ bounding the smallest fibre
+size of $u$. Such a fibre is required through $H_0$ by (6),
+and can be enlarged to size $k$. Under (2),
+[Part 15, Section 3](pr-41.md#3-the-cost-of-isolating-a-point)
+gives $L(\lfloor H/2\rfloor)=\Omega(n^2/\log n)$.
+Fix $0<\gamma\le1$ and $0\le s\le n^{2-\gamma}$. Put
+$A=n^2/(s+n)$. Uniformly in this range we obtain
+$$
+       |Qa\cap N_H(x)|=\Omega(A^{1/k})
+                       \qquad(x\in Q,\ |a|\le s).                  \tag{24}
+$$
+Indeed choose $h=\lfloor c A^{1/k}\rfloor$ in (23) for a
+sufficiently small fixed $c>0$. The second bound uses
+$(6h)^{k-1}(s+n)=O(n^2/A^{1/k})=o(n^2/\log n)$.
+
+There is also a single law on words $g$ with
+$|g|\le H_0/4$, chosen before $x,a$, such that
+$$
+    \mathbb E\,|Zga\cap N_H(x)|=\Omega(A^{1/(2^k-1)})
+                         \qquad(x\in Q,\ |a|\le s).                \tag{25}
+$$
+Every $Zga$ has size $R$ and is independent through
+$\lfloor H_0/2\rfloor$. To see the improvement over equal
+ratios, balance the product of the degree in (22) and the
+probability factor in (8). Let $U=\lfloor c'n^2\rfloor$
+with $c'>0$ fixed sufficiently small that
+$U\le\min\{H_0,\lfloor H/2\rfloor,n^2\}$. Set
+$$
+     M=(U/(s+n))^{1/(2^k-1)},\qquad
+     T_i=\left\lfloor U M^{-(2^{k-i}-1)}\right\rfloor,\qquad
+     h_i=\lfloor T_i/(6T_{i-1})\rfloor .
+$$
+Take $s$ integral so $T_0=s+n$. All ratios grow at least
+polynomially, and $T_{k-1}\le U/M=o(n^2/\log n)$. Thus (21)
+applies. At its stopping index $i$, use (8) from $Z$ to $Q$
+with $T=\lfloor T_i/(4n)\rfloor$. Both $g$ and its random
+suffix $f$ have length at most $T_i/4$. We have $|fa|\le T_i/2$.
+After appending $a$ the first row counts distinct images by
+(6), and the second counts at least all distinct images.
+Testing $N_H(x)$ and using (22) gives
+$$
+    \mathbb E\,|Zga\cap N_H(x)|
+       \ge (R/n)d_T h_i
+       =\Omega\left(\frac{T_i^2}{n^2T_{i-1}}\right)
+       =\Omega((U/n^2) M).
+$$
+This proves (25). Taking $U=\lfloor n^2/\log n\rfloor$
+instead gives $|g|=o(n^2)$ with lower bound
+$A^{1/(2^k-1)-o(1)}$ in the same polynomial range.
+The estimate concerns each fixed test. A root chosen
+inside $Zga$ after seeing $g$ can have zero such neighbours.
+
+### 10. Disjoint inverse sets on a single word
+
+For the stronger conclusion about disjoint sets there is a
+different improvement to [Part 15](pr-41.md#repeated-visits-to-one-point-while-fixing-another).
+Keep the finite setting of Section 9.
+
+**Routing outside a forbidden set.** Suppose $p\in Qv$ is
+protected on $Qv$ through $B$. Use $\ell=2n+|v|$. Let
+$y\notin F\subseteq Q$, with $\mu(f,f')\le b$ for all
+$f,f'\in F$. For any input $x$ and any set $C$ of at most
+$j\ge1$ other inputs, if
+$$
+                   (j-1)\ell+\Delta+b\le B ,
+$$
+there is a word $w$ with
+$$
+           |w|\le j\ell+\Delta,\qquad xw=y,\qquad Cw\cap F=\varnothing .
+                                                                    \tag{26}
+$$
+There is no separation hypothesis on the inputs. In exchange
+the prescribed output must lie outside $F$ and the diameter
+condition holds on all of $F$. Compare
+[T-ONE-REMAINING-OUTPUT](../research/thm-one-remaining-output.md).
+
+Use induction on the number of companions, with a route of
+length at most $\Delta$ when $C$ is empty. If any two points of
+$\{x\}\cup C$ merge within $\ell$, apply such a word and keep
+only distinct companions different from the new root. At least
+one companion is removed. Those now equal to the root finish
+outside $F$ since $y\notin F$. Thus induction suffices.
+
+Otherwise use the same two prefixes $s_1,s_0$ as in Section 9,
+now with root $x$ and companions $C$. At the common new root
+apply induction to $Cs_1\setminus\{p\}$ and call the resulting
+word $r$. If $pr\notin F$, use $s_1r$. If $pr\in F$, any
+$z\in Cs_0$ with $zr\in F$ would have $\mu(p,z)\le |r|+b\le B$.
+This contradicts $z\in Qv\setminus\{p\}$ and protection.
+Use $s_0r$ in this case. This proves (26).
+The same proof permits replacing $\ell$ by the cost $c$
+defined in Section 9 in both the hypothesis and conclusion
+of (26). Choose a merger whenever it is as cheap as the test.
+
+**Repeated visits.** Take $p\in Qv$ with $|Qv|\ge2$ and
+choose $q\in Qv\setminus\{p\}$ minimizing $d=\mu(p,q)$.
+For every $x\in Q$ and $h\ge1$ one word of length at most
+$D=h^2\ell$ has $h$ selected prefixes $z_i$ ending in $v$ with
+$$
+          xz_i=q,\qquad
+          z_i^{-1}\{p\}\subseteq N_{d+D}(x)
+                    \quad\text{pairwise disjoint}.                \tag{27}
+$$
+If $p\in Qwv$ for every $|w|\le T$ and $D\le T$,
+the sets are required through $T-D+|v|$. Without this
+hypothesis some of the inverse sets can be empty.
+
+Start by routing $x$ to a preimage of $q$ under $v$ and
+appending $v$, at cost at most $\ell$. If $d\le h\ell$,
+between successive checkpoints merge $p,q$ and send the result
+back to $q$ by a word ending in $v$. This costs at most
+$\ell+(h-1)(d+\ell)\le h^2\ell$ in total. The position $p$
+at any checkpoint goes to $q$ at every later one.
+
+If $d>h\ell$, the point $p$ is protected on $Qv$ through
+$h\ell$. Just before constructing checkpoint $i$, take as
+companions the present positions of $p$ from all earlier
+checkpoints, excluding $q$. In (26) use root $q$, a target
+$y$ with $yv=q$, $F=v^{-1}\{p\}$, $b=|v|$ and $j=i-1$.
+The budget holds since $\Delta+|v|\le\ell$. Append the
+resulting word followed by $v$. This costs at most $i\ell$,
+fixes $q$ and sends none of the earlier positions to $p$.
+The total is at most $h(h+1)\ell/2$.
+
+In both cases a point in two inverse sets would give a
+return from $p$ to $p$ between checkpoints. Following $z_i$
+by a merger of $p,q$ gives the stated distance. To check
+requiredness, delete the last $v$ of $z_i$ and use the
+hypothesis after an arbitrary prepend.
+
+Consequently in Part 15 the sufficient condition for $h$
+disjoint required subsets of **each** $N_H(x)$ through $s$
+can be replaced by
+$$
+       (4h^2)^k(s+n)\le\min\{J,\lfloor H/2\rfloor\},\qquad
+       (4h^2)^{k-1}(s+n)<L(\lfloor H/2\rfloor).
+$$
+Use the same descent as for (21) with $T_i=(4h^2)^i(s+n)$.
+At the stopping level $i$ we have $D\le3h^2 T_{i-1}\le3T_i/4$.
+The inverse sets in (27) are required through at least
+$T_i-D\ge s$ by using $T=T_i-|v|$. Also $d+D\le H$.
+
 ## Computations
+
+Run the [neighbourhood check](../scripts/direct_attack/check_neighbour_deletion.py)
+from the repository root.
+
+~~~text
+python run.py script scripts/direct_attack/check_neighbour_deletion.py
+~~~
+
+It enumerates all unordered pairs of distinct letters on two
+to four states up to simultaneous state relabelling, requiring
+all constant maps in the generated monoid. This is equivalent
+to strong connectivity and synchronization. Repeated letters
+alone cannot meet both requirements. Breadth-first search
+computes all maps and their least costs. For each nonconstant
+map $v$ at its least cost and each $p\in Qv$ use the finite
+refinements of (20) and (26), the closest other output distance
+$d$ and the least uniform $\delta$ from Section 9.
+
+For (20) test every nonempty starting subset, root and positive
+$h$ meeting the premise, computing the first miss directly.
+For (26) take $B=d-1$, all targets $y$, nonempty forbidden sets
+excluding $y$ with their actual pair diameter $b$, all roots
+and all nonempty companion sets satisfying the budget with
+$j$ their size. Check existence by scanning the monoid.
+The expected counts are
+
+| $n$ | Automata | (20), $h=1$ | (20), $h=2$ | (26), $j=1$ |
+|---:|---:|---:|---:|---:|
+| 2 | 2 | 4 | 0 | 0 |
+| 3 | 21 | 2,310 | 36 | 1,728 |
+| 4 | 395 | 717,016 | 17,264 | 860,064 |
+
+No larger $h$ or $j$ meets the premises here. In particular
+these orders do not test routing with several companions.
+The checks do not verify (27) or the asymptotic claims.
 
 Run the [trajectory check](../scripts/direct_attack/check_trajectory_cover.py)
 from the repository root.

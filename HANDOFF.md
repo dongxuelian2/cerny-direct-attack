@@ -41,6 +41,13 @@ losses after protection expires.
    arbitrary diameter and a conditional matching estimate. Check
    the variable weight in (14) and the fixed horizon that lets
    the argument use (7) at every renewal.
+4. [Sections 9–10](drafts/pr-persistent-images.md#9-counting-neighbours-by-deleting-candidates)
+   improve Part 15 of PR 41. To force $h$ fast neighbours,
+   charge $2n+|v|$ per candidate. Use the same distance
+   threshold after two prefixes with the same root image.
+   For $h$ disjoint required inverse sets the new cost
+   is $h^2(2n+|v|)$. The finite check covers $h\le2$ for
+   the degree argument and one companion for routing.
 
 <a id="resume-here--27-december-2026"></a>
 

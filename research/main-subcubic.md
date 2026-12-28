@@ -76,6 +76,11 @@ uses returns fixing one state to place disjoint required sets
 in the fast neighbourhood of every prescribed root.
 A bounded neighbourhood at a short image instead gives an
 isolated output on another image with a constant factor in cost.
+[Deleting candidates](../drafts/pr-persistent-images.md#9-counting-neighbours-by-deleting-candidates)
+gives degree $h$ with a factor $(6h)^k$ from a required
+$k$-set, using (23). For disjoint required sets on a single
+word the [routing argument](../drafts/pr-persistent-images.md#10-disjoint-inverse-sets-on-a-single-word)
+gives a factor $(4h^2)^k$.
 
 The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
 uses a law chosen before the targets. Given a linear supply
