@@ -123,6 +123,16 @@ losses after protection expires.
     $|w|\le\max(n,|q|)$. Check the two lifts in (80)–(81)
     and why reflection of equivalence suffices to contradict
     the incidence lemma.
+15. [Sections 29–30](drafts/pr-persistent-images.md#29-controlling-the-largest-degree-by-prepending)
+    avoid the full rank loss. For $A(s,t)$ allow the root
+    to lie outside the image. A short witness to small
+    degree removes many neighbours of any vertex of high
+    degree by one prepend. After these removals use the
+    transversal argument. Check the length $S/50$ and the
+    use of external roots to lift both sides. Under (2)
+    each fixed-price fibre has at least three representatives
+    through $n\exp(c\sqrt{\log n})$ letters. Without (2)
+    a compulsory pair gives the isolation estimate (85).
 
 <a id="resume-here--27-december-2026"></a>
 

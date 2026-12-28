@@ -169,6 +169,11 @@ the loss is bounded by a difference of two ranks.
 uses that whole image. It removes the three persistent
 vertices from the hypotheses by constructing a partition
 that violates the incidence lemma.
+[Sections 29–30](#29-controlling-the-largest-degree-by-prepending)
+replace control of the full rank loss by control of losses
+inside neighbourhoods. Under (2) they exclude even one
+compulsory pair on every image through
+$n\exp(c\sqrt{\log n})$ for some fixed $c>0$.
 
 ## Proof in progress
 
@@ -2785,6 +2790,155 @@ degree is at most $n$, proving (78). In particular, for
 $m=o(n^2/\log n)$ the exponential term tends to zero.
 For the assumptions of (77) it is $o(T'/n)$, so the rank
 drop there holds already with later time $2l+k$.
+
+### 29. Controlling the largest degree by prepending
+
+Use the graphs of Section 25 and suppose again that a pair
+on $Qq$ violates (68). In this section put $k=n+|q|$.
+Use the graph with empty suffix on the full state set, and
+define
+$$
+       A(s,t)=\min_{|w|\le s,\ x\in Q}|Qw\cap N^\epsilon_t(x)|.
+$$
+The root may be outside the image. We claim that, for an
+absolute $c>0$ and all integers $k\le U\le L/100$,
+$$
+            A(U,\lfloor L/4\rfloor)
+                  \le 2n\exp(-c\sqrt{\log(U/k)}).                 \tag{82}
+$$
+Use $|q|=o(n^2)$ as in Section 28, so the graphs have no
+loops throughout the argument. The key is a word on which
+every remaining vertex has small degree. The rank of its
+image can be far above the rank at twice the length.
+
+**One change of scale.** Let $D_0=A(U,\lfloor L/4\rfloor)>0$,
+$K=\lceil 10^5 n/D_0\rceil$, $\eta=1/1000$ and
+$t(s)=\lfloor L/2\rfloor-2s$. We show that for integers
+$s\ge k$ and $S=Ks\le U$,
+$$
+             A(s,t(s))>(1+\eta)A(S,t(S)).                         \tag{83}
+$$
+Assume otherwise. Put $\tau=t(S)$ and $D=A(S,\tau)\ge D_0$.
+Choose a word $v_0$ and an external or internal root $p_0$
+attaining $A(s,t(s))$.
+
+Start with the empty word $d$. While the current $Y=Qd$
+has a vertex $x$ with
+$$
+             |Y\cap N^\epsilon_{\tau+S}(x)|>(1+2\eta)D,
+$$
+prepend $v_0 r$, routing $p_0$ by $r$ to a preimage of $x$
+under $d$, with $|r|\le n$. The new image is nested in $Y$.
+Each remaining neighbour of $x$ has a lift in $Qv_0$
+adjacent to $p_0$ at time $t(s)$ by (69), since
+$\tau+S+|rd|\le t(s)$. Thus at most $(1+\eta)D$ of
+these neighbours remain. No survival of $x$ is needed.
+Each step removes more than $\eta D$ vertices and costs
+at most $2s$. The total length is at most
+$2sn/(\eta D)\le S/50$, which verifies the time inequality
+inductively. The procedure terminates with
+$$
+           |Y\cap N^\epsilon_{\tau+S}(x)|\le(1+2\eta)D
+                                           \qquad (x\in Y).       \tag{84}
+$$
+
+**Loss inside a neighbourhood.** If $f=wd$, $|w|\le n$,
+then $Yf\subseteq Y$, $|df|\le S$, and
+$$
+       |Yf\cap N^\epsilon_\tau(x)|\ge D\qquad(x\in Q).
+$$
+Consequently at any time in $[\tau,\tau+S]$ the loss
+from $Y$ to $Yf$ in any one neighbourhood centred in $Y$
+is at most $2\eta D$. The same estimate holds for the
+increase of the neighbourhood in $Y$ across that interval.
+
+Each $Yq\cap N^q_\tau(b_i)$ has at least $D$ points by
+$|dq|\le S$ and the inclusion of the empty-suffix edges
+on $Qq$ in the graph with suffix $q$. As in Section 28
+lift these two sides through $q$ to disjoint completely
+joined subsets of $Y$ at time $\tau+|q|$, in the graph
+with empty suffix. Each side lies in the neighbourhood
+of any point of the other side. Thus on going from $Y$
+to $Yf$ each side loses at most $2\eta D$ points.
+
+For any $x\in Y$ choose $f$ as above sending $x$ to a
+member of the first side. Lift the two remaining sides
+back through $f$, using $x$ as one lift. Since
+$|q|+|f|\le S/2$, this proves (80) with $\lambda=1/100$
+on the graph $G^\epsilon_{\tau+\lfloor S/2\rfloor}[Y]$,
+using (84) for its maximum degree. We have (81) and the
+same nontrivial partition. If $xf,yf$ are equivalent for
+any $f=wd$, $|w|\le n$, at most $2\eta D$ of their common
+neighbours are missing in $Yf$. Lifting keeps time at most
+$\tau+S$ and returning to the partition graph costs at
+most $2\eta D$ at each endpoint. We again have reflection
+of equivalence since $(1-7\lambda-6\eta)D>D/2$. The
+transversal contradiction proves (83).
+
+Apply (83) successively with $s=k,Kk,K^2 k,\ldots$.
+There are $\lfloor\log(U/k)/\log K\rfloor$ steps, with
+initial value at most $n$ and last value at least $D_0$.
+It follows that
+$$
+       \log(U/k)\le
+        \left(1+\frac{\log(n/D_0)}{\log(1+\eta)}\right)\log K
+                    =O\big(\log^2(2n/D_0)\big).
+$$
+This proves (82), also immediate if $D_0=0$.
+
+### 30. A compulsory pair gives a shorter isolation time
+
+Use $I=L(\lfloor L/16\rfloor)$ in the notation of Section 9.
+Here the function $L(\cdot)$ measures the least cost to
+isolate one output and the argument uses the fixed quadratic
+budget of Section 25. We have $I=o(n^2)$ by (32) and $L\le B$.
+If a pair on $Qq$ violates (68), then for some absolute
+$c_1>0$,
+$$
+               I=O\big((n+|q|)n\exp(-c_1\sqrt{\log n})\big).       \tag{85}
+$$
+The pair need not itself be coalescible by a short word.
+
+Put $k=n+|q|$ and $U=\lfloor I/100\rfloor$. We may
+assume $U\ge 10k$, as otherwise the conclusion holds.
+Both members of the pair must belong to $Qrq$ for all
+$|r|\le 2U$. Indeed, if one is missing, the history $rq$
+holds the other through $h$ since $h+L\le\gamma n^2$.
+It then isolates that point through $\lfloor L/16\rfloor$
+by strict enlargement, as $|rq|+\lfloor L/16\rfloor\le L$.
+This contradicts $|rq|<I$. A repeated member would give
+the same contradiction directly on $Qq$.
+
+In $Qq$ the first member has a partner mergeable within
+$\lfloor L/16\rfloor$ letters by $|q|<I$. Apply (20) with
+terminal word $q$, this pair of merging points and
+$\lfloor U/(4k)\rfloor$ candidates, to every initial word
+of length at most $U$. The extension budget for presence
+is at most $U$ since $2n+|q|\le2k$. The resulting mergers
+cost at most $L/16+U\le L/4$, so
+$$
+        \lfloor U/(4k)\rfloor\le A(U,\lfloor L/4\rfloor).
+$$
+Use (82). For $U/k\ge\sqrt n$ the exponential factor is
+at most $\exp(-(c/\sqrt2)\sqrt{\log n})$. Smaller ratios
+already give (85).
+
+Under (2), [Part 15, Section 3](pr-41.md#3-the-cost-of-isolating-a-point)
+gives $I=\Omega(n^2/\log n)$. Thus for some absolute
+$c_2>0$, for every fixed $\gamma>0$ and eventually for
+every word $q$ with
+$$
+                    |q|\le n\exp(c_2\sqrt{\log n}),                \tag{86}
+$$
+every pair on $Qq$ can be missed by a prepend of length
+at most $\gamma n^2$. For example take $c_2=c_1/2$.
+In particular each fibre of the fixed-price word $u$
+meets every such $Qq$ in **at least three points**.
+Otherwise its at most two representatives would give a
+compulsory pair by (6), with $\gamma=1/(2P)$. Hence
+$r(n\exp(c_2\sqrt{\log n}))\ge 3R$ under (2), including
+when $m<2\alpha$. This conclusion uses the lower bound
+on $I$ and leaves open the case of a shorter isolation time.
 
 ## Computations
 

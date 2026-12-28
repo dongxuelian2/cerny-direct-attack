@@ -36,6 +36,13 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+If $m<2\alpha$, the [new comparison for compulsory pairs](../drafts/pr-persistent-images.md#30-a-compulsory-pair-gives-a-shorter-isolation-time)
+gives $r(n\exp(c\sqrt{\log n}))\ge3R$ for some absolute
+$c>0$ and the finite fixed-price rank $R$. It uses the
+lower bound of order $n^2/\log n$ on the cost to isolate
+a point, which needs a positive density of unique
+representatives on a subquadratic image.
+
 For a calibrated nonnegative row with $h$ exceptions, the
 [new three-output argument](../drafts/pr-persistent-images.md#22-three-outputs-with-an-arbitrary-common-reading)
 gives four mutually separated positions on $Qu\cap F$
