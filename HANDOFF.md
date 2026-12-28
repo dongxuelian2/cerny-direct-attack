@@ -86,6 +86,11 @@ losses after protection expires.
    block before paying for its coalescing word. Check the
    distinction between separation inside one triple and
    separation across different triples.
+10. [Section 20](drafts/pr-persistent-images.md#20-testing-two-fibres-through-one-protected-point)
+    extends the $h^{5/3}$ selection bound to two arbitrary
+    coalescible parts with a single unrelated protected
+    point. Enlarge the target before alignment and count
+    overlaps twice. Only one terminal length is reserved.
 
 <a id="resume-here--27-december-2026"></a>
 

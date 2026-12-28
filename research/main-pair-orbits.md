@@ -26,6 +26,12 @@ With two available companion outputs a hit from the alternate prefix can coexist
 
 ## Next Steps
 
+The [two-fibre test](../drafts/pr-persistent-images.md#20-testing-two-fibres-through-one-protected-point)
+in the new draft needs only one protected point for the
+$O(h^{5/3}\ell)$ selection bound. Each of the two possible
+parts can be sent to that point with a different word.
+The two inverse tests are added with multiplicity.
+
 For a forbidden set of bounded pairwise merger time and
 a prescribed output outside it, a [draft extension](../drafts/pr-persistent-images.md#10-disjoint-inverse-sets-on-a-single-word)
 of the two-prefix argument drops the separation assumption

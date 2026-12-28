@@ -139,6 +139,11 @@ image. For sublinear diameter it also gives $b_*\ge3C_0$,
 where $C_0$ is the limiting fibre capacity density as the
 positive quadratic time tends to zero.
 
+[Section 20](#20-testing-two-fibres-through-one-protected-point)
+uses just one protected point for a selection problem with
+two possible companion outputs. The two coalescing words
+can differ. Neither has to supply a protected output.
+
 ## Proof in progress
 
 ### 1. A comparison valid after a long prefix
@@ -1786,6 +1791,95 @@ $\gamma>0$ there are $\Omega_\gamma(n)$ disjoint triples
 with these two further injectivity conditions and merger
 cost at most $\gamma n^2$. The injectivity assertion applies
 within each triple. It need not hold on the union.
+
+### 20. Testing two fibres through one protected point
+
+This is a finite statement. Assume only
+[the separation condition (AG1)](../research/thm-pair-fans.md)
+on $p\in Qv$ through $B$, in a strongly connected
+synchronizing automaton. Put $\ell=2n+|v|$. Given states
+$a,q$ and at most $h\ge1$ companions $c$ with
+$\mu(a,c)>H$, let $F\subseteq Q$ and $d\ge0$. Suppose
+$$
+                \{y\in F:\mu(q,y)>d\}\subseteq D_1\cup D_2,
+        \qquad |D_i t_i|\le1,\quad |t_i|\le d .                   \tag{56}
+$$
+Here $\mu(q,q)=0$. If
+$$
+       L=\lfloor 10000 h^{5/3}\ell\rfloor,\qquad
+                      L+d\le H\le B,
+$$
+then some word of length at most $L$ sends $a$ to $q$
+and all companions outside $F$. In particular this holds
+when $|Ft\setminus\{qt\}|\le2$ with $d=|t|$. The point
+$p$ and its protection may have no connection to $F,t,q$.
+
+The issue in [T-TWO-REMAINING-OUTPUTS](../research/thm-two-remaining-outputs.md)
+is that the representatives in
+[L-ALIGN-TESTS](../research/lem-align-tests.md) must retain
+the readings used by the cover. Change those readings
+**before** aligning. For each nonempty $D_i$ append to
+$t_i$ a route to a preimage of $p$ under $v$ and then $v$.
+Write $g_i$ for the resulting word and omit empty parts.
+Use the column
+$$
+                b=\sum_i M_{g_i} b_{\{p\}},\qquad
+                         |g_i|\le d+\Delta+|v| .                   \tag{57}
+$$
+Overlaps count twice. At any independent set, each term
+reads at most one position after any test within the
+remaining budget, provided one reserves $d+\Delta+|v|$
+letters. Furthermore each reading is a test of
+$v^{-1}\{p\}$ after a further word. These are exactly
+the readings that can be preserved using $v$ alone.
+
+For details put $R_0=L-\Delta-|v|$ and assume failure.
+At $x=a$ the indicator $z$ of the companions satisfies
+$$
+           zM_w b\ge1\qquad (xw=q,\quad |w|\le R_0).             \tag{58}
+$$
+Indeed an actual hit must have merge time greater than
+$d$ from $q$ by $R_0+d\le H$. Move the first state and
+the row by a common word making the companions independent
+with the first state, as in
+[T-ONE-REMAINING-OUTPUT](../research/thm-one-remaining-output.md).
+This takes at most $h\ell$ letters. Keep a single indicator
+for coincident positions. This preserves (58) for the
+remaining allowance since $b$ has nonnegative integral
+entries. Throughout, subtract the maximum spent length
+from $R_0$ to give $R$. Keep independence through
+$R+d+\Delta+|v|$.
+
+For a nonempty half-integral cover $z$ with entries in
+$\{0,1/2,1\}$ satisfying (58) at $x,R$, apply the two
+prefixes of T-ONE-REMAINING-OUTPUT at $x$ on its support.
+Their first images agree and exactly one support image
+contains $p$. Mark $p$ and apply L-ALIGN-TESTS with
+word $v$, target $v^{-1}\{p\}$, and the two positive
+weights as colours. The prefixes and alignment together
+cost at most $m\ell$ if the resulting representatives
+differ at $m\ge1$ positions. Both representatives satisfy
+(58) with the new common first state and allowance, by
+(57) and preservation on **all** further inverse tests.
+The union with the first state has the required independence.
+
+Each remaining test now reads a multiset of size at most
+two on this union of companion supports. Apply
+[L-HALF-COVER-COST](../research/lem-half-cover-cost.md) with
+$N=h$. A repeated position causes no problem. Both input
+values there are at least $1/2$, and either rounding
+keeps at least $1/2$. We get another cover with potential
+decreased by at least $m/(2000 h^{2/3})$.
+
+The initial potential is at most $3h/2$, so the support
+size stays at most $3h$ and the sum of completed $m$'s
+is at most $3000h^{5/3}$. The preliminary word, all
+completed steps, another prefix pair and a full alignment
+of two sets of size at most $3h$ fit in
+$(h+3000 h^{5/3}+1+6h)\ell$, leaving at least $\Delta$
+in $R_0$. Thus a route to $q$ excludes an empty cover
+at every stage. Indefinite strict decrease by the stated
+amount is impossible. This proves the assertion.
 
 ## Computations
 
