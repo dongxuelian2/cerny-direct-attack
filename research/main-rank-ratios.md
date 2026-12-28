@@ -50,6 +50,11 @@ intersections. In particular the minimum rank through
 $n\exp(c\sqrt{\log n})$ is at least $2R+\Omega(n/\log n)$
 for the finite fixed-price rank $R$, with no restriction
 on the rank density. This still permits density $2\alpha$.
+Under the same short-rank hypothesis (91), [the intermediate
+density](../drafts/pr-persistent-images.md#39-the-intermediate-integer-when-a-short-rank-is-below-three)
+of Part 12 of PR 41 equals $2\alpha$. The two input counts
+in (111) hold up to a total error of $o(n)$ for any one
+subcubic word, with a common initial image.
 
 If $m<2\alpha$, the [new comparison for compulsory pairs](../drafts/pr-persistent-images.md#30-a-compulsory-pair-gives-a-shorter-isolation-time)
 gives $r(n\exp(c\sqrt{\log n}))\ge3R$ for some absolute

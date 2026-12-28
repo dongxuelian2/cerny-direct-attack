@@ -193,6 +193,12 @@ for an absolute $c>0$ on the extracted sequence. Here $R$ is the
 finite rank of the fixed-price word. The [probability estimate](#36-transporting-a-set-of-points-with-high-probability)
 also controls disjoint triples within certain proper subsets
 of an image, allowing a different word for each triple.
+[Sections 37–39](#37-lifting-whole-sets-through-a-long-word)
+use the common final outputs of a word to bound all lifts
+of each remaining clique. If (107) holds, this gives a rank
+lower bound of $2R-o(n)$ across any fixed number of quadratic
+intervals with the intervening words of Section 39. Under
+(91) the intermediate density of Part 12 is exactly $2\alpha$.
 
 ## Proof in progress
 
@@ -3428,6 +3434,184 @@ $o(n/\log n)$ of these can lie in $W$. Thus
 $|Qa\setminus W|=\Omega(n/\log n)$, and the count in
 Section 35 gives $|Qa|\ge2R+\Omega(n/\log n)$ throughout
 this larger interval under (91). This proves (104).
+
+### 37. Lifting whole sets through a long word
+
+Write $G(t)$ for the graph on $Q$ joining distinct states
+mergeable within $\lfloor tn^2\rfloor$ letters. Fix $0<s<t$,
+let $X\subseteq Q$ and take a word $w$ of length $O(n^2)$
+such that
+$$
+             \max_{z\text{ prefix of }w}
+                           |E(G(t)[Xz])|=o(n^2).                 \tag{105}
+$$
+There exists $D\subseteq Xw$ of size $o(n)$ such that
+$$
+    X\cap w^{-1}C\text{ is a clique of }G(t)
+    \quad\text{for every clique }C\text{ of }G(s)[Xw\setminus D].
+                                                                    \tag{106}
+$$
+The exceptional set is common to all terminal tests and all
+choices of initial labels. In particular, a terminal point
+outside $D$ has an entire fibre which is a clique on $X$.
+
+Take an inclusion-maximal family of disjoint one- or two-point
+subsets of $Xw$, each a clique of $G(s)$ whose preimage in $X$
+contains a nonedge of $G(t)$. Let $D$ be their union. This
+gives (106) by considering the images of two offending inputs.
+Choose one witnessing pair per selected subset. The two
+trajectories of one pair may coincide eventually, but trajectories
+of different pairs are disjoint at every cut, since their final
+points are disjoint.
+
+If there are $\Omega(n)$ pairs, each sees at least
+$g=\lfloor tn^2\rfloor-\lfloor sn^2\rfloor$ distinct ordered
+physical pairs in $G(t)$ along the word, orienting each
+witness once. Indeed merger distance drops by at most one
+per letter. As in [Part 12, Section 1](pr-41.md#1-a-weighted-comparison-at-the-cuts-of-a-word),
+even after forbidding $g/2$ ordered pairs we have
+$\Omega(n^3)$ remaining pair-cut incidences. At a common cut
+we get a matching of size $\Omega(n)$ since $|w|=O(n^2)$.
+Repeat $n$ times, retaining $\lfloor c n\rfloor$ ordered
+pairs each time and forbidding all previous choices, with
+$c>0$ sufficiently small. On two copies of $Q$ and the $n$
+indices this gives $\Omega(n^2)$ edge-disjoint triangles.
+Every triangle at any index uses an edge in the image at
+its chosen cut, so (105) bounds the total number by $o(n^3)$.
+This contradicts the [triangle removal lemma](https://doi.org/10.1017/CBO9781139506748.002).
+It proves (106) directly for each fixed bound on $|w|/n^2$.
+This use of common trajectories follows
+[Su, Lemma 3](https://hexagonmath.org/pdf/2612.08622v1#page=1).
+
+### 38. A rank bound across several quadratic intervals
+
+Suppose for some fixed $\beta>0$ there is an isolated output
+on $Qv$ through $B=\lfloor\beta n^2\rfloor\le H$ with
+$$
+                          (n+|v|)\log n=o(n^2).                    \tag{107}
+$$
+This holds under (91) by (85). Fix $0<s<t<\beta/4$ and
+$a$ of length $o(n^2)$, and use (105) with $X=Qa$.
+For every such $w$ of length $O(n^2)$,
+$$
+ \begin{aligned}
+  &\#\{F_0\text{ fibre of }u:|Qaw\cap F_0|\le1\}=o(n),\\
+  &\hspace{44mm}|Qaw|\ge2R-o(n).                                 \tag{108}
+ \end{aligned}
+$$
+If also $e=o(h)$ for $h=\lfloor B/(4(n+|v|))\rfloor$,
+the first line holds with the test that $Qaw\cap F_0$
+is a clique of $G(s)$, allowing the empty set and singletons.
+Uniformity holds over families with common length and sparsity bounds.
+The second line follows from the first by counting. Note
+that (107) does not require (91).
+
+Suppose first there are linearly many fibres as in the first
+line. Empty intersections number $O(1)$ by (6). Let
+$\mathcal D$ consist of the singleton intersections' fibres.
+Start with a current word $z$ of length $O(n^2)$, initially
+empty. As in Section 31 put $E=Qz\setminus Zz$.
+Use (8) with $E,Q$, $T=n$, when $E$ is nonempty. There is
+some $|g|\le n^2$ such that at least
+$$
+                     (|E|d_n/n)(|\mathcal D|-O(1))
+$$
+inputs of $E$ reach $\bigcup\mathcal D$ under $gaw$.
+Indeed $Qfaw$ misses only $O(1)$ fibres by (6). At most
+$e+O(1)=o(n)$ fibres are missed by $Zzgaw$. By uniqueness,
+each hit reaches a point of $Zzgaw$ except for at most
+$e+O(1)$ distinct outputs. Thus while $|Qz|\ge R+\alpha n/1024$
+one application of $gaw$ drops the rank by $\Omega(n)$.
+A bounded number of applications and the finite rank
+estimate in Section 31 give $e=O(\log n)=o(h)$ by (107).
+
+Thus in either contrary case we have $e=o(h)$ and a linear
+family $\mathcal D$ of fibres whose terminal intersections
+are cliques of $G(s)$. Remove those containing any point of
+$D$ from (106). The remaining family still has size
+$\Omega(n)$ and **all** $X\cap w^{-1}F_0$ for its members
+are cliques of $G(t)$.
+
+Use the enlargement in [Part 1, Section 1](pr-41.md#1-a-finite-bound-on-occupied-fibres)
+to obtain $Zb\ \dot\cup\ W$ with $|W|=h$, $|b|\le B/4$,
+independent through $\lfloor B/2\rfloor$. Apply (8) with
+$W,Q$ and $T=\lfloor\beta n/8\rfloor$. By the same count
+some $g$ sends $\Omega(h)$ inputs of $W$ under $gaw$ into
+the specified fibres. At the cut just after $ga$, two
+inputs of $Zb\cup W$ headed to the same such fibre would
+be equal or adjacent in $G(t)$ by (106). This is impossible
+since $|ga|+tn^2\le B/2$. Thus all the hits by $W$ use
+different fibres missed by $Zbgaw$. There are at most
+$e+O(1)=o(h)$ such misses by (6), a contradiction.
+
+The singleton argument uses a common rank drop. For a
+general clique the individual merger words might all differ,
+so we used the separate condition on $e$.
+
+### 39. The intermediate integer when a short rank is below three
+
+Use (107) and choose the word $a$ at the minimum subquadratic
+density $m$ by the [stable image obstruction](../research/lem-stable-obstruction.md).
+Thus $|a|=o(n^2)$, $|Qa|/n\to m$, and for some fixed $t$
+as in Section 38 the graph $G(4t)[Qa]$ has $o(n^2)$ edges.
+For each fixed $j$ use the family
+$$
+   \mathcal W_j=\{a f_1 a\cdots f_j a:
+                            |f_i|\le\lfloor tn^2\rfloor\}.
+$$
+For $c\in\mathcal W_j$, (105) holds after its first $a$.
+Indeed each subsequent cut has image in $Qa z$ with
+$|z|\le tn^2+|a|$. Lifting one input per state sends the
+edges at that cut to distinct edges of $G(4t)[Qa]$.
+Thus (108) holds on $Qc$. If $q$ is any suffix of $c$,
+then
+$$
+ \big|\{x\in Qq\setminus Qc:
+        x\text{ belongs to a two-point intersection of }
+                     Qq\text{ with a fibre of }u\}\big|=o(n).      \tag{109}
+$$
+In fact each affected fibre has at most one point in $Qc$.
+The bound permits a different exceptional set for every $c$.
+Any prescribed word of length $o(n^2)$ can be included
+as a final suffix by omitting the last $a$ after this word.
+The cut argument and (109) still apply in this case.
+
+Pass to limits $\rho_j=\lim\min_{c\in\mathcal W_j}|Qc|/n$
+and put $\rho=\lim_{j\to\infty}\rho_j$ as in
+[Part 12](pr-41.md#transporting-clique-weights-through-quadratic-time),
+decreasing $t$ to meet its hypotheses. For each fixed $j$,
+(108) gives $\rho_j\ge2\alpha$. Therefore
+$$
+           \rho/\alpha\text{ is an integer at least two}.         \tag{110}
+$$
+Integrality is Part 12, (6), using the comparison with
+copies of $a$ inserted. In particular under (91),
+$\rho\le m\le3\alpha-\epsilon$, so $\rho=2\alpha$.
+There are only two possibilities for the initial value of the
+normalized clique program of Part 12, namely $\alpha$ and
+$2\alpha$. This uses $\rho/b(t')\in\mathbb N$ at sufficiently
+small positive continuity points $t'$ and $b(t')\ge\alpha$.
+
+Here is a further description in the case $\rho=2\alpha$.
+One can choose $c$ in these families by a slow diagonal,
+$Y=Qc$, $|Y|=2R+o(n)$, so that for **every** word $z$
+of length $o(n^3)$,
+$$
+         \sum_{F_0\text{ fibre of }u}
+                    \big||Y\cap z^{-1}F_0|-2\big|=o(n).           \tag{111}
+$$
+Indeed [Part 12, Section 3](pr-41.md#3-coupling-with-the-copies-of-the-short-word-in-place)
+with $x=\mathbf1_Z$ gives laws on words $g$ with
+$\|\mathbb E\mathbf1_Z M_g-\tfrac12\mathbf1_Y\|_1=o(n)$.
+Take $j$ and the number of groups of routes to infinity
+slowly enough that all these words and $c$ have length
+$o(n^3)$. For any such $z$, (6) gives
+$R-|Zgzu|\le e+P|gz|/n^2=o(n)$ uniformly over the law.
+Thus $\mathbf1_Z M_{gzu}$ has distance $o(n)$ from
+$\mathbf1_Z$ in $\ell^1$. Apply $M_{zu}$ to the approximation
+and use contraction to obtain (111). The law and $Y$ do
+not depend on $z$. Multiplicities in (111) are counted on
+the inputs, so the two inputs can have the same image.
 
 ## Computations
 

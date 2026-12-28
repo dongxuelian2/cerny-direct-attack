@@ -153,6 +153,14 @@ losses after protection expires.
     at each step. A triple raises the probability at the
     mate of a second endpoint. This controls a disjoint
     family even when its triples have different merging words.
+19. [Sections 37–39](drafts/pr-persistent-images.md#37-lifting-whole-sets-through-a-long-word)
+    lift all cliques outside one exceptional set of outputs.
+    The inputs chosen to witness a failure can depend on the
+    output. Under (107), (108) gives a rank bound across any
+    fixed number of the intervals in Part 12 of PR 41. Under
+    (91), the intermediate integer $\rho/\alpha$ is two.
+    Equation (111) controls input counts before arbitrary
+    subcubic words. Two inputs may coalesce.
 
 <a id="resume-here--27-december-2026"></a>
 

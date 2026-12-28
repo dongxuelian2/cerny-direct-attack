@@ -92,6 +92,11 @@ prescribed words of this length. Without the density
 hypothesis, [probability transport](../drafts/pr-persistent-images.md#36-transporting-a-set-of-points-with-high-probability)
 gives a rank lower bound $2R+\Omega(n/\log n)$ through the
 same length, where $R$ is the finite fixed-price rank.
+When isolation is possible in $o(n^2/\log n)$ letters for
+a fixed positive quadratic horizon, [lifting cliques](../drafts/pr-persistent-images.md#38-a-rank-bound-across-several-quadratic-intervals)
+gives a rank bound $2R-o(n)$ for longer words satisfying
+the edge condition (105). The words in (109) may traverse
+any fixed number of these quadratic intervals.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
