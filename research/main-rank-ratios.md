@@ -106,6 +106,10 @@ The [triple packing](../drafts/pr-persistent-images.md#17-triple-packings-for-ea
 also applies to each of a linear number of prescribed inverse
 targets under a common mass bound. It allows different words
 for the different triples.
+At linear starting lengths [the comparison with fibre capacity](../drafts/pr-persistent-images.md#18-charging-the-loss-before-a-triple-packing)
+gives $b_*\ge3\lim_{t\downarrow0}\limsup_n C(\lfloor tn^2\rfloor)/n$
+when $\Delta=o(n)$. Its general-diameter form (52) retains
+the geometric factor for the available number of routes.
 
 The draft [comparison of two images](../drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points)
 uses a short common continuation, then tests only the symmetric

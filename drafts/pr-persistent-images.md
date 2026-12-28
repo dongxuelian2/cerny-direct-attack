@@ -132,6 +132,13 @@ own word ending in $v$. All three points must merge under
 that one word. The proof follows a fixed inconsistent family
 of tests through nested images.
 
+[Section 18](#18-charging-the-loss-before-a-triple-packing)
+removes the logarithmic loss on linear images and whenever
+an initial continuation loses $o(n)$ points from a linear
+image. For sublinear diameter it also gives $b_*\ge3C_0$,
+where $C_0$ is the limiting fibre capacity density as the
+positive quadratic time tends to zero.
+
 ## Proof in progress
 
 ### 1. A comparison valid after a long prefix
@@ -1574,6 +1581,125 @@ targets there are $\Omega_K(\min(n,n^2/(\Delta\log n)))$
 disjoint triples sent into that target, with a separate word
 allowed for each triple. Unlike (46), this last assertion
 does not require the three terminal points to be equal.
+
+### 18. Charging the loss before a triple packing
+
+Here we use the two-representative argument of
+[Su, Sections 2–5](https://hexagonmath.org/pdf/2612.08625v1#page=2),
+in the setting of [Part 9, Section 2](pr-41.md#2-the-two-representative-argument).
+There is a fixed $\lambda>0$ such that for each fixed $K$,
+eventually
+$$
+         |Qq\cap w^{-1}F|\ge3
+                   \qquad (|q|\le Kn,\ |w|\le\lambda n^2).         \tag{49}
+$$
+We detail the budget modification. In that argument choose
+$h,L$ as in [Part 9, Section 1](pr-41.md#1-short-coalescence-of-a-required-set)
+with $h+L\le B/2$ and $L$ a fixed positive multiple of $n^2$
+rounded down. Choose $\lambda$ with $\lambda n^2+|v|\le L/8$.
+For the tested set $w^{-1}F$ we have requiredness through
+$h+L$ by (32), and coalescence by $wv$. Use $v$ itself
+to hold any prescribed point after a route. This costs at
+most $b=o(n^2)$ independently of $w$. Thus the sparse
+initial image there can still be chosen by minimizing
+length plus $\lceil\sqrt b\rceil$ times rank. A prepend
+holding one prescribed point still removes at most
+$\sqrt b=o(n)$ outputs.
+
+The separate coalescence cost $|wv|$ occurs only in showing
+that at most one old endpoint hits the tested set under the
+next operation $uq$, $|u|\le n$. The entire word including
+that operation has length at most $o(n^2)+L/8$. Even after
+adding $|wv|$ the sum is below the conflict time $T\ge L/3$
+in that proof. All other arguments use the shorter holding
+cost and requiredness. This proves (49) by the same
+contradiction along any violating subsequence. In particular
+$\lambda$ is independent of $K$, although the number of gains
+in the two-representative proof depends on $K$.
+
+Let $C(h)$ denote [fibre capacity](../research/lem-fibre-capacity.md)
+at length $h$. Write $X=Qq$, $Y=Xa$ and $\ell=|X|-|Y|$.
+For any integer $T\ge1$ with $|a|+T\Delta\le\lambda n^2$ put
+$j=T\Delta+|v|$. Then
+$$
+                \ell+3\nu^{(3)}_j(Y)\ge C(j)d_T.                  \tag{50}
+$$
+In fact we can replace $3\nu^{(3)}_j(Y)$ by the mass of
+any fractional cover $z$ of the triples in Section 16 on $Y$.
+Put $e=\mathbf1_X M_a-\mathbf1_Y\ge0$.
+For every $|f|\le T\Delta$ there are at least three inputs
+from $X$ reaching $F$ under $af$, by (49). If they have
+three distinct positions after $a$, their positions have
+$z$-mass at least one. Otherwise $e$ contributes at least
+one on the test. Consequently
+$$
+                       (e+z)M_f b_F\ge1 .
+$$
+Apply the row form of (8) with first row a maximizer for
+$C(j)$, second row $e+z$. The first row has at most unit
+mass on $F$ after the comparison word because $F$ is a
+fibre of $v$. This gives $\ell+z(Y)\ge C(j)d_T$.
+Use the endpoints of a maximal packing for (50).
+
+For any fixed $\gamma>0$ and $|a|\le\lambda n^2/2$, take
+$T=\lfloor c n\rfloor$ with $c>0$ sufficiently small that
+$j\le\min(H,\gamma n^2)$ and (50) applies. Then $C(j)\ge R$
+and $d_T$ is bounded away from zero. This gives a **linear**
+packing when $\ell=o(n)$, in particular on $Qq$ for every
+$|q|\le Kn$ by taking $a$ empty. These triples also lie
+in $Qa$. More generally if $b_*=m$ in
+[D-RESET-SCALES](../research/def-reset-scales.md), then for
+every $|a|=o(n^2)$ the packing on $Qa$ is linear. Choose
+$K$ fixed and $q$ of length at most $Kn$ with
+$|Qq|/n$ within a sufficiently small fixed tolerance of
+$m$. Since $|Qqa|/n\ge m-o(1)$, the loss can be taken
+smaller than half the right side of (50).
+
+There is also a direct count for pairs. If $s=|a|\le
+\lambda n^2/2$, each $x\in Qa\setminus D(a)$ has at least
+three preimages in $X$ under $a$. Indeed route $x$ into
+$F$ by $t$ of cost at most $\Delta$. Only $x$ in $Qa$
+reaches $F$ under $t$ by the definition of $D(a)$, and
+(49) applies to $at$. Thus
+$$
+                    \ell\ge2\big(|Qa|-|D(a)|\big).                \tag{51}
+$$
+For $|a|=o(n^2)$ this gives
+$|D(a)|/n\ge(3m-b_*)/2-o(1)$ by first fixing $K$, minimizing
+at $Kn$ and then letting $K$ increase. Hence $b_*<3m$
+already forces a linear matching on all subquadratic images
+at each fixed positive quadratic merger budget, by (38).
+
+Finally apply (49) with $|q|+T\Delta+|v|\le h$ and
+$T\Delta\le\lambda n^2$. For an optimizer $x$ of mass
+$C(h)$ we have $xM_q\le\mathbf1_X$. Each test $f^{-1}F$,
+$|f|\le T\Delta$, reads at most one on $xM_q$ and at least
+three on $\mathbf1_X$. Apply (8) to $x,\mathbf1_X-xM_q$
+and test $F$ again. This yields
+$$
+                  |Qq|\ge (1+2d_T) C(h).                          \tag{52}
+$$
+In particular, for each fixed $t>0$ there is $\epsilon_t>0$
+such that
+$$
+           b_*\ge (1+\epsilon_t)
+                    \limsup_n C(\lfloor tn^2\rfloor)/n .
+$$
+Take $T=\lfloor c_t n\rfloor$ for a sufficiently small
+constant $c_t>0$ and minimize over $|q|\le Kn$ before
+taking the infimum over fixed $K$. If $\Delta=o(n)$,
+take $T/n\to\infty$ with $T\Delta=o(n^2)$ to obtain
+$$
+     b_*\ge 3 C_0,\qquad
+     C_0=\lim_{t\downarrow0}\limsup_n C(\lfloor tn^2\rfloor)/n .
+                                                                    \tag{53}
+$$
+The outer limit exists by monotonicity. Compare
+[T-THIRD-CAPACITY](../research/thm-third-capacity.md),
+which works at general starting lengths $s$ with
+$(s+n\Delta)\log n=o(h)$. Here the starting length is
+linear, and (52) uses the two-representative argument to
+avoid the logarithm in the diameter cost.
 
 ## Computations
 

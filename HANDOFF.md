@@ -72,6 +72,13 @@ losses after protection expires.
    restriction. By (48) the analogous packing into each of a
    linear number of prescribed targets needs only the inverse
    antichain and a common upper mass bound.
+8. [Section 18](drafts/pr-persistent-images.md#18-charging-the-loss-before-a-triple-packing)
+   uses the two-representative proof with separate costs for
+   holding one point and coalescing the test. This gives
+   linear triple packings on every linear image, and after
+   any subquadratic continuation losing $o(n)$ points.
+   The same count yields $b_*\ge3 C_0$ when $\Delta=o(n)$.
+   Verify the two costs in (49) before using the consequences.
 
 <a id="resume-here--27-december-2026"></a>
 

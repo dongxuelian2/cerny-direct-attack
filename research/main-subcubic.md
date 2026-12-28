@@ -60,6 +60,10 @@ within $\gamma n^2$ letters for every fixed $\gamma>0$.
 gives as many disjoint triples. Each triple maps to the
 prescribed protected point under a single word. These words
 can differ between triples.
+[Charging the rank loss](../drafts/pr-persistent-images.md#18-charging-the-loss-before-a-triple-packing)
+gives a linear packing through any fixed multiple of $n$
+letters and after further subquadratic words losing $o(n)$
+points. The proof uses the two-representative argument of Su.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
