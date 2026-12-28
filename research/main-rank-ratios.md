@@ -102,6 +102,10 @@ The lower bound still permits equality of the two limiting densities.
 Without the representative hypothesis the [vertex comparison](../drafts/pr-persistent-images.md#14-which-vertices-have-a-partner)
 gives a matching of size $\Omega(n/\log n)$ on each image through
 $O(n^2/\log n)$ at any fixed positive quadratic merger budget.
+The [triple packing](../drafts/pr-persistent-images.md#17-triple-packings-for-each-prescribed-target)
+also applies to each of a linear number of prescribed inverse
+targets under a common mass bound. It allows different words
+for the different triples.
 
 The draft [comparison of two images](../drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points)
 uses a short common continuation, then tests only the symmetric

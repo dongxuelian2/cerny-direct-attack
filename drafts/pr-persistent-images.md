@@ -125,6 +125,13 @@ $$
 without (2). The partner of an individual vertex can change
 when the merger budget changes.
 
+[Section 16](#16-keeping-only-columns-with-at-least-three-entries)
+gives the same lower bound for **disjoint triples**. Each
+triple maps to the *same prescribed point* $p$ under its
+own word ending in $v$. All three points must merge under
+that one word. The proof follows a fixed inconsistent family
+of tests through nested images.
+
 ## Proof in progress
 
 ### 1. A comparison valid after a long prefix
@@ -1376,6 +1383,197 @@ vertices to matching size in
 [Part 10](pr-41.md#multiplying-vertex-weights-along-one-word).
 The present argument uses (32), hence a stronger hypothesis
 than the finite result of that part.
+
+### 16. Keeping only columns with at least three entries
+
+There is another way to obtain the order $n/\log n$ for
+pairs at small enough multiples of $n^2/\log n$. Apply
+[T-COMMON-PREFIX](../research/thm-common-prefix.md) to the
+coalescing target $F$ of (32), with a vertex cover as
+the exceptional set and (8) to bound its mean contribution.
+For triples we need to retain the effect of earlier
+restrictions. A pair can have many preimages if one just
+pulls the equation back to the original ground set.
+
+For $j\ge b$ and $Y=Qa$ let $\mathcal U_j(Y)$ consist of
+$$
+        U_w(Y)=Y\cap w^{-1}F,\qquad |w|+|v|\le j.
+$$
+Let $\nu^{(3)}_j(Y)$ count the maximum number of pairwise
+disjoint triples, each contained in one such set. Extend (32)
+by $n+|v|+\Delta\le B/4$. Take positive integers $k,T$ with
+$$
+        L=s+k(s+T\Delta)\le B/2,\qquad L+n+|v|\le j,
+                      \qquad s=|a|.                              \tag{42}
+$$
+For every $E\subseteq Y$ with
+$|U\setminus E|\le 2$ for all $U\in\mathcal U_j(Y)$ we have
+$$
+           \frac{B}{4b}\ \le\
+             (|Y|+1)\left(\frac{|E|}{R d_T}\right)^k .             \tag{43}
+$$
+
+**Restriction.** Take $r\le |Y|+1$ tests $w_i$ of length at
+most $n$ and real coefficients $\lambda_i$ by
+[L-INCIDENCE](../research/lem-incidence.md), so
+$$
+        \sum_i\lambda_i\mathbf1_{U_{w_i}(Y)}=0,\qquad
+        \sum_i\lambda_i\ne0.
+$$
+Keep these very same coefficients and words. For every $d$
+ending in $a$ with $|d|\le 3B/4$, restrict the relation to
+$Qd\subseteq Y$. All tests stay nonempty by (32). Any singleton
+test $\{x\}$ has $x$ isolated on $Qd$ through $n+|v|$.
+Indeed if $x$ had a partner there, (35) would remove $x$
+by a prepend of length at most $b$. This would empty the
+test, contradicting (32) since $b+|d|+n\le B$.
+Thus every other test through $x$ is that same singleton.
+If all tests had size one or two we could give singleton
+points weight one and all other points weight $1/2$, reading
+one on every column. This contradicts the restricted relation.
+
+Let $N(d)$ count indices of tests with at least three entries
+on $Qd$, with repetitions. Under prepending, this number
+never increases. At $|d|\le B/2$,
+$$
+                            N(d)\ge B/(4b).                        \tag{44}
+$$
+Indeed, choose a point in any current test of size at least
+three. Prepend $vt$, $|t|\le\Delta$, routing $p$ to a
+preimage of that point under the current word. This leaves
+only the chosen point in that test. Any other one would give
+a merger at $p$ under $tdw_i v$ within $B$, where $d$ denotes
+the word before the prepend. There is room for
+$\lfloor B/(4b)\rfloor$ such steps before $3B/4$, and there
+must still be at least one large test at the end. This is
+the selection step of
+[P-FIBRE-SEPARATORS](../research/prop-fibre-separators.md)
+applied to the fixed terms of the relation.
+
+**A common prepend.** In particular $E\ne\varnothing$. Use
+(8) with $Z,E$ and let $f$ denote the random suffix. Start
+at $d=a$ and replace $d$ by $afd$ at each of $k$ steps.
+The images are nested. For a given $d$ at a step, each
+test surviving with at least three entries on $Qafd=Yfd$
+requires at least three distinct inputs in $Y$ reaching
+$F$ under $fdw_i$. By (42) one of those inputs is in $E$.
+The comparison word followed by $dw_i v$ is within $H$
+and injective on $Z$ because $|d|+T\Delta\le L$ and
+$L+n+|v|\le 3B/4$. Thus
+$$
+        \Pr(|U_{w_i}(Qafd)|\ge3)
+          \le \mathbb E\,\mathbf1_E M_{fdw_i} b_F
+          \le |E|/(R d_T).
+$$
+Here the bound $L+n+|v|\le 3B/4$ follows from the separate
+length assumptions, regardless of $j$. Indices already
+below three have survival probability zero. Choose one $f$
+with $N(afd)\le N(d)|E|/(R d_T)$ and iterate. The final
+length is at most $L$. Comparing with (44) proves (43).
+
+The endpoints of a maximal disjoint packing of triples give
+such an $E$. Thus
+$$
+       \nu^{(3)}_j(Y)\ge
+                \frac{R d_T}{3}
+                   \left(\frac{B}{4b(|Y|+1)}\right)^{1/k}.        \tag{45}
+$$
+For every fixed $\gamma>0$, (41) holds also for
+$\nu^{(3)}_{\lfloor\gamma n^2\rfloor}(Y)$, with constants and
+the allowed positive quadratic upper bound on $s$ depending
+on $\gamma$. Indeed take $A=\min(B,\lfloor\gamma n^2\rfloor)$,
+$s\le A/32$, $T=\lceil A/(32\Delta\Lambda)\rceil$ and
+$k=\lfloor A/(4(s+T\Delta))\rfloor$. Then $L\le A/2$ and
+$n+|v|=o(A)$, so (42) holds. As in Section 15,
+$R d_T=\Omega_\gamma(U)$ and $1/k=O_\gamma(s/B+1/\Lambda)$.
+The claim follows on substitution. In particular
+$$
+    \nu^{(3)}_{\lfloor\gamma n^2\rfloor}(Qa)=\Omega(n/\log n)
+                       \qquad (|a|=O(n^2/\log n)).               \tag{46}
+$$
+The three points of a triple all map to $p$ by one $wv$.
+This need not be the same word for distinct triples.
+
+There is a complementary conclusion when a triple cover
+$E$ is small. For any $j$ in the range of (37), even
+without (42), we have
+$$
+ \#\{x\in Y:\text{no member of }\mathcal U_j(Y)
+                \text{ of size at most two contains }x\}
+           \le \left(1+\frac{2n}{R d_T}\right)|E| .               \tag{47}
+$$
+Take $W$ to be the counted set outside $E$. Use exactly
+the law and fixed route of (37). At most two points of $W$
+hit $p$ under $ftv$. Whenever one does, the test has size
+at least three and an input of $E$ hits too. Comparing
+expected counts gives (47). If $E$ is empty the conclusion
+follows by routing any one point into $F$. By (35) a vertex
+of $D(a)$ cannot lie in a singleton test in this range.
+Thus all but $O_\gamma(|E|)$ of the nonisolated vertices
+belong to required pairs at a small fixed quadratic time.
+Each pair meets every $Qza$ for $|z|\le B-s-j$.
+
+### 17. Triple packings for each prescribed target
+
+The terminal cost $B/(4b)$ in (43) used (32). With a
+terminal cost of one the argument uses only incidence,
+the antichain and a mass bound. In particular we need no
+coalescing word for the target.
+
+Let $A\subsetneq Q$ be nonempty. Take integers $s=|a|$,
+$T,k\ge1$, $L=s+k(s+T\Delta)$ and $J\ge L+n$.
+Suppose that for all $d$ ending in $a$ of length at most
+$L$, the sets $Qd\cap w^{-1}A$ for $|w|\le n$ are nonempty
+and their distinct values form an antichain. Suppose some
+nonnegative row $x$ of mass $n$ satisfies $x M_w b_A\le M$
+for $|w|\le J$. Write $Y=Qa$. Let $\mathcal V$ be the triples
+in $Y$ sent into $A$ by any one word of length at most $J$.
+For **every fractional vertex cover** $z\ge0$ of $\mathcal V$
+we have
+$$
+                       z(Y)\ge
+            \frac{n d_T}{M} (|Y|+1)^{-1/k}.                       \tag{48}
+$$
+Here $\sum_{i\in V}z_i\ge1$ is required for every
+$V\in\mathcal V$. Extend the row by zero off $Y$.
+
+Indeed start with an inconsistent relation on $Y$ as before,
+now using $A$. If all its restrictions on $Qd$ had size at
+most two, every singleton would be disjoint from every
+distinct test by the antichain. The weights $1,1/2$ again
+give a contradiction. Thus $N(d)\ge1$ for every $d$ under
+consideration, and $z(Y)>0$. Use the row version of (8) with
+$x,z$ instead of $\mathbf1_Z,\mathbf1_E$. An index surviving
+the prepend $af$ with three distinct entries requires three
+distinct members of $Y$ in $(fdw_i)^{-1}A$. Hence
+$$
+       1\le z M_{fdw_i} b_A
+                        \qquad\text{on survival}.
+$$
+The expectation on the right is at most $M z(Y)/(n d_T)$
+since the comparison word followed by $dw_i$ fits through
+$L+n\le J$. Iteration as in (43) gives (48).
+
+By [P-INVERSE-MASS](../research/prop-inverse-mass.md), for each
+fixed $0<\epsilon<\alpha$ there are a single partition and at
+least $(\alpha-\epsilon)n$ of its fibres $A$ for which (48)
+holds with common $J=\lfloor\tau n^2\rfloor$ and $M=O(1)$,
+where $\tau>0$ is sufficiently small. In particular the
+antichain hypothesis uses the restriction to $Qd$, with
+$|d|+2n$ within the window in that proposition. For every fixed
+$K$ and $s\le K n^2/\log n$ take
+$T=\lceil J/(8\Delta\log n)\rceil$ and
+$k=\lfloor J/(2(s+T\Delta))\rfloor$. These give $L+n\le J$,
+$k=\Omega_K(\log n)$ and
+$$
+                n d_T=\Omega\big(\min(n,n^2/(\Delta\log n))\big).
+$$
+The endpoints of a maximal triple packing form a vertex cover.
+Thus on **each** such image and for **each** of these prescribed
+targets there are $\Omega_K(\min(n,n^2/(\Delta\log n)))$
+disjoint triples sent into that target, with a separate word
+allowed for each triple. Unlike (46), this last assertion
+does not require the three terminal points to be equal.
 
 ## Computations
 

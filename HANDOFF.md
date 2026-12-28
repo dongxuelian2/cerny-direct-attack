@@ -64,6 +64,14 @@ losses after protection expires.
    This yields $\Omega(n/\log n)$ disjoint pairs for
    $|a|=O(n^2/\log n)$ without a singleton assumption. Check
    that the route in (37) is chosen before the suffix is drawn.
+7. [Sections 16–17](drafts/pr-persistent-images.md#16-keeping-only-columns-with-at-least-three-entries)
+   give the same order for disjoint triples, each mapped by
+   one word to the prescribed protected point. Restrict a
+   fixed relation to nested images and count only terms still
+   containing at least three points. A pair cannot grow in a
+   restriction. By (48) the analogous packing into each of a
+   linear number of prescribed targets needs only the inverse
+   antichain and a common upper mass bound.
 
 <a id="resume-here--27-december-2026"></a>
 

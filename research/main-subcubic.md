@@ -56,7 +56,10 @@ On every image reached in $O(n^2/\log n)$ letters the
 [resulting product](../drafts/pr-persistent-images.md#15-a-product-for-the-number-of-nonisolated-vertices)
 forces $\Omega_\gamma(n/\log n)$ disjoint pairs mergeable
 within $\gamma n^2$ letters for every fixed $\gamma>0$.
-These mergers can require different words.
+[Restricting one relation](../drafts/pr-persistent-images.md#16-keeping-only-columns-with-at-least-three-entries)
+gives as many disjoint triples. Each triple maps to the
+prescribed protected point under a single word. These words
+can differ between triples.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
