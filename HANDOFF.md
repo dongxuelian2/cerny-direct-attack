@@ -254,6 +254,13 @@ losses after protection expires.
     $w$ is fixed before $X$ is sampled. Equation (185)
     also needs control of the upper tail of the law on
     terminal words.
+34. [Section 58](drafts/pr-persistent-images.md#58-simultaneous-integer-readings-at-a-rank-below-twice-the-reference)
+    charges misses and excesses together in (180) for
+    all the points of $T_v$. There are linearly many
+    for a subcubic word below $(2-\epsilon)R$. The
+    random set precedes the words. In (190) choose a
+    subsystem on the prescribed affine space before
+    sampling the set.
 
 <a id="resume-here--27-december-2026"></a>
 

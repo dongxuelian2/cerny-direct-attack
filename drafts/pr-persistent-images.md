@@ -271,6 +271,12 @@ the words defining them.
 uses integral sets in each sample. The identity (180)
 charges both rank drops and the best change of the
 current set. The change may depend on the set.
+[Section 58](#58-simultaneous-integer-readings-at-a-rank-below-twice-the-reference)
+gives a linear list of specified outputs when
+$|Qv|\le(2-\epsilon)R$ and $|v|=o(n^3)$. The expected
+sum of absolute integer errors about one is
+$O(|wv|/n^2)$ for every prefix $w$. Equation (190)
+bounds concentration on affine subspaces over any field.
 
 ## Proof in progress
 
@@ -5862,6 +5868,114 @@ This follows by summation and Markov's inequality.
 For a word chosen as a function of $X$, (180) does
 not directly give the bound with its expected length.
 The list version charges all candidate words.
+
+### 58. Simultaneous integer readings at a rank below twice the reference
+
+We use (180) at the price in (6). Fix $0<\epsilon<1$
+and take
+$$
+         c=1,\qquad p=P/n^2,\qquad a=3p,\qquad
+         \delta=\epsilon/8,\qquad \rho=1-\delta
+$$
+in Section 57. All constants below may depend on
+$\epsilon,P,\alpha$. Take **one** optimal pair $\pi,\mu$
+in (179). The estimates on the means in Section 57 hold
+with the changed fixed $\rho$.
+
+For every $v$ put $A=Qv$ and
+$$
+  t_v(q)=\Pr_\mu(qs\notin(A\setminus\{q\})s),\qquad
+  T_v=\{q\in A:t_v(q)\ge 2\delta\}.
+$$
+There is a constant $C_0$ for these parameters
+such that
+$$
+ \begin{aligned}
+   |T_v|&\ge
+      \frac{2R-(1+2\delta)|A|-C_0(e+p|v|)}{1-2\delta},\\
+   \mathbb E_\pi\sum_{q\in T_v}
+        \left|\,|X\cap(wv)^{-1}\{q\}|-1\right|
+      &\le a|wv|/\delta \qquad\text{for every }w .                \tag{188}
+ \end{aligned}
+$$
+In particular for $|v|=o(n^3)$ and $|Qv|\le(2-\epsilon)R$
+this gives $\Omega(n)$ specified outputs. If $|wv|=o(n^2)$,
+with probability $1-o(1)$ the actual set $X$ hits **all**
+of their inverse sets exactly once. That probability
+estimate is for each prescribed $w$. The error in (188)
+is linear in length, with no additive term involving $e$.
+
+**Counting the outputs.** For each $s$ there are at least
+$2|As|-|A|$ points of $A$ alone in their fibre on $A$.
+By the fixed price and (186),
+$\mathbb E_\mu|As|\ge R-O(e+p|v|)$. Sum the probabilities
+$t_v(q)$, bounded by one on $T_v$ and by $2\delta$
+elsewhere, to obtain the first bound in (188).
+
+**Counting the errors.** For any $Y\subseteq A$, add
+all missing points of $T_v$ at once. For fixed $s$ each
+such point alone in its fibre on $A$ gives a different
+new image. Hence (183) gives
+$$
+       \delta |T_v\setminus Y|
+          \le\sum_{q\in T_v\setminus Y}(t_v(q)-\delta)
+          \le U(Y).
+$$
+Apply this with $Y=Xwv$. The total excess above one in
+the readings of (188) is at most $|X|-|Xwv|$. Charge
+these two terms together in (180). This proves (188).
+More generally the same argument for all points with
+$t_v(q)>\delta$ gives
+$$
+ \mathbb E_\pi\sum_{q\in A\setminus Xwv}
+          [t_v(q)-\delta]_+ + \delta\mathbb E_\pi(|X|-|Xwv|)
+                              \le a|wv| .                          \tag{189}
+$$
+
+Each $q\in T_v$ belongs to $Qwv$ whenever $a|wv|<\delta$.
+For $|v|=o(n^2)$ this gives protection on $Qv$ through a
+common positive multiple of $n^2$ by the same argument
+as in Section 5, using the fibre $v^{-1}\{q\}$. The new
+information is the integer estimate for the smaller
+random set before applying $wv$. The law works at every
+choice of the terminal word $v$, and $T_v$ is determined
+before sampling the set or choosing $w$.
+
+**A restriction on concentration.** Suppose $T_v$ is
+nonempty and $|Qv|\ge2$. In any field, take an affine
+subspace $L$ of dimension $r$ in the row space on $Q$.
+For every word $d$ we have
+$$
+             \Pr_\pi(\mathbf1_{Xd}\in L)
+                 \le (r+1)a(|d|+n+|v|)/\delta .                  \tag{190}
+$$
+This also holds with $\mathbf1_X M_d$ in place of
+$\mathbf1_{Xd}$, reading multiplicities in the field.
+
+Indeed fix any one $q\in T_v$. The equations for a row
+$z$ given by
+$$
+                 z((uv)^{-1}\{q\})=1 \qquad(|u|\le n)
+$$
+are inconsistent by [L-INCIDENCE](../research/lem-incidence.md)
+at the nonempty proper target $v^{-1}\{q\}$. Its span
+argument applies over the given field, since a reset can
+be routed outside the target. Restricted to $L$, at most
+$r+1$ equations already suffice for inconsistency. One
+can successively lower dimension until the intersection
+is empty. For each of these fixed $u$, failure of the
+field equation for either random row requires the
+ordinary integer count from $X$ under $duv$ to differ
+from one. A single input reaching $q$ also gives exactly
+one distinct point of $Xd$ reaching it. Use (188) and
+a union bound.
+
+For $|d|+|v|=o(n^2)$, every affine space carrying a fixed
+positive fraction of the law has dimension at least
+$\Omega(n^2/(|d|+|v|+n))$. This uses an actual distribution
+on integral rows, so it applies simultaneously to changes
+of the field. It does not show that any one sample passes
+the tests for every $u$.
 
 ## Computations
 

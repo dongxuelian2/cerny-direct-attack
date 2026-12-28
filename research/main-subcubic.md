@@ -166,6 +166,12 @@ The [integral version](../drafts/pr-persistent-images.md#57-a-law-on-sets-and-a-
 compares additions and deletions after shifting a random
 initial set. In (185) the bound for missed isolated points
 depends on the probability of exceeding that interval.
+For a subcubic $v$ with $|Qv|\le(2-\epsilon)R$, the
+[integer count estimate](../drafts/pr-persistent-images.md#58-simultaneous-integer-readings-at-a-rank-below-twice-the-reference)
+gives $\Omega(n)$ prescribed outputs of $v$ with expected
+total absolute error $O(|wv|/n^2)$ about one under $wv$.
+Equation (190) bounds the probability carried by any
+fixed affine space over any field.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
