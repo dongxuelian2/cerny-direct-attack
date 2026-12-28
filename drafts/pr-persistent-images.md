@@ -161,6 +161,14 @@ returns to arbitrary diameter. A linear number of persistent
 points can rule out even one compulsory pair on a different
 image. The three suffixes used for the pair, the large set
 and an individual mark can have different lengths.
+[Section 27](#27-allowing-losses-on-the-larger-set) allows
+the larger set to lose a small fraction of a neighbourhood
+at each prepend. When the set is a minimum-rank image,
+the loss is bounded by a difference of two ranks.
+[Section 28](#28-a-complete-bipartite-graph-and-a-transversal)
+uses that whole image. It removes the three persistent
+vertices from the hypotheses by constructing a partition
+that violates the incidence lemma.
 
 ## Proof in progress
 
@@ -2560,6 +2568,223 @@ meet every $Qrd$ for $|r|\le n^2/(2P)$ eventually.
 Hence one can take fixed $\rho>0$ in (74). This leaves
 open the possibility that the first omission and the
 quantile have the same order.
+
+### 27. Allowing losses on the larger set
+
+Use the cubic sequence, the three graphs and the budgets
+of Section 25 for a fixed $\gamma>0$. The graphs make sense
+without the assumption that a pair violates (68). Take
+$M\ge n+|d|+|q|$, $W\subseteq Qd$ of size at least $\rho n$
+and define
+$$
+ \begin{aligned}
+       e_K(W)&=\max_{|r|\le KM}|W\setminus Qrd|,\\
+       D_0(t)&=\max_{x\in Qd}|W\cap N^d_t(x)|,\qquad
+       D_* = D_0(\lfloor L/4\rfloor).
+ \end{aligned}
+$$
+We allow the maximizing centre to be outside $W$. Suppose
+$$
+   D_*\ge 1,\qquad M\log(2n/D_*)=o(n^2),\qquad
+                 e_K(W)=o(D_*)\quad\text{for each fixed }K.       \tag{75}
+$$
+Suppose some word $z$ of length $O(M)$ has three vertices
+forming a triangle in $G^\epsilon_{\lfloor L/4\rfloor}$
+that belong to $Qrz$ for **all** $|r|\le KM$ for every
+fixed $K$ eventually. Then (68) holds for each pair on $Qq$.
+This last hypothesis involves only three points, with no
+relation to $W$.
+
+Here is the proof with the changes to the transport step.
+For a word $w$ designate a list of cuts $w=u_i d v_i$.
+Give it the set of marks
+$$
+                S=\bigcup_i (W\cap Qu_i d)v_i \subseteq Qw .
+$$
+On appending $f$ the marks become $Sf$. On prepending $r$
+the marks from the same cuts form a subset of $S$ missing
+at most $k e_{2k}(W)$ points if the list has at most $k$
+entries and both lengths are at most $kM$. In fact loss
+at cut $i$ requires absence from $Qru_i d$. Lists can be
+combined by union. For each fixed bound on costs and list
+sizes the error is $o(D_*)$.
+
+Let $D_k(t)$ now be the largest number of marks in
+$N^c_t(x)$ over words $w$ ending in $c$, $|w|\le kM$,
+lists of at most $k$ cuts and $x\in Qw$. The centre
+need not be marked. We have $D_k(t)\ge D_0(t)$ for
+$k\ge1$ by using $w=d$. Double counting gives
+$$
+         \sum_{y\in W}|N^d_t(y)|\le nD_0(t).
+$$
+As in (71), prepend $d$ and a route from a point of
+degree at most $D_0(t)/\rho$ to a preimage of $x$ under
+$w$. This retains $x$ and all but $o(D_*)$ marks. It bounds
+the number of neighbours of $x$ in the **full** new image
+at time $t-|w|-n$ by $D_0(t)/\rho$.
+
+Choose $s\in[L/4,L/2]$ with
+$D_0(s+kM)=(1+o(1))D_0(s)$ for every fixed $k$, by the
+interval argument of Section 25 and (75). Put $D=D_0(s)$.
+The preceding full-image bound shows that the supremum $A$
+of subsequential simultaneous limits of $D_k(s+kM)/D$
+over fixed $k\ge1$ lies in $[1,1/\rho]$. Here we first
+pass to one subsequence with convergence for each $k$.
+
+For (72) take $x\in Qw$, $U\subseteq S\cap N^c_j(x)$
+and choose $g=frw$ fixing $x$. The initial prepend just
+constructed gives a word $w_0$ ending in $w$ with at most
+$2D/\rho$ neighbours of $x$ in the full image at time
+$j+m|g|$. In each $Qw_0g^i$ the centre is present since
+$xg=x$, and all but $o(D)$ points of $U$ are present
+since the word ends in $w$. As before, the drop in the
+closed neighbourhood count at each step is at least
+$$
+           |U|-o(D)-|Uf\cap N^{c'}_{j+m|g|}(xf)|.
+$$
+Indeed the images under $f$ that pass the intermediate
+test must lift to the current closed neighbourhood.
+Those from $\{x\}\cup(U\cap Qw_0g^i)$ contribute at most
+one plus the last term. Sum with $m>4/(\rho\delta)$
+fixed to obtain (72) for sufficiently large $n$.
+
+If (68) fails, carry out the two extensions of Section 25.
+The initial word $z$ has an empty list. Use its three
+specified vertices, which survive every prepend used.
+For each lift $y'$ the transport estimate applies directly
+since $y'\in Qz_b$. At each extension keep the old list
+and add the list in $z_b$. Among the first set of added
+marks only $o(D)$ can be lost at the second extension.
+At the third vertex this gives at least
+$(2A-9\delta-o(1))D$ marked neighbours, again impossible.
+This proves the assertion.
+
+**A rank consequence.** Suppose $|a|=O(n)$,
+$W(a,T)\ne\varnothing$, $M\ge n+|a|+|d|+|q|$ and
+$M=o(T')$, $T'=\min(T,L/8)$. Suppose also that some pair
+on $Qq$ violates (68). Then for any $W$ as above, there
+is a fixed $K$ such that
+$$
+       e_K(W)=\Omega(D_*),\qquad D_*=\Omega(T'/n).                \tag{76}
+$$
+Use the triangle constructed in Section 25 with the
+individual mark from $a$ alone. The degree lower bound
+from (20) applies at each $y\in W$, so the double count
+gives the second bound. This implies the logarithmic
+condition of (75). If the first bound failed for every
+$K$, select a subsequence with $e_j(W)<D_*/j$ at its
+$j$-th term and use monotonicity to obtain (75).
+
+In particular, take $|Qd|=r(l)$, $|d|\le l$, $W=Qd$
+and $M=n+|a|+l+|q|=o(T')$. For some fixed $K$ this yields
+$$
+   r(l)-r(l+KM)\ \ge\ e_K(Qd)\
+   =\Omega\!\left(\max\{T'/n,\
+       \max_{x\in Qd}|Qd\cap N_{\lfloor L/4\rfloor}(x)|\}\right).   \tag{77}
+$$
+Here $N$ without a superscript is the actual merger
+neighbourhood from Section 9. We used $|Qd|\ge R$ at
+these lengths by (6), and actual mergers give edges of
+$G^d$. The estimate only controls an interval shorter
+than the persistence time of the individual mark.
+
+### 28. A complete bipartite graph and a transversal
+
+Keep the graphs of Section 25. Suppose a pair on $Qq$
+violates (68). For any word $d$, with both $|q|,|d|=o(n^2)$,
+put
+$$
+ \begin{aligned}
+   Y&=Qd,\qquad k=\max(n,|q|),\qquad m=k+|d|,\\
+   b&=\max_{|w|\le k}|Y\setminus Ywd|,\qquad
+   D(t)=\max_{x\in Y}|N^d_t(x)|.
+ \end{aligned}
+$$
+We will prove for every integer $0\le t\le L/4$ that
+$$
+     D(t)\le\max\left\{100b,\
+                     n(100/101)^{\lfloor L/(8m)\rfloor}\right\}.     \tag{78}
+$$
+There is no assumption about an individual mark on any
+image. The cost $k$ in $b$ is enough for one route or
+one use of $q$. In particular if $|d|\le l$ and $|Y|=r(l)$,
+then $b\le r(l)-r(2l+k)$.
+
+We prove a finite alternative at each time $j$ with
+$0\le j$ and $j+4m\le3L/4$. Write $D=D(j)$ and
+$\lambda=1/100$. Suppose
+$$
+              b<\lambda D,\qquad D(j+4m)\le(1+\lambda)D.           \tag{79}
+$$
+We will derive a contradiction using only (69), monotonicity,
+the disjoint completely joined neighbourhoods of the pair
+and [L-INCIDENCE](../research/lem-incidence.md).
+
+**Lifting the two sides.** Every point of $Y$ has degree
+at least $D-b$ at time $j+m$. Route the point to a preimage
+under $d$ of a maximum-degree point at time $j$ and append $d$.
+Lift all but at most $b$ neighbours by (69).
+
+For $i=1,2$, lift the neighbours of $b_i d$ in $Y$ at time
+$j+m$ through $d$ to $Yq$, losing at most $b$ since
+$|Y\setminus Yqd|\le b$. These lifts belong to
+$N^q_{j+m+|d|}(b_i)$. Thus two sets, each of size at least
+$D-2b$, are disjoint and completely joined. This already
+rules out $b_1=b_2$. Lift both sets through $q$ to $Y$.
+Choosing one preimage per point gives a complete bipartite
+subgraph with both sides of size at least $D-2b$ in
+$G^d_{j+2m}$. Edges within a side are allowed.
+
+Put $G=G^d_{j+3m}$, with open neighbourhoods $N(x)$.
+For **each** $x\in Y$ take a route followed by $d$ mapping
+$x$ to one vertex on the first side. Lift both sides once
+more, including $x$ as that vertex's lift. We get disjoint
+sets $C_x,B_x$ completely joined in $G$, with
+$$
+     x\in C_x,\quad
+     \min(|C_x|,|B_x|)\ge (1-3\lambda)D,\quad
+     B_x\subseteq N(x),\quad |N(x)\setminus B_x|\le4\lambda D.
+                                                                    \tag{80}
+$$
+
+**A gap in intersection sizes.** If $|N(x)\cap N(y)|>8\lambda D$,
+then $B_x\cap B_y$ is nonempty. A point in the intersection
+is adjacent to $C_x\cup C_y$, so
+$|C_x\cap C_y|\ge(1-7\lambda)D>0$. A point in this last
+intersection is adjacent to $B_x\cup B_y$, giving
+$$
+                |N(x)\cap N(y)|\ge(1-7\lambda)D.                  \tag{81}
+$$
+Thus intersection size greater than $D/2$ defines an
+equivalence relation. Reflexivity follows from (80).
+For transitivity, two such intersections inside a common
+neighbourhood overlap in at least $(1-15\lambda)D>D/2$
+points. There are at least two classes. If $y\in B_x$,
+then $N(y)$ contains $C_x$, disjoint from $B_x$, so the
+intersection is at most $8\lambda D$.
+
+**A transversal.** For any $f=wd$ with $|w|\le n$, if
+$xf,yf$ belong to the same class, lift their common
+neighbours through $f$ to $Y$. At least $(1-7\lambda)D-b$
+common neighbours of $x,y$ result at time $j+4m$. Going
+back to $G$ costs at most $4\lambda D$ at each endpoint
+by (79) and (80). Thus $x,y$ were in the same class.
+This reflection of equivalence suffices. Choose a set
+$X$ of one representative per class. Each $Xwd$ meets
+each class exactly once for $|w|\le n$. For any one class
+$C$, the set $d^{-1}C$ is nonempty and proper. We have
+$$
+           |X\cap w^{-1}(d^{-1}C)|=1\qquad(|w|\le n),
+$$
+contrary to L-INCIDENCE. This rules out (79).
+
+If $D(t)>100b$, monotonicity now forces growth by a factor
+greater than $101/100$ at each of $\lfloor L/(8m)\rfloor$
+steps of size $4m$ starting at $t\le L/4$. The maximum
+degree is at most $n$, proving (78). In particular, for
+$m=o(n^2/\log n)$ the exponential term tends to zero.
+For the assumptions of (77) it is $o(T'/n)$, so the rank
+drop there holds already with later time $2l+k$.
 
 ## Computations
 

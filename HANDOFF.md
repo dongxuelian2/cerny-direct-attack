@@ -114,6 +114,15 @@ losses after protection expires.
     the suffix length. At $b_*<4\alpha$, (74) compares the
     first omission in a family of triples with a fixed upper
     quantile of omission times.
+14. [Section 27](drafts/pr-persistent-images.md#27-allowing-losses-on-the-larger-set)
+    allows errors smaller than one neighbourhood on a
+    positive-density subset. [Section 28](drafts/pr-persistent-images.md#28-a-complete-bipartite-graph-and-a-transversal)
+    uses the full image $Y=Qd$ and removes the persistent
+    triangle assumption. Given a compulsory pair on $Qq$,
+    compare maximum degree with the worst loss on $Ywd$,
+    $|w|\le\max(n,|q|)$. Check the two lifts in (80)–(81)
+    and why reflection of equivalence suffices to contradict
+    the incidence lemma.
 
 <a id="resume-here--27-december-2026"></a>
 

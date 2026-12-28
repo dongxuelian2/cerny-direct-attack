@@ -73,6 +73,13 @@ restricts the number of points persisting under prepends
 on another image. The [omission time comparison](../drafts/pr-persistent-images.md#26-comparing-omission-times-for-triples)
 applies to the first remaining case of a linear supply
 of compulsory triples.
+For a full word image $Y=Qd$ the
+[transversal argument](../drafts/pr-persistent-images.md#28-a-complete-bipartite-graph-and-a-transversal)
+gives an explicit upper bound on maximum degree from a
+compulsory pair on $Qq$. It costs one return to $Y$ with
+an intervening word of length at most $\max(n,|q|)$.
+At lengths $|d|+|q|=o(n^2/\log n)$ the upper bound is at
+most 100 times the worst rank loss on these returns.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
