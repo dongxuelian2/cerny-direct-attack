@@ -55,6 +55,15 @@ losses after protection expires.
    the inverse sets. In (31) all the chosen predecessors are
    independent on one further image. Compare these incoming
    partners with the outgoing ones of the pair fan theorem.
+6. [Sections 13–15](drafts/pr-persistent-images.md#13-a-law-for-one-required-fibre)
+   identify the nonisolated points on $Qa$ with points that
+   a short prepend can remove. The set is constant across the
+   whole range of times in (35), and satisfies the two inclusions
+   in (36) under concatenation. At each small fixed quadratic
+   merger budget its size is comparable to the matching number.
+   This yields $\Omega(n/\log n)$ disjoint pairs for
+   $|a|=O(n^2/\log n)$ without a singleton assumption. Check
+   that the route in (37) is chosen before the suffix is drawn.
 
 <a id="resume-here--27-december-2026"></a>
 

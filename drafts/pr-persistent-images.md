@@ -111,6 +111,20 @@ The argument needs no separation at the selected output.
 same order of cost for disjoint required sets by allowing
 the root to move inside the prescribed neighbourhood.
 
+[Sections 13–15](#13-a-law-for-one-required-fibre) return to
+arbitrary cubic delay. On a short image, the **set of vertices**
+having a partner already stabilizes at subquadratic length.
+It stays the same up to a fixed positive quadratic length.
+Its cardinality is comparable to maximum matching size at
+any sufficiently small fixed quadratic scale. In particular
+for every fixed $\gamma>0$ we obtain
+$$
+   \nu_\gamma(Qa)=\Omega_\gamma(n/\log n)
+                   \qquad (|a|=O(n^2/\log n))
+$$
+without (2). The partner of an individual vertex can change
+when the merger budget changes.
+
 ## Proof in progress
 
 ### 1. A comparison valid after a long prefix
@@ -1176,6 +1190,192 @@ one if needed). Thus $h=\lfloor B/(10\ell)\rfloor=n^{\Omega(1)}$
 works eventually with $L\le B/2$ when $a=v$. This gives
 polynomially many partners in both directions. The argument
 does not assert that the two lists intersect.
+
+### 13. A law for one required fibre
+
+Use [quadratic protection](../research/cor-quadratic-protection.md)
+and (6). On a subsequence let $v,p$ satisfy
+$$
+  p\in Qzv,\qquad pz\notin (Qv\setminus\{p\})z
+                     \qquad(|z|\le B),
+  \qquad b=|v|+\Delta=o(n^2),\qquad 8b\le B\le H,                 \tag{32}
+$$
+where $B$ is a fixed positive multiple of $n^2$ rounded down.
+Write $F=v^{-1}\{p\}$. The arguments below also work with
+finite parameters satisfying the displayed inequalities, with
+$|Z|=R\ge2$ independent through $H$. We only use $b=o(n^2)$
+and the order of $B$ in the asymptotic applications.
+
+For $T\ge1$ with $T\Delta+|v|\le B$ there is a law on $f$
+of length at most $(T-1)\Delta$ satisfying
+$$
+       \Pr(xf\in F)\le\frac{1}{R d_T}
+                                  \qquad(x\in Q).                 \tag{33}
+$$
+Indeed, for any nonnegative unit row $z$, use (8) with $Z$
+and $z$. The longer word followed by $v$ is injective on $Z$.
+Testing $F$ gives $\mathbb E z M_f b_F\le 1/(R d_T)$.
+Here $b_F$ denotes the indicator column. Thus each $z$ admits
+a single such $f$ in the stated budget, by the suffix length
+in [L-SUFFIX-DOMINATION](../research/lem-suffix-domination.md).
+Finite minimax gives (33).
+
+Condition on $|f^{-1}F|\le 2n/(R d_T)$, an event of probability
+at least $1/2$. The new bound in (33) is $2/(R d_T)$.
+As long as a union of previously chosen sets has size less
+than $R d_T/2$, the union bound gives a disjoint next set.
+Consequently we get at least
+$$
+                 \left\lceil (R d_T)^2/(4n)\right\rceil           \tag{34}
+$$
+pairwise disjoint sets $f^{-1}F$, each of size at most
+$2n/(R d_T)$. Each is a full fibre of $fv$ and meets every
+image through $B-(T-1)\Delta$ by (32). For every fixed
+$\tau>0$ small enough, $T=\lfloor\tau n\rfloor$ gives a linear
+number of sets of bounded size. Their individual coalescing
+words cost at most $\tau n^2+|v|$. The law need only control
+this one target. It imposes no uniform pointwise estimate
+at all other targets.
+
+### 14. Which vertices have a partner
+
+Let $D(a)$ be the set of nonisolated vertices in the graph
+on $Y=Qa$ joining pairs mergeable within $b$ letters. Put
+$s=|a|$ and suppose $s+b+\Delta\le B$. Then for every integer
+$j$ in $[b,B-s-\Delta]$ we have the exact identities
+$$
+\begin{aligned}
+ D(a)&=\{x\in Y:\exists y\in Y\setminus\{x\},\
+                            \mu(x,y)\le j\}\\
+     &=\{x\in Y:\exists |z|\le j,\ x\notin Qza\}.                 \tag{35}
+\end{aligned}
+$$
+Here $\mu(x,y)$ is the shortest merger length. For the first
+inclusion into the last set, take such a $y$ and route $p$
+to a preimage of $y$ under $a$ by $t$ of length at most
+$\Delta$. If $x\in Qvta$, then $ta$ and the merger take $p$
+and a second point of $Qv$ to the same state in at most
+$\Delta+s+j\le B$ letters. Hence $z=vt$ removes $x$.
+In the other direction route $x$ to a member of $F$ by $t$
+of length at most $\Delta$. Now $p\in Qzatv$, since
+$|zat|\le B$. If $x$ was missing, some other point of $Y$
+merges with it by $tv$, proving membership in $D(a)$.
+
+In particular every point outside $D(a)$ is both required
+under prepends and protected against other members of $Y$
+through $B-s-\Delta$. For words with $|xgy|+b+\Delta\le B$,
+$$
+                 D(xgy)\subseteq D(x)gy\cap D(y).                 \tag{36}
+$$
+Indeed a pair witnessing membership on the left also lies
+in $Qy$. Lift it through $gy$ to $Qx$. Its two origins can
+merge within $|gy|+b$, so (35) applies at $x$. This works
+even for a prescribed lift of either endpoint.
+
+There is a size comparison independent of the degrees in
+the graph. Let $b+T\Delta\le j\le B-s-\Delta$, $T\ge1$,
+and let $E$ be a vertex cover at time $j$ on $Y$. Then
+$$
+                   |D(a)|\le \left(1+\frac{n}{R d_T}\right)|E|.   \tag{37}
+$$
+Put $S=Y\setminus E$ and $W=D(a)\cap S$. We may assume
+$W\ne\varnothing$, hence $E\ne\varnothing$. Use (8) with
+$Z,E$. For every fixed $|t|\le\Delta$, the random suffix $f$
+satisfies
+$$
+      \mathbb E\,\mathbf1_E M_{ft} b_F\le |E|/(R d_T),
+$$
+since the comparison word followed by $tv$ is injective on $Z$.
+Choose a largest atom of $\mathbb E\,\mathbf1_W M_f$ and
+route that atom into $F$ by a fixed such $t$. The number of
+inputs in $W$ reaching $p$ under $ftv$ is at most one in every
+realization, by independence of $S$ through $j$. Its expectation
+is at least $|W|/n$.
+
+In each realization where $x\in W$ hits $p$, (35) gives
+$|z|\le b$ with $x\notin Qza$. Yet $p\in Qzaftv$ by
+$|zaft|\le b+s+T\Delta+\Delta\le B$ when
+$b+T\Delta\le j\le B-s-\Delta$. A second supplier in $Y$
+therefore hits $p$ and must belong to $E$. Comparing
+expectations yields $|W|\le n|E|/(R d_T)$ as asserted.
+The word $z$ can depend on the realization. The route $t$
+was fixed before sampling.
+
+For fixed $0<\gamma$ sufficiently small, $s\le B/4$ and
+$j=\lfloor\gamma n^2\rfloor$ one can take $T=\lfloor\gamma n/2\rfloor$.
+Use the endpoints of a maximum matching for $E$. By (35)–(37),
+$$
+           2\nu_\gamma(Qa)\le |D(a)|
+                          \le O_\gamma(\nu_\gamma(Qa)).            \tag{38}
+$$
+In particular all these matching sizes are comparable on
+the same image, with constants depending on the fixed times.
+
+### 15. A product for the number of nonisolated vertices
+
+Write $m(a)=|D(a)|$ locally. For $|x|+T\Delta+|y|\le B/2$
+some $|g|\le T\Delta$ satisfies
+$$
+                    m(xgy)\le \frac{m(x)m(y)}{R d_T}.             \tag{39}
+$$
+Use (36) and bound the size of its right side by the number
+of inputs from $D(x)$ reaching $D(y)$ under $gy$. If $m(x)>0$,
+use (8) with $Z,D(x)$ and take $g$ to be the random suffix.
+The comparison word followed by $y$ is injective on $Z$.
+This gives the stated bound in expectation. For $m(x)=0$
+use (36) directly.
+
+For $|a|\le B/2$ we also have
+$$
+             m(a)\ge B/(4b)
+               \qquad(n+|v|+\Delta\le B/4).                       \tag{40}
+$$
+First, $m(d)>0$ whenever $|d|\le 3B/4$. Otherwise for every
+$|t|\le n$ we have $|t|+|v|\le B-|d|-\Delta$. The count from
+$Qd$ into $F$ by $t$ is one by (32) and (35).
+The set $F$ is nonempty and proper because
+$|Qv|\ge R\ge2$. This contradicts
+[L-INCIDENCE](../research/lem-incidence.md).
+Now take any $x\in D(d)$, route $x$ into $F$ by $t$ of cost
+at most $\Delta$, and append $tv$. The point $p$ is isolated
+in $Qdtv\subseteq Qv$ by (32). Thus (36) gives
+$m(dtv)\le m(d)-1$ whenever $|dtv|\le 3B/4$.
+Starting from $a$ we have room for $\lfloor B/(4b)\rfloor$
+steps and a nonempty final set, proving (40).
+
+In the asymptotic setting put
+$$
+     \Lambda=1+\log(1+nb/B),\qquad
+     U=\min\{n,B/(\Delta\Lambda)\}.
+$$
+For every fixed $\gamma>0$ there are constants $c,C>0$ with
+$$
+          \nu_\gamma(Qa)\ \ge\
+            c U\exp(-C s\Lambda/B)
+                 \qquad(s=|a|\le B/16).                           \tag{41}
+$$
+Take $T=\lceil B/(16\Delta\Lambda)\rceil$ and
+$k=\lfloor B/(2(s+T\Delta))\rfloor$. For large $n$ this
+gives $k\ge1$, $1/k=O(s/B+1/\Lambda)$ and $R d_T=\Omega(U)$.
+Concatenate $k$ copies of $a$, using (39) at the joins.
+The final word has length at most $B/2$. By (40),
+$$
+          B/(4b)\le m(a)^k/(R d_T)^{k-1}.
+$$
+Rearrange using $\log(4b R d_T/B)\le O(\Lambda)$.
+Apply (38) at a sufficiently small
+fixed scale at most $\gamma$ and use monotonicity. This proves
+(41), including the case $k=1$.
+
+Since $\Lambda=O(\log n)$ and $\Delta<n$, the lower bound
+is $\Omega(n/\log n)$ at every fixed multiple of
+$n^2/\log n$. At $s=o(n^2)$ it is $n/(\log n)\cdot
+\exp(-o(\log n))$ or better. The fixed-time comparison (38)
+removes the square loss in the conversion from nonisolated
+vertices to matching size in
+[Part 10](pr-41.md#multiplying-vertex-weights-along-one-word).
+The present argument uses (32), hence a stronger hypothesis
+than the finite result of that part.
 
 ## Computations
 

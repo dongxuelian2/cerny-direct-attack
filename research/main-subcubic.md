@@ -50,6 +50,14 @@ bound linear in the number of quadratic intervals for those
 products would suffice. Even with linearly many unique
 representatives the present estimate is quadratic in that number.
 
+For shorter images [the nonisolated vertices](../drafts/pr-persistent-images.md#14-which-vertices-have-a-partner)
+are exactly those that can be removed with a short prepend.
+On every image reached in $O(n^2/\log n)$ letters the
+[resulting product](../drafts/pr-persistent-images.md#15-a-product-for-the-number-of-nonisolated-vertices)
+forces $\Omega_\gamma(n/\log n)$ disjoint pairs mergeable
+within $\gamma n^2$ letters for every fixed $\gamma>0$.
+These mergers can require different words.
+
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
 product of short fibres. Under cubic delay, any list of

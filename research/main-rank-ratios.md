@@ -99,6 +99,9 @@ raises the lower bound to $n/(\log n)^{o(1)}$. Under a linear
 supply of unique representatives it also compares [matching size
 and rank surplus](../drafts/pr-persistent-images.md#6-from-the-rank-gap-to-disjoint-pairs).
 The lower bound still permits equality of the two limiting densities.
+Without the representative hypothesis the [vertex comparison](../drafts/pr-persistent-images.md#14-which-vertices-have-a-partner)
+gives a matching of size $\Omega(n/\log n)$ on each image through
+$O(n^2/\log n)$ at any fixed positive quadratic merger budget.
 
 The draft [comparison of two images](../drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points)
 uses a short common continuation, then tests only the symmetric
