@@ -133,6 +133,14 @@ losses after protection expires.
     each fixed-price fibre has at least three representatives
     through $n\exp(c\sqrt{\log n})$ letters. Without (2)
     a compulsory pair gives the isolation estimate (85).
+16. [Sections 31–32](drafts/pr-persistent-images.md#31-changing-the-price-on-the-last-power-interval)
+    vary the price with $n$ on the final power interval.
+    Equation (87) gives twice that interval's rank density
+    at each fixed exponent below two and at least one.
+    Under (91), the fixed-price cost is at most a power
+    strictly below one. The contraction in (90) has a
+    variable singleton count. The resulting exceptional
+    set in (93) can depend on the entire prepend.
 
 <a id="resume-here--27-december-2026"></a>
 

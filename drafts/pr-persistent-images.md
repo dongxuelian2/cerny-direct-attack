@@ -174,6 +174,14 @@ replace control of the full rank loss by control of losses
 inside neighbourhoods. Under (2) they exclude even one
 compulsory pair on every image through
 $n\exp(c\sqrt{\log n})$ for some fixed $c>0$.
+[Sections 31–32](#31-changing-the-price-on-the-last-power-interval)
+give an alternative without (2). A rank density below
+$3\alpha$ in this range forces the last power interval
+to have density $\alpha$. In this case all but
+$O(n\exp(-c'\sqrt{\log n}))$ members of the two-point
+intersections persist under any one prepend through a
+fixed quadratic budget. The exceptions can depend on
+the prepend.
 
 ## Proof in progress
 
@@ -2939,6 +2947,159 @@ compulsory pair by (6), with $\gamma=1/(2P)$. Hence
 $r(n\exp(c_2\sqrt{\log n}))\ge 3R$ under (2), including
 when $m<2\alpha$. This conclusion uses the lower bound
 on $I$ and leaves open the case of a shorter isolation time.
+
+### 31. Changing the price on the last power interval
+
+Let $A_*$ denote the last value of $R(p)$ on open intervals
+in $(2,3)$, in the notation of
+[T-INTEGER-RATIOS](../research/thm-integer-ratios.md).
+The integer comparison ensures that $R(p)=A_*$ throughout
+some $(p_0,3)$, and $A_*/\alpha$ is a positive integer.
+Then at arbitrary state diameter,
+$$
+     \liminf r(n^s)/n\ge 2 A_* \qquad(1\le s<2).                   \tag{87}
+$$
+In particular a value below $3\alpha$ anywhere in (87)
+implies $A_*=\alpha$. In that case for some $\delta>0$
+the original fixed price satisfies
+$$
+                           e=O(n^{1-\delta}).                      \tag{88}
+$$
+
+Fix $s$ as in (87) and $0<b<(2-s)/6$ so small that
+$3-b>p_0$. Put $K=\lfloor n^{3-b}\rfloor$. Minimize
+$|Qw|+2n|w|/K$ and write $u',Z',R',e',H'$ as for $u$
+with $P'=2n^3/K$. Thus $|u'|\le K/2$,
+$H'=\lceil K/(2n)\rceil-1$, $R'/n\to A_*$ and $e'=o(n)$.
+For the last two assertions compare with $r(K)$ from
+below and a minimizer through $n^p$ from above, for
+$p_0<p<3-b$.
+
+Suppose along a subsequence some $|a|\le n^s$ has at least
+$\sigma n$ singleton intersections with the $u'$-fibres
+for fixed $\sigma>0$. First,
+$$
+                       e'=O_\sigma(n^b\log n).                    \tag{89}
+$$
+Here are the details of the contraction, allowing the
+price to vary. Let $C'$ consist of those singletons.
+For a word $w$ of length $O_\sigma(n^2)$, put $X=Qw$ and
+$E=X\setminus Z'w$. By (8) with $E,Q$ and $T=n$, if
+$E\ne\varnothing$ there is a word $g$ of length at most
+$n^2$ sending at least
+$$
+     \frac{|E|d_n}n \big(|C'|-2P'\big)
+$$
+inputs of $E$ into $C'$ after appending $a$. Indeed every
+comparison suffix $f$ has $|C'\setminus Qfa|\le2P'$
+by (7) at the new price. At most $e'+O_\sigma(P')=o(n)$
+points of $C'$ are missing in $Z'wga$, again by (7).
+The number of hits minus this last bound is a lower
+bound for $|X|-|Xga|$. Thus while $|X|\ge R'+A_* n/1024$
+the drop is $\Omega_\sigma(n)$. Starting with $Q$, a
+bounded number of steps gives $l=O_\sigma(n^2)$ with
+$r(l)\le R'+A_* n/1024$.
+
+Apply [T-FINITE-RANK-LOSS](../research/thm-finite-rank-loss.md)
+from $l$ to $K$ with $T=n$. For large $n$ the total loss
+$D=r(l)-r(K)$ is at most $r(K)/128$ and meets the
+theorem's hypothesis since $d_n>1/2$. For
+$t_0=\lceil 2(l+n\Delta)\log_2(2n)\rceil$ and
+$t_0\le h\le K$ we have
+$$
+                  r(t_0)-r(h)\le n^{-2}+10Dh/K .
+$$
+If $|u'|\ge t_0$, optimality gives
+$e'\le 2nt_0/K+n^{-2}+10D|u'|/K$. The last term is at
+most $e'/2$ by $D\le n/128$. Shorter words already have
+the desired cost. This proves (89).
+
+Every point in $C'$ is required on $Qa$ under prepends
+through $\lfloor H'/2\rfloor$. Its protection there lasts
+through $B'=\lfloor c n^{2-2b}\rfloor$ for some fixed $c>0$.
+Indeed the row uniform on $Z'$ of mass $n$ has bounded
+atoms through $H'$. In
+[L-UNAVOIDABLE-MASS](../research/lem-unavoidable-mass.md)
+at $\lfloor H'/2\rfloor$ we have $G=O(n^b)$ and the
+available length is $\Omega(n^{2-b})$. Thus
+[T-PROTECTED-OUTPUT](../research/thm-protected-output.md)
+applies, since $s<2-2b$. Use any one of these points
+and $v=a$ in [Part 1, (4)](pr-41.md#1-a-finite-bound-on-occupied-fibres)
+at the new price, with $j=0$,
+$T=\lfloor B'/(4n)\rfloor$ and
+$h=\lfloor B'/(4(n+|a|))\rfloor$. The budget fits,
+$d_T=\Omega(n^{-2b})$ and $h=\Omega(n^{2-2b-s})$.
+This gives
+$$
+             |C'|\le(e'+1)(1+R'/(h d_T))=o(n)
+$$
+by (89) and $2-s>5b$. The contradiction excludes a
+linear number of singleton intersections. Every fibre
+is hit, proving (87).
+
+If $A_*=\alpha$, take fixed $2<p<3$ with $R(p)=\alpha$.
+Repeat the finite rank estimate with $l=\lfloor n^p\rfloor$
+and end time $\lfloor c n^3\rfloor$ for the small constant
+$c$ of [Part 1, Section 2](pr-41.md#2-a-partition-with-many-singleton-intersections-has-small-price-cost).
+Now $r(l)/n\to\alpha$ already. The same absorption using
+$P>40/c$ gives $e=O(n^{p-2}\log n)$, which proves (88).
+
+### 32. Counting exceptions on a fixed quadratic interval
+
+Assume (88) and let $p$ be isolated on $Qv$ through
+$B=\lfloor\beta n^2\rfloor\le H$ for fixed $\beta>0$.
+Put $h=\lfloor B/(4(n+|v|))\rfloor$ and assume $h\to\infty$.
+For any word $a$ with $|a|\le B/4$ let $M=|C(a)|$.
+Uniformly over all these words,
+$$
+         M/n=O\left(n^{-\delta/3}+
+                          \sqrt{(\log n)/h}\right),                \tag{90}
+$$
+decreasing $\delta$ to at most one in (88).
+
+Indeed put $\sigma=M/n$ and assume $\sigma\ge n^{-\delta/3}$.
+Repeat the contraction of Section 31 with the original price
+and target rank $R+\alpha n/1024$. While the rank is above
+target, $|E|\ge\alpha n/1024$. The hits number at least
+$c_0\sigma n$ for a fixed $c_0>0$, by (7) and (8). For the
+first $\lceil 3/(c_0\sigma)\rceil$ steps the lost allowance
+is at most $e+O(1/\sigma)=o(\sigma n)$ by (88). Thus the
+target is reached within $O(n^2/\sigma)$ letters. The
+finite rank estimate and absorption at fixed price give
+$e=O((\log n)/\sigma)$, with constants independent of
+$\sigma$. Apply Part 1, (4) with $v,p$ above, $j=0$,
+$T=\lfloor B/(4n)\rfloor$ and the indicated $h$.
+It gives $\sigma=O((e+1)/h)$, proving (90).
+
+In particular suppose, on a subsequence, that
+$$
+          |q|\le n\exp(c_2\sqrt{\log n}),\qquad
+                |Qq|\le(3\alpha-\epsilon)n                        \tag{91}
+$$
+for fixed $\epsilon>0$ and $c_2$ as in (86). Then for
+some constants $c_3,\beta'>0$, uniformly for $|a|\le\beta'n^2$,
+$$
+       |C(a)|\le n\exp(-c_3\sqrt{\log n}),\qquad
+       |Qa|\ge 2R-n\exp(-c_3\sqrt{\log n}).                        \tag{92}
+$$
+Indeed (87) forces $A_*=\alpha$ and hence (88).
+Some fixed-price fibre meets $Qq$ in at most two points
+and the intersection is compulsory through $n^2/(2P)$.
+By (85) take $|v|=I$ at the corresponding fixed quadratic
+isolation budget, decreasing $\beta$ if necessary. Thus
+$h\ge\exp(c_4\sqrt{\log n})$ for some $c_4>0$, giving (92)
+by (90) and (6).
+
+Let $W$ be the union of the two-point intersections of
+$Qq$ with the fixed-price fibres. Under (91), (92) implies
+that at least $(\epsilon-o(1))n$ fibres contribute such
+intersections. For every $|w|\le\beta'n^2/2$,
+$$
+             |W\setminus Qwq|\le n\exp(-c_3\sqrt{\log n}).         \tag{93}
+$$
+Each missing member leaves its mate as a singleton in
+$Qwq$ by (6). The bound is per word. It does not bound
+the union of all the exceptional sets as $w$ varies.
 
 ## Computations
 

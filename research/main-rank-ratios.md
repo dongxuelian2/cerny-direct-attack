@@ -36,6 +36,17 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+At arbitrary diameter the draft
+[change of price](../drafts/pr-persistent-images.md#31-changing-the-price-on-the-last-power-interval)
+gives $R(s)\ge2A_*$ at every fixed $1\le s<2$, where
+$A_*$ is the last open-interval value of $R(p)$ below three.
+If the rank falls a fixed fraction of $n$ below $3\alpha n$
+by $n\exp(c\sqrt{\log n})$, then $A_*=\alpha$ and
+[almost every endpoint](../drafts/pr-persistent-images.md#32-counting-exceptions-on-a-fixed-quadratic-interval)
+of the two-point intersections survives each prepend of a
+small fixed quadratic length. Control of the union of the
+exceptional sets would strengthen this conclusion.
+
 If $m<2\alpha$, the [new comparison for compulsory pairs](../drafts/pr-persistent-images.md#30-a-compulsory-pair-gives-a-shorter-isolation-time)
 gives $r(n\exp(c\sqrt{\log n}))\ge3R$ for some absolute
 $c>0$ and the finite fixed-price rank $R$. It uses the
