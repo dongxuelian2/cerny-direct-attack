@@ -49,6 +49,11 @@ specifies the length and the required number of cuts. An upper
 bound linear in the number of quadratic intervals for those
 products would suffice. Even with linearly many unique
 representatives the present estimate is quadratic in that number.
+When one can insert [connecting words](../drafts/pr-persistent-images.md#44-replacing-the-reference-image-between-blocks)
+under (2), (126) bounds the loss on $m$ blocks by
+$O(m\log n)$ from an empty start. The stronger estimate
+(128) also uses how many consecutive checks occur within
+one protection interval.
 
 For shorter images [the nonisolated vertices](../drafts/pr-persistent-images.md#14-which-vertices-have-a-partner)
 are exactly those that can be removed with a short prepend.

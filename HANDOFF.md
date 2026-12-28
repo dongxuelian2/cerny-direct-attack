@@ -175,6 +175,12 @@ losses after protection expires.
     short maps. The disjoint sets version is (118)–(119).
     Repeated outputs are allowed. The power estimate (123)
     uses the moving price, and requires $\gamma<1$.
+22. [Sections 44–45](drafts/pr-persistent-images.md#44-replacing-the-reference-image-between-blocks)
+    replace the reference image at boundaries between
+    groups of rounds. Under (2) and with a choice of
+    connecting words, (126) gives logarithmic average loss
+    per block. A discarded position in (128) has to miss
+    the protected set at several consecutive checks.
 
 <a id="resume-here--27-december-2026"></a>
 

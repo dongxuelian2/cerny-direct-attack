@@ -210,6 +210,12 @@ When (121) holds, all but $o(n)$ shifted fixed-price fibres
 contain three representatives kept distinct by both of two
 prescribed short words. For diameter of exponent below one
 there is a power estimate at the price of Section 31.
+[Sections 44–45](#44-replacing-the-reference-image-between-blocks)
+give a variant of (3) when connecting words can be chosen
+between blocks. Under (2) the loss over $m$ blocks can be
+kept to $O(m\log(2+M))$, where $M$ bounds the number of
+occupied positions. For short rounds the extra factor in
+(128) counts consecutive failures to regain protection.
 
 ## Proof in progress
 
@@ -3976,6 +3982,193 @@ $$
 for some $\kappa_0>0$. This proves (123) and the asserted
 fibre bound. All choices of the power $b$ and of the
 constants are along the extracted subsequence.
+
+### 44. Replacing the reference image between blocks
+
+Return to (2), write $C=C(a)$, and use the insertion
+rule of (3) with protection through $\lfloor\beta n^2\rfloor$.
+We give a bound for constructions in which one can choose
+connecting words. The initial occupied set may be arbitrary.
+
+In each of $m$ rounds run a block of length at most
+$\beta n^2/3$, with any allowed insertions. Require each
+suffix certifying an insertion to lie within its block.
+Then apply a connector $ga$ without insertions. Suppose
+there is a law for the connector with
+$$
+               \Pr(xga\notin C)\le \rho<1\qquad(x\in Q).          \tag{124}
+$$
+Assume $|ga|$ plus the block length is always at most $l$,
+where $l\le C_0 n^2$ for fixed $C_0$. Set $b=l/n^2$.
+No independence between the events for different $x$ is
+needed. Sample a fresh connector after each block. Blocks
+and insertions may depend on previous connectors. Let $M$
+be a deterministic upper bound on the number of occupied
+positions at round boundaries, including initially.
+
+Let $\mathcal L$ count all losses, including those inside
+connectors. For every integer $j\ge1$,
+$$
+     \mathbb E\mathcal L
+        =O\left(m\left[1+jb+\frac{1+jb}{1-\rho}
+                                      +M\rho^j\right]\right)
+                \quad\text{if the initial set is empty}.         \tag{125}
+$$
+For an arbitrary initial set add $O(M/(1-\rho))$ to the
+right. The constants depend on the fixed data in (2),
+$\beta,C_0$ and the sequence. Section 1 and finite minimax
+give (124) with a fixed $\rho<1$ and $l=O(n^2)$, since a
+nonnegative starting row works in place of a set in that
+comparison. Thus at empty start we can attain
+$$
+                  \mathcal L=O(m\log(2+M)).                       \tag{126}
+$$
+This estimate can be used even when $m$ is much larger
+than $\log n$. It costs a choice of connector each round.
+
+**One reference at a time.** For round $i$ start a
+comparison at the beginning of round $\max(1,i-j)$,
+using the law of $Zf$ from (10). This is an auxiliary
+sample, independent of the construction. Fix the actual
+word when evaluating probabilities for this sample. A
+point at a cut is good if its probability of belonging
+to the current comparison image is at least $3/4$.
+Every subsequent position of a good point is good for
+this same comparison.
+
+In any block from the start of the comparison through
+round $i$, at most
+$O(1+jb)$ insertions are at points that are not good
+at their birth. Indeed apply (9)–(12) to the insertion
+positions at the block end. All competitors are in the
+specified image at each insertion, since the certifying
+suffix is internal to the block. The insertion positions
+at block end are distinct and still protected through
+a fixed positive quadratic time. Also, at the end of
+each connector, all but $O(1+jb)$ points of $C$ are
+good, by (7) and (10). Here the entire comparison word
+after $f$ has length at most $(j+1)l$.
+
+For this comparison let $U$ be the number of occupied
+points that are not good at one round boundary. Just
+before the next connector this number is at most
+$U+O(1+jb)$, by monotonicity and the bound on insertions.
+Every such position has conditional probability at most
+$\rho$ of missing $C$ at the connector end. Its status
+before the connector depends only on the actual prefix.
+Thus the next count $U'$ satisfies
+$$
+              \mathbb E(U'\mid\text{past})
+                         \le\rho U+O(1+jb).
+$$
+This remains valid if several trajectories coalesce.
+At the beginning of round $i$ the expectation is therefore
+at most
+$$
+       O\left(\frac{1+jb}{1-\rho}\right)+
+       \begin{cases}
+          M\rho^j,& i>j,\\
+          |S_0|\rho^{i-1},&i\le j ,
+       \end{cases}                                               \tag{127}
+$$
+where $S_0$ is the initial occupied set.
+
+**Charging just this round.** Keep the good positions at
+the start of round $i$ and the good insertions in it.
+By the last argument of Section 3, their losses in the
+round are $O(1+jb)$. In detail, two distinct incoming
+positions that meet are jointly supplied with probability
+at least $1/2$. The sum of the sampled losses is bounded
+by the price from the start of the comparison, including
+$|f|=O(n^2)$. Restoring all other positions costs at most
+their starting count plus the number of other insertions.
+Use (127) and sum over $i$. This proves (125).
+The auxiliary sample need not agree from one round to
+the next. The term $M\rho^j$ accounts for the older
+positions in each new comparison.
+
+### 45. Charging positions that have lost protection
+
+There is an improvement when the rounds are short. Use (124)
+and take $\beta$ small enough that the members of $C$ also
+have protection through $B=\lfloor\beta n^2\rfloor$ on $Qa$.
+Let $k\ge0$ satisfy $(k+1)l\le B$. Assume the initial
+set is empty and $m$ is a multiple of an integer $j\ge1$.
+Then
+$$
+ \frac{\mathbb E\mathcal L}{m}
+   =O\left(\left(\frac1j+\rho^k\right)
+            \left(\frac{1+jb}{1-\rho}+M\rho^j\right)\right).       \tag{128}
+$$
+Here $\rho^0=1$. The second term pays for a stretch of
+consecutive misses. In particular we do not have to renew
+every currently occupied position.
+
+Group the rounds into epochs of $j$ rounds. For each epoch
+use one comparison started at the beginning of the preceding
+epoch, or the beginning of the word for the first epoch.
+The expected number of positions that are not good at any
+round boundary in the current epoch is at most a constant
+times
+$$
+                   U_*=\frac{1+jb}{1-\rho}+M\rho^j .
+$$
+Indeed the argument of (127) holds over $2j$ rounds, and
+the first epoch starts empty. Over the current epoch the
+losses among good incoming positions cost $O(1+jb)$ in
+total by price. One can test goodness at the actual cut
+just before each letter. All such tests use the same law
+and goodness is preserved going forward.
+
+In a merging group keep a good incoming position if there
+is one, and otherwise choose any survivor. The remaining
+loss to be charged consists of discarded positions that
+are not good. In the first $k$ rounds of the epoch these
+can be charged to distinct positions that were not good
+at its start. Every new insertion is still protected and
+a good trajectory cannot account for such a loss.
+This costs $O(U_*)$ in expectation, also when $k>j$.
+
+In any later round, trace a discarded position back to the
+beginning of the preceding $k$ complete rounds. It must
+have been present and not good there. A later birth is
+still protected. Also its trajectory must have missed $C$
+at all $k$ connector ends. A hit gives protection against
+the then present positions, since all are in $Qa$ at that
+cut. Any later insertion has its own protection. The total
+length considered is at most $(k+1)l$. Different discarded
+positions of this round use distinct ancestors under the
+survivor convention. Conditional on the earlier boundary,
+the probability for any one trajectory of missing $C$ on
+all $k$ checks is at most $\rho^k$, by successive conditioning
+before the connectors. Thus this round costs $O(\rho^k U_*)$
+in expectation. Summing all three charges proves (128).
+
+For example, suppose each block is one attempt from Section 4
+with $v=a$ and $p\in C$, and $l$ includes this attempt.
+If $\rho$ is bounded away from one, the right side of (128)
+cannot tend to zero with $M=n$, for any choice of $j,k$.
+Take $m\ge 3n$ a multiple of $j$. An attempt gives one
+insertion or at least one loss by incidence. On the empty
+set use the empty test followed by $a$. Thus
+$m\le N+\mathcal L\le n+2\mathcal L$ on every realization.
+In particular for $0<b=o(1)$ and $0<\rho\le\rho_0<1$ take
+$$
+          j=\lceil1/b\rceil+
+                  \lceil\log n/\log(1/\rho)\rceil,\qquad
+          k=\lfloor B/l\rfloor-1 .
+$$
+This gives the necessary condition
+$$
+      \rho^k\left(1+\frac{b\log n}{\log(1/\rho)}\right)
+                                =\Omega_{\rho_0}(1).              \tag{129}
+$$
+The estimate uses the probability of renewal per connector
+and the number of rounds of protection. It still permits a
+small $k$ relative to $\log\log n$. The argument of
+(128) measures the losses of the actual
+occupied set and requires no bound on the price cost $e$
+other than $e=o(n)$ in (10).
 
 ## Computations
 
