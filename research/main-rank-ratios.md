@@ -56,6 +56,12 @@ of Part 12 of PR 41 equals $2\alpha$. The two input counts
 in (111) hold up to a total error of $o(n)$ for any one
 subcubic word, with a common initial image.
 
+For $\gamma<1$ the [two-map comparison](../drafts/pr-persistent-images.md#43-allowing-a-long-word-after-the-two-tests)
+gives $r(n^s)\ge3R'-O(n^{1-\kappa})$ for $1\le s<2$ and
+a suitable moving price with $R'/n\to A_*$. The additional
+conclusion specifies a triple in almost every shifted
+fibre that survives both prescribed maps.
+
 If $m<2\alpha$, the [new comparison for compulsory pairs](../drafts/pr-persistent-images.md#30-a-compulsory-pair-gives-a-shorter-isolation-time)
 gives $r(n\exp(c\sqrt{\log n}))\ge3R$ for some absolute
 $c>0$ and the finite fixed-price rank $R$. It uses the

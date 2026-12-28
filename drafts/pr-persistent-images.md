@@ -204,6 +204,12 @@ compares individual persistence and merger times. With one
 compulsory pair and a linear number of points present after
 every prepend through $T$, (112)–(113) give separation on
 the same scale $T$.
+[Sections 41–43](#41-two-alternatives-on-different-word-images)
+allow the mate of a point to lie on a different word image.
+When (121) holds, all but $o(n)$ shifted fixed-price fibres
+contain three representatives kept distinct by both of two
+prescribed short words. For diameter of exponent below one
+there is a power estimate at the price of Section 31.
 
 ## Proof in progress
 
@@ -3697,6 +3703,279 @@ by requiredness. Here requiredness follows from (35) for
 the isolating word, using the longer budget of (32).
 Thus the minimum merger time at each of these points
 is of order $I$.
+
+### 41. Two alternatives on different word images
+
+The probability argument of Section 36 permits a change of
+word when passing to a mate. Here $L$ is a new length bound.
+Use (32) with $B\le H$, $L\le B$, $n+|v|=o(L)$ and
+$R\ge\alpha_0 n$ for a fixed $\alpha_0>0$. In this section
+$B$ may itself be subquadratic. We only need a set $Z$ of
+size $R$ independent through $H$, which may be chosen
+independently of the word in (32).
+
+There are constants $c,\delta>0$ depending only on $\alpha_0$
+with the following property. Let $W\subseteq Qa$ and let
+$m:W\to Qb$ be injective, where $|b|\le\delta L$. Suppose
+that for every $|r|\le L$ we have
+$$
+ \begin{aligned}
+             |W\setminus Qra|&\le E,\\
+   \#\{x\in W:x\notin Zra,\ m(x)\notin Zrb\}&\le E               \tag{114}
+ \end{aligned}
+$$
+with $1\le E\le n$. Then
+$$
+     \frac{|W|}{n}=O\left(
+            \frac{(|a|+n\Delta)\log n}{L}
+                          +(E/n)^c\right).                         \tag{115}
+$$
+For instance $a=b$ and $m(x)=x$ give the case of
+individual points supplied by $Z$ with at most $E$ misses
+per word. The two alternatives in (114) need not coalesce.
+
+**Covering an image by marks at several cuts.** Use (8)
+with $Z,Q$ and $T=n$, and write $g_0$ for the random word.
+Put $d_0=R d_n/n$, fix $0<\theta<1/8$ with $4\theta\le d_0$,
+and put $J=\lfloor1/\theta\rfloor+1$. Fix
+$\delta=1/(100J)$. Assume $|W|\ge2E$. Take
+$k=\lceil K n/|W|\rceil$ with a sufficiently large constant
+$K$ to be specified. We may assume
+$$
+              (k+1)(|a|+n\Delta)\le\delta L/(8\log n),           \tag{116}
+$$
+since otherwise the first term in (115) suffices.
+By (114) the expected number of points of $W$ reached
+from $Z$ under $g_0 a$ is at least $d_0(|W|-E)$. The map
+on $Z$ is injective. Choose a realization giving
+$V\subseteq W$ of size at least $2\theta|W|$ independent
+through $\lfloor L/2\rfloor$.
+
+Start with $d$ empty. Make $k$ prepends of the form $ag$
+with $|g|\le n\Delta$. Mark $W$ just after the designated
+copy of $a$ in each prepend, following the marks by the
+remaining suffix. Let $S$ be the union of the final marks,
+initially empty, and put $U=Qd\setminus S$. Marks are
+retained even if an earlier part of the new word fails
+to supply them. The unmarked sets $U$ are nested.
+
+If some $|g|\le n\Delta$ satisfies $|U\cap Qgd|<|U|/2$,
+use that $g$. Otherwise use (8) with $V,Q$ and $T=n$.
+After appending $d$ the comparison side has at least
+$|U|/2$ hits from $Q$ for every suffix. Some $g$ then has
+$$
+              |Vgd\cap U|\ge |V|d_n |U|/(2n).
+$$
+Here $gd$ is injective on $V$ by (116). All these points
+are marked in $agd$. In either case $|U|$ decreases by
+a factor at most $1-c_0|W|/n$ with $c_0>0$ fixed, so the
+final $|U|$ is at most $n\exp(-c_0K)$.
+
+By (45) there are at least $c_1 n$ disjoint triples on
+the final $Qd$ mergeable within $j=\lfloor\delta L\rfloor$
+letters, for a fixed $c_1>0$. To check this use $T=n$ and
+$\lceil\log n\rceil$ iterations in (42). The length there
+is at most $\delta L/2$ by (116), $n+|v|=o(L)$ and the
+base in (45) is at least $1/(4(n+1))$. Thus $c_1$ can be
+fixed before $K$. Choose $K$ with $\exp(-c_0K)<c_1/2$.
+Keep $M\ge c_1 n/2$ triples entirely in $S$, and assign
+each endpoint one marking cut and one originating member
+of $W$.
+
+**Changing the branch.** For deterministic $w$ use the
+probabilities $p_w(x)=\Pr(x\in Zg_0 w)$ with the same
+law throughout. At any designated cut $d=d_1 a d_2$ and
+for any $|w_0|\le L/2$, all but $O(E)$ points $y_0\in W$
+satisfy
+$$
+ \begin{aligned}
+    p_{w_0 d_1 a}(y_0)&\ge2\theta,\\
+    p_{w_0 d_1 a}(y_0)+p_{w_0 d_1 b}(m(y_0))&\ge1-\theta .       \tag{117}
+ \end{aligned}
+$$
+Use the comparison suffix of $g_0$ with the first line
+of (114), as in Section 36. For the second line use the
+same realization on both branches and sum the probabilities
+of simultaneous absence. This costs at most $E$ by (114).
+Thus all but $O(kE)$ assigned endpoints satisfy (117) at
+their cuts, since a single input at a cut supplies just
+one terminal point.
+
+Start with $w$ empty and $\Omega(n)$ points with $p_w\ge\theta$.
+Suppose $u_i$ points have been obtained with $p_w\ge i\theta$.
+Choose a realization giving a subset of size at least
+$\theta u_i$ in $Zg_0w$. Apply (8) to this subset and $Q$
+with $T=n$, testing the union of the $M$ triples after
+appending $d$. For any comparison suffix $f$ at most $kE$
+assigned endpoints are missing from $Qfd$, by the first
+line of (114) at the cuts. If $kE>M$ then (115) follows
+directly from $k=O(n/|W|)$ and $M=\Omega(n)$. Otherwise
+some $|r|\le n\Delta$ sends the chosen subset by $rd$ to
+at least $c_2 u_i$ distinct endpoints, using independence.
+Fix $r$ before evaluating $p_{wrd}$. Every such endpoint
+has $p_{wrd}\ge i\theta$.
+
+There are at least $c_2 u_i/3-O(kE)$ triples with such
+a hit $x$ and with (117) valid at all three origins for
+$w_0=wr$. For each take a second point $y$ with assigned
+origin $y_0$ at $d=d_1 a d_2$ and call the third point $z$.
+By the merger, $p_{wrd}(x)+p_{wrd}(y)+p_{wrd}(z)\le1$.
+The last probability is at least $2\theta$ by transport
+from its own cut. Since $p_{wrd}(y)\ge p_{wr d_1 a}(y_0)$,
+$$
+            p_{wr d_1 b}(m(y_0))
+                 \ge 1-\theta-p_{wrd}(y)\ge (i+1)\theta .
+$$
+Keep a most frequent cut for $y$. All the new points are
+now measured on the **same** new word $wr d_1 b$ and are
+distinct by injectivity of $m$. The suffix $d_2$ is dropped.
+The growth of word length in a step is at most $3\delta L$.
+Thus all comparisons, (117) and the final mergers fit in
+the budgets through $J$ steps.
+
+We obtain $u_{i+1}\ge(c_3/k)u_i-C_3 E$ for constants
+$0<c_3\le1$ and $C_3>0$. Since $u_J=0$, this gives
+$n/k^{J-1}=O(E)$. Substitution of $k$ proves (115)
+with $c=1/(J-1)$.
+
+In the special case $a=b$ and $m$ the identity we can take
+$c=1$ in (115). Indeed $Z d$ misses at most $kE$ of
+the final marks by applying (114) at each cut with the
+actual preceding part of $d$. As $d$ followed by any one
+of the mergers is injective on $Z$, at least two endpoints
+of each of the $M$ triples are missing. This gives
+$2M\le kE$ directly. In this case it suffices to assume
+$|W\setminus Zra|\le E$ for $|r|\le L$, since $Z\subseteq Q$.
+
+### 42. Three representatives for two prescribed maps
+
+Keep the hypotheses on $Z,B,L$ in Section 41. Let $q,h_1,h_2$
+be fixed words for the instance and let $(F_i)$ be pairwise
+disjoint subsets of $Qq$. Suppose
+$$
+       \#\{i:F_i\cap Zr q=\varnothing\}\le E
+                         \qquad (|r|\le L),\qquad 1\le E\le n .    \tag{118}
+$$
+Put $D=|q|+\max_j|h_j|+n\Delta$ and
+$\eta=D(\log n)^2/L$. With $c$ as in (115), all but
+$$
+                  O\big(n(\sqrt\eta+E/n)^c\big)                    \tag{119}
+$$
+indices $i$ admit a triple inside $F_i$ on which **both**
+$h_1,h_2$ are injective. In particular, collisions of the
+outputs chosen for different indices are allowed. The
+exceptional indices may depend on the two maps.
+
+Assume $\eta$ is smaller than a sufficiently small constant,
+as the total number of indices is at most $n+E$ by (118).
+For each failing index, the bipartite graph of edges
+$(xh_1,xh_2)$ for $x\in F_i$ has a vertex cover of size
+at most two. Group the indices by the types of the two
+vertices, allowing the same map twice. A single vertex
+can be repeated. Empty sets already number at most $E$.
+In a fixed group write $a,b$ for the two chosen maps.
+Partition each $F_i$ into two parts $A_i,B_i$ with
+$A_i a=\{x_i\}$ and $B_i b=\{y_i\}$ when nonempty.
+Leave an endpoint undefined if its part is empty.
+
+Under $Zq$ at least half the indices hit in this group
+are hit on one common side. Interchange sides if needed
+and keep the indices hit on $A_i$. Their $x_i$ are distinct,
+since $qa$ is injective on $Z$ and the $F_i$ are disjoint.
+Write $W$ for this set of $x_i$. The original group size
+is at most $2|W|+E$.
+
+**A missing endpoint forces the other branch.** Put
+$L_1=\lfloor\sqrt{DL}\rfloor$. For any $|r|\le L_1$
+consider the indices with $x_i\notin Qrqa$. The part
+$A_i$ is then missed by every $Zt r q$. For $t$ empty,
+all but at most $E$ of these indices have $B_i$ hit and
+therefore have distinct $y_i$ by injectivity on $Z$ under
+$rqb$. On this fixed sublist all but $E$ of the $y_i$
+belong to $Zt r q b$ for each $|t|\le\lfloor L/2\rfloor$
+by (118). Use the identity case of (115) with terminal
+word $rqb$ and horizon $\lfloor L/2\rfloor$. This gives
+$$
+            |W\setminus Qrqa|\le E_1,\qquad
+             E_1=O\big(n\sqrt\eta+E\big)                           \tag{120}
+$$
+uniformly, since $(L_1+D)\log n/L=O(\sqrt\eta)$.
+
+**Repeated endpoints.** Keep one index for each distinct
+defined $y_i$ among the indices of $W$, giving a sublist
+of size $N$. On this sublist $x_i\mapsto y_i$ is injective.
+Apply (115) at horizon $L_1$ to the words $qa,qb$.
+The first condition in (114) is (120), and the second
+is (118). We have $D\log n/L_1=O(\sqrt\eta)$ and
+$|qb|\le\delta L_1$. Thus
+$$
+                        N=O\big(n(\sqrt\eta+E/n)^c\big).
+$$
+For any $|r|\le L_1$, if $x_i\notin Zrqa$ and $F_i$
+is hit, $B_i$ must supply a hit. At most $N$ different
+indices can do so, since $rqb$ is injective on $Z$.
+Thus $|W\setminus Zrqa|\le E+N$. The identity case of
+(115) at $L_1$ now gives (119) for $|W|$, and summing
+the group bounds proves the assertion. Bounds on errors
+larger than $n$ can be truncated at $n$ in these applications.
+
+### 43. Allowing a long word after the two tests
+
+Take the fixed price and (32) at their original fixed
+quadratic horizons. If
+$$
+        (|q|+\max_j|h_j|+n\Delta)(\log n)^2=o(n^2),
+                  \qquad |z|=o(n^3),                              \tag{121}
+$$
+then for all but $o(n)$ fibres $F_0$ of $u$, the set
+$$
+                            Qq\cap z^{-1}F_0                       \tag{122}
+$$
+contains a triple on which both $h_1,h_2$ are injective.
+Apply (119) to the sets (122) with $L=B$. They meet
+(118) with $E=\lceil e+P(L+|q|+|z|)/n^2\rceil=o(n)$
+by (6). The word $z$ is used to specify the input sets.
+There is no injectivity requirement on $z$. In particular
+$|Qq|\ge3R-o(n)$ in (121). Compare the rank conclusion
+of [T-THIRD-CAPACITY](../research/thm-third-capacity.md),
+which needs only one logarithm when its time budget
+is available. Here the assertion controls the individual
+sets and allows a long shift of the partition.
+
+There is a power estimate on the final interval of Section 31.
+Suppose $\Delta=n^{\gamma+o(1)}$ with $\gamma<1$. Fix
+$1\le s<2$ and $\nu>0$. For a sufficiently small fixed
+$b>0$ in that section, take $K=\lfloor n^{3-b}\rfloor$
+and the corresponding minimizer $u'$ of price $2n/K$
+per letter. For some $\kappa>0$, uniformly for
+$$
+     |q|,|h_1|,|h_2|\le n^s,\qquad |z|\le n^{3-\nu},
+$$
+all but $O(n^{1-\kappa})$ fibres of $u'$ have the
+property in (122) for $u'$ in place of $u$. In particular
+$$
+                    r(n^s)\ge3R'-O(n^{1-\kappa}).                 \tag{123}
+$$
+
+Choose $0<b<\min(2-s,1-\gamma,\nu)/4$ small enough that
+$3-2b>p_0$. Since $r(n^{3-2b})/n$ and $r(K)/n$ both
+tend to $A_*$, the absorption argument of Section 31
+with $l=\lfloor n^{3-2b}\rfloor$ gives
+$e'=O(n^{1-b}\log n)$. To check the use of (32) take
+[T-POLYNOMIAL-RELATION](../research/thm-polynomial-relation.md)
+with $n+|v|=O(n^{2-\xi})$ and budget $n^{2-o(1)}$.
+Decrease $b$ so that $b<\xi/2$ and use
+$L=B=H'=\lceil K/(2n)\rceil-1$. These lengths are
+within that budget, $n+|v|=o(L)$ and $Z'$ is independent
+through $H'$. The value of $\eta$ in (119) is polynomially
+small. The price comparisons give
+$$
+                  E=O(1+e'+n^{1+b-\nu})
+                      =O(n^{1-\kappa_0})
+$$
+for some $\kappa_0>0$. This proves (123) and the asserted
+fibre bound. All choices of the power $b$ and of the
+constants are along the extracted subsequence.
 
 ## Computations
 

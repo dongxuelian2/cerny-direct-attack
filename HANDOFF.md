@@ -167,6 +167,14 @@ losses after protection expires.
     $Qq$ has minimum merger time of order $I$ there. The
     lower bound uses the whole family, and holds for all
     individual endpoints without a changing exception set.
+21. [Sections 41–43](drafts/pr-persistent-images.md#41-two-alternatives-on-different-word-images)
+    gather marks from many cuts, then keep one cut and
+    change the suffix when passing to a mate. Under (121),
+    all but $o(n)$ fibres have three representatives after
+    a long shift, injective under each of two prescribed
+    short maps. The disjoint sets version is (118)–(119).
+    Repeated outputs are allowed. The power estimate (123)
+    uses the moving price, and requires $\gamma<1$.
 
 <a id="resume-here--27-december-2026"></a>
 
