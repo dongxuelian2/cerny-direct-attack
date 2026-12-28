@@ -42,6 +42,12 @@ gives four mutually separated positions on $Qu\cap F$
 when $h^{1+\zeta}(n+|v|)+|u|+d=o(B)$, for any fixed
 $\zeta>0$. Here $d$ is their separation time. The common
 reading need only stay bounded and bounded away from zero.
+At four outputs [the same preparation](../drafts/pr-persistent-images.md#23-keeping-two-of-the-three-other-parts)
+gives cost $O_\zeta(h^{5/3+\zeta}(n+|v|))$ with two
+actual coalescing words. The [resulting power comparison](../drafts/pr-persistent-images.md#24-successive-output-losses-on-power-intervals)
+uses the additional-output inequality of PR 41. In (66)
+the multiplier of $1+s-r$ is at most $5/2$ through ratio
+eleven and $25/6$ through fourteen.
 
 The [tuple law](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 bounds every prescribed input marginal on every short fibre

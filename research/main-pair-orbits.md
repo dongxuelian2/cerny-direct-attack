@@ -38,6 +38,10 @@ $o(1/\log(2h))$ and $O_\zeta(h^{1+\zeta}\ell)$ for
 any fixed $\zeta>0$ at error $o(1)$. It suffices that
 no four target points stay mutually separate through
 the reserved terminal budget.
+At [four outputs](../drafts/pr-persistent-images.md#23-keeping-two-of-the-three-other-parts)
+the factor becomes $O_\zeta(h^{5/3+\zeta})$ for error
+$o(1)$. Use two of the three other parts after forcing
+two companion hits.
 
 For a forbidden set of bounded pairwise merger time and
 a prescribed output outside it, a [draft extension](../drafts/pr-persistent-images.md#10-disjoint-inverse-sets-on-a-single-word)

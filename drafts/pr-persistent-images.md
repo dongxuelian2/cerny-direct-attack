@@ -150,6 +150,11 @@ any fixed $\zeta>0$ the length cost for $h$ exceptions
 is $O_\zeta(h^{1+\zeta}(2n+|v|))$. At sufficiently small
 inverse logarithmic error the factor is $O(h\log(2h))$.
 The common reading may be nonintegral.
+[Section 23](#23-keeping-two-of-the-three-other-parts) uses
+the same preparation at four outputs and then applies
+Section 20, giving a length factor $O_\zeta(h^{5/3+\zeta})$.
+[Section 24](#24-successive-output-losses-on-power-intervals)
+applies the two estimates in the rank profile argument.
 
 ## Proof in progress
 
@@ -2113,6 +2118,199 @@ $p$, as in the difference argument. The word $v$ cannot
 reset by calibration on the original proper set $F$.
 The cost of the three steps plus $|u|+d$ fits within $B$.
 Hence $i_{|u|+d}(Q)\ge4$ as required.
+
+### 23. Keeping two of the three other parts
+
+Keep (60) and the assumptions of Section 22 except
+for the bound on $i_d(P)$. Suppose $P$ is the union
+of four parts $D_0,D_1,D_2,D_3$ with
+$$
+    D_0\ne\varnothing,\qquad i_d(D_0),i_d(D_3)\le1,\qquad
+                 |D_i t_i|\le1,\quad |t_i|\le d\quad(i=1,2).
+$$
+For example this holds when $|Pt|\le4$, $|t|\le d$.
+Then (61) is still impossible upon replacing $L$ by
+$$
+                   L_4=\lfloor 200000(Ah)^{5/3}\ell\rfloor .      \tag{64}
+$$
+
+Indeed each independent test in the first rounding step
+reads at most four positions. The rounding error bound
+$4\theta/10+\epsilon_0$ is still less than both $1/2$
+and $|c|$. The rest of the difference and signature
+argument through (62) is unchanged. Choose $q\in D_0$
+and make two companion hits compulsory as in Section 22.
+Up to this point we have spent at most
+$$
+       (3+4(A-1))h\ell+2|U|\ell\le 8Ah\ell
+$$
+and have at most $4Ah$ independent companions. Their
+first state must go to $q$ in a test. No companion
+can then hit $D_0$, and at most one can hit $D_3$,
+by the reserved $d$ letters of separation. Thus at
+least one must hit $D_1\cup D_2$. Apply Section 20
+with this union as forbidden set, the same $q$ and
+the remaining independence horizon. Its cost is at
+most $10000(4Ah)^{5/3}\ell$, which fits in (64) after
+the preparation. The guaranteed word contradicts the
+compulsory hit.
+
+This argument needs neither a list of pairs whose
+signatures sum to a specified value nor a common word
+coalescing the four parts separately. It does use two
+actual coalescing words for $D_1,D_2$.
+
+In particular, in the setting of (63), for each fixed
+$\zeta>0$ we obtain
+$$
+      h^{5/3+\zeta}(n+|v|)+|u|+|t|=o(B)
+             \quad\Longrightarrow\quad
+                   |(Qu\cap F)t|\ge5\quad\text{eventually}.       \tag{65}
+$$
+Use $P=u^{-1}F$, $d=|ut|$, $m\ge 10/(3\zeta)$ fixed and
+$g=\lceil(2h+1)^{1/m}\rceil$. Then $A=O_\zeta(h^{2/m})$
+and $(Ah)^{5/3}=O_\zeta(h^{5/3+\zeta})$. If $P=Q$,
+adjoin $p$ four times as at the end of Section 22.
+
+### 24. Successive output losses on power intervals
+
+Use the profile notation of
+[R-CAPACITY-WINDOWS](../research/cor-capacity-windows.md)
+and the additional-output inequality in
+[Part 2 of PR 41](pr-41.md#4-each-additional-unavoidable-output-costs-at-least-three).
+Take $2+\gamma<q\le3$, a rank continuity point if $q<3$,
+and put $A=R(q)$ for $q<3$, $A=\alpha$ for $q=3$.
+Here $\gamma=\lim\log_n\Delta$. Take $1+\gamma<s<q-1$
+at continuity points of the rank and capacity profiles
+$R,B$. Use $r$ for the right endpoint of the rank interval
+at $s$ and put
+$$
+ \begin{aligned}
+       d&=1+s-r,\quad K=R(s)/A,\quad k=R(s)/B(s),\\
+       j&=1+\lfloor(K-k)/3\rfloor,\\
+       E_1&=1,\quad E_2=2,\quad E_3=3,\quad
+                               E_i=2i-10/3\quad(i\ge4).
+ \end{aligned}
+$$
+Then $K\ge k\ge3$ and
+$$
+            s+\left(E_j-\tfrac12\mathbf1_{\{j\ge2\}}\right)d
+                                                  \ge q-1 .       \tag{66}
+$$
+For example the multiplier is at most $5/2$ for $K\le11$
+and at most $25/6$ for $K\le14$. The case through $K=8$
+is already in [PR 41](pr-41.md#5-the-two-output-inequality-through-ratio-eight).
+
+**Cost of losing one output.** First drop the subtraction
+of $1/2$ in (66). Follow the proof of R-CAPACITY-WINDOWS.
+For arbitrarily small fixed $\eta>0$ the calibration holds
+to $o(1)$ through $H_0=\lfloor n^{q-1-\eta}\rfloor$,
+with a mass-$n$ row $x$, bounded target $F$ and centre
+tending to $1/A$. The row $y$ coupled at $s$ is a mixture
+of $xM_z/\rho$ for $|z|\le n^{s+o(1)}$, $\rho\to1/R(s)$,
+with at most $n^{d+o(1)}$ exceptional positive entries at
+tolerance $1/\log(2n)$. These are the estimates in
+[T-RANK-WINDOW-COMPARISON](../research/thm-rank-window-comparison.md).
+In particular $d\ge0$ by [R-WIDTH-ONE](../research/cor-width-one.md).
+
+On a constant interval of the minimum number of outputs
+just above $s$, each output at a minimizing word persists
+under all prepends fitting in the interval. Part 2 of PR 41
+therefore gives $K\ge k+3(i-1)$ for this minimum $i$.
+As in R-CAPACITY-WINDOWS one obtains $u_j$ with
+$|u_j|\le n^{s+o(1)}$ and $|Qu_j\cap F|\le j$.
+This extraction uses the finite range of the minimum
+and can be made on any subsequence. The bound $k\ge3$
+is [T-CAPACITY-QUANTIZATION](../research/thm-capacity-quantization.md).
+
+Suppose $s+E_jd<q-1$. For $1\le i\le j$ set
+$s_i=s+(E_j-E_i)d$. Starting at $u_j$, successively
+obtain $u_i$ of length at most $n^{s_i+o(1)}$ with
+at most $i$ outputs in $F$. For the step $i\to i-1$,
+$i\ge2$, suppose the count is exactly $i$ and no prepend
+through $n^{s_{i-1}+\tau}$ reduces it for some sufficiently
+small fixed $\tau>0$. The atom bound follows by routing
+to $F$ and using calibration. Thus
+[L-DIAMETER-PROTECTION](../research/lem-diameter-protection.md)
+protects each such output on $Qu_i$ for a fixed fraction
+of this time. Use $v=u_i$, with the same $u_i$ in
+the count being tested. The costs in powers of $n$,
+up to $o(1)$ in the exponent, are at most
+$$
+ \begin{array}{c|c|l}
+ i& \text{cost exponent}&\text{bound used}\\ \hline
+ 2&s_i+d&\text{R-LINEAR-TWO-OUTPUTS}\\
+ 3&s_i+(1+\zeta)d&\text{(63)}\\
+ 4&s_i+(5/3+\zeta)d&\text{(65)}\\
+ i\ge5&s_i+2d&\text{R-LINEAR-TWO-OUTPUTS, last conclusion}.
+ \end{array}
+$$
+Here take $\zeta>0$ so small that $\zeta d<\tau/2$.
+The first and last rows use
+[R-LINEAR-TWO-OUTPUTS](../research/cor-linear-two-outputs.md)
+with empty terminal word. The two middle rows also
+take the terminal length zero. All these exponents
+are strictly below $s_{i-1}+\tau$, which in turn is
+below $q-1-\eta$. Thus preservation of all $i$ outputs
+is impossible. Prepend a reducing word and let $\tau$
+decrease slowly. A smaller count needs no prepend.
+At $i=1$ use [T-OUTPUT-LIFETIMES](../research/thm-output-lifetimes.md)
+for one output since $s_1+d=s+E_jd<q-1-\eta$ after the
+initial choice of $\eta$. This proves the weaker bound,
+including $d>0$.
+
+**Saving half the last exponent.** Let $j\ge2$ and assume
+(66) fails. Write $Q_0=q-1$ and $z=s_2$. Choose
+$$
+      \max(0,z+2d-Q_0)<a<d/2,\qquad
+                          z+d-a<b<Q_0-d .
+$$
+In particular $z+d+a<Q_0$. On the interval
+$(1+z+d,q)$ the rank equals $A$. Indeed if at a
+continuity point $q'$ there it is larger, divisibility
+by [T-INTEGER-RATIOS](../research/thm-integer-ratios.md)
+gives $K'=R(s)/R(q')\le K/2$. Then
+$$
+    1+(K'-k)/3<1+(3j-k)/6\le(j+1)/2 .
+$$
+The corresponding integer $j'$ is at most $\lfloor j/2\rfloor$.
+The weaker bound at $q'$ gives
+$q'-1\le s+E_{j'}d\le z+d$, since
+$E_j-E_{\lfloor j/2\rfloor}\ge1$. This is a contradiction.
+
+We can now use the two calibration windows from
+[T-RESIDUE-WINDOWS](../research/thm-residue-windows.md).
+In detail, take a reference exponent strictly between
+$1+z+d$ and $q-a$. Use
+[T-LINEAR-DISCREPANCY](../research/thm-linear-discrepancy.md)
+as in that proof, with $\eta$ smaller than all fixed gaps.
+One choice of $x,F$ and common centre has errors $o(1)$ through
+$H_0$ and $o(n^{-a})$ through $H_1=\lfloor n^{Q_0-a-\eta}\rfloor$.
+Use the thinned image $X$ at $s$ in the coupling, so all
+tests of $F$ through $H_0/2$ read at most $K$ points of
+$X$. As in (4) of T-RESIDUE-WINDOWS this gives
+$D=\sum_i\operatorname{dist}(y_i,\mathbb Z)\le n^{d+o(1)}$
+with the same exception count as above. The scaled centre
+is within $O(n^{-a})$ of $K$. Indeed $d+a<1$, so the
+entries farther than $n^{-a}$ from integers form a set
+of size $o(n)$, missed on some test of cost at most
+$n\Delta$ by (8) with $T=n$ and comparison row $x$.
+The other entries read on this test number at most $K$.
+
+Use the output reductions above **only down to two**.
+All needed exponents are at most $z$ up to arbitrarily
+small excess. If $u_2$ has only one output, or some
+prepend through $n^b$ reduces the count, use the one-output
+case on the longer window since $b+d<Q_0-\eta$. Otherwise
+both outputs are protected through $\Omega(n^b)$ by
+L-DIAMETER-PROTECTION. The set $P=u_2^{-1}F$ is nonempty
+by calibration and proper by the linear rank lower bound.
+Use [T-BOUNDED-RESIDUES](../research/thm-bounded-residues.md)
+at $P$, $v=t=u_2$, on the shorter window $H_1/2$.
+The two costs are respectively at most $n^{z+d+o(1)}$
+and $n^{z+d-a+o(1)}$, using $a<d/2$ for the second.
+They fit in $o(H_1)$ and $o(n^b)$, which is impossible.
+This proves (66).
 
 ## Computations
 

@@ -99,6 +99,13 @@ losses after protection expires.
     the basic length for every fixed $\zeta>0$ at error
     $o(1)$. Check that each new coordinate needs the
     reference image alone.
+12. [Sections 23–24](drafts/pr-persistent-images.md#23-keeping-two-of-the-three-other-parts)
+    give a four-output cost $O_\zeta(h^{5/3+\zeta})$
+    in units of $2n+|v|$. After forcing two hits, discard
+    one of the three remaining parts. With the additional
+    output bound of PR 41, (66) gives the new multipliers
+    $5/2$ through ratio eleven and $25/6$ through fourteen.
+    The first potential ratios above eight remain open.
 
 <a id="resume-here--27-december-2026"></a>
 
