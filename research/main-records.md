@@ -15,7 +15,7 @@ The [Theorem XLI draft](thm-few-cycles.md) gives $\operatorname{rt}\le n^{3-\nu/
 - **Direct draft argument.** Use [incidence](lem-incidence.md), [the quantitative target](lem-quantitative-fibre.md) and [suffix comparison](lem-suffix-domination.md). [First visits](lem-first-records.md) and [correcting counts](lem-fit-counts.md) feed [iteration](lem-record-iteration.md) → [the integer-cone statement](thm-integer-cone.md) → [the cycle and sink reduction](thm-few-cycles.md). Earlier period separation and numerical integration are independent.
 - **Small exceptional support.** [One main cycle](thm-exceptional-cycles.md) → [the reference rank test for several cycles](prop-clean-references.md).
 - **No cycle hypothesis.** [One sparse word image](thm-universal-records.md) is available. The [single-row obstruction](thm-row-obstruction.md) specifies what an adaptive replacement would require.
-  The [inverse moment draft](../drafts/pr-persistent-images.md#55-one-inverse-moment-on-an-actual-image)
+  The [inverse moment draft](../drafts/pr-42.md#55-one-inverse-moment-on-an-actual-image)
   reduces (AA4) to $O(\log n)$ at arbitrary diameter and
   gives one row bounded below by $1-o(1)$ on an image
   when the length budget dominates $n\Delta\log n$.

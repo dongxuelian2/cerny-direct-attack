@@ -3,11 +3,11 @@
 ## Resume here · 28 December 2026
 
 The unrestricted $R_n=o(n^3)$ target remains open. The
-[new draft](drafts/pr-persistent-images.md) starts from the merge of
+[PR 42 draft](drafts/pr-42.md) starts from the merge of
 [PR 41](https://github.com/dongxuelian2/cerny-direct-attack/pull/41).
 Keep its results separate from the established nodes pending review.
 
-Start with [Section 8](drafts/pr-persistent-images.md#8-restarting-the-same-image-on-equal-length-blocks).
+Start with [Section 8](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks).
 Choose a small fixed $\eta>0$. From $Q$, apply $O(n^{1-\eta})$
 blocks of length $\lfloor n^{2-\eta}\rfloor$. After each block
 add every missing output from the same reference set of size
@@ -19,7 +19,7 @@ By the counting identity, it suffices to cover all prescribed
 outputs by extra trajectories. The next step is to count
 losses after protection expires.
 
-1. [Section 7](drafts/pr-persistent-images.md#7-repeated-absence-of-one-point)
+1. [Section 7](drafts/pr-42.md#7-repeated-absence-of-one-point)
    gives a test for the general problem without a singleton-density
    assumption. Use the price minimizer $u$, $e=P|u|/n^2$ and a
    [protected point](research/cor-quadratic-protection.md) $p$ on
@@ -28,7 +28,7 @@ losses after protection expires.
    A positive fraction of the cuts can be selected with $p$ absent
    and **no return to $p$ between any two selected cuts**.
    Bound this count by $o(h(1+e))$ to contradict cubic delay.
-2. With linearly many unique representatives, [Sections 1–4](drafts/pr-persistent-images.md#1-a-comparison-valid-after-a-long-prefix)
+2. With linearly many unique representatives, [Sections 1–4](drafts/pr-42.md#1-a-comparison-valid-after-a-long-prefix)
    control mergers across different insertion times. At the end
    of a short interval an inserted label can still be tested before
    any merger with the sampled image. Use the nesting of suffixes
@@ -36,26 +36,26 @@ losses after protection expires.
    $K$ quadratic intervals the cost is $O(K)$ for the labels with
    high coverage and $O(K^2)$ for the exceptional ones. The
    selected absences in (15) all belong to the latter group.
-3. [Sections 5–6](drafts/pr-persistent-images.md#5-varying-the-weight-of-a-missed-visit)
+3. [Sections 5–6](drafts/pr-42.md#5-varying-the-weight-of-a-missed-visit)
    give $r(s)-|Qu|\ge n/(\log n)^{o(1)}$ for $s=o(n^2)$ at
    arbitrary diameter and a conditional matching estimate. Check
    the variable weight in (14) and the fixed horizon that lets
    the argument use (7) at every renewal.
-4. [Sections 9–10](drafts/pr-persistent-images.md#9-counting-neighbours-by-deleting-candidates)
+4. [Sections 9–10](drafts/pr-42.md#9-counting-neighbours-by-deleting-candidates)
    improve Part 15 of PR 41. To force $h$ fast neighbours,
    charge $2n+|v|$ per candidate. Use the same distance
    threshold after two prefixes with the same root image.
    Repeated returns to one specified state cost at most
    $h^2(2n+|v|)$. The finite check covers $h\le2$ for
    the degree argument and one companion for routing.
-5. [Sections 11–12](drafts/pr-persistent-images.md#11-linear-cost-for-disjoint-sets)
+5. [Sections 11–12](drafts/pr-42.md#11-linear-cost-for-disjoint-sets)
    give $h$ disjoint sets in the prescribed neighbourhood
    at cost $(2h-1)(2n+|v|)$. For a prescribed terminal pair,
    branch after the checkpoints and use protection to retain
    the inverse sets. In (31) all the chosen predecessors are
    independent on one further image. Compare these incoming
    partners with the outgoing ones of the pair fan theorem.
-6. [Sections 13–15](drafts/pr-persistent-images.md#13-a-law-for-one-required-fibre)
+6. [Sections 13–15](drafts/pr-42.md#13-a-law-for-one-required-fibre)
    identify the nonisolated points on $Qa$ with points that
    a short prepend can remove. The set is constant across the
    whole range of times in (35), and satisfies the two inclusions
@@ -64,7 +64,7 @@ losses after protection expires.
    This yields $\Omega(n/\log n)$ disjoint pairs for
    $|a|=O(n^2/\log n)$ without a singleton assumption. Check
    that the route in (37) is chosen before the suffix is drawn.
-7. [Sections 16–17](drafts/pr-persistent-images.md#16-keeping-only-columns-with-at-least-three-entries)
+7. [Sections 16–17](drafts/pr-42.md#16-keeping-only-columns-with-at-least-three-entries)
    give the same order for disjoint triples, each mapped by
    one word to the prescribed protected point. Restrict a
    fixed relation to nested images and count only terms still
@@ -72,26 +72,26 @@ losses after protection expires.
    restriction. By (48) the analogous packing into each of a
    linear number of prescribed targets needs only the inverse
    antichain and a common upper mass bound.
-8. [Section 18](drafts/pr-persistent-images.md#18-charging-the-loss-before-a-triple-packing)
+8. [Section 18](drafts/pr-42.md#18-charging-the-loss-before-a-triple-packing)
    uses the two-representative proof with separate costs for
    holding one point and coalescing the test. This gives
    linear triple packings on every linear image, and after
    any subquadratic continuation losing $o(n)$ points.
    The same count yields $b_*\ge3 C_0$ when $\Delta=o(n)$.
    Verify the two costs in (49) before using the consequences.
-9. [Section 19](drafts/pr-persistent-images.md#19-preserving-the-three-inputs-under-two-other-words)
+9. [Section 19](drafts/pr-42.md#19-preserving-the-three-inputs-under-two-other-words)
    allows two prescribed words of linear length. Every
    triple in a linear packing on $Qq$, $|q|=O(n)$, can
    be kept injective under both words. Select a whole
    block before paying for its coalescing word. Check the
    distinction between separation inside one triple and
    separation across different triples.
-10. [Section 20](drafts/pr-persistent-images.md#20-testing-two-fibres-through-one-protected-point)
+10. [Section 20](drafts/pr-42.md#20-testing-two-fibres-through-one-protected-point)
     extends the $h^{5/3}$ selection bound to two arbitrary
     coalescible parts with a single unrelated protected
     point. Enlarge the target before alignment and count
     overlaps twice. Only one terminal length is reserved.
-11. [Sections 21–22](drafts/pr-persistent-images.md#21-separating-several-candidates-in-one-round)
+11. [Sections 21–22](drafts/pr-42.md#21-separating-several-candidates-in-one-round)
     separate several candidates per round. First subtract
     two images to eliminate the common reading, which need
     not be an integer. Equation (63) forces four mutually
@@ -99,14 +99,14 @@ losses after protection expires.
     the basic length for every fixed $\zeta>0$ at error
     $o(1)$. Check that each new coordinate needs the
     reference image alone.
-12. [Sections 23–24](drafts/pr-persistent-images.md#23-keeping-two-of-the-three-other-parts)
+12. [Sections 23–24](drafts/pr-42.md#23-keeping-two-of-the-three-other-parts)
     give a four-output cost $O_\zeta(h^{5/3+\zeta})$
     in units of $2n+|v|$. After forcing two hits, discard
     one of the three remaining parts. With the additional
     output bound of PR 41, (66) gives the new multipliers
     $5/2$ through ratio eleven and $25/6$ through fourteen.
     The first potential ratios above eight remain open.
-13. [Sections 25–26](drafts/pr-persistent-images.md#25-a-pair-and-a-set-of-persistent-points-on-different-images)
+13. [Sections 25–26](drafts/pr-42.md#25-a-pair-and-a-set-of-persistent-points-on-different-images)
     exclude one compulsory pair on a separate image when
     a positive density of points persists under sufficiently
     long prepends. In (69) the graph changes with the suffix.
@@ -114,16 +114,16 @@ losses after protection expires.
     the suffix length. At $b_*<4\alpha$, (74) compares the
     first omission in a family of triples with a fixed upper
     quantile of omission times.
-14. [Section 27](drafts/pr-persistent-images.md#27-allowing-losses-on-the-larger-set)
+14. [Section 27](drafts/pr-42.md#27-allowing-losses-on-the-larger-set)
     allows errors smaller than one neighbourhood on a
-    positive-density subset. [Section 28](drafts/pr-persistent-images.md#28-a-complete-bipartite-graph-and-a-transversal)
+    positive-density subset. [Section 28](drafts/pr-42.md#28-a-complete-bipartite-graph-and-a-transversal)
     uses the full image $Y=Qd$ and removes the persistent
     triangle assumption. Given a compulsory pair on $Qq$,
     compare maximum degree with the worst loss on $Ywd$,
     $|w|\le\max(n,|q|)$. Check the two lifts in (80)–(81)
     and why reflection of equivalence suffices to contradict
     the incidence lemma.
-15. [Sections 29–30](drafts/pr-persistent-images.md#29-controlling-the-largest-degree-by-prepending)
+15. [Sections 29–30](drafts/pr-42.md#29-controlling-the-largest-degree-by-prepending)
     avoid the full rank loss. For $A(s,t)$ allow the root
     to lie outside the image. A short witness to small
     degree removes many neighbours of any vertex of high
@@ -133,7 +133,7 @@ losses after protection expires.
     each fixed-price fibre has at least three representatives
     through $n\exp(c\sqrt{\log n})$ letters. Without (2)
     a compulsory pair gives the isolation estimate (85).
-16. [Sections 31–32](drafts/pr-persistent-images.md#31-changing-the-price-on-the-last-power-interval)
+16. [Sections 31–32](drafts/pr-42.md#31-changing-the-price-on-the-last-power-interval)
     vary the price with $n$ on the final power interval.
     Equation (87) gives twice that interval's rank density
     at each fixed exponent below two and at least one.
@@ -141,19 +141,19 @@ losses after protection expires.
     strictly below one. The contraction in (90) has a
     variable singleton count. The resulting exceptional
     set in (93) can depend on the entire prepend.
-17. [Section 33](drafts/pr-persistent-images.md#33-two-different-coalescing-words-on-the-longer-interval)
+17. [Section 33](drafts/pr-42.md#33-two-different-coalescing-words-on-the-longer-interval)
     permits two distinct coalescing words on the two
     parts of a compulsory set. Under (2), inputs can be
     kept distinct through two prescribed words as in (55)
     up to the length in (86).
-18. [Sections 34–36](drafts/pr-persistent-images.md#34-increasing-the-probability-along-a-triple)
+18. [Sections 34–36](drafts/pr-42.md#34-increasing-the-probability-along-a-triple)
     give $r(n\exp(c\sqrt{\log n}))\ge2R+\Omega(n/\log n)$
     at arbitrary diameter, without (2). Start with (100)–(103).
     One law is followed by a deterministic word chosen anew
     at each step. A triple raises the probability at the
     mate of a second endpoint. This controls a disjoint
     family even when its triples have different merging words.
-19. [Sections 37–39](drafts/pr-persistent-images.md#37-lifting-whole-sets-through-a-long-word)
+19. [Sections 37–39](drafts/pr-42.md#37-lifting-whole-sets-through-a-long-word)
     lift all cliques outside one exceptional set of outputs.
     The inputs chosen to witness a failure can depend on the
     output. Under (107), (108) gives a rank bound across any
@@ -161,13 +161,13 @@ losses after protection expires.
     (91), the intermediate integer $\rho/\alpha$ is two.
     Equation (111) controls input counts before arbitrary
     subcubic words. Two inputs may coalesce.
-20. [Section 40](drafts/pr-persistent-images.md#40-a-merger-creates-a-triangle-of-persistent-points)
+20. [Section 40](drafts/pr-42.md#40-a-merger-creates-a-triangle-of-persistent-points)
     derives a persistent triangle from a single early merger.
     Under (91) with $n+|q|=o(I)$ every paired endpoint on
     $Qq$ has minimum merger time of order $I$ there. The
     lower bound uses the whole family, and holds for all
     individual endpoints without a changing exception set.
-21. [Sections 41–43](drafts/pr-persistent-images.md#41-two-alternatives-on-different-word-images)
+21. [Sections 41–43](drafts/pr-42.md#41-two-alternatives-on-different-word-images)
     gather marks from many cuts, then keep one cut and
     change the suffix when passing to a mate. Under (121),
     all but $o(n)$ fibres have three representatives after
@@ -177,49 +177,49 @@ losses after protection expires.
     version (118)–(119) allows fractional packings and
     repeated outputs. The power estimate (123)
     uses the moving price, and requires $\gamma<1$.
-22. [Sections 44–45](drafts/pr-persistent-images.md#44-replacing-the-reference-image-between-blocks)
+22. [Sections 44–45](drafts/pr-42.md#44-replacing-the-reference-image-between-blocks)
     replace the reference image at boundaries between
     groups of rounds. Under (2) and with a choice of
     connecting words, (126) gives logarithmic average loss
     per block. A discarded position in (128) has to miss
     the protected set at several consecutive checks.
-23. [Section 46](drafts/pr-persistent-images.md#46-three-representatives-in-a-minimum-fractional-cover)
+23. [Section 46](drafts/pr-42.md#46-three-representatives-in-a-minimum-fractional-cover)
     applies (119) to the dual of fibre capacity. Equation
     (132) pays for overlaps at all the shifted rows using
     one capacity difference. At equality of the limiting
     ratio three, almost every set by weight has exactly
     three representatives after the indicated restriction.
-24. [Section 47](drafts/pr-persistent-images.md#47-sparse-merger-graphs-on-nested-images)
+24. [Section 47](drafts/pr-42.md#47-sparse-merger-graphs-on-nested-images)
     combines degree reduction and repeated matchings on
     nested images. It needs only a large independent set.
     In (138) both the time and the cost of the image have
     a power separation from the relevant endpoints when
     the prescribed length is a power below the horizon.
-25. [Section 48](drafts/pr-persistent-images.md#48-comparing-the-number-of-pairs-with-the-selected-time)
+25. [Section 48](drafts/pr-42.md#48-comparing-the-number-of-pairs-with-the-selected-time)
     uses unequal intervals to give $nD=o(T)$ in (139).
     Every path merging a pair from $Z d$ has to leave
     the pairs covered by any $K$ short images and the
     pairs touching a small prescribed set, for at least
     $K$ consecutive cuts.
-26. [Section 49](drafts/pr-persistent-images.md#49-a-common-exceptional-set-for-all-cuts-and-all-neighbours)
+26. [Section 49](drafts/pr-42.md#49-a-common-exceptional-set-for-all-cuts-and-all-neighbours)
     takes $K$ polynomial on the scale of T-POLYNOMIAL-RELATION.
     Equation (143) retains all neighbours of each surviving
     point along a word. Equation (144) retains the full
     span of incident tests on the original labels.
-27. [Section 50](drafts/pr-persistent-images.md#50-a-fractional-matching-that-survives-lists-of-words)
+27. [Section 50](drafts/pr-42.md#50-a-fractional-matching-that-survives-lists-of-words)
     prices the maximum entropy of a fractional matching.
     The loss of prescribed labels under each extension
     is bounded by (145). Thus one integral packing works
     on an entire list under (147). The packing can depend
     on the list. Use (148) for disjoint triples.
-28. [Section 51](drafts/pr-persistent-images.md#51-simultaneous-isolation-needs-constraints-of-growing-size)
+28. [Section 51](drafts/pr-42.md#51-simultaneous-isolation-needs-constraints-of-growing-size)
     counts single additions to a set whose subsets through
     size $k$ can be isolated separately. The multiplicity
     in (152) is at most $k$ for a newly admitted set.
     Use the finite hypothesis (150). Linear selectors
     with quadratic protection are already excluded by
     [Su, Corollary 2](https://hexagonmath.org/pdf/2612.08622v1#page=2).
-29. [Sections 52–53](drafts/pr-persistent-images.md#52-one-row-for-all-short-words-and-all-changes-of-weights)
+29. [Sections 52–53](drafts/pr-42.md#52-one-row-for-all-short-words-and-all-changes-of-weights)
     charge all net gains from changes of weights along
     a single word at price $o(1/n)$ per letter. Check
     the last increase on the preimage of each final
@@ -228,7 +228,7 @@ losses after protection expires.
     translates of one set. A deficit below one in
     (156) for all $uv$, $|u|\le n$, at the selector
     of (32) would suffice.
-30. [Section 54](drafts/pr-persistent-images.md#54-a-fractional-partition-controlling-all-short-words)
+30. [Section 54](drafts/pr-42.md#54-a-fractional-partition-controlling-all-short-words)
     gives one row admissible at $M$ and one fractional
     partition by cliques at $4M$ with weighted positive
     deficit at most $o(|w|/n)$ simultaneously for every
@@ -236,32 +236,32 @@ losses after protection expires.
     and cancellation through the crossing edge. Equation
     (166) also covers all rows in the same closed family
     at a cost equal to the loss of mass.
-31. [Section 55](drafts/pr-persistent-images.md#55-one-inverse-moment-on-an-actual-image)
+31. [Section 55](drafts/pr-42.md#55-one-inverse-moment-on-an-actual-image)
     saves one logarithm over (AA4). At each cut reweight
     the moving inputs by the reciprocal of the average
     mass there. In (167) total contributions add through
     mergers. For (169) pull the test back before counting
     distinct points.
-32. [Section 56](drafts/pr-persistent-images.md#56-charging-the-excess-over-one-at-the-fixed-rank-price)
+32. [Section 56](drafts/pr-42.md#56-charging-the-excess-over-one-at-the-fixed-rank-price)
     obtains simultaneous bounds at price $O(1/n^2)$ per
     letter. In (176) the terms are separately nonnegative.
     The unselected fibres in (173) control the excess
     at the individual points in (172). The mean length
     in (177) still depends on the reference cost.
-33. [Section 57](drafts/pr-persistent-images.md#57-a-law-on-sets-and-a-law-on-terminal-words)
+33. [Section 57](drafts/pr-42.md#57-a-law-on-sets-and-a-law-on-terminal-words)
     gives the integral version (180). The maximum in
     (182) is inside the expectation in $X$. The word
     $w$ is fixed before $X$ is sampled. Equation (185)
     also needs control of the upper tail of the law on
     terminal words.
-34. [Section 58](drafts/pr-persistent-images.md#58-simultaneous-integer-readings-at-a-rank-below-twice-the-reference)
+34. [Section 58](drafts/pr-42.md#58-simultaneous-integer-readings-at-a-rank-below-twice-the-reference)
     charges misses and excesses together in (180) for
     all the points of $T_v$. There are linearly many
     for a subcubic word below $(2-\epsilon)R$. The
     random set precedes the words. In (190) choose a
     subsystem on the prescribed affine space before
     sampling the set.
-35. [Sections 59–60](drafts/pr-persistent-images.md#59-two-nested-sets-with-a-common-set-of-exceptional-inputs)
+35. [Sections 59–60](drafts/pr-42.md#59-two-nested-sets-with-a-common-set-of-exceptional-inputs)
     use two nested sets to make both bounds in (194)
     small. Check deletion from the inner set and addition
     to the outer set in (193). Equation (196) then controls
