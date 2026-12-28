@@ -277,6 +277,12 @@ $|Qv|\le(2-\epsilon)R$ and $|v|=o(n^3)$. The expected
 sum of absolute integer errors about one is
 $O(|wv|/n^2)$ for every prefix $w$. Equation (190)
 bounds concentration on affine subspaces over any field.
+[Sections 59–60](#59-two-nested-sets-with-a-common-set-of-exceptional-inputs)
+separate missing and repeated hits using two nested sets.
+Their difference gives a common set of exceptional inputs.
+The pointwise bounds in (197) control simultaneous
+readings even if the total weight of pairs at one point
+is spread over many partners.
 
 ## Proof in progress
 
@@ -5976,6 +5982,230 @@ $\Omega(n^2/(|d|+|v|+n))$. This uses an actual distribution
 on integral rows, so it applies simultaneously to changes
 of the field. It does not show that any one sample passes
 the tests for every $u$.
+
+### 59. Two nested sets with a common set of exceptional inputs
+
+For the next version of the game use the fixed price
+$p=P/n^2$ of (6). We allow $0<d\le1/2$ to depend on $n$.
+There is a law $\pi$ of pairs of subsets $I\subseteq O$
+of $Q$ and a law $\mu$ of words $s$ with the following
+properties. Use independent samples and put $a=4p$.
+Then
+$$
+ \begin{aligned}
+   d\,\mathbb E_\pi\big(\big||I|-R\big|+\big||O|-R\big|\big)
+                     &\le 3e,&
+   \mathbb E_\mu|s|&\le 3|u|,\\
+   \mathbb E_\mu|Qs|&=R+O(e),&
+                  \mathbb E_\pi|O\setminus I|&\le 3e/d .          \tag{191}
+ \end{aligned}
+$$
+Every $Qs$ in the support is independent through
+$\lceil1/a\rceil-1$. For every $w$ there is a nonnegative
+error $U(Iw,Ow)$ satisfying
+$$
+ \begin{aligned}
+  &(1-d)\mathbb E_\pi(|I|-|Iw|)+d\mathbb E_\pi(|O|-|Ow|)\\
+  &\qquad+\mathbb E_\mu(|Qs|-|Qws|)
+             +\mathbb E_\pi U(Iw,Ow)\le a|w|.                    \tag{192}
+ \end{aligned}
+$$
+The following inequalities use this **one** error.
+Write $B=Iw$, $C=Ow$. For each realization of the two sets
+and all $D\subseteq B$, $E\subseteq Q\setminus C$,
+$$
+ \begin{aligned}
+   &\mathbb E_\mu\big(|D|-|Bs\setminus(B\setminus D)s|
+                            + |Es\setminus Cs|\big)\\
+   &\hspace{32mm}\le d(|D|+|E|)+U(B,C).                           \tag{193}
+ \end{aligned}
+$$
+In particular, simultaneously for every $q\in Q$,
+$$
+ \begin{aligned}
+   q\in B\ &\Longrightarrow\
+       \Pr_\mu(qs\in(B\setminus\{q\})s)\le d+U(B,C),\\
+   q\notin C\ &\Longrightarrow\
+       \Pr_\mu(qs\notin Cs)\le d+U(B,C).
+ \end{aligned}                                                   \tag{194}
+$$
+Both tests now have the **small** upper bound. No constraint
+is needed at points of $C\setminus B$, which all belong to
+$(O\setminus I)w$. For example, choose $d\to0$ so slowly
+that $e/d=o(n)$. For any prescribed list of words of total
+length $o(n^2)$, with probability $1-o(1)$ one exceptional
+set of $o(n)$ inputs suffices for the entire list, all its
+images being taken by the given words. Both maps are
+injective on their respective sets throughout the list
+if the total length is also $o(d n^2)$. These statements
+follow by Markov's inequality in (191) and (192).
+
+**Proof.** The maximizing choices are the nested pairs.
+Minimize in $s$ as in Section 57, using
+$$
+ G((I,O),s)= |Is|+|Os|-(1-d)|I|-d|O|+|Qs|+a|s| .
+$$
+Take saddle laws and use the same definitions of $V,U,J$
+as in that section, so $U(B,C)=V-G((B,C),\mu)$.
+Applying a word to both sets preserves nesting. Subtracting
+the payoff after moving the sets from that after prepending
+the word to $s$ gives (192) with equality after adding
+$\mathbb E_\mu J(ws)$ on the left. Appending to each
+active $s$ gives the asserted independence as in (181).
+In the comparison for $U$ use $(B\setminus D,C\cup E)$,
+which is always feasible, to prove (193).
+
+For the sizes, (6) gives, for all $s$,
+$$
+       G((Z,Z),s)\ge 2R+e+p|s|.
+$$
+Testing $u$ against any pair and using
+$|Tu|\le\min(|T|,R)$ separately for the two sets gives
+$$
+ G((I,O),u)\le 2R+4e
+       -d\big(\big||I|-R\big|+\big||O|-R\big|\big).
+$$
+Average the first inequality against $\mu$, the second
+against $\pi$, and compare with $V$. For the mean rank
+retain $|Qs|$ in the first comparison to get the upper
+bound. Use $|Qs|\ge R+e-p|s|$ for the lower bound.
+This proves (191).
+
+**Matching differences.** Take any two nested pairs
+$(B,C),(B',C')$ with the same function $U$. In particular
+they may be shifts by different words of different samples.
+Put $D=B\setminus C'$ and $E=C'\setminus B$. For one
+common word $s$ match points of $D$ to points of $E$ having
+the same image. If $m_s$ is the maximum matching size,
+$$
+           \mathbb E_\mu m_s
+              \ge (1-2d)|D|-U(B,C)-U(B',C').                     \tag{195}
+$$
+In fact $Bs\setminus(B\setminus D)s$ has expected size at
+least $(1-d)|D|-U(B,C)$ by (193). These are distinct
+images supplied by $D$. At most $|Ds\setminus C's|$ are
+missing from $C's$, of expectation at most $d|D|+U(B',C')$
+by the other half of (193). Every remaining image has a
+supplier in $E$, as no point of $B\cap C'$ supplies it.
+Take one edge per image. For each $s$ the lower count
+works simultaneously for all subsets of $D$ by restricting
+the resulting matching, at the cost of the same total
+number left unmatched.
+
+There is a limitation even when both errors vanish.
+The matching uses a common terminal word drawn from
+$\mu$. Its cost can exceed the quadratic interval of
+protection in (32).
+
+### 60. Complementary readings with many possible partners
+
+Fix the laws of Section 59 and any word $v$. On $A=Qv$
+weight a nonempty $F\subseteq A$ by
+$$
+       b_F=\Pr_\mu\big(F\text{ is a fibre of }s
+                             \text{ restricted to }A\big).
+$$
+For each $q\in A$ we have $\sum_{F\ni q}b_F=1$.
+Let $b_{qr}=b_{\{q,r\}}$ for distinct points, with
+$b_{qq}=0$, and put $b_q=\sum_r b_{qr}$. The graph
+can have small edge weights even at a vertex of large
+weighted degree. The estimates below do not require a
+positive lower bound on individual weights.
+
+For nested $B\subseteq C\subseteq A$ say a fibre $F$
+fails if $F\cap C=\varnothing$ or $|F\cap B|\ge2$.
+In the first case mark the whole fibre, in the second
+mark $F\cap B$. Write $H_F$ for the set of marks, empty
+in all other cases. For every $T\subseteq A$,
+$$
+         \sum_{F:H_F\cap T\ne\varnothing} b_F
+                         \le d|T|+U(B,C).                          \tag{196}
+$$
+Use $D=T\cap B$, $E=T\setminus C$ in (193).
+In a missed fibre touching $T$, the addition gains one
+image. In a fibre with at least two points of $B$, deleting
+at least one of them saves at least one unit in the first
+difference of (193), even when all of them are deleted.
+Summing for each $s$ and averaging proves (196).
+
+Put $g(q)=\sum_{r:\{q,r\}\text{ fails}}b_{qr}$,
+summing over $r\ne q$. Each failed pair has both
+endpoints marked. In particular
+$$
+ \max_{q\in A}g(q)\le d+U(B,C),\qquad
+             \sum_{q\in A}[g(q)-2d]_+\le 2U(B,C).                 \tag{197}
+$$
+Use (196) first at singletons, then on the set with
+$g(q)>2d$, counting a pair at most twice.
+For full images there is the separate deterministic bound
+$$
+       \sum_{F:F\cap Qwv=\varnothing} b_F
+               =\mathbb E_\mu(|Qvs|-|Qwvs|)\le a|wv|              \tag{198}
+$$
+by (192). This also bounds $b_F$ by the cost of any
+prepend omitting the whole fibre.
+
+**One set for many readings.** Fix $0<\tau\le1$ and
+a list of $j\ge1$ words $w_i$ such that
+$$
+       jd+4a\sum_{i=1}^j|w_i v|\le\tau/4 .
+$$
+There is one realization $(I,O)$, with
+$|O\setminus I|\le12e/d$, such that the signatures
+$$
+        z_q=(\mathbf1_{\{q\in I w_i v\}})_{i=1}^j,\qquad q\in A,
+$$
+satisfy the following conclusion. Off a set of at most
+$(1+4/\tau)12je/d$ vertices, every $q$ with $b_q\ge\tau$
+has partners of total weight at least $\tau/2$ with
+signature $\mathbf1-z_q$. Indeed choose the realization with
+the stated size bound and
+$$
+          \sum_i U(Iw_i v,Ow_i v)\le4a\sum_i|w_i v|
+$$
+by (191), (192) and Markov's inequality, with zero means
+giving exact bounds. Let $D$ be the union of the images
+of $O\setminus I$ under these words. At every vertex,
+the weight of partners failing for **at least one**
+of the $j$ nested pairs is at most $\tau/4$ by (197).
+Discard $D$ and vertices sending weight greater than
+$\tau/4$ into $D$. The latter number at most
+$4|D|/\tau$ by symmetry and the degree bound of one.
+For each retained $q$ of degree at least $\tau$, take
+all partners outside $D$ that never fail. In each reading
+exactly one endpoint is hit, proving the claim.
+
+For example, among the retained vertices with $b_q\ge\tau$
+and $\max_r b_{qr}\le\lambda$ the number of **distinct**
+signatures is bounded by
+$$
+                           2\lambda |A|/\tau.                     \tag{199}
+$$
+For each signature represented, its complementary signature
+occurs at least $\tau/(2\lambda)$ times, using $\lambda>0$.
+These classes are disjoint. This works with the list fixed
+before sampling $I$ and without discarding sets of partners
+separately at each vertex before choosing the sample.
+
+**When pairs contribute.** Write $b_1=\sum_{q\in A}b_{\{q\}}$,
+$b_2=\sum_{\{q,r\}\subseteq A} b_{qr}$, summing over
+unordered pairs of distinct points. Then
+$$
+                2b_1+b_2\ge 3R-|A|-6e-3p|v| .                   \tag{200}
+$$
+Indeed count the parts of a partition of $A$ into fibres,
+subtracting the size of each part from three, and use
+$\mathbb E_\mu|Qvs|\ge R-2e-p|v|$ by (6) and (191).
+Thus for $|v|=o(n^3)$ and $|Qv|\le(3-\epsilon)R$ with
+fixed $\epsilon>0$, either the singleton weights have
+linear sum or linearly many vertices have $b_q$ bounded
+below by a positive constant. In the latter case if the
+maximum edge weight at all but $o(n)$ vertices tends to
+zero, (199) gives $o(n)$ signatures on a linear set for
+any list as above with $je/d=o(n)$, on taking a sufficiently
+small fixed $\tau$. The estimate depends on the number
+of readings. In particular it need not control the
+signatures for all words through length $n$.
 
 ## Computations
 

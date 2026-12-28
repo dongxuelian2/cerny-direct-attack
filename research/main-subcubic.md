@@ -172,6 +172,12 @@ gives $\Omega(n)$ prescribed outputs of $v$ with expected
 total absolute error $O(|wv|/n^2)$ about one under $wv$.
 Equation (190) bounds the probability carried by any
 fixed affine space over any field.
+With [two nested sets](../drafts/pr-persistent-images.md#59-two-nested-sets-with-a-common-set-of-exceptional-inputs)
+the exceptional inputs can be kept fixed across a list.
+The [weighted pair estimate](../drafts/pr-persistent-images.md#60-complementary-readings-with-many-possible-partners)
+limits the number of signatures when many different
+partners are possible. The list is prescribed before
+sampling the sets.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each

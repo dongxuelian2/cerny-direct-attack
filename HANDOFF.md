@@ -261,6 +261,13 @@ losses after protection expires.
     random set precedes the words. In (190) choose a
     subsystem on the prescribed affine space before
     sampling the set.
+35. [Sections 59–60](drafts/pr-persistent-images.md#59-two-nested-sets-with-a-common-set-of-exceptional-inputs)
+    use two nested sets to make both bounds in (194)
+    small. Check deletion from the inner set and addition
+    to the outer set in (193). Equation (196) then controls
+    failed fibres touching any specified set of vertices.
+    In (199) choose one sample for the whole list and
+    count distinct complementary signatures.
 
 <a id="resume-here--27-december-2026"></a>
 
