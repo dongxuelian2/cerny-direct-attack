@@ -149,6 +149,12 @@ controls the sum of positive deficits at the same price.
 One partition works for every short word. The estimate
 allows excess on the later cliques.
 
+The [inverse moment estimate](../drafts/pr-persistent-images.md#55-one-inverse-moment-on-an-actual-image)
+gives a linear image at a small quadratic cost meeting
+each short merger clique in $O(\log n)$ points. This
+bound holds for all short preimages of those cliques
+on the same image.
+
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
 product of short fibres. Under cubic delay, any list of

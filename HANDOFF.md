@@ -236,6 +236,12 @@ losses after protection expires.
     and cancellation through the crossing edge. Equation
     (166) also covers all rows in the same closed family
     at a cost equal to the loss of mass.
+31. [Section 55](drafts/pr-persistent-images.md#55-one-inverse-moment-on-an-actual-image)
+    saves one logarithm over (AA4). At each cut reweight
+    the moving inputs by the reciprocal of the average
+    mass there. In (167) total contributions add through
+    mergers. For (169) pull the test back before counting
+    distinct points.
 
 <a id="resume-here--27-december-2026"></a>
 

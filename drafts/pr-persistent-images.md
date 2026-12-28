@@ -257,6 +257,10 @@ gives a real row admissible at $M$ and a fractional
 partition of $Q$ by cliques at $4M$. The same partition
 bounds the total positive deficit under every short word
 by $o(|w|/n)$.
+[Section 55](#55-one-inverse-moment-on-an-actual-image)
+improves (AA4) to $O(\log n)$ by reweighting each
+trajectory at every cut. Equation (167) keeps track
+of multiplicities through arbitrary further words.
 
 ## Proof in progress
 
@@ -5481,6 +5485,109 @@ clique of nonvanishing weight still has reading at least
 $1-o(1)$. The partition may spread its weight over many
 cliques. The proof also leaves open the control of readings
 above one on cliques whose time exceeds $M$.
+
+### 55. One inverse moment on an actual image
+
+In the setting of [universal records](../research/thm-universal-records.md)
+we can save a factor of order $\log n$ in (AA4).
+Keep the contributions of all rounds to each trajectory.
+The proof uses only strong connectivity and
+[suffix domination](../research/lem-suffix-domination.md).
+
+Fix an arbitrary nonnegative row $x$ of mass $n$, an initial
+probability row $\pi$ and integers $D,T\ge1$. Put
+$c=1-(1-1/n)^T$ and $L=DT\Delta$. There are an actual
+word $d$ of length at most $L$ and a row $y$ in the convex
+hull of the $xM_s$ with $|s|\le L$ such that
+$$
+          \sum_{q\in Q} (\pi M_d)_q (c/y_q)^D\le1 .               \tag{167}
+$$
+We omit zero weights. A positive weight at $y_q=0$ would
+give infinity. The **same** inequality holds after moving
+both final rows by any word $w$, since moving only adds
+to the mass at the destination of each point.
+
+Start with $r=\pi$. At step $i$, use (8) with $x,r$,
+in its version for nonnegative rows. We obtain a row
+$y_i=\mathbb E x M_u$ and a random suffix $f$ with
+$$
+            \mathbb E r M_f\le r(Q)y_i/(nc),
+                           \qquad |u|,|f|\le T\Delta .
+$$
+Thus the expected sum of the entries of $rM_f$ multiplied
+coordinatewise by $c/y_i$ is at most $r(Q)$. Where $y_i$
+vanishes the suffix row vanishes almost surely. Choose a
+realization $f_i$ with the bound and let the resulting
+reweighted row be the next $r$. Its mass never increases.
+
+Set $d=f_1\cdots f_D$ and
+$$
+           y=\frac1D\sum_{i=1}^D y_i M_{f_{i+1}\cdots f_D}.
+$$
+The stated length bound holds for each summand. An input
+$a$ of positive initial mass contributes to the last $r$
+the amount
+$$
+           \pi_a\prod_{i=1}^D
+                       \frac{c}{y_i(af_1\cdots f_i)} .
+$$
+These contributions add even after trajectories meet.
+The arithmetic mean of the denominators is at most
+$y(ad)$. Their geometric mean is therefore at most
+$y(ad)$ too. Summing the resulting lower bound for the
+contributions proves (167).
+
+**Uniform input.** Take $\pi=\mathbf1_Q/n$. For every word
+$w$ and $C\subseteq Q$ put $k=|Qdw\cap C|$. Each point
+of $Qdw$ has probability at least $1/n$. Convexity of
+$t^{-D}$ in (167) gives
+$$
+                 (y M_w)(C)\ge c k (k/n)^{1/D}.                   \tag{168}
+$$
+This includes $k=0$. In particular $y_q\ge c n^{-1/D}$
+on the entire image $Qd$. If $xM_s(F)\le M_0$ for every
+$F$ in any given family and all $|s|\le H$, then
+$$
+ \begin{aligned}
+    |Qd\cap w^{-1}F|&\le
+          \left(n(M_0/c)^D\right)^{1/(D+1)}
+                   &&(|w|\le H-L).                               \tag{169}
+ \end{aligned}
+$$
+Use (168) with the empty word and $C=w^{-1}F$. Thus this
+bound counts distinct inputs from the image even when
+many coalesce under $w$. It also bounds the number of
+fibres of $d$ from which inputs reach $F$ under $dw$.
+
+For $D=\lceil\log n\rceil$, $1\le T\le n$ we have
+$c\ge T/(2n)$ and $n^{1/D}\le e$, using the natural
+logarithm and Euler's number here. Consequently a length
+budget $l\ge D\Delta$ for $d$, $l\le H$, gives
+$$
+       |Qd\cap w^{-1}F|\le
+           O\!\left(M_0\max\{1,n\Delta\log(n)/l\}\right)
+                   \qquad(|w|\le H-l) .                           \tag{170}
+$$
+Take $T=\min(n,\lfloor l/(D\Delta)\rfloor)$.
+In particular at $l=\Theta(n^2)$ with $M_0=O(1)$ this
+gives $O(\log n)$ for arbitrary diameter. At the other
+extreme $n\Delta\log n=o(l)$ one may take $D/\log n$
+and $T/n$ both tending to infinity slowly, obtaining
+$y_q\ge1-o(1)$ uniformly on $Qd$. This version gives
+one dominating row without any assumption about rank
+loss on returning to $Qd$.
+
+For a cubic sequence use $x=n\mathbf1_Z/R$.
+For every $|s|\le\lfloor H/2\rfloor$, $Zs$ is independent
+through $\lfloor H/2\rfloor$ and $s$ acts injectively
+on $Z$. Thus with the horizon in (169) taken to be
+$\lfloor H/2\rfloor$ and $M_0=n/R$ we may use **all**
+cliques through $\lfloor H/2\rfloor$ as the family.
+The image obtained with $l=\lfloor H/4\rfloor$ has
+size at least $R$. Each clique and every one of its
+inverse sets through $\lfloor H/4\rfloor$ meets this
+image in $O(\log n)$ points. Here $H$ again denotes
+the fixed-price horizon of (6).
 
 ## Computations
 
