@@ -208,7 +208,10 @@ the same scale $T$.
 allow the mate of a point to lie on a different word image.
 When (121) holds, all but $o(n)$ shifted fixed-price fibres
 contain three representatives kept distinct by both of two
-prescribed short words. For diameter of exponent below one
+prescribed short words. Only one logarithm is needed in the
+length bound. The weighted version (118) allows a fractional
+packing and any row with the unit bounds on short fibres.
+For diameter of exponent below one
 there is a power estimate at the price of Section 31.
 [Sections 44–45](#44-replacing-the-reference-image-between-blocks)
 give a variant of (3) when connecting words can be chosen
@@ -216,6 +219,10 @@ between blocks. Under (2) the loss over $m$ blocks can be
 kept to $O(m\log(2+M))$, where $M$ bounds the number of
 occupied positions. For short rounds the extra factor in
 (128) counts consecutive failures to regain protection.
+[Section 46](#46-three-representatives-in-a-minimum-fractional-cover)
+applies the weighted comparison to every optimal dual cover
+when the change of capacity is small. It permits a common
+shift and discards points of high load before counting.
 
 ## Proof in progress
 
@@ -3712,225 +3719,280 @@ is of order $I$.
 
 ### 41. Two alternatives on different word images
 
-The probability argument of Section 36 permits a change of
-word when passing to a mate. Here $L$ is a new length bound.
-Use (32) with $B\le H$, $L\le B$, $n+|v|=o(L)$ and
-$R\ge\alpha_0 n$ for a fixed $\alpha_0>0$. In this section
-$B$ may itself be subquadratic. We only need a set $Z$ of
-size $R$ independent through $H$, which may be chosen
-independently of the word in (32).
+The argument of Section 36 permits a change of word when
+passing to a mate. Use the required protected point of (32)
+and a nonnegative row $\mu$ of mass $R\ge\alpha_0 n$ with
+$\alpha_0>0$ fixed. Write
+$$
+        s_w(x)=(\mu M_w)_x,\qquad
+        s_w(x)\le1 \quad (x\in Q,\ |w|\le H).
+$$
+One can take $\mu=\mathbf1_Z$ for a set independent through
+$H$. In this section $B$ in (32) may itself be subquadratic.
+Take $1\le L_0\le L\le B\le H$ with $n+|v|=o(L)$. The two
+length bounds play different roles. The triple argument
+uses $L$, whereas the repeated tests use only $L_0$.
 
 There are constants $c,\delta>0$ depending only on $\alpha_0$
-with the following property. Let $W\subseteq Qa$ and let
-$m:W\to Qb$ be injective, where $|b|\le\delta L$. Suppose
-that for every $|r|\le L$ we have
+with the following property. Fix words $a,b$ with
+$|b|\le\delta L_0$. Write $A=|a|+n\Delta$. On $Qa\times Qb$
+take weights $\omega_{xy}\ge0$ with row and column sums at
+most one. Let $m=\sum_{x,y}\omega_{xy}$. Suppose for every
+$|r|\le L_0$ we have
 $$
  \begin{aligned}
-             |W\setminus Qra|&\le E,\\
-   \#\{x\in W:x\notin Zra,\ m(x)\notin Zrb\}&\le E               \tag{114}
+         \sum_{x\notin Qra,\,y}\omega_{xy}&\le E,\\
+         \sum_{x,y}\omega_{xy}
+             [1-s_{ra}(x)-s_{rb}(y)]_+&\le E                      \tag{114}
  \end{aligned}
 $$
 with $1\le E\le n$. Then
 $$
-     \frac{|W|}{n}=O\left(
-            \frac{(|a|+n\Delta)\log n}{L}
-                          +(E/n)^c\right).                         \tag{115}
+      \frac{m}{n}=O\left(
+          \frac{A\log n}{L}+\frac{A}{L_0}+(E/n)^c\right).         \tag{115}
 $$
-For instance $a=b$ and $m(x)=x$ give the case of
-individual points supplied by $Z$ with at most $E$ misses
-per word. The two alternatives in (114) need not coalesce.
+For $\mu=\mathbf1_Z$ the second sum counts simultaneous
+absences, with weights. A set $W\subseteq Qa$ with an
+injective assignment of mates in $Qb$ corresponds to unit
+weights on that assignment. The two alternatives need not
+coalesce.
 
-**Covering an image by marks at several cuts.** Use (8)
-with $Z,Q$ and $T=n$, and write $g_0$ for the random word.
-Put $d_0=R d_n/n$, fix $0<\theta<1/8$ with $4\theta\le d_0$,
-and put $J=\lfloor1/\theta\rfloor+1$. Fix
-$\delta=1/(100J)$. Assume $|W|\ge2E$. Take
-$k=\lceil K n/|W|\rceil$ with a sufficiently large constant
-$K$ to be specified. We may assume
-$$
-              (k+1)(|a|+n\Delta)\le\delta L/(8\log n),           \tag{116}
-$$
-since otherwise the first term in (115) suffices.
-By (114) the expected number of points of $W$ reached
-from $Z$ under $g_0 a$ is at least $d_0(|W|-E)$. The map
-on $Z$ is injective. Choose a realization giving
-$V\subseteq W$ of size at least $2\theta|W|$ independent
-through $\lfloor L/2\rfloor$.
+There is also a one-word case. For weights $0\le t_x\le1$
+on $Qa$ with $m=\sum_x t_x$ assume only
+$\sum_x t_x[1-s_{ra}(x)]_+\le E$ for $|r|\le L_0$.
+Then (115) holds with $c=1$, with no word $b$ needed.
+This uses a deficit from one at the single output.
 
-Start with $d$ empty. Make $k$ prepends of the form $ag$
-with $|g|\le n\Delta$. Mark $W$ just after the designated
-copy of $a$ in each prepend, following the marks by the
-remaining suffix. Let $S$ be the union of the final marks,
-initially empty, and put $U=Qd\setminus S$. Marks are
-retained even if an earlier part of the new word fails
-to supply them. The unmarked sets $U$ are nested.
+**Covering an image by marks at several cuts.** Put
+$t_x=\sum_y\omega_{xy}$ in the two-word case. Use (8)
+with $\mu,\mathbf1_Q$ and $T=n$, and write $g_0$ for the
+random word. For a deterministic $w$ put
+$p_w(x)=\mathbb E s_{g_0 w}(x)$. Fix $0<\theta<1/8$ with
+$4\theta\le\alpha_0 d_n$, put $J=\lfloor1/\theta\rfloor+1$
+and take $\delta=1/(100J)$. We can take $\theta$ depending
+only on $\alpha_0$ since $d_n\ge1-\exp(-1)$.
 
-If some $|g|\le n\Delta$ satisfies $|U\cap Qgd|<|U|/2$,
-use that $g$. Otherwise use (8) with $V,Q$ and $T=n$.
-After appending $d$ the comparison side has at least
-$|U|/2$ hits from $Q$ for every suffix. Some $g$ then has
+Assume $m\ge2E$. Take $k=\lceil K n/m\rceil$ with a
+sufficiently large constant $K$. We may suppose
 $$
-              |Vgd\cap U|\ge |V|d_n |U|/(2n).
+         (k+1)A\le \frac{\delta}{8}
+                      \min\{L/\log n,L_0\},                       \tag{116}
 $$
-Here $gd$ is injective on $V$ by (116). All these points
-are marked in $agd$. In either case $|U|$ decreases by
-a factor at most $1-c_0|W|/n$ with $c_0>0$ fixed, so the
-final $|U|$ is at most $n\exp(-c_0K)$.
+since otherwise the first two terms in (115) suffice.
+Use the first line of (114), automatic in the one-word
+case, on the comparison suffix in (8). This gives
+$\sum_x t_x p_a(x)\ge 4\theta(m-E)$.
+Hence $V=\{x:p_a(x)\ge\theta\}$ has $t$-mass at least
+$\theta m$. Whenever $|g_0|+|a|+|z|\le H$ throughout the
+law, at most $1/\theta$ members of $V$ can have the same
+image under $z$. Indeed their $p_a$ values sum to at most
+one at that image.
+
+Start with $d$ empty. Prepend $ag$ to $d$ a total of $k$
+times, with $|g|\le n\Delta$. At the cut after each
+designated $a$ mark $x\in Qa$ with weight $t_x$. Follow
+marks by the remaining suffix even if a longer prefix
+would not supply their origins. For a final point $z\in Qd$
+let $h_z$ be the sum of weights of its marks and put
+$u_z=[1-h_z]_+$, extending $u$ by zero outside $Qd$.
+On prepending, this row can only decrease coordinatewise.
+
+If some $|g|\le n\Delta$ has $u(Qgd)<u(Q)/2$, use it.
+Otherwise apply (8) with first row $t$ restricted to $V$,
+second row $\mathbf1_Q$ and $T=n$. Append $d$ and test the
+column of $u$ values. For every comparison suffix $f$ the
+contribution from $Q$ is at least $u(Qfd)\ge u(Q)/2$.
+Thus some $g$ satisfies
+$$
+              \sum_{x\in V} t_x u_{xgd}
+                         \ge \theta m d_n u(Q)/(2n).
+$$
+At each output the added weight from $V$ is at most
+$1/\theta$ by (116) and the multiplicity bound. For
+$0\le u_z\le1$ and $0\le h\le1/\theta$ we have
+$\min(u_z,h)\ge\theta u_z h$. Thus in either case $u(Q)$
+decreases by a factor at most $1-c_0 m/n$ with $c_0>0$
+fixed. At the end $u(Q)\le n\exp(-c_0K)$.
 
 By (45) there are at least $c_1 n$ disjoint triples on
 the final $Qd$ mergeable within $j=\lfloor\delta L\rfloor$
-letters, for a fixed $c_1>0$. To check this use $T=n$ and
-$\lceil\log n\rceil$ iterations in (42). The length there
-is at most $\delta L/2$ by (116), $n+|v|=o(L)$ and the
-base in (45) is at least $1/(4(n+1))$. Thus $c_1$ can be
-fixed before $K$. Choose $K$ with $\exp(-c_0K)<c_1/2$.
-Keep $M\ge c_1 n/2$ triples entirely in $S$, and assign
-each endpoint one marking cut and one originating member
-of $W$.
+letters, for a fixed $c_1>0$. In (42) use $T=n$ and
+$\lceil\log n\rceil$ iterations. The length there is at
+most $\delta L/2$ by (116), $n+|v|=o(L)$ and the base in
+(45) is at least $1/(4(n+1))$. The same proof of (45)
+works with $\mu$ in place of $\mathbf1_Z$. Its use of
+independence is just the unit bound on the tested output
+in the common prepend. Thus $c_1$ can be fixed before $K$.
+Choose $K$ with $2\exp(-c_0K)<c_1/2$. Keep $M\ge c_1 n/2$
+triples whose endpoints all have $h_z\ge1/2$.
 
-**Changing the branch.** For deterministic $w$ use the
-probabilities $p_w(x)=\Pr(x\in Zg_0 w)$ with the same
-law throughout. At any designated cut $d=d_1 a d_2$ and
-for any $|w_0|\le L/2$, all but $O(E)$ points $y_0\in W$
-satisfy
+In the one-word case, for each retained endpoint $z$,
+$s_d(z)$ is at least $s_{d_1a}(x)$ for each of its marks
+from $x$ at a cut $d=d_1 a d_2$. Multiply $1-s_d(z)$ by
+the mark weights and sum. Across all endpoints this gives
+$\sum_z (1-s_d(z))\le2kE$, summing over retained endpoints
+only. The three readings on each triple sum to at most one
+because $d$ followed by its merger fits through $H$.
+Thus $2M\le2kE$, proving the one-word bound.
+
+**Changing the branch.** In the two-word case split the
+weight $t_x$ at each cut into its parts $\omega_{xy}$. At
+a designated cut $d=d_1 a d_2$ and for $|w_0|\le L_0/2$,
+all but $O(E)$ weight satisfies
 $$
  \begin{aligned}
-    p_{w_0 d_1 a}(y_0)&\ge2\theta,\\
-    p_{w_0 d_1 a}(y_0)+p_{w_0 d_1 b}(m(y_0))&\ge1-\theta .       \tag{117}
+    p_{w_0d_1 a}(x)&\ge2\theta,\\
+    p_{w_0d_1 a}(x)+p_{w_0d_1 b}(y)&\ge1-\theta.                  \tag{117}
  \end{aligned}
 $$
-Use the comparison suffix of $g_0$ with the first line
-of (114), as in Section 36. For the second line use the
-same realization on both branches and sum the probabilities
-of simultaneous absence. This costs at most $E$ by (114).
-Thus all but $O(kE)$ assigned endpoints satisfy (117) at
-their cuts, since a single input at a cut supplies just
-one terminal point.
+For the first inequality use (8). Failure requires
+$x\notin Q f w_0d_1 a$ with probability at least $1/2$
+for the comparison suffix $f$. Apply the first line of
+(114). For the second inequality use the same realization
+of $g_0$ on both branches and the second line of (114).
+Both prefix tests fit through $L_0$ by (116).
+Call an endpoint regular if at least $1/4$ weight at its
+cuts satisfies (117). Since $h_z\ge1/2$, at most $O(kE)$
+retained endpoints fail to be regular for any fixed $w_0$.
 
-Start with $w$ empty and $\Omega(n)$ points with $p_w\ge\theta$.
-Suppose $u_i$ points have been obtained with $p_w\ge i\theta$.
-Choose a realization giving a subset of size at least
-$\theta u_i$ in $Zg_0w$. Apply (8) to this subset and $Q$
-with $T=n$, testing the union of the $M$ triples after
-appending $d$. For any comparison suffix $f$ at most $kE$
-assigned endpoints are missing from $Qfd$, by the first
-line of (114) at the cuts. If $kE>M$ then (115) follows
-directly from $k=O(n/|W|)$ and $M=\Omega(n)$. Otherwise
-some $|r|\le n\Delta$ sends the chosen subset by $rd$ to
-at least $c_2 u_i$ distinct endpoints, using independence.
-Fix $r$ before evaluating $p_{wrd}$. Every such endpoint
-has $p_{wrd}\ge i\theta$.
+Start with $w$ empty and $\Omega(n)$ points with
+$p_w\ge\theta$, using total mass $R$. Suppose $U_i$ is a
+set of $u_i$ points with $p_w\ge i\theta$. For any
+$|f|\le n\Delta$ at most $2kE$ retained endpoints are
+missing from $Qfd$, by the first line of (114) applied
+to $fd_1$ at every cut. If $2kE>M$ then (115) follows
+directly. Otherwise apply (8) to $U_i,Q$ with $T=n$,
+testing the retained endpoints after appending $d$.
+Some $|r|\le n\Delta$ sends at least a fixed positive
+fraction of $U_i$ by $rd$ to these endpoints. Every
+output has at most $1/\theta$ such inputs by the unit
+bound on $p_{wrd}$. This gives at least $c_2u_i$ distinct
+hits, each with $p_{wrd}\ge i\theta$.
 
-There are at least $c_2 u_i/3-O(kE)$ triples with such
-a hit $x$ and with (117) valid at all three origins for
-$w_0=wr$. For each take a second point $y$ with assigned
-origin $y_0$ at $d=d_1 a d_2$ and call the third point $z$.
-By the merger, $p_{wrd}(x)+p_{wrd}(y)+p_{wrd}(z)\le1$.
-The last probability is at least $2\theta$ by transport
-from its own cut. Since $p_{wrd}(y)\ge p_{wr d_1 a}(y_0)$,
+At least $c_2u_i/3-O(kE)$ triples have such a hit $X$
+and are regular at all three endpoints for $w_0=wr$.
+Call the two other points $Y,Z_0$. By the merger their
+three $p_{wrd}$ values sum to at most one. The value at
+$Z_0$ is at least $2\theta$ by its regularity. For each
+mark satisfying (117) at $Y$, originating at $x$ with
+alternative $y$, we have $p_{wrd}(Y)\ge p_{wr d_1a}(x)$.
+Hence
 $$
-            p_{wr d_1 b}(m(y_0))
-                 \ge 1-\theta-p_{wrd}(y)\ge (i+1)\theta .
+       p_{wr d_1 b}(y)\ge1-\theta-p_{wrd}(Y)\ge(i+1)\theta .
 $$
-Keep a most frequent cut for $y$. All the new points are
-now measured on the **same** new word $wr d_1 b$ and are
-distinct by injectivity of $m$. The suffix $d_2$ is dropped.
-The growth of word length in a step is at most $3\delta L$.
-Thus all comparisons, (117) and the final mergers fit in
-the budgets through $J$ steps.
+These alternatives have total weight at least $1/4$ per
+triple. Choose a cut carrying at least a $1/k$ fraction
+of this weight. At this cut each $y$ receives weight at
+most one, and all readings use the **same** new word
+$wr d_1 b$. The suffix $d_2$ is dropped. The length
+increase in a step is at most $3\delta L_0$, so throughout
+$J$ steps the prefix $wr$ fits through $L_0/2$ and all
+unit bounds including the mergers fit through $H$.
 
-We obtain $u_{i+1}\ge(c_3/k)u_i-C_3 E$ for constants
-$0<c_3\le1$ and $C_3>0$. Since $u_J=0$, this gives
-$n/k^{J-1}=O(E)$. Substitution of $k$ proves (115)
-with $c=1/(J-1)$.
-
-In the special case $a=b$ and $m$ the identity we can take
-$c=1$ in (115). Indeed $Z d$ misses at most $kE$ of
-the final marks by applying (114) at each cut with the
-actual preceding part of $d$. As $d$ followed by any one
-of the mergers is injective on $Z$, at least two endpoints
-of each of the $M$ triples are missing. This gives
-$2M\le kE$ directly. In this case it suffices to assume
-$|W\setminus Zra|\le E$ for $|r|\le L$, since $Z\subseteq Q$.
+Thus $u_{i+1}\ge(c_3/k)u_i-C_3E$ for fixed $0<c_3\le1$
+and $C_3>0$. Since $u_J=0$, this gives $n/k^{J-1}=O(E)$.
+Substitution of $k$ proves (115) with $c=1/(J-1)$.
 
 ### 42. Three representatives for two prescribed maps
 
-Keep the hypotheses on $Z,B,L$ in Section 41. Let $q,h_1,h_2$
-be fixed words for the instance and let $(F_i)$ be pairwise
-disjoint subsets of $Qq$. Suppose
+Keep the hypotheses on $\mu,B,L$ in Section 41. Let
+$q,h_1,h_2$ be fixed words for the instance. Give a finite
+family $F_i\subseteq Qq$ weights $\lambda_i\ge0$ such that
+$\sum_{i:x\in F_i}\lambda_i\le1$ for every $x$. Write
+$s_w(F)=\sum_{x\in F}s_w(x)$. Suppose
 $$
-       \#\{i:F_i\cap Zr q=\varnothing\}\le E
+      \sum_i\lambda_i[1-s_{r q}(F_i)]_+\le E
                          \qquad (|r|\le L),\qquad 1\le E\le n .    \tag{118}
 $$
-Put $D=|q|+\max_j|h_j|+n\Delta$ and
-$\eta=D(\log n)^2/L$. With $c$ as in (115), all but
+For disjoint sets with unit weights and $\mu=\mathbf1_Z$
+this says that $Zr q$ misses at most $E$ sets for each $r$.
+Put $D=|q|+\max_j|h_j|+n\Delta$ and $\eta=D\log n/L$.
+With $J,c$ from Section 41, all but total weight
 $$
-                  O\big(n(\sqrt\eta+E/n)^c\big)                    \tag{119}
+              O(n\epsilon),\qquad
+              \epsilon=\eta^{1/J}+(E/n)^c                         \tag{119}
 $$
-indices $i$ admit a triple inside $F_i$ on which **both**
-$h_1,h_2$ are injective. In particular, collisions of the
-outputs chosen for different indices are allowed. The
-exceptional indices may depend on the two maps.
+admit a triple inside $F_i$ on which **both** $h_1,h_2$
+are injective. Outputs for different indices may coincide.
+The exceptional indices may depend on the two maps.
 
-Assume $\eta$ is smaller than a sufficiently small constant,
-as the total number of indices is at most $n+E$ by (118).
+The total weight is at most $n+E$ by the pointwise load
+bound and (118) on empty sets. Assume $\epsilon$ smaller
+than a sufficiently small constant and set
+$L_1=\lceil D/\epsilon\rceil$. Then
+$$
+    D/L_1\le\epsilon,\qquad
+    (L_1+D)\log n/L=O(\eta/\epsilon)=O(\epsilon^{J-1}).
+$$
+In particular $L_1\le L/4$. The point of (116) is that
+$n+|v|=o(L)$ suffices even when $L_1$ is smaller than $|v|$.
+
 For each failing index, the bipartite graph of edges
 $(xh_1,xh_2)$ for $x\in F_i$ has a vertex cover of size
-at most two. Group the indices by the types of the two
-vertices, allowing the same map twice. A single vertex
-can be repeated. Empty sets already number at most $E$.
-In a fixed group write $a,b$ for the two chosen maps.
-Partition each $F_i$ into two parts $A_i,B_i$ with
-$A_i a=\{x_i\}$ and $B_i b=\{y_i\}$ when nonempty.
-Leave an endpoint undefined if its part is empty.
+at most two by the matching theorem. Partition $F_i$
+accordingly into $A_i,B_i$, with one output per nonempty
+part under its respective map. Discard weight at most $2E$
+where $s_q(F_i)<1/2$. Arrange the sides so that
+$s_q(A_i)\ge1/4$, and group the remaining indices by the
+ordered pair $a,b$ of chosen maps, allowing the same map
+twice. A part may be empty on the second side.
 
-Under $Zq$ at least half the indices hit in this group
-are hit on one common side. Interchange sides if needed
-and keep the indices hit on $A_i$. Their $x_i$ are distinct,
-since $qa$ is injective on $Z$ and the $F_i$ are disjoint.
-Write $W$ for this set of $x_i$. The original group size
-is at most $2|W|+E$.
+Within one group write $A_i a=\{x_i\}$, and
+$B_i b=\{y_i\}$ when $B_i$ is nonempty. Put
+$t_x=\sum_{i:x_i=x}\lambda_i$. Then $t_x\le4$, since
+$$
+      t_x/4\le\sum_{i:x_i=x}\lambda_i s_q(A_i)
+                        \le s_{qa}(x)\le1.
+$$
 
-**A missing endpoint forces the other branch.** Put
-$L_1=\lfloor\sqrt{DL}\rfloor$. For any $|r|\le L_1$
-consider the indices with $x_i\notin Qrqa$. The part
-$A_i$ is then missed by every $Zt r q$. For $t$ empty,
-all but at most $E$ of these indices have $B_i$ hit and
-therefore have distinct $y_i$ by injectivity on $Z$ under
-$rqb$. On this fixed sublist all but $E$ of the $y_i$
-belong to $Zt r q b$ for each $|t|\le\lfloor L/2\rfloor$
-by (118). Use the identity case of (115) with terminal
-word $rqb$ and horizon $\lfloor L/2\rfloor$. This gives
+**A missing endpoint forces the other branch.** For any
+$|r|\le L_1$ let $I$ consist of indices with
+$x_i\notin Qrqa$. Every $s_{trq}$ vanishes on their $A_i$.
+Discard weight at most $2E$ from $I$ to have
+$s_{rq}(B_i)\ge1/2$ by (118). On the remaining sublist
+$I'$ we have $\sum_{i\in I':y_i=y}\lambda_i\le2$ by
+$s_{rqb}(y)\le1$. For $|t|\le\lfloor L/2\rfloor$,
 $$
-            |W\setminus Qrqa|\le E_1,\qquad
-             E_1=O\big(n\sqrt\eta+E\big)                           \tag{120}
+             \sum_{i\in I'}\lambda_i[1-s_{trqb}(y_i)]_+
+                          \le E
 $$
-uniformly, since $(L_1+D)\log n/L=O(\sqrt\eta)$.
+by (118) at $tr$. Use the one-word case of (115) at
+$L_0=L'=\lfloor L/2\rfloor$ with $L'$ in place of $L$,
+terminal word $rqb$, and weights at $y$ divided by two.
+This gives, uniformly for $|r|\le L_1$,
+$$
+      \sum_{x\notin Qrqa} t_x\le E_1,\qquad
+                    E_1=O\big(n\epsilon^{J-1}+E\big).             \tag{120}
+$$
 
-**Repeated endpoints.** Keep one index for each distinct
-defined $y_i$ among the indices of $W$, giving a sublist
-of size $N$. On this sublist $x_i\mapsto y_i$ is injective.
-Apply (115) at horizon $L_1$ to the words $qa,qb$.
-The first condition in (114) is (120), and the second
-is (118). We have $D\log n/L_1=O(\sqrt\eta)$ and
-$|qb|\le\delta L_1$. Thus
+**Repeated endpoints.** Fix any $|r_*|\le L_1$. Give
+the pair $(x_i,y_i)$ weight
+$\lambda_i s_{r_*q}(B_i)/4$ and sum repeated entries.
+Use weight zero if $B_i$ is empty. The first marginal is
+at most $t_x/4$ since $s_{r_*q}(B_i)\le s_{r_*qb}(y_i)\le1$.
+The second is at most $s_{r_*qb}(y)/4$ by the original
+pointwise load bound. Apply (115) to $qa,qb$ with
+$L_0=L_1$, keeping the original $L$. The first condition
+in (114) is (120). The second follows from (118), since
+$s_{rqa}(x_i)+s_{rqb}(y_i)\ge s_{rq}(F_i)$ for every
+term of positive weight. Here $|qb|\le\delta L_1$ and
+$(E_1/n)^c=O(\epsilon)$, so
 $$
-                        N=O\big(n(\sqrt\eta+E/n)^c\big).
+                  \sum_i\lambda_i s_{r_*q}(B_i)=O(n\epsilon).
 $$
-For any $|r|\le L_1$, if $x_i\notin Zrqa$ and $F_i$
-is hit, $B_i$ must supply a hit. At most $N$ different
-indices can do so, since $rqb$ is injective on $Z$.
-Thus $|W\setminus Zrqa|\le E+N$. The identity case of
-(115) at $L_1$ now gives (119) for $|W|$, and summing
-the group bounds proves the assertion. Bounds on errors
-larger than $n$ can be truncated at $n$ in these applications.
+Together with (118) this gives
+$\sum_x t_x[1-s_{r_*qa}(x)]_+\le E+O(n\epsilon)$
+for every $|r_*|\le L_1$. The one-word case of (115)
+for $qa$ and $t_x/4$, again at $L_0=L_1$ with the original
+$L$, bounds the group weight by $O(n\epsilon)$.
+There are at most four groups. This proves (119).
 
 ### 43. Allowing a long word after the two tests
 
 Take the fixed price and (32) at their original fixed
 quadratic horizons. If
 $$
-        (|q|+\max_j|h_j|+n\Delta)(\log n)^2=o(n^2),
+        (|q|+\max_j|h_j|+n\Delta)\log n=o(n^2),
                   \qquad |z|=o(n^3),                              \tag{121}
 $$
 then for all but $o(n)$ fibres $F_0$ of $u$, the set
@@ -3938,15 +4000,15 @@ $$
                             Qq\cap z^{-1}F_0                       \tag{122}
 $$
 contains a triple on which both $h_1,h_2$ are injective.
-Apply (119) to the sets (122) with $L=B$. They meet
+Apply (119) to the disjoint sets (122) with unit weights,
+$\mu=\mathbf1_Z$ and $L=B$. They meet
 (118) with $E=\lceil e+P(L+|q|+|z|)/n^2\rceil=o(n)$
 by (6). The word $z$ is used to specify the input sets.
 There is no injectivity requirement on $z$. In particular
 $|Qq|\ge3R-o(n)$ in (121). Compare the rank conclusion
 of [T-THIRD-CAPACITY](../research/thm-third-capacity.md),
-which needs only one logarithm when its time budget
-is available. Here the assertion controls the individual
-sets and allows a long shift of the partition.
+which also uses one logarithm. Here the assertion controls
+the individual sets and allows a long shift of the partition.
 
 There is a power estimate on the final interval of Section 31.
 Suppose $\Delta=n^{\gamma+o(1)}$ with $\gamma<1$. Fix
@@ -4169,6 +4231,72 @@ small $k$ relative to $\log\log n$. The argument of
 (128) measures the losses of the actual
 occupied set and requires no bound on the price cost $e$
 other than $e=o(n)$ in (10).
+
+### 46. Three representatives in a minimum fractional cover
+
+Here is an application to the dual program for
+[fibre capacity](../research/lem-fibre-capacity.md) $C(t)$.
+Keep the protection and length assumptions of Section 41
+with $R=C(H)\ge\alpha_0 n$. Let $\mu$ attain $C(H)$.
+Take **any** minimum fractional cover of $Q$ by fibres
+$G_i$ of words through $t$. The nonnegative weights
+$\lambda_i$ have
+$$
+     l_x=\sum_{i:x\in G_i}\lambda_i\ge1,\qquad
+     \sum_i\lambda_i=C(t)
+$$
+by finite linear programming duality. The individual
+coalescing words may differ. Take $q,h_1,h_2,D,\eta$
+as in Section 42, and a further word $z$ with
+$$
+                   L+|q|+|z|+t\le H.
+$$
+Set
+$$
+   \tau=\left(\frac{1+C(t)-C(H)}{n}\right)^{1/J},\qquad
+   X=\{x\in Qq:l_{xz}\le1+\tau\}.
+$$
+Then all but total weight
+$$
+                           O\big(n(\eta^{1/J}+\tau)\big)           \tag{130}
+$$
+of the cover have three representatives in $X\cap z^{-1}G_i$
+kept distinct by both $h_1,h_2$. In particular
+$$
+            |X|\ge 3C(t)-O\big(n(\eta^{1/J}+\tau)\big).           \tag{131}
+$$
+This controls the part of the image with low load even
+if the total unweighted overlap on $Q$ is large.
+
+Indeed for $|r|\le L$ set $y=s_{rqz}$. The two terms in
+$$
+       \sum_i\lambda_i(1-y(G_i))+
+                 \sum_x y(x)(l_x-1)=C(t)-C(H)                    \tag{132}
+$$
+are nonnegative by feasibility and the budget for $G_i$.
+On $l_x>1+\tau$ we have $l_x\le(1+1/\tau)(l_x-1)$.
+Restricting to $X$ therefore gives
+$$
+    \sum_i\lambda_i\big(1-s_{rq}(X\cap z^{-1}G_i)\big)
+                  \le (1+1/\tau)(C(t)-C(H)).
+$$
+The weights $\lambda_i/(1+\tau)$ now form a fractional
+packing on the restricted sets. Use (118)–(119) with
+$E=1+(C(t)-C(H))/\tau\le 1+n\tau^{J-1}$, or use the
+trivial bound if $\tau$ is bounded away from zero.
+Since $c=1/(J-1)$, this proves (130).
+Summing the cardinalities with the packing weights
+gives (131).
+
+For example, if $|Qq|=3C(t)+o(n)$, $\eta=o(1)$ and
+$C(t)-C(H)=o(n)$, all but $o(n)$ points of $Qq$ belong
+to $X$. All but weight $o(n)$ of the cover have
+**exactly** three representatives in $X$, with both
+maps injective there. Indeed (130) also bounds the
+deficit below three in the weighted cardinality sum
+up to a factor of three. The total excess above three
+is then $o(n)$ by the load bound on $X$. The set $X$
+does not depend on either prescribed map.
 
 ## Computations
 

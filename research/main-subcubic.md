@@ -105,7 +105,7 @@ any fixed number of these quadratic intervals.
 With a linear number of persistent points and a compulsory
 pair, [a common neighbour after a merger](../drafts/pr-persistent-images.md#40-a-merger-creates-a-triangle-of-persistent-points)
 gives the separation bound (113) on the persistence scale.
-For $D=|q|+\max_i|h_i|+n\Delta=o(n^2/(\log n)^2)$,
+For $D=|q|+\max_i|h_i|+n\Delta=o(n^2/\log n)$,
 [switching between two words](../drafts/pr-persistent-images.md#42-three-representatives-for-two-prescribed-maps)
 gives three representatives of almost every shifted
 fixed-price fibre on $Qq$. They stay distinct under each

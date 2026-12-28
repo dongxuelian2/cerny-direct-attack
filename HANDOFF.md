@@ -172,8 +172,10 @@ losses after protection expires.
     change the suffix when passing to a mate. Under (121),
     all but $o(n)$ fibres have three representatives after
     a long shift, injective under each of two prescribed
-    short maps. The disjoint sets version is (118)–(119).
-    Repeated outputs are allowed. The power estimate (123)
+    short maps. Only the triple packing needs the longer
+    budget in (116). This saves one logarithm. The weighted
+    version (118)–(119) allows fractional packings and
+    repeated outputs. The power estimate (123)
     uses the moving price, and requires $\gamma<1$.
 22. [Sections 44–45](drafts/pr-persistent-images.md#44-replacing-the-reference-image-between-blocks)
     replace the reference image at boundaries between
@@ -181,6 +183,12 @@ losses after protection expires.
     connecting words, (126) gives logarithmic average loss
     per block. A discarded position in (128) has to miss
     the protected set at several consecutive checks.
+23. [Section 46](drafts/pr-persistent-images.md#46-three-representatives-in-a-minimum-fractional-cover)
+    applies (119) to the dual of fibre capacity. Equation
+    (132) pays for overlaps at all the shifted rows using
+    one capacity difference. At equality of the limiting
+    ratio three, almost every set by weight has exactly
+    three representatives after the indicated restriction.
 
 <a id="resume-here--27-december-2026"></a>
 

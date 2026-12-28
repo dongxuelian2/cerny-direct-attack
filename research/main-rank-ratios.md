@@ -61,6 +61,11 @@ gives $r(n^s)\ge3R'-O(n^{1-\kappa})$ for $1\le s<2$ and
 a suitable moving price with $R'/n\to A_*$. The additional
 conclusion specifies a triple in almost every shifted
 fibre that survives both prescribed maps.
+[The weighted argument](../drafts/pr-persistent-images.md#46-three-representatives-in-a-minimum-fractional-cover)
+also applies to any minimum fractional cover by short
+fibres. Under a small change of capacity, (130) gives
+three representatives of almost every set by weight
+after removing the points of high cover load.
 
 If $m<2\alpha$, the [new comparison for compulsory pairs](../drafts/pr-persistent-images.md#30-a-compulsory-pair-gives-a-shorter-isolation-time)
 gives $r(n\exp(c\sqrt{\log n}))\ge3R$ for some absolute
