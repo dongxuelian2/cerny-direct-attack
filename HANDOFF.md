@@ -248,6 +248,12 @@ losses after protection expires.
     The unselected fibres in (173) control the excess
     at the individual points in (172). The mean length
     in (177) still depends on the reference cost.
+33. [Section 57](drafts/pr-persistent-images.md#57-a-law-on-sets-and-a-law-on-terminal-words)
+    gives the integral version (180). The maximum in
+    (182) is inside the expectation in $X$. The word
+    $w$ is fixed before $X$ is sampled. Equation (185)
+    also needs control of the upper tail of the law on
+    terminal words.
 
 <a id="resume-here--27-december-2026"></a>
 

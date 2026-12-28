@@ -162,6 +162,10 @@ over one after $w$. The expected sum of deficits on
 selected fibres has the same bound for a common law.
 The words defining those fibres can be longer than
 the protection interval in (32).
+The [integral version](../drafts/pr-persistent-images.md#57-a-law-on-sets-and-a-law-on-terminal-words)
+compares additions and deletions after shifting a random
+initial set. In (185) the bound for missed isolated points
+depends on the probability of exceeding that interval.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each

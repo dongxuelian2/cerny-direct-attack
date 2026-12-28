@@ -267,6 +267,10 @@ of all output excesses above one bounded by $O(|w|/n^2)$.
 The same price controls positive deficits for a common
 law of selected fibres, with no quadratic cutoff on
 the words defining them.
+[Section 57](#57-a-law-on-sets-and-a-law-on-terminal-words)
+uses integral sets in each sample. The identity (180)
+charges both rank drops and the best change of the
+current set. The change may depend on the set.
 
 ## Proof in progress
 
@@ -5731,6 +5735,133 @@ The time scales differ from Section 54. The mean length
 in (177) can be much larger than a quadratic protection
 interval. Also the term $O(e)$ in (178) may be large
 even when (173) is $o(1)$.
+
+### 57. A law on sets and a law on terminal words
+
+The initial row can also be integral in each realization.
+We now optimize a law on sets. This gives a common price
+for two different rank drops and for changes of arbitrary
+subsets. The price for a fixed intervening word must be
+used **before** seeing the set. The change made at its
+output can depend on the set.
+
+Use the finite hypothesis (171). Choose $0<\rho<1$,
+$\delta=1-\rho$, $c>0$ and $a>(1+c)p$. Consider the
+finite game with payoff
+$$
+      G(X,s)=|Xs|-\delta |X|+c|Qs|+a|s|,\qquad X\subseteq Q,        \tag{179}
+$$
+maximized in $X$ and minimized in the word $s$. For
+each transformation it suffices to use a shortest word.
+Take optimal laws $\pi,\mu$ on sets and words respectively,
+with value $V$, using the same letter $G$ for averages.
+Define the two nonnegative gaps
+$$
+        U(Y)=V-G(Y,\mu),\qquad J(t)=G(\pi,t)-V .
+$$
+The latter is nonnegative even for words longer than a
+shortest representative. Throughout, $X,s$ are independent
+samples from $\pi,\mu$.
+
+**Identity.** For every word $w$,
+$$
+ \begin{aligned}
+    &\delta\,\mathbb E_\pi (|X|-|Xw|)
+     +c\,\mathbb E_\mu(|Qs|-|Qws|)\\
+    &\qquad+\mathbb E_\pi U(Xw)+\mathbb E_\mu J(ws)
+                              =a|w| .                             \tag{180}
+ \end{aligned}
+$$
+Indeed subtract $G(Xw,s)$ from $G(X,ws)$. The terms
+$|Xws|$ cancel and taking expectations gives the identity.
+All four summands are nonnegative, and $U(X)=J(s)=0$
+on the respective supports. For each individual $s$ in
+the support and every $t$, comparison with $st$ gives
+$$
+       c(|Qs|-|Qst|)+\mathbb E_\pi(|Xs|-|Xst|)\le a|t|.            \tag{181}
+$$
+Thus each $Qs$ is independent through $\lceil c/a\rceil-1$.
+
+**Changes after $w$.** For any $Y$ the gap has the formula
+$$
+       U(Y)=\max_{B\subseteq Q}
+           \{\mathbb E_\mu(|Bs|-|Ys|)-\delta(|B|-|Y|)\}.           \tag{182}
+$$
+Consequently for $Y=Xw$ the expected value of this
+maximum is at most $a|w|$, with the smaller budget
+in (180) if some rank has been lost. In particular,
+simultaneously for every $A\subseteq Q$, $D\subseteq Y$,
+$$
+ \begin{aligned}
+         \mathbb E_\mu|As\setminus Ys|
+                      &\le\delta |A\setminus Y|+U(Y),\\
+         \mathbb E_\mu|Ys\setminus (Y\setminus D)s|
+                      &\ge\delta |D|-U(Y).
+ \end{aligned}                                                   \tag{183}
+$$
+Use $B=Y\cup A$ and $B=Y\setminus D$. Taking singletons
+shows that the same law compares membership in $Y$ to
+the probability of merging into the other points of $Y$:
+$$
+ \begin{aligned}
+      q\notin Y\quad&\Longrightarrow\quad
+             \Pr_\mu(qs\in Ys)\ge\rho-U(Y),\\
+      q\in Y\quad&\Longrightarrow\quad
+             \Pr_\mu(qs\in(Y\setminus\{q\})s)\le\rho+U(Y).
+ \end{aligned}                                                   \tag{184}
+$$
+The same error works for all $q$ without a union bound.
+For example, suppose $w$ ends in $v$ and $I\subseteq Qv$
+is isolated point by point on $Qv$ through $L$. Then
+$$
+    \big[\rho-\Pr_\mu(|s|>L)\big]_+
+                 \mathbb E_\pi|I\setminus Xw|\le a|w| .           \tag{185}
+$$
+In the first line of (183) take $A=I\setminus Y$.
+For $|s|\le L$ the left side before averaging equals
+$|A|$ by separation. This explains the relevance of the
+length distribution, even if $I$ is a single point.
+
+**Size estimates.** Suppose as in (6) there is a word
+$u$ with $|Qu|=R$ and
+$|Qs|+p|s|\ge R+p|u|$ for all $s$. Put $m=\mathbb E_\pi|X|$
+and $b=(a-cp)|u|$. Then
+$$
+ \begin{aligned}
+   (\rho+c)R+cp|u|&\le V\le(\rho+c)R+a|u|,\\
+   R-b/\rho&\le m\le R+b/\delta,\\
+    (a-(1+c)p)\,\mathbb E_\mu |s|&\le b .                         \tag{186}
+ \end{aligned}
+$$
+For the lower bound use $G(Z,s)\ge(\rho+c)R+cp|u|
++(a-(1+c)p)|s|$ by (171). For the upper bounds use
+$V\le G(\pi,u)\le\min(m,R)-\delta m+cR+a|u|$.
+
+At the fixed price take $p=P/n^2$, $c=1$, $a=3p$
+and $\rho=1/2$. Here $m=R+O(e)$, $\mathbb E_\mu|s|=O(|u|)$
+and $\mathbb E_\mu|Qs|=R+O(e)$. The last estimate follows
+from the rank price for the lower bound and from
+$G(Z,\mu)\le V$ and (171) for the upper bound. Moreover
+$$
+   \mathbb E_\pi\big||X|-R\big|=O(e),\qquad
+   \mathbb E_{\pi,\mu}
+       \sum_{j\in Qs}\big||Xw\cap s^{-1}\{j\}|-1\big|
+                                    =O(e+p|w|).                   \tag{187}
+$$
+For the first estimate retain $\mathbb E\min(|X|,R)$
+in the upper bound using $u$ in (186). For the second,
+the sum is $|Xw|+|Qs|-2|Xws|$ and (180) applied to the
+word $ws$ with the independent $X$ bounds
+$\mathbb E_{\pi,\mu}(|X|-|Xws|)$ by $a(|w|+\mathbb E|s|)/\delta$.
+
+In particular for any prescribed list of words with
+total length $o(n^2)$, with probability $1-o(1)$ both
+$|Xw|=|X|$ and $Qws=Qs$ hold throughout the list and
+the sum of the gaps $U(Xw)+J(ws)$ is $o(1)$.
+This follows by summation and Markov's inequality.
+For a word chosen as a function of $X$, (180) does
+not directly give the bound with its expected length.
+The list version charges all candidate words.
 
 ## Computations
 
