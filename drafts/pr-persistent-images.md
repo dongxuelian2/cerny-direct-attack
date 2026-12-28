@@ -144,6 +144,13 @@ uses just one protected point for a selection problem with
 two possible companion outputs. The two coalescing words
 can differ. Neither has to supply a protected output.
 
+[Sections 21–22](#21-separating-several-candidates-in-one-round)
+give a tradeoff for three outputs. At error $o(1)$ and
+any fixed $\zeta>0$ the length cost for $h$ exceptions
+is $O_\zeta(h^{1+\zeta}(2n+|v|))$. At sufficiently small
+inverse logarithmic error the factor is $O(h\log(2h))$.
+The common reading may be nonintegral.
+
 ## Proof in progress
 
 ### 1. A comparison valid after a long prefix
@@ -1880,6 +1887,232 @@ $(h+3000 h^{5/3}+1+6h)\ell$, leaving at least $\Delta$
 in $R_0$. Thus a route to $q$ excludes an empty cover
 at every stage. Indefinite strict decrease by the stated
 amount is impossible. This proves the assertion.
+
+### 21. Separating several candidates in one round
+
+Keep (AG1) and $\ell$ from Section 20. Label a nonempty
+set $S$ of at most $h$ positions, independent through
+$H\le B$, by points of a metric space with designated
+zero. A list of images of $S$ gives each position in
+their union a *signature*, the list of labels there
+with zero for absence. Use the maximum metric on lists.
+
+Let $m\ge1$ and $g\ge2$ be integers with $g^m>h$. Put
+$N=m\binom g2$ and suppose $2Nh\ell\le H$. If some
+label has distance greater than $4(m+1)\delta$ from zero,
+$\delta\ge0$, there are at most $1+N$ images by words
+of length at most $l\le2Nh\ell$ with union independent
+through $H-l$, and a position $x$ in the first image with
+$$
+ \begin{aligned}
+  \operatorname{dist}(\sigma(x),\sigma(y))&>\delta
+                   &&\text{for all other positions in the union},\\
+  \operatorname{dist}(\sigma_1(x),0)&>3(m+1)\delta .              \tag{59}
+ \end{aligned}
+$$
+The number of rounds controls the necessary label
+separation. The number of comparisons controls the word
+length. We adapt [L-SEPARATE-SIGNATURE](../research/lem-separate-signature.md).
+
+**One comparison.** Keep the first image as the reference,
+initially $S$. Fix two distinct positions $u,y$ in it.
+Use [L-SWITCH-INTERVAL](../research/lem-switch-interval.md)
+with root $u$, mandatory set $\{y\}$ and extra set the
+rest of the **reference alone**, excluding $u,y$. This
+gives $s_1,s_0$ ending in $v$ with $us_1=us_0$, $ys_1=p$
+and $p$ absent from the reference sent along $s_0$. Indeed
+$us_0\ne p$ by independence on $s_1$.
+
+Extend every old image by $s_1$ and add just the reference
+extended by $s_0$. Make the union independent by routing
+the at most $h$ added positions successively through $p$
+as in Section 20, applying the same routes to all images.
+In the new coordinate $u$ keeps its reference label and
+$y$ gets zero. The first assertion uses the common image
+of $u$ and independence of the added image. The second
+uses protection at $p$ on $Qv$. Old signatures on the old
+union persist by its independence. The whole comparison
+costs at most $2h\ell$ including the longer branch.
+
+**One round.** Start with the position of the large
+label as centre, and all reference positions as candidates.
+At the start of a round take the centre and up to $g-1$
+other positions whose signatures are within $\delta$ of
+its signature, taking all of them if fewer. They are
+in the reference since its entry at the centre is far
+from zero. Compare each unordered pair of the chosen
+positions as above. Their signatures now have pairwise
+distance greater than $2(m+1)\delta$. In fact every chosen
+position is within at most $m$ successive changes of size
+$\delta$ in the reference label from the initial centre.
+Its reference label is therefore farther than
+$3(m+1)\delta$ from zero.
+
+If fewer than $g$ positions were chosen, the old centre
+is now isolated as required. The old distances have not
+decreased and positions outside the reference cannot
+be close. Otherwise, for each of the $g$ positions take
+the current candidates within $(m+1)\delta$ of it on the
+coordinates added in this round. These $g$ sets are
+disjoint. Retain a smallest one and make its defining
+position the new centre. It belongs to the retained set.
+Indeed on every earlier block of coordinates a prospective
+centre is within $m\delta$ of the centre chosen on that
+block, by the triangle inequality. This also proves that
+all close positions considered at the start of each
+round are still candidates. Previously imposed restrictions
+are on fixed coordinates and do not change.
+
+Each full round divides the candidate count by at least
+$g$, so $m$ full rounds would leave fewer than one
+candidate. At most $N$ comparisons suffice. This proves
+(59). In particular the binary choice now costs
+$O(h\log(2h)\ell)$ even when the union has grown much
+larger than one reference image.
+
+### 22. Three outputs with an arbitrary common reading
+
+For $P\subseteq Q$ write $i_d(P)$ for the largest size
+of a subset independent through $d$. In particular
+$i_d(P)\le |Pt|$ if $|t|\le d$. Assume (AG1) as in
+Section 20, $\varnothing\ne P\subsetneq Q$ and
+$i_d(P)\le3$. Let $y$ be a real row, $|c|\ge c_0>0$,
+$|E|\le h$, $h\ge1$, and suppose that for every $|w|\le H$
+$$
+ \left|y M_w b_P-c\right|\le\epsilon,\qquad
+ \sum_{i\in w^{-1}P\setminus E}
+            \operatorname{dist}(y_i,\mathbb Z)\le\eta .            \tag{60}
+$$
+For integers $m\ge1$, $g\ge2$, $g^m>2h$, put
+$A=1+m\binom g2$, $L=30Ah\ell$, $\epsilon_0=\epsilon+\eta$,
+$\theta=\min(1,c_0)$. Then it is impossible to have
+$$
+            L\le H,\qquad L+d\le B,\qquad
+                  1000(m+1)\epsilon_0<\theta .                     \tag{61}
+$$
+This extends [T-THREE-RESIDUES](../research/thm-three-residues.md).
+We first remove dependence on the value of $c$ modulo one.
+
+**Taking a difference.** Assume (61). Round $y$ outside
+$E$ to nearest integers to obtain $z$. The first error in
+(60) is now at most $\epsilon_0$. Route the exceptional
+positions through $p$ as in Section 20, using one word
+$s$ of length at most $h\ell$. Label $S=Es$ by the
+corresponding entries of $zM_s$ in $\mathbb R/\mathbb Z$.
+Every other entry is integral. Any test through $n$
+reads at most three members of $S$, by independence
+through the test length plus $d$.
+
+Some label has distance greater than $\theta/10$ from
+zero. Otherwise round the row $zM_s$ to nearest integers.
+Every test through $n$ reads an integer within
+$3\theta/10+\epsilon_0$ of $c$. There is at most one such
+integer and it is nonzero. This contradicts
+[L-INCIDENCE](../research/lem-incidence.md).
+
+Route a position of large label to $p$ by a word ending
+in $v$. In a second image of $S$ avoid $p$ by a word
+ending in $v$ of length at most $n+|v|$. Indeed $v$ cannot
+reset, since appending a route outside $P$ contradicts
+(60). Each test of $v^{-1}\{p\}$ through $n$ reads at
+most one member of $S$, so L-INCIDENCE gives the required
+avoidance. Make the two images jointly independent by
+the common routes of Section 21. At the image of $p$
+the large label and the absence both persist. Subtract
+the second list of labels from the first on the union,
+using zero for absence. This gives a labelled set of
+size at most $2h$ with a label farther than $\theta/10$
+from zero. The cost so far, including $s$, is at most
+$3h\ell$. Each further test in budget reads a sum at
+distance at most $2\epsilon_0$ from zero, since the two
+readings of $z$ were within $\epsilon_0$ of the same $c$.
+
+**Isolating a possible partner.** Apply (59) with
+$\delta=4\epsilon_0$ to this difference. The cost is at
+most $4(A-1)h\ell$. On the resulting independent union
+$U$, $|U|\le2Ah$, every remaining test has
+$$
+       \operatorname{dist}\left(
+          \sum_{u\in U\cap w^{-1}P}\sigma(u),0\right)
+                                             \le2\epsilon_0 .     \tag{62}
+$$
+Each coordinate uses one further word on the difference
+and hence two original tests. The errors do not add over
+coordinates. Use $x$ from (59). If no other $b\in U$
+satisfies $\operatorname{dist}(\sigma(x)+\sigma(b),0)
+\le2\epsilon_0$, take $a=x$. Otherwise take $a=b$ for
+one such $b$. In both cases $\sigma(a)$ is farther than
+$2\epsilon_0$ from zero. Thus every test reading $a$
+reads another position of $U$. In the first case it
+must read at least two others. In the second, if it
+reads only one other, that position must be $x$ by
+(59) and the triangle inequality.
+
+**Deleting positions.** Fix $q\in P$. We detail the
+adaptation of [T-SINGLETON-PARTNERS](../research/thm-singleton-partners.md)
+to $i_d(P)\le3$. In the second case above use a switch
+at $a$ with mandatory set $\{x\}$ and all other companions
+as extra set. On the main branch $x$ goes to $p$, on
+the alternative no companion does. Adjoin the alternative
+companions and stabilize the union by common routes.
+Any later test sending the common first state to $q$
+and reading only the indicated companion on the main
+branch must have a further hit on the alternative branch,
+different by protection at $p$. Thus at least two
+companions in the union are read. In the first case we
+already have this property.
+
+The cost of this preparation is at most $2|U|\ell$ and
+there are at most $2|U|$ companions. While two hits
+are compulsory, use the two prefixes on the entire
+companion set and the first state. The common first
+image is the same, and $p$ occurs only on the first
+branch. No remaining test sending the first image to $q$
+can read $p$. Otherwise $q$, the image of $p$ and the
+two hits on the second branch would be four positions
+in $P$ independent through $d$. This uses independence
+on the second branch and protection at $p$ across the
+branches, with $d$ letters still reserved. Keep the
+first branch and delete $p$. The two-hit condition
+persists, so after at most $2|U|\ell$ letters a route
+to $q$ gives a contradiction. All uses of (62) or its
+consequences fit, since
+$$
+     3h\ell+4(A-1)h\ell+4|U|\ell+\Delta\le L .
+$$
+This proves (61).
+
+For error $o(1)$, any fixed $\zeta>0$ permits fixed
+$m\ge2/\zeta$ and $g=\lceil(2h+1)^{1/m}\rceil$, giving
+$L=O_\zeta(h^{1+\zeta}\ell)$. For error
+$o(1/\log(2h))$ take $g=2$ and
+$m=\lceil\log_2(2h+1)\rceil$, giving
+$L=O(h\log(2h)\ell)$. In both cases only the separation
+budget pays for $d$, once.
+
+**Calibrated nonnegative rows.** In the setting of
+[R-LINEAR-TWO-OUTPUTS](../research/cor-linear-two-outputs.md)
+let $h=1+|E|$, with $y\ge0$ reading $c+o(1)$ on $F$
+through $B$, $0<c_0\le c\le M$ and all positive entries
+outside $E$ uniformly $o(1)$ from positive integers.
+For any fixed $\zeta>0$ we have
+$$
+  h^{1+\zeta}(n+|v|)+|u|+d=o(B)
+                     \quad\Longrightarrow\quad
+                   i_d(Qu\cap F)\ge4\quad\text{eventually}.        \tag{63}
+$$
+Indeed put $P=u^{-1}F$. This set is nonempty by the
+test at $u$, and (60) holds through $B-|u|$ with error
+$o(1)$ since each test reads at most $2(M+1)$ positive
+entries outside $E$ eventually. Also $i_{|u|+d}(P)\le
+i_d(Qu\cap F)$ by applying $u$. Thus (61) suffices unless
+$P=Q$. In this case start with one state and adjoin $p$
+three times. Before each addition send the current
+independent set along a word ending in $v$ and missing
+$p$, as in the difference argument. The word $v$ cannot
+reset by calibration on the original proper set $F$.
+The cost of the three steps plus $|u|+d$ fits within $B$.
+Hence $i_{|u|+d}(Q)\ge4$ as required.
 
 ## Computations
 

@@ -36,6 +36,13 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+For a calibrated nonnegative row with $h$ exceptions, the
+[new three-output argument](../drafts/pr-persistent-images.md#22-three-outputs-with-an-arbitrary-common-reading)
+gives four mutually separated positions on $Qu\cap F$
+when $h^{1+\zeta}(n+|v|)+|u|+d=o(B)$, for any fixed
+$\zeta>0$. Here $d$ is their separation time. The common
+reading need only stay bounded and bounded away from zero.
+
 The [tuple law](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 bounds every prescribed input marginal on every short fibre
 under one law. When the normalized fibre capacity is constant

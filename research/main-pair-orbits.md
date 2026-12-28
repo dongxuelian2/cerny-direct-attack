@@ -32,6 +32,13 @@ $O(h^{5/3}\ell)$ selection bound. Each of the two possible
 parts can be sent to that point with a different word.
 The two inverse tests are added with multiplicity.
 
+For [three outputs with a common reading](../drafts/pr-persistent-images.md#22-three-outputs-with-an-arbitrary-common-reading)
+the draft gives $O(h\log(2h)\ell)$ at error
+$o(1/\log(2h))$ and $O_\zeta(h^{1+\zeta}\ell)$ for
+any fixed $\zeta>0$ at error $o(1)$. It suffices that
+no four target points stay mutually separate through
+the reserved terminal budget.
+
 For a forbidden set of bounded pairwise merger time and
 a prescribed output outside it, a [draft extension](../drafts/pr-persistent-images.md#10-disjoint-inverse-sets-on-a-single-word)
 of the two-prefix argument drops the separation assumption

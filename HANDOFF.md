@@ -91,6 +91,14 @@ losses after protection expires.
     coalescible parts with a single unrelated protected
     point. Enlarge the target before alignment and count
     overlaps twice. Only one terminal length is reserved.
+11. [Sections 21–22](drafts/pr-persistent-images.md#21-separating-several-candidates-in-one-round)
+    separate several candidates per round. First subtract
+    two images to eliminate the common reading, which need
+    not be an integer. Equation (63) forces four mutually
+    separated points with $O_\zeta(h^{1+\zeta})$ uses of
+    the basic length for every fixed $\zeta>0$ at error
+    $o(1)$. Check that each new coordinate needs the
+    reference image alone.
 
 <a id="resume-here--27-december-2026"></a>
 
