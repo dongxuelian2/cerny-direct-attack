@@ -134,6 +134,14 @@ total length at most $c n^2/(\log n)^2$. The initial
 image and fractional matching precede the list, and
 the integral packing can depend on it.
 
+With a selector of length $O(n)$ protected and required
+through $\Theta(n^2)$, [simultaneous isolation](../drafts/pr-persistent-images.md#51-simultaneous-isolation-needs-constraints-of-growing-size)
+must fail on sets of growing size even when every small
+subset can be isolated. For each $2\le k\le c n$,
+(151) gives $\Omega(n/k)$ disjoint examples of size
+$O(k)$ passing every test of feasibility through size
+$k$. The budgets can depend on the example.
+
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
 product of short fibres. Under cubic delay, any list of

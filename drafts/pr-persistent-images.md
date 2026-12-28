@@ -243,6 +243,11 @@ the span of the original inverse sets containing it.
 uses entropy to keep disjoint triples on a list of
 extensions with a bound on the total length. The list
 may be chosen after the fractional matching.
+[Section 51](#51-simultaneous-isolation-needs-constraints-of-growing-size)
+counts which points can be isolated by the same prepend.
+With a linear selector, for every $2\le k\le c n$ there
+must be $\Omega(n/k)$ disjoint sets for which all subsets
+of size at most $k$ pass but the full set fails.
 
 ## Proof in progress
 
@@ -4918,6 +4923,160 @@ One may strengthen the singleton fibre condition to be
 on $Qd$ for the whole list. Include $(\epsilon,w_i)$
 for each $(u_i,w_i)$, where $\epsilon$ denotes the empty
 word, halving the allowed total length.
+
+### 51. Simultaneous isolation needs constraints of growing size
+
+Here we study a single selector with parameters $v,p,B$ as in
+[(AA13)](../research/cor-quadratic-protection.md), with
+$|Qv|\ge2$. Write $P_v=v^{-1}\{p\}$. We count **sets of
+points that can be isolated together** by one prepend. Even
+if every pair in a set can be isolated together, the whole
+set may fail this requirement. In fact with a linear selector
+there must be obstructions at every scale up to a fixed
+positive fraction of $n$.
+
+Use integer budgets and put
+$$
+ \begin{aligned}
+ b&=n+|v|,\qquad J=\lfloor B/(16b)\rfloor\ge1,\qquad
+ h=\lfloor B/4\rfloor,\qquad D=1+\lfloor16nb/B\rfloor .
+ \end{aligned}
+$$
+Prescribe any word $q$ with $|q|\le B/16$. Among words
+containing $q$ minimize $|Qd|+16n|d|/B$. Then $|d|\le B/8$.
+Put $X=Qd$ and use the tests
+$$
+         \mathcal U=\{X\cap t^{-1}P_v:|t|\le h\}.
+$$
+Call $S\subseteq X$ feasible at level $i$, $0\le i\le J$,
+if some $|u|\le ib$ satisfies
+$$
+ S\subseteq Qud,\qquad
+ U\cap Qud=\{x\}\quad(x\in S,\ U\in\mathcal U,\ x\in U).           \tag{149}
+$$
+Write $\mathcal F_i$ for the feasible sets. Both the ground
+set and the test family stay fixed as $i$ changes.
+
+**Claim.** Put $\lambda=4n/J$. Take $2\le k<n$ and
+$1\le s\le J$ with
+$$
+              s n\log(1+\lambda)
+                        <(J-s+1)\log(n/k).                         \tag{150}
+$$
+For every $W\subseteq X$ with $|W|\le J/4$, there are
+$0\le i\le J-s$ and $C\subseteq X\setminus W$ with
+$$
+ \begin{gathered}
+       k<|C|\le D(k-1),\\
+       A\in\mathcal F_i\quad(A\subseteq C,\ |A|\le k),
+       \qquad C\notin\mathcal F_{i+s-1}.                           \tag{151}
+ \end{gathered}
+$$
+Thus $C$ remains an obstruction over $s$ consecutive levels.
+One may take it minimal among subsets of itself infeasible
+at the last level. In particular there are at least
+$\lfloor J/(4D(k-1))\rfloor+1$ disjoint examples, possibly
+at different levels. This follows by adding the chosen sets
+to $W$ until its size exceeds $J/4$.
+
+**Two uses of actual words.** Each test meets every $Qud$
+with $|u|\le Jb$, by the first part of (AA13). Every point of
+$X$ lies in a test by strong connectivity. Given $x\in Qud$
+at level $i<J$, route $p$ by $r$ of length at most $n-1$
+to a preimage of $x$ under $ud$ and prepend $vr$. Now every
+test containing $x$ meets $Qvrud$ just at $x$. Otherwise
+$rudtv$ would merge $p$ with a different point of $Qv$,
+contrary to the second part of (AA13), since
+$b+Jb+|d|+h\le B$. Any previously isolated points remain
+present because their tests remain nonempty. Applied with
+$u$ empty this proves $|U|\le D$ for all $U$, since the
+price bounds the number of removed points by $16nb/B$.
+
+In the other order of composition, for **every** $E\subseteq X$
+of size at most $J$ the tests avoiding $E$ have inconsistent
+count-one equations by
+[T-FORWARD-ERASURE](../research/thm-forward-erasure.md).
+Indeed $Jb+n\le h$ and $|d|+Jb+n+|v|\le B$. In particular
+if $S$ meets every test at most once, some test misses
+both $S$ and $E$. Otherwise the indicator of $S$ solves all
+those equations.
+
+**Counting single additions.** For $V=X\setminus W$ let
+$\mathcal K_i$ be the sets $S\subseteq V$ for which all
+subsets of size at most $k$ belong to $\mathcal F_i$. Put
+$$
+ Z_i(V)=\sum_{S\in\mathcal K_i}\lambda^{|S|},\qquad
+ A_j(S)=\{x\in V\setminus S:S\cup\{x\}\in\mathcal K_j\}.
+$$
+These families are hereditary and increasing in the level.
+Choose $S\in\mathcal K_i$ with probability proportional to
+$\lambda^{|S|}$. For $i\le j\le J$,
+$$
+             \mathbb E|A_j(S)|\le
+                 \frac n\lambda+
+                    \frac{k}{\lambda}\frac{Z_j(V)}{Z_i(V)}.        \tag{152}
+$$
+To prove this, count $T=S\cup\{x\}$. Each $T\in\mathcal K_i$
+can arise at most $n$ times. For $T\in\mathcal K_j\setminus
+\mathcal K_i$, fix one subset of $T$ of size at most $k$
+infeasible at level $i$. Every deletion giving a member of
+$\mathcal K_i$ must remove a point of this subset. This
+bounds the multiplicity by $k$ regardless of the number of
+other infeasible subsets. Each contribution has weight
+$\lambda^{|T|}/\lambda$ before normalization.
+
+Now $1\le Z_i(V)\le(1+\lambda)^n$. Summing the differences
+$\log Z_{i+s}(V)-\log Z_i(V)$ over $0\le i\le J-s$ gives
+at most $sn\log(1+\lambda)$. By (150) some $i$ has ratio
+at most $n/k$. By (152) there is an $S\in\mathcal K_i$ with
+$|A_{i+s}(S)|\le J/2$. Every pair of $S$ satisfies (149),
+so $S$ meets each test at most once. Take
+$E=W\cup A_{i+s}(S)$ in the second use of actual words.
+This gives a test $U$ disjoint from $S\cup E$.
+
+For each $y\in U$ choose $C_y\subseteq S$ of size at most
+$k-1$ such that $C_y\cup\{y\}\notin\mathcal F_{i+s}$.
+This is possible because $S$ itself is in $\mathcal K_{i+s}$
+but $y$ cannot be added. Put $C=\bigcup_{y\in U}C_y$.
+If (149) held for $C$ at level $i+s-1$, choose any
+$y\in U\cap Qud$ in that witness. One more prepend would
+isolate $C\cup\{y\}$, a contradiction. Since $C\subseteq S$
+and $|U|\le D$, this proves (151). Taking a minimal subset
+still infeasible at the last level preserves (151).
+
+**A common interval.** There is also a version with $i$
+chosen before $W$. If
+$$
+   \left(\frac{sn}{J-s+1}+w\right)\log(1+\lambda)
+                        \le\log(n/k),\qquad 0\le w\le J/4,         \tag{153}
+$$
+one interval works simultaneously for all $|W|\le w$.
+Choose $i$ by averaging with $V=X$. Deleting $W$ from
+the ground set reduces $Z_i$ by a factor at most
+$(1+\lambda)^{|W|}$, by heredity and summing over subsets
+of $W$. The numerator $Z_{i+s}$ can only decrease. Thus
+the ratio on every restricted ground set is at most $n/k$
+and the rest of the proof applies unchanged.
+
+For $B=\Theta(n^2)$ and $|v|=O(n)$ we have $J=\Theta(n)$
+and $D=O(1)$. For every $2\le k\le c n$ with sufficiently
+small fixed $c>0$, (150) permits
+$s=\lfloor c_1\log(n/k)\rfloor\ge1$ and gives
+$\Omega(n/k)$ disjoint sets. By decreasing $c_1$ and $c$,
+(153) also permits $w=c_1\log(n/k)$. This gives
+$\lfloor w/(D(k-1))\rfloor+1$ disjoint sets on one common
+interval. At $k=2$ every pair can be isolated by a prepend
+of the initial budget, while the whole set cannot be
+isolated even with $\Omega(n\log n)$ more letters.
+
+The scope extends to $B=\Theta(n^2)$ and
+$b=o(n\log n/\log\log n)$. Here
+$(n/J)\log(1+4n/J)=o(\log n)$, so every fixed
+$0<\eta<1$ permits $k\le n^{1-\eta}$ and $s\to\infty$.
+The general selector supplied by (AA13) can cost much
+more. Even for a linear selector, the argument gives
+necessary obstructions to simultaneous isolation. Excluding
+them by the action of the letters remains open.
 
 ## Computations
 

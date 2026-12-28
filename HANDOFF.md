@@ -212,6 +212,15 @@ losses after protection expires.
     is bounded by (145). Thus one integral packing works
     on an entire list under (147). The packing can depend
     on the list. Use (148) for disjoint triples.
+28. [Section 51](drafts/pr-persistent-images.md#51-simultaneous-isolation-needs-constraints-of-growing-size)
+    counts single additions to a set whose subsets through
+    size $k$ can be isolated separately. The multiplicity
+    in (152) is at most $k$ for a newly admitted set.
+    Under a linear selector, obstructions (151) occur
+    throughout $2\le k\le c n$. Compare the different
+    prepends witnessing the proper subsets of a minimal
+    obstruction. The common interval in (153) has a
+    separate packing bound.
 
 <a id="resume-here--27-december-2026"></a>
 
