@@ -1,10 +1,50 @@
 # Subcubic reset time · Research handoff
 
-## Resume here · 27 December 2026
+## Resume here · 28 December 2026
 
-If [PR #41](https://github.com/dongxuelian2/cerny-direct-attack/pull/41)
-is still open, resume on the latest commit of
-`research/subcubic-window-transport`. After merge, start from `main`.
+The unrestricted $R_n=o(n^3)$ target remains open. The
+[new draft](drafts/pr-persistent-images.md) starts from the merge of
+[PR 41](https://github.com/dongxuelian2/cerny-direct-attack/pull/41).
+Keep its results separate from the established nodes pending review.
+
+Start with [Section 8](drafts/pr-persistent-images.md#8-restarting-the-same-image-on-equal-length-blocks).
+Choose a small fixed $\eta>0$. From $Q$, apply $O(n^{1-\eta})$
+blocks of length $\lfloor n^{2-\eta}\rfloor$. After each block
+add every missing output from the same reference set of size
+$\lfloor n^{1-\eta}\rfloor$ that is required and
+protected on that block through $D=n^{2-o(1)}$. Cubic delay
+forces at least $n^{1+\eta-o(1)}$ additions for some $\eta$.
+An upper bound $n^{1+o(1)}$ for every such $\eta$ would suffice.
+By the counting identity, it suffices to cover all prescribed
+outputs by extra trajectories. The next step is to count
+losses after protection expires.
+
+1. [Section 7](drafts/pr-persistent-images.md#7-repeated-absence-of-one-point)
+   gives a test for the general problem without a singleton-density
+   assumption. Use the price minimizer $u$, $e=P|u|/n^2$ and a
+   [protected point](research/cor-quadratic-protection.md) $p$ on
+   $Qv$, with $h=n^2/(n+|v|)\to\infty$. After $u$ there are
+   $\lceil h(1+e)\rceil$ factors $y_i v$, $|y_i|\le n$.
+   A positive fraction of the cuts can be selected with $p$ absent
+   and **no return to $p$ between any two selected cuts**.
+   Bound this count by $o(h(1+e))$ to contradict cubic delay.
+2. With linearly many unique representatives, [Sections 1–4](drafts/pr-persistent-images.md#1-a-comparison-valid-after-a-long-prefix)
+   control mergers across different insertion times. At the end
+   of a short interval an inserted label can still be tested before
+   any merger with the sampled image. Use the nesting of suffixes
+   when two insertions have different protection witnesses. After
+   $K$ quadratic intervals the cost is $O(K)$ for the labels with
+   high coverage and $O(K^2)$ for the exceptional ones. The
+   selected absences in (15) all belong to the latter group.
+3. [Sections 5–6](drafts/pr-persistent-images.md#5-varying-the-weight-of-a-missed-visit)
+   give $r(s)-|Qu|\ge n/(\log n)^{o(1)}$ for $s=o(n^2)$ at
+   arbitrary diameter and a conditional matching estimate. Check
+   the variable weight in (14) and the fixed horizon that lets
+   the argument use (7) at every renewal.
+
+<a id="resume-here--27-december-2026"></a>
+
+## Previous handoff · 27 December 2026
 
 The unrestricted $R_n=o(n^3)$ target is open. The
 [paper draft](drafts/pr-41.md) contains eighteen

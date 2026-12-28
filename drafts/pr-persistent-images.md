@@ -1,0 +1,750 @@
+# Question and scope
+
+How many labels introduced at different cuts of a word can
+merge later? This draft continues the [subcubic route](../research/main-subcubic.md)
+and [PR 41](pr-41.md). The arguments await review. The uniform
+bound $R_n=o(n^3)$ remains open.
+
+Use complete strongly connected synchronizing automata, right
+actions and original letter lengths. Work on an extracted sequence
+with positive limiting cubic reset ratio. Write $Q$ for the $n$
+states, $\Delta$ for the state diameter, $r(t)$ for the minimum
+rank through $\lfloor t\rfloor$ letters and $\alpha>0$ for the
+[minimum subcubic density](../research/def-reset-scales.md).
+Constants can depend on the sequence and fixed parameters.
+
+## Derivations and tentative claims
+
+Take the [fixed price](../research/cor-cubic-price.md) $P$ sufficiently
+large as in [Part 1, Section 2](pr-41.md#first-passage-below-twice-the-limiting-rank).
+Let $u$ minimize $|Qu|+P|u|/n^2$ and write
+$$
+ Z=Qu,\qquad R=|Z|,\qquad e=P|u|/n^2,\qquad H=\lceil n^2/P\rceil-1.
+$$
+Thus $R/n\to\alpha$ and $e=o(n)$. Let $d(a)$ count the fibres
+of $u$ meeting $Qa$ at least twice. Write $C(a)$ for the points
+of $Qa$ that are the unique representatives of their fibres.
+Put $L=\log\log n$.
+
+1. **Rank at a short time.** For some $c_0,c_1,c_2>0$ and
+   every $a$ with $s=|a|\le c_0n^2$,
+   $$
+     |Qa|-R\ \ge\ d(a)\ \ge\
+     c_1\min\{n,n^2/(\Delta L)\}\exp(-c_2sL/n^2).                  \tag{1}
+   $$
+   In particular for every $\varepsilon>0$ some $c_\varepsilon>0$
+   gives $r(c_\varepsilon n^2)-R>n/(\log n)^\varepsilon$ eventually.
+   For every $s=o(n^2)$ the gap is at least $n/(\log n)^{o(1)}$.
+   The comparison uses the **finite** rank $R$. No restriction
+   on the diameter is needed.
+
+2. **Mergers across cuts.** For this claim and the next two assume
+   $$
+               |C(a)|\ge\sigma n,\qquad |a|=o(n^2)                \tag{2}
+   $$
+   for fixed $\sigma>0$ and some sequence of words $a$.
+   For example, $m<2\alpha$ in [D-RESET-SCALES](../research/def-reset-scales.md)
+   implies (2). Fix $\beta>0$. Call $p\in Qv$ *protected*
+   if no continuation through $B=\lfloor\beta n^2\rfloor$
+   merges it with any other point of $Qv$.
+
+   Follow a word $w$ starting with no labels. At any cut whose
+   prefix ends in such a $v$, one may insert a label at $p$ if
+   no current label is there. Several different points may be
+   used. Move all labels under each letter and count a merger
+   of $j$ positions as loss $j-1$. Keep one position after the
+   merger. Let $N$ be the number of insertions, $S$ the final
+   occupied set and $K=1+|w|/n^2$. For **every** further word $t$,
+   $$
+              N-|St|=O_{\sigma,\beta}(K^2+|t|/n^2).               \tag{3}
+   $$
+   One law on initial words covers all but $O(K^2)$ insertions
+   with individual probability at least $3/4$. Among those with
+   high coverage the loss is $O(K+|t|/n^2)$. Neither estimate
+   charges the number of cuts.
+
+3. **Rank loss on a longer interval.** Let $p$ be protected on
+   $Qv$, $|Qv|\ge2$, and set $\ell=n+|v|=o(n^2)$ and
+   $h=n^2/\ell$. For all integers $b,j\ge0$,
+   $$
+     r(b)-r(b+j\ell)\ \ge\
+         j-O_{\sigma,\beta}\big((1+j/h)(1+b/n^2+j/h)\big).         \tag{4}
+   $$
+   Thus for small fixed $c>0$, $j=\lfloor ch^2\rfloor$ and
+   $b\le chn^2$ the drop is at least $j/2$. This interval
+   can extend through a growing number of quadratic budgets.
+
+4. **Matchings.** Write $\nu_\gamma(X)$ for the maximum number
+   of disjoint pairs in $X$ each mergeable within
+   $\lfloor\gamma n^2\rfloor$ letters. Under (2), for every
+   fixed $0<\gamma<1/P$ some $c_\gamma>0$ gives
+   $$
+       \nu_\gamma(Qv)=\Theta_{\sigma,\gamma}(|Qv|-R)
+                                \qquad(|v|\le c_\gamma n^2).       \tag{5}
+   $$
+   The lower bound persists for larger $\gamma$ by monotonicity.
+   The witness to (2) may be unrelated to $v$. Different edges
+   may have different merger words.
+
+There is also a [single-point formulation](#7-repeated-absence-of-one-point)
+without (2). Cubic delay forces a word of length $O((1+e)n^2)$
+with $\Omega(h(1+e))$ selected absences of the same protected
+point. No intervening segment between two selected cuts returns
+that point to itself. Here $h=n^2/(n+|v|)\to\infty$. Under
+(2) we get an upper bound of order $(1+e)^2$ for this count.
+
+The [last reduction](#8-restarting-the-same-image-on-equal-length-blocks)
+also works without (2). Start with $Q$ and after each block
+add every missing output from a fixed reference set that is
+both required and protected on that block. For some fixed
+$\eta>0$ cubic delay forces at least $n^{1+\eta-o(1)}$
+additions in $O(n^{1-\eta})$ blocks of length
+$\lfloor n^{2-\eta}\rfloor$, using just
+$\lfloor n^{1-\eta}\rfloor$ reference points.
+
+## Proof in progress
+
+### 1. A comparison valid after a long prefix
+
+The three comparisons with $uw,wu,uwu$ give
+$$
+ \begin{aligned}
+   R-|Zw|&\le P|w|/n^2,\\
+   R-|Qwu|&\le P|w|/n^2,\\
+   R-|Zwu|&\le e+P|w|/n^2.                                        \tag{6}
+ \end{aligned}
+$$
+Every fibre is met by $Qw$ through $H$, and $Z$ is independent
+through $H$. Put $C=C(a)$. For arbitrary words $a,x$,
+$$
+ |C\setminus Qxa|\le P|xa|/n^2,\qquad
+ |C\setminus Zxa|\le e+P|xa|/n^2.                                 \tag{7}
+$$
+Each missed point here misses its entire fibre in $Qa$.
+
+We use [suffix domination](../research/lem-suffix-domination.md).
+For nonempty $A,D$ there are random words $g$ and suffixes $f$,
+both of length at most $T\Delta$, for which
+$$
+       \mathbb E\,\mathbf1_A M_g
+       \ \ge\ \frac{|A|d_T}{|D|}\mathbb E\,\mathbf1_D M_f,
+       \qquad d_T=1-(1-1/n)^T.                                    \tag{8}
+$$
+Here $M_g$ is the transition matrix. The geometric construction
+works also for $T>n$ by continuing the removals of unused mass.
+Only the estimate $d_T\ge T/(2n)$ requires $T\le n$.
+
+For the rest of Sections 1–4 assume (2). Fix $\tau>0$.
+For every nonempty $W\subseteq Q$ one can take
+$|ga|\le\lfloor\tau n^2\rfloor$ sending at least $\kappa |W|$
+inputs of $W$ into $C$, for some $\kappa>0$ depending only on
+$\tau,\sigma,P$. Choose $T=\lfloor\min(\tau/4,1/4)n\rfloor$
+and $A=W,D=Z$ in (8). Append $a$ and test $C$. By (7) at
+least $\sigma n/2$ distinct points of $C$ are present on the
+right for every suffix. This proves the claim in expectation
+and then for one $g$.
+
+Suppose $D_0\subseteq Q$ and each point of $D_0$ stays separate
+from every other point of $Qb\cup D_0$ through
+$\lfloor\tau n^2\rfloor$. Some of $D_0$ may lie outside $Qb$.
+For every word $z$,
+$$
+             |D_0\setminus Qzb|\le A_0(1+|zb|/n^2).                \tag{9}
+$$
+Apply the preceding comparison to $W=D_0\setminus Qzb$ if
+nonempty. The selected inputs have distinct outputs in $C$
+and none belongs to $Qzbga$, since $Qzb\subseteq Qb$ and
+each selected input is protected on $Qb\cup D_0$. Apply (7) to $zbga$.
+This proves (9) with no term for $e$ and with unrestricted
+prefix length.
+
+### 2. One law for all the cuts
+
+The following version of [Part 14, Section 4](pr-41.md#hitting-several-required-sets-with-one-image)
+uses a fixed number of steps. There is one law on $f$ of length
+$O(n^2)$, chosen before $b,D_0$, such that
+$$
+  \#\{y\in D_0:\Pr(y\in Zfb)<3/4\}=O(1+|b|/n^2).                  \tag{10}
+$$
+It suffices here that $D_0\subseteq Q$ satisfy (9) for every
+$z$, with a common $A_0$. We include the proof to account for
+the additive constant in (9).
+
+Put $f_0=a$ and take a fixed number $l$ of steps. Keep
+$|f_i|\le(2i+1)n^2$ ending in $a$. At step $i<l$ let $G_i$
+consist of those $x\in C$ with $\Pr(x\notin Z f_i)\le\eta$,
+where $\eta=1/32$. By (7) and $e=o(n)$, $|G_i|\ge\sigma n/2$
+for large $n$. Use (8) with $A=G_i,D=Q,T=n$ and set
+$f_{i+1}=f_i g a$, with $g$ independent of $f_i$. The set
+$G_i$ depends only on the law.
+
+Write $\pi_y=\Pr(y\in G_i g a b)$ and $c=\sigma/4$. Then
+$$
+       \sum_{y\in D_0}[c-\pi_y]_+=O_l(1+|b|/n^2).                  \tag{11}
+$$
+Indeed the expected input count at $y$ is at least
+$c\Pr(y\in Q f' a b)$ by (8), where $f'$ is the random
+suffix of $g$. Use (9) with $z=f'a$. To replace counts by
+hit probabilities one pays at most $|G_i|-|G_i g a b|$ in
+total for each $g$. This last quantity is $O_l(1+|b|/n^2)$.
+In each fibre on $G_i$ pair one point with all the others.
+Both endpoints of each pair belong to $Z f_i$ with probability
+at least $1-2\eta$. The covered pairs cost at most
+$R-|Z f_i g a b|$ in each realization, bounded by (6).
+This proves (11).
+
+Put $p_i(b,y)=\Pr(y\notin Z f_i b)$ and
+$q_i=\eta+(1-c)^i$. If $y\in G_i g a b$, choose one supplier
+in $G_i$ for this fixed $g$. Then $p_i(gab,y)\le\eta$.
+Otherwise bound it by $q_i+[p_i(gab,y)-q_i]_+$. Hence
+$$
+ \sum_{y\in D_0}[p_{i+1}(b,y)-q_{i+1}]_+
+ \le \mathbb E_g\sum_{y\in D_0}[p_i(gab,y)-q_i]_+
+       +(1-c)^i\sum_{y\in D_0}[c-\pi_y]_+ .
+$$
+The same targets satisfy (9) with $gab$ in place of $b$ by
+concatenation. They need not all belong to $Qgab$. The
+initial excess is zero and each step increases the tested
+length by at most $2n^2$. Choose $l$ fixed so $q_l\le1/8$.
+The total excess is $O_l(1+|b|/n^2)$ by (11), proving (10)
+with $f=f_l$.
+
+### 3. Charging at the time of insertion
+
+Split the cuts of $w$ into $O_\beta(K)$ successive intervals
+of width at most $\lfloor B/2\rfloor$ letters, assigning each
+boundary cut once. For each interval let $b$ be the prefix
+ending at its last cut. Take $D_0$ to be the positions there
+of the labels inserted during the interval.
+
+Each such position stays separate from every other point of
+$Qb$ through $\lfloor B/2\rfloor$ further letters. Indeed any
+competitor in $Qb$ has a predecessor at the insertion cut
+in the relevant $Qv$. The inserted point itself need not
+belong to the full image at that cut.
+
+For two insertions in the interval at $p\in Qv$ and later
+$p'\in Qv'$, let $r$ be the intervening word. We have
+$pr\ne p'$ at the second insertion. Both $vr$ and $v'$ are
+suffixes of the same prefix, so one is a suffix of the other.
+
+* If $v'$ is a suffix of $vr$, then $pr\in Qv'$. Apply
+  protection at the later cut.
+* If $vr$ is a suffix of $v'$, then $p'\in Qvr$. Choose
+  $x\in Qv$ with $xr=p'$. Since $x\ne p$, protection at the
+  earlier cut keeps the two trajectories apart.
+
+This includes simultaneous insertions with $r$ empty. In both
+cases separation lasts through the interval end and at least
+$\lfloor B/2\rfloor$ letters beyond it. Thus the insertions
+in this interval have distinct positions there, and (9) and
+(10) apply with $\tau=\beta/3$.
+
+For a label inserted at cut $i$ at $p$, write $w_i$ for the
+prefix at that cut. For **each realization** of $f$ the event
+that its interval-end position is in $Zfb$ is exactly
+$$
+                               p\in Z f w_i .                      \tag{12}
+$$
+Any supplier at cut $i$ different from $p$ would have to
+merge with $p$ during its protection. The converse follows by
+following $p$. This is where the short intervals matter.
+There are $O(K^2)$ labels for which (12) has probability
+below $3/4$, by summing (10). Call those labels exceptional.
+
+For a fixed sample call a label supplied if (12) holds.
+The number of supplied labels minus the number of their distinct
+terminal positions after $wt$ is at most $R-|Zfwt|$. To see
+this, follow the set of positions with at least one supplied
+ancestor. Each new supplied label increases its size by one.
+Each decrease is a rank loss inside the current sampled image.
+This works also when a supplied trajectory meets an unsupplied one.
+
+In each terminal class of nonexceptional labels join one to
+all the others. Each edge has both endpoints supplied with
+probability at least $1/2$, by the union bound. For each sample
+the number of such edges with both endpoints supplied is at
+most the loss just counted. Its expectation is $O(K+|t|/n^2)$
+by (6). The nonexceptional labels therefore lose at most twice
+that bound. Restoring the exceptional labels costs at most their
+number, proving (3).
+
+In fact the same bound counts the first mergers as they occur.
+For nonexceptional labels follow just their occupied positions.
+At each letter join one incoming position to the others in
+each merging fibre, using one nonexceptional ancestor per
+position. These pairs are fixed before sampling. Whenever
+both ancestors were supplied, the two **distinct incoming
+positions** occur in the same sampled image immediately
+before that letter. The stars charge at most the rank drop
+there. Removing exceptional labels can decrease total loss by
+at most their number.
+
+### 4. Applying the miss estimate to actual rank drops
+
+Start from $Qx$ realizing $r(b)$ with $|x|\le b$. Group the
+$j$ attempts into consecutive batches of at most
+$\lfloor\min(B,H)/(3\ell)\rfloor$ attempts. There are
+$O(1+j/h)$ batches. For each batch start with the actual
+current image and no extra labels. At each attempt apply
+[incidence](../research/lem-incidence.md) on the union of the
+current image and the extras, with target $v^{-1}\{p\}$,
+which is nonempty and proper. Choose $|y|\le n$ for which
+the count differs from one and append $yv$ to the whole union.
+
+* At count zero put an extra label at $p$. It is outside the
+  actual image and all earlier extra positions.
+* At count at least two, the actual image loses at least one
+  point. No extra can merge during this batch, by protection
+  at its own insertion against the actual image and at the
+  later insertion for any pair of extras.
+
+At batch end write $d$ for the entire word so far, including
+$x$. The extras remain protected on their union with $Qd$
+through $\lfloor B/2\rfloor$ by the argument in Section 3.
+All are missing from $Qd$. By (9) with empty prepend there
+are $O(1+b/n^2+j/h)$ of them. Discard these extras
+before the next batch. All other attempts have reduced actual
+rank. Summing proves (4), and substitution gives the stated
+consequence since $h\to\infty$.
+
+Using the union in the incidence test is essential. A test
+only on the actual image could report the same absent
+trajectory at several successive cuts.
+
+### 5. Varying the weight of a missed visit
+
+We now prove (1) without assuming (2). We give the dependence
+on the weight explicitly, since fixing it as in
+[Part 13](pr-41.md#renewing-protection-at-successive-cuts)
+would only bound the number of consecutive checks.
+
+Take $s\le c_0 n^2$ with $c_0$ sufficiently small, in particular
+$s\le H/2$. Then $|Qa|\ge R+d(a)$. If $d(a)\ge R/2$, (1)
+holds after decreasing $c_1$. Otherwise $|C(a)|\ge R/2$
+and $e=O(\log n)$ by
+[Part 1, Section 2](pr-41.md#first-passage-below-twice-the-limiting-rank).
+That estimate requires only $s=O(n^2)$ and linearly many
+singleton intersections. In brief, the contractions there
+reach rank at most $R+\alpha n/1024$ in $O(n^2)$ letters.
+The [finite rank estimate](../research/thm-finite-rank-loss.md)
+at a small fixed cubic time then controls the loss from
+$O(n^2\log n)$ to $|u|$ with slope below the chosen price.
+This is the only use of that cost estimate in (1).
+
+There is a common $B=\lfloor\beta n^2\rfloor\le H$ with
+$\beta>0$ fixed for which every $p\in C(a)$ is protected
+on $Qa$. To check uniformity in $s$, take the horizon
+$H'=\lfloor H/2\rfloor$ in
+[unavoidable mass](../research/lem-unavoidable-mass.md).
+The mass-$n$ row uniform on $Z$ has atoms at most $n/R=O(1)$
+through this horizon. The set $a^{-1}\{p\}$ meets every
+image through $H'$ by (6). The multiplier $G$ in
+[protected output](../research/thm-protected-output.md)
+is thus bounded by a fixed $G_0$, and its $D$ is at least
+$H'/2$. Choose $\beta,c_0$ small enough that
+$$
+           s+G_0(2s+2n+B)\le H'/2.
+$$
+This proves the assertion even for the small positive
+quadratic times used here.
+
+Take
+$$
+ \begin{gathered}
+   T=\left\lceil n^2/(\Delta L)\right\rceil,\quad
+   l=T\Delta+2s+n,\quad k=\lfloor B/l\rfloor,\quad
+   \gamma=Pl/n^2,\\
+   \lambda=\frac{d(a)+e+1}{R d_T}.
+ \end{gathered}
+$$
+By reducing $c_0$ further and taking $n$ large, $l\le B/2$,
+$\gamma\le1/10$ and $k\ge B/(2l)$. In particular
+$$
+           R d_T\ \ge\ c_3\min\{n,n^2/(\Delta L)\}                 \tag{13}
+$$
+for a fixed $c_3>0$.
+
+For every $q>1$ with $q\lambda\le1/2$ we have the **uniform**
+bound
+$$
+                         q^k\le 8(1+e).                           \tag{14}
+$$
+Here are the details of the renewal estimate. For any nonnegative
+row $x$ some $|g|\le T\Delta$ sends at most $\lambda x(Q)$
+of its mass outside $C(a)$ after $ga$. For $x\ne0$ use (8)
+with first row $\mathbf1_Z$ and second row $x$ in place of
+$\mathbf1_D$, replacing $|D|$ by $x(Q)$. Append $a$ and test
+$Qa\setminus C(a)$. The first row after the longer word and
+$a$ has at most $d(a)+e+1$ inputs there, since at most $d(a)$
+fibres are involved and the total excess multiplicity is at
+most $e+1$ by (6). Take a suitable realization of the suffix.
+The zero row allows the empty word.
+
+Start with the old set $Z$ and no extra labels. Each round
+first applies such a $ga$ to the current extras with weights
+$q^i$ at age $i$. Extras reaching $C(a)$ take age zero.
+Increase the other ages by one and discard those reaching
+$k$. Then attempt one insertion as in Section 4, using $v=a$
+and a fixed $p\in C(a)$, with the old positions and retained
+extras in the incidence test. New labels have age zero.
+
+An extra stays separate through its $k$-th subsequent check
+since its birth or last visit to $C(a)$. The intervening word
+uses at most $k$ insertion steps and $k$ checks, of total
+length at most $kl\le B$. Against another extra use the
+later of the two recorded cuts. Thus failed insertions cost
+old positions and there are at most $\gamma N$ failures in
+$N$ rounds by (6). At check $j$, at most $e+\gamma j$ extras
+can reach $C(a)$ by (7), since the old set must miss those
+points. If $V_j$ is the retained weight after round $j$
+and $D_j$ the number discarded, then
+$$
+     V_j+q^kD_j\le 1+e+\gamma j+q\lambda V_{j-1},\qquad V_0=0.
+$$
+Iteration bounds $V_N$ by $(1+e+\gamma N)/(1-q\lambda)$.
+Summing bounds $\sum_jD_j$ by $N q^{-k}(1+e+\gamma N)$.
+All successes either survive or are discarded. Hence
+$$
+   (1-\gamma)N\le(1+e+\gamma N)
+                    \left(\frac1{1-q\lambda}+Nq^{-k}\right).
+$$
+Take $N=\lceil q^k\rceil$. The parenthesis is at most four,
+so $(1-5\gamma)N\le4(1+e)$, proving (14).
+
+If $\lambda<1/4$, put $q=1/(2\lambda)$. Taking logarithms
+in (14) and using $e=O(\log n)$ yields
+$$
+ \log(1/(2\lambda))\le O(L/k)
+                         =O(1+sL/n^2).
+$$
+For $\lambda\ge1/4$ the upper bound holds directly. Using (13)
+gives the desired lower bound for $d(a)+e+1$. Its right side
+is at least a constant times $n(\log n)^{-c_2c_0}/L$,
+so $e+1$ can be absorbed. This proves (1). For the fixed
+$\varepsilon$ assertion take $c_\varepsilon\le c_0$ with
+$c_2c_\varepsilon<\varepsilon/2$, and use $\Delta\le n$.
+In particular at every fixed multiple of $n^2/L$ the gap
+is $\Omega(n/L)$, and it is linear there if $\Delta=O(n/L)$.
+
+### 6. From the rank gap to disjoint pairs
+
+Assume (2) again. Let $Y=Qv$ and take $c_\gamma$ small enough
+that $|v|+\lfloor\gamma n^2\rfloor\le H$ and $|v|\le c_0n^2$.
+The $R$ points of $Zv$ are independent through
+$\lfloor\gamma n^2\rfloor$. Their complement in $Y$ covers all
+edges, giving the upper bound in (5).
+
+Delete the endpoints $D$ of a maximum matching on $Y$ and put
+$$
+             X=Zv\setminus D,\qquad W=Y\setminus(Zv\cup D).
+$$
+The union $X\cup W$ is independent through that same horizon.
+Use Section 1 with $\tau=\gamma/2$ to send at least
+$\kappa|W|$ inputs of $W$ into $C$ by one $ga$ if $W$ is
+nonempty. They reach different points missed by $Xga$.
+By (7) and $|vga|\le H$,
+$$
+       \kappa |W|\le e+1+|D|,\qquad
+       |Y|-R\le |D|+(e+1+|D|)/\kappa .
+$$
+Since (2) gives $e=O(\log n)$ by Part 1, (1) absorbs the
+additive term uniformly. This proves (5).
+
+### 7. Repeated absence of one point
+
+Here we return to the general setting without (2). Fix any
+$v$ of length $o(n^2)$ with $|Qv|\ge2$ and a point $p\in Qv$
+protected through $B=\lfloor\beta n^2\rfloor$ for fixed $\beta>0$.
+For the unrestricted application, choose $v,p,\beta$ jointly by
+[quadratic protection](../research/cor-quadratic-protection.md)
+after extraction. That choice also gives $p\in Qzv$ for all
+$|z|\le\lfloor\beta n^2\rfloor$. The counting argument below
+does not need this extra property.
+
+For a word $w$ let $A_{v,p}(w)$ be the maximum number of
+selected cuts satisfying all three conditions below.
+
+* At each selected cut $i$ the prefix $w_i$ ends in $v$.
+* At each such cut $p\notin Qw_i$.
+* For any two selected cuts $i<j$, writing $w_j=w_i r$,
+  one has $pr\ne p$.
+
+The last condition concerns **every pair** of selected cuts.
+Write $\ell=n+|v|$ and $h=n^2/\ell$. For each positive integer
+$j$ there is a word
+$$
+         w=u y_1v\cdots y_jv,\qquad |y_i|\le n,
+         \qquad A_{v,p}(w)\ge (1-P/h)j/2.                         \tag{15}
+$$
+To prove this, start with $Z$ just after $u$ and apply the
+incidence test of Section 4 on the current union at every
+step. Keep all extra trajectories permanently, counting a
+coincidence as one position. Whenever the count is zero insert
+$p$ and select the cut. The actual full image is contained
+in the union, as is the current position of every earlier
+insertion, so all three conditions hold. Let $N$ be the
+number of insertions. Each of the $j-N$ other steps loses
+at least one position. The final union has size at most
+$R+2N-j$ and contains $Qw$, of size at least $R-Pj/h$ by
+(6) on the suffix following $u$. This proves (15).
+
+In fact the **same choices** work for every initial segment.
+Let $N_i$ count the selected cuts in the first $i$ steps,
+$N_0=0$ and $m_0=\lfloor B/\ell\rfloor$. Then
+$$
+             N_i+N_{\max(0,i-m_0)}\ \ge\ (1-P/h)i.                 \tag{16}
+$$
+The insertions in the last $\min(i,m_0)$ steps are still
+distinct and outside the actual image, since each birth
+starts a fresh protection interval. Every later insertion
+uses the same suffix $v$ after the preceding insertion, so
+all earlier positions lie in $Qv$ at that cut. Add
+$N_i-N_{\max(0,i-m_0)}$ to the lower bound $R-Pi/h$ for
+the actual image and compare with $R+2N_i-i$. This proves
+(16). For $i\ell\le\min(B,H)$ all $i$ attempts succeed,
+since the actual image still has size $R$ by (6).
+
+Take $j=\lceil h(1+e)\rceil$. Then $|w|=O((1+e)n^2)=o(n^3)$
+and $A_{v,p}(w)=\Omega(h(1+e))$. Thus an upper bound
+$O(1+e)$ for just these products, for even **one** of the
+choices supplied by quadratic protection on each hypothetical
+cubic sequence, would imply the unrestricted subcubic bound.
+There is no assumption about how many points can be protected
+at once in this reduction.
+
+There is a disjoint family at **every** earlier cut. Write
+$w_{k,i}$ for the segment from cut $k$ to a selected cut
+$i\ge k$. Put
+$$
+            D_{k,i}=w_{k,i}^{-1}\{p\}.
+$$
+For fixed $k$ these sets are pairwise disjoint by the
+no-return condition, and all miss $Qw_k$. Some can be empty.
+For the joint choice from quadratic protection, whenever
+$|v|\le i-k\le B$ the set $D_{k,i}$ meets every image
+through $B-(i-k)$ letters. Indeed $w_{k,i}$ ends in $v$,
+and a prepend within this budget leaves $p$ in the image.
+In particular, for the first $\lfloor\min(B,H)/\ell\rfloor$
+attempts one can take $k=|u|$. This puts a disjoint family
+of required sets outside $Z$ with each set mapped to one
+point by its segment. Moving the cut back by one letter
+pulls all existing sets back by that same letter. A bound
+on how often these sets can become empty would address the
+exceptional labels directly.
+
+Under (2) we can prove
+$$
+                     A_{v,p}(w)=O((1+|w|/n^2)^2)                  \tag{17}
+$$
+for every word. Insert $p$ at the selected cuts. The third
+condition makes all insertions legal. In each short interval
+of Section 3 their end positions are distinct, protected and
+absent from the full image by the second condition and
+protection. Apply (9) with empty prepend and sum. Equivalently
+these are all exceptional insertions in (12), since $Zfw_i$
+is contained in $Qw_i$. This explains why a better estimate
+on pairs of supplied labels alone cannot finish this route.
+The comparison of (15) and (17) gives $h=O(1+e)$, consistent
+with [Part 1](pr-41.md#first-passage-below-twice-the-limiting-rank).
+
+### 8. Restarting the same image on equal-length blocks
+
+Here the construction starts with $Q$ and needs neither (2)
+nor a long initial prefix. The protection horizon may be
+$o(n^2)$.
+
+For a set $X$, a word $t$ and an integer $D$, let $P_X(t,D)$
+consist of all $q\in Xt$ satisfying
+$$
+   q\in Qzt,\qquad qz\notin (Qt\setminus\{q\})z
+                                \quad\text{for every }|z|\le D .
+$$
+Given blocks $t_1,\ldots,t_m$, take $U_0=Q$ and set
+$$
+ \begin{aligned}
+    P_b&=P_X(t_b,D),\qquad U_b=U_{b-1}t_b\cup P_b,\\
+    A&=\sum_{b=1}^m |P_b\setminus U_{b-1}t_b|.
+ \end{aligned}                                                     \tag{18}
+$$
+Only the computation of $P_b$ starts afresh from $X$.
+The set $U_b$ retains all previous trajectories.
+
+**An exact counting identity.** For arbitrary sets $P_b$, the
+following three numbers coincide.
+
+* The count $A$ in (18).
+* The maximum number of marks $(b,q)$ with $q\in P_b$ outside
+  $Qt_1\cdots t_b$, such that no trajectory from a mark passes
+  through a later mark.
+* The minimum number of extra trajectories needed to visit
+  every $(b,q)$ with $q\in P_b$, given all trajectories from
+  $Q$ at time zero. An extra trajectory may start at any block
+  end at any state and must follow all subsequent blocks.
+
+Indeed the additions in (18) are admissible marks and give
+a cover by extra trajectories. In any cover every mark needs
+an extra trajectory, and no such trajectory can visit two
+marks. This proves equality. In particular enlarging the
+prescribed sets can only increase the total count, although
+it may decrease the count at a particular block.
+
+**Claim.** On a subsequence under cubic delay, for some fixed
+$0<\eta<1/8$, one can take $D=n^{2-o(1)}$ and blocks with
+$$
+  |t_b|=L_0=\lfloor n^{2-\eta}\rfloor,\qquad m=O(n^{1-\eta}).
+$$
+For **any** nonempty $Y\subseteq Z$ there is one $|g|\le D$
+such that (18) with $X=Yg$ satisfies
+$$
+        |X|=|Y|,\qquad A\ge |X|\,n^{2\eta-o(1)}.                  \tag{19}
+$$
+In particular $|Y|=\lfloor n^{1-\eta}\rfloor$ gives
+$A\ge n^{1+\eta-o(1)}$. The set $X$ is independent through
+$\lfloor H/2\rfloor$ and $|X|-|Xs|\le 1+P|s|/n^2$ for every
+word $s$. The total length is $O(n^{3-2\eta})$. The number
+of losses $\sum_b(|U_{b-1}|-|U_{b-1}t_b|)=n+A-|U_m|$ is at
+least $A$. Every new point starts with protection against
+the other points then present for at least
+$\lfloor D/L_0\rfloor=n^{\eta-o(1)}$ further blocks.
+
+**Proof.** Use the two protection conclusions from
+[T-POLYNOMIAL-RELATION](../research/thm-polynomial-relation.md)
+on a subsequence. Take $4\eta$ below its exponent $\xi$.
+We have $|v|\le n^{2-4\eta}$ and $p\in Qv$, required and
+protected through $B=n^{2-o(1)}$. Decrease $B$ to at most
+$\lfloor H/2\rfloor$ and put $D=\lfloor B/2\rfloor$.
+Here $|Qv|\ge2$ since $v$ cannot reset. Eventually $L_0\le B/4$.
+
+Start the incidence construction of Section 7 with the full
+set $Q$ and omit $u$. Use $j=\lceil n^{1+2\eta}\rceil$
+steps, appending $y_i v$ at cost at most $2n^{2-4\eta}$ per
+step. Keep all inserted trajectories. For $N$ insertions the
+final size is at most $n+2N-j$, so $N\ge(j-n)/2$.
+Each insertion is outside the actual full image and every
+earlier trajectory at that cut. No step is empty. If $v$ is
+empty, the current union contains $p$ initially and after
+every test, so the empty test word always gives count one.
+
+Pad at the end by fewer than $L_0$ arbitrary letters to form
+the equal blocks above. Assign a birth to the block containing
+its last letter. Omit from consideration births for which the
+final $v$ crosses a block boundary. The copies of $v$ in the
+steps do not overlap, so this costs at most $m=O(n^{1-\eta})$
+births. There remain $\Omega(j)$.
+
+For any remaining birth write its block as $t_b=a v r$,
+with $p$ inserted just after $av$. Mark $q=pr$ at the block
+end. For $|z|\le D$, $p\in Qzav$ by the budget on $za$,
+so $q\in Qzt_b$. Each competitor from $Qt_b$ has a predecessor
+in $Qv$ different from $p$. Protection through $|r|+D$
+gives the other condition defining $P_X$. It also keeps the
+mark outside the full image and all earlier birth trajectories
+at this block end. Indeed at the insertion all those positions
+are in $Qv$ and none equals $p$. Thus marks in one block are
+distinct. A trajectory through any mark cannot pass through
+another mark at a later block end.
+
+Use (8) just once with initial sets $Y,Q$ and
+$T=\lfloor B/(4n)\rfloor$. The same law on $g$ works for
+every block and every mark. Its suffix $f$ has $|f|\le B/4$
+so $q\in Qft_b$. Also $|g t_b|\le H$, making input counts
+from $Y$ equal to hit indicators. Consequently
+$$
+        \Pr(q\in Yg t_b)\ge (|Y|/n)d_T=\Omega(|Y| B/n^3).
+$$
+One realization supplies $\Omega(j |Y| B/n^3)$ marks in total.
+Fix it and use $X=Yg$. The assertions on $X$ follow from (6)
+since restricting to a subset cannot increase rank loss.
+
+Each supplied mark lies in $P_b$ and the supplied marks are
+admissible in the counting identity. This injects them into
+the additions counted by $A$, even if a particular mark is
+already present when its block ends. This proves (19).
+
+The proof works even with a sparsity requirement. Take the
+common linear-size image $Qz_0$ in the last assertion of
+[T-POLYNOMIAL-RELATION](../research/thm-polynomial-relation.md)
+with its original budget. For every marked $q$,
+$$
+            t_b^{-1}\{q\}=(av)^{-1}\{p\}.
+$$
+Indeed no other member of $Qv$ reaches $q$ under $r$. Thus
+$|Qz_0\cap t_b^{-1}\{q\}|\le n^{o(1)}$ uniformly since
+$|a|\le L_0$ is below one eighth of the original budget.
+Restricting $P_b$ to outputs satisfying this common bound
+retains every supplied mark, hence also (19).
+
+Each addition in block $b$ comes from a unique $x\in X$ with
+$xt_b$ equal to the added point. If the same $x$ contributes
+again in block $c>b$, then $x t_b\cdots t_{c-1}\ne x$, since
+its earlier trajectory is still present in $U_{c-1}$. At least
+$A/(2m)$ different inputs contribute at least $A/(2|X|)$ times
+each, by discarding those below the latter threshold.
+
+An upper bound $A\le n^{1+o(1)}$ for (18) just at
+$|X|=\lfloor n^{1-\eta}\rfloor$ on these scales for every
+fixed $\eta$ would suffice for the general subcubic problem.
+A direct estimate uses $U_{b-1}\subseteq Qt_{b-1}$ for $b\ge2$
+and bounds the losses by the first block defect plus the sum
+of rank drops from single blocks to adjacent pairs. This
+counts losses again when starting at each new block and
+gives no such bound.
+
+## Computations
+
+Run the [trajectory check](../scripts/direct_attack/check_trajectory_cover.py)
+from the repository root.
+
+~~~text
+python run.py script scripts/direct_attack/check_trajectory_cover.py
+~~~
+
+It takes all ordered lists of $m$ maps $Q\to Q$, including
+repetitions, and all subsets of the events outside the actual
+prefix images. Events inside those images are already covered
+and never change (18). It compares the recurrence, the largest
+admissible family and the smallest path cover by finite enumeration.
+The expected counts are 2,736 cases at $(n,m)=(2,4)$ and 398,520
+at $(3,3)$ with all three counts equal. No connectivity, reset
+or protection restriction is used in this check.
+
+The existing [rank product checks](../research/calc-rank-product.md)
+test an input to Part 1. The finite checks do not verify the
+asymptotic claims.
+
+## Failed routes and counterexamples
+
+A hit at a terminal point after a merger can come from either
+incoming position. Equation (12) only uses the end of the
+short interval containing the insertion. Protection still
+holds there. Also (3) starts with no labels. An arbitrary
+initial set such as $Z$ need not have the coverage in (10).
+
+There is a precise sufficient improvement for excluding (2).
+If (3) were $O(K)$ at $t$ empty for the same insertion rule,
+start empty and make $3n$ attempts with $v=a$ and a fixed
+$p\in C(a)$. Protection follows as in Section 5. At the
+empty set use the empty test prefix. Otherwise use incidence
+on the occupied set, then append the test and $a$. Each
+attempt inserts one label or loses at least one position.
+The total cost gives $K\le1+3n(n+|a|)/n^2=o(n)$.
+A linear loss bound would leave $3n-o(n)$ positions, impossible.
+The quadratic term in (3) comes solely from summing (10)
+at successive interval ends. At present it permits this run.
+
+## Proposed integration
+
+Section 8 uses only established nodes and the elementary
+counting arguments here. It gives a separate route to the
+general target through the minimum trajectory cover in (18).
+It does not require the rank comparison in (1) or the
+logarithmic cost estimate from PR 41.
+
+Compare (1) with [Part 13](pr-41.md#renewing-protection-at-successive-cuts)
+and (5) with [Part 10](pr-41.md#multiplying-vertex-weights-along-one-word).
+Equations (9)–(12) address the prior gap about the two positions
+immediately before a merger. Removing the quadratic accumulation
+would rule out a linear number of singleton intersections at
+subquadratic length. Even this would give $m\ge2\alpha$, leaving
+the general reset problem for larger ratios.

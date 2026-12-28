@@ -31,6 +31,25 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+Start with the [new draft](../drafts/pr-persistent-images.md).
+[Equal-length blocks](../drafts/pr-persistent-images.md#8-restarting-the-same-image-on-equal-length-blocks)
+give a counting problem without a long initial prefix. Restart
+the same set of $\lfloor n^{1-\eta}\rfloor$ inputs on each block
+and add all missing outputs that are both required and protected.
+Cubic delay forces $n^{1+\eta-o(1)}$ or more additions on
+$O(n^{1-\eta})$ blocks for some fixed $\eta>0$. Bound the
+total by $n^{1+o(1)}$ on the scales of (18)–(19) to exclude this.
+
+On any hypothetical cubic sequence a short word $v$ has a
+protected point $p$. Along one longer word there must be many
+cuts ending in $v$ where $p$ is absent and no segment between
+selected cuts sends $p$ back to itself.
+[Section 7](../drafts/pr-persistent-images.md#7-repeated-absence-of-one-point)
+specifies the length and the required number of cuts. An upper
+bound linear in the number of quadratic intervals for those
+products would suffice. Even with linearly many unique
+representatives the present estimate is quadratic in that number.
+
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
 product of short fibres. Under cubic delay, any list of
@@ -62,14 +81,18 @@ The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-
 uses a law chosen before the targets. Given a linear supply
 of unique representatives after a subquadratic word, the loss
 of persistent outputs along any word $t$ is $O(|t|/n^2)$.
-It remains to control mergers across different times of entry.
+[Charging at the time of insertion](../drafts/pr-persistent-images.md#3-charging-at-the-time-of-insertion)
+now bounds losses across $K$ quadratic intervals by $O(K^2)$
+for protected insertions starting from no labels.
 
 The draft on [successive protected visits](../drafts/pr-41.md#renewing-protection-at-successive-cuts)
 keeps the old image and records the last time each extra
 label visited a protected point. It gives a necessary rank
 gap of order $n/\log\log n$ through $c n^2/\log\log n$.
-The gap is measured from the finite fixed-price rank and is
-still sublinear.
+[Varying the weight](../drafts/pr-persistent-images.md#5-varying-the-weight-of-a-missed-visit)
+gives a gap of at least $n/(\log n)^{o(1)}$ from the finite
+fixed-price rank through every subquadratic time. This still
+allows equality of the limiting densities.
 
 The draft on [clique weights at quadratic length](../drafts/pr-41.md#transporting-clique-weights-through-quadratic-time)
 uses periodic returns to a sparse image. It transports clique

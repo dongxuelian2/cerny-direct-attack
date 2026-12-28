@@ -87,8 +87,11 @@ The [common suffix argument](../drafts/pr-41.md#required-pairs-after-a-common-su
 proposes $b_*\ge3\alpha$ for every state diameter. The separate
 [matching argument](../drafts/pr-41.md#multiplying-vertex-weights-along-one-word)
 proposes a gap of $n^{1-o(1)}$ between every subquadratic rank
-and the finite fixed-price rank. This still permits equality of
-the two limiting densities.
+and the finite fixed-price rank. The [new draft](../drafts/pr-persistent-images.md#5-varying-the-weight-of-a-missed-visit)
+raises the lower bound to $n/(\log n)^{o(1)}$. Under a linear
+supply of unique representatives it also compares [matching size
+and rank surplus](../drafts/pr-persistent-images.md#6-from-the-rank-gap-to-disjoint-pairs).
+The lower bound still permits equality of the two limiting densities.
 
 The draft [comparison of two images](../drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points)
 uses a short common continuation, then tests only the symmetric
