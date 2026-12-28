@@ -189,6 +189,12 @@ losses after protection expires.
     one capacity difference. At equality of the limiting
     ratio three, almost every set by weight has exactly
     three representatives after the indicated restriction.
+24. [Section 47](drafts/pr-persistent-images.md#47-sparse-merger-graphs-on-nested-images)
+    combines degree reduction and repeated matchings on
+    nested images. It needs only a large independent set.
+    In (138) both the time and the cost of the image have
+    a power separation from the relevant endpoints when
+    the prescribed length is a power below the horizon.
 
 <a id="resume-here--27-december-2026"></a>
 

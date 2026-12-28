@@ -223,6 +223,12 @@ occupied positions. For short rounds the extra factor in
 applies the weighted comparison to every optimal dual cover
 when the change of capacity is small. It permits a common
 shift and discards points of high load before counting.
+[Section 47](#47-sparse-merger-graphs-on-nested-images)
+uses only a linear independent set. Among sufficiently
+separated intervals all but a bounded number admit nested
+images of small maximum merger degree. Equation (138)
+gives a quantitative version with an arbitrary prescribed
+suffix, independent of the diameter.
 
 ## Proof in progress
 
@@ -4297,6 +4303,203 @@ deficit below three in the weighted cardinality sum
 up to a factor of three. The total excess above three
 is then $o(n)$ by the load bound on $X$. The set $X$
 does not depend on either prescribed map.
+
+### 47. Sparse merger graphs on nested images
+
+Here we dispense with compulsory sets altogether. The
+argument combines the degree reduction of Section 29 with
+the matching proof of [T-SMALL-CORANK](../research/thm-small-corank.md).
+The images for the different degree estimates can have
+different ranks. We use a minimum over roots **outside**
+as well as inside the current image.
+
+Take a complete strongly connected automaton with $n\ge2$.
+Let $Z$ be independent through $H$, $|Z|\ge\rho n$ with
+$0<\rho\le1$. There are $C,m$ depending only on $\rho$
+with the following property. Take any finite list of
+integer time intervals with
+$$
+ \begin{gathered}
+      n\le a_i<b_i\le H,\qquad b_i\le a_{i+1},\\
+      b_i/a_i\ \ge\ M_i\exp\big(C\log^2(2g_i)\big),
+                      \qquad M_i\ge1,\quad g_i\ge2 .              \tag{133}
+ \end{gathered}
+$$
+Start at any $d_0$ of length at most $a_1$. There are
+successive prepends giving $d_i$ ending in $d_{i-1}$,
+$Y_i=Qd_i$, such that
+$$
+   a_i+|d_i|\le b_i/(8M_i),\qquad
+   \max_{x\in Y_i}|Y_i\cap N_{\lfloor b_i/4\rfloor}(x)|
+                           \le n/g_i                              \tag{134}
+$$
+with at most $m$ exceptions to the **degree** inequality.
+Here $N_t$ denotes actual merger neighbours as in Section 9.
+The length bound holds at every index.
+
+**One interval.** Temporarily omit the index and fix
+$0<\varepsilon<1/10$ to be chosen in terms of $\rho$.
+For any integers $s,t\ge0$ write
+$$
+          A(s,t)=\min_{|w|\le s,\ x\in Q}|Qw\cap N_t(x)|.
+$$
+Take $F=\lceil64g/\varepsilon\rceil$,
+$J=1+\lceil\log(2g)/\log(1+\varepsilon)\rceil$ and
+$$
+      s_j=aF^j,\qquad
+      t_j=\lfloor b/2\rfloor-2\sum_{\nu=1}^j s_\nu
+                         \qquad(0\le j\le J).
+$$
+Choose $C$ so large that $128Mg s_J\le b$, possible
+since $\log(128g F^J)=O_\varepsilon(\log^2(2g))$.
+In particular $t_J\ge b/3$.
+
+For a word $w$ and root $p$ attaining $A(s,t)$, take any
+$x\in Qd$. Prepend $wr$, where $|r|\le n$ routes $p$
+to a preimage of $x$ under $d$. Then
+$$
+       |Qwrd\cap N_{t-|rd|}(x)|\le A(s,t)
+                             \qquad(|rd|\le t).                   \tag{135}
+$$
+Each neighbour lifts to a different neighbour of $p$
+in $Qw$ by concatenating $rd$ with its merger. The
+image is nested and $x$ need not survive.
+
+Start $d$ at the preceding word, of length at most $a$.
+If $A(s_J,t_J)\le n/(2g)$, use (135) whenever a current
+vertex has more than $n/g$ neighbours in the image at time
+$\lfloor b/4\rfloor$. Each step removes more than $n/(2g)$
+points and costs at most $2s_J$. Thus there are at most
+$2g$ steps. The bound $|d|\le a+4g s_J$ verifies
+$|rd|+\lfloor b/4\rfloor\le t_J$ throughout by induction
+and gives (134).
+
+Otherwise $A(s_j,t_j)$ decreases from at most $n$ to
+more than $n/(2g)$. For some $j<J$ we have
+$$
+         A(s_j,t_j)\le(1+\varepsilon)D,\qquad
+         D=A(s_{j+1},t_{j+1})>n/(2g).
+$$
+Put $S=s_{j+1}$ and $t=t_{j+1}$. Use (135) with
+$s_j,t_j$ whenever a current vertex has more than
+$(1+2\varepsilon)D$ neighbours at time $t+S$.
+Each step removes more than $\varepsilon D$ points
+and costs at most $2s_j$. The total bound
+$$
+             |d|\le a+2s_j n/(\varepsilon D)\le S/4
+$$
+verifies $|rd|\le S$ for the route in each step and
+$t+S+|rd|\le t_j$. This also gives the length in (134).
+Writing $Y=Qd$, we have obtained
+$$
+ \begin{aligned}
+       \max_{x\in Y}|Y\cap N_{t+S}(x)|&\le(1+2\varepsilon)D,\\
+       \min_{x\in Q}|Yw\cap N_t(x)|&\ge D
+                                      \qquad(|w|\le S/2).
+ \end{aligned}                                                     \tag{136}
+$$
+The last line uses $|dw|\le S$. Call this second outcome
+a regular interval.
+
+**Why only boundedly many regular intervals occur.** Choose
+$h$ with $2^h\rho>2$. Set $u_0=0$ and
+$u_{k+1}=4u_k+8\varepsilon$ for $0\le k<h$, and choose
+$\varepsilon$ small enough that $u_h+2\varepsilon\le\rho/16$.
+If there are at least $h\lceil16/\rho\rceil$ regular
+intervals, divide that many in order into groups of $h$,
+ignoring all intervening intervals of the first kind.
+The images are nested even across these gaps. The total
+drop from first to last in the groups is at most $n$.
+Choose a group with drop at most $\rho n/16$ and relabel
+its indices $1,\dots,h$.
+
+Work now on the single set $Y=Y_h$. Write $G_i$ for
+the merger graph at time $t_i+S_i$ on $Y_i$, using
+the parameters of (136) for regular interval $i$.
+If $x,y\in Y$ merge by a word $w$ of length at most
+$t_i$ and $j>i$, then
+$$
+          |N_{G_j}(x)\mathbin{\triangle}N_{G_j}(y)|
+                                          \le4\varepsilon D_j.    \tag{137}
+$$
+Indeed $|w|\le b_i\le a_j\le S_j/2$. In $Y_jw$ the
+common output has at least $D_j$ neighbours by (136).
+Lift one preimage per neighbour to $Y_j$, obtaining
+$D_j$ common neighbours in $G_j$. Use the upper bound
+in (136). Restricting both neighbourhoods to $Y$ can
+only decrease their symmetric difference.
+
+For $U,V\subseteq Y$ let $P_j(U,V)$ be the ordered edge
+count from $U$ to $V$ in $G_j$. Start with $B_0=Z d_h$,
+of size at least $\rho n$. It has no internal edges in
+any of the $G_j$, since $|d_h|+t_j+S_j\le H$. At step
+$i$ write $B=B_{i-1}\subseteq Y$ and assume
+$$
+                 P_j(B,B)\le u_{i-1}nD_j
+                                         \qquad(i\le j\le h).
+$$
+Match from $B$ to $Y_i\setminus B$ at time $t_i$.
+For $X\subseteq B$ its outside neighbourhood has size at least
+$$
+            \frac{|X|D_i-P_i(B,B)}{(1+2\varepsilon)D_i}
+                      \ge |X|-(u_{i-1}+2\varepsilon)n
+$$
+by (136). Hall's theorem with this deficiency gives a
+matching missing at most $(u_{i-1}+2\varepsilon)n$
+vertices of $B$. Discard edges whose second endpoint
+lies outside $Y$. This costs at most $\rho n/16$ edges
+by the choice of the group.
+
+Let $V$ be the remaining second endpoints and $B_i=B\cup V$.
+For $j>i$ substitute the matched parents of $V$ in each
+ordered edge count. By (137) and injectivity, replacing
+one argument costs at most $4\varepsilon |V|D_j$.
+In particular
+$$
+ \begin{aligned}
+     P_j(B,V)&\le P_j(B,B)+4\varepsilon |V|D_j,\\
+     P_j(V,V)&\le P_j(B,B)+8\varepsilon |V|D_j .
+ \end{aligned}
+$$
+The direct sum of these bounds gives
+$P_j(B_i,B_i)\le4P_j(B,B)+16\varepsilon |V|D_j$.
+Since $|V|\le |B|$ and $B,V$ are disjoint, $|V|\le n/2$.
+This proves the induction bound with $u_i$. On the other
+hand $|B_i|\ge2|B|-\rho n/8$. After $h$ steps
+$|B_h|\ge(7/8)2^h\rho n>n$, a contradiction. This proves
+(134) with $m=h\lceil16/\rho\rceil-1$.
+
+**A single scale chosen in a prescribed range.**
+For $n\le a\le H$ with $H/a$ tending to infinity, fix
+any word $d_0$ of length at most $a$. There exist
+$\delta,c>0$ depending only on $\rho$, a word $d$ ending
+in $d_0$ and an integer $T$ such that
+$$
+ \begin{aligned}
+      4T&\le H,\qquad
+      a+|d|\le T(a/H)^\delta,\\
+      \max_{x\in Qd}|Qd\cap N_T(x)|
+                        &\le n\exp(-c\sqrt{\log(H/a)}).           \tag{138}
+ \end{aligned}
+$$
+Use $m+1$ intervals between successive integer parts of
+$a(H/a)^{i/(m+1)}$ for $i=0,\ldots,m+1$. Take
+$M_i=(H/a)^{1/(3(m+1))}$ and
+$g_i=\exp(c\sqrt{\log(H/a)})$ with $c$ small enough.
+Equation (133) holds eventually. Take $T=\lfloor b_i/4\rfloor$
+at any successful index. The constants leave room for
+rounding. In particular on a hypothetical cubic sequence
+one can prescribe a suffix of length at most $n^{2-\xi}$
+for fixed $0<\xi\le1$, and obtain $|d|/T\le n^{-\delta'}$
+and maximum degree at most $n\exp(-c'\sqrt{\log n})$
+with fixed $\delta',c'>0$. Take $a=\lfloor n^{2-\xi}\rfloor$
+and the independent set from (6).
+
+The bound concerns every **neighbour** of every point
+in the chosen image. It allows the witnesses for those
+neighbours to be different words. The time $T$ is selected
+inside the range. The estimate does not assert sparsity
+on the full state set or at a prescribed fraction of $H$.
 
 ## Computations
 
