@@ -244,10 +244,14 @@ uses entropy to keep disjoint triples on a list of
 extensions with a bound on the total length. The list
 may be chosen after the fractional matching.
 [Section 51](#51-simultaneous-isolation-needs-constraints-of-growing-size)
-counts which points can be isolated by the same prepend.
-With a linear selector, for every $2\le k\le c n$ there
-must be $\Omega(n/k)$ disjoint sets for which all subsets
-of size at most $k$ pass but the full set fails.
+counts which points can be isolated by the same prepend
+under the finite budget condition (150).
+[Sections 52–53](#52-one-row-for-all-short-words-and-all-changes-of-weights)
+give one independent set $S$ on a cubic sequence.
+Every word $w$ through a fixed small quadratic budget
+leaves at most $o(|w|/n)$ isolated points of $Qw$ outside
+$Sw$, uniformly. Equation (155) matches arbitrary
+independent sets into the same translates.
 
 ## Proof in progress
 
@@ -4931,9 +4935,9 @@ Here we study a single selector with parameters $v,p,B$ as in
 $|Qv|\ge2$. Write $P_v=v^{-1}\{p\}$. We count **sets of
 points that can be isolated together** by one prepend. Even
 if every pair in a set can be isolated together, the whole
-set may fail this requirement. In fact with a linear selector
-there must be obstructions at every scale up to a fixed
-positive fraction of $n$.
+set may fail this requirement. We give a finite sufficient
+condition for such obstructions with a prescribed lower
+bound on their size.
 
 Use integer budgets and put
 $$
@@ -5058,25 +5062,217 @@ of $W$. The numerator $Z_{i+s}$ can only decrease. Thus
 the ratio on every restricted ground set is at most $n/k$
 and the rest of the proof applies unchanged.
 
-For $B=\Theta(n^2)$ and $|v|=O(n)$ we have $J=\Theta(n)$
-and $D=O(1)$. For every $2\le k\le c n$ with sufficiently
-small fixed $c>0$, (150) permits
-$s=\lfloor c_1\log(n/k)\rfloor\ge1$ and gives
-$\Omega(n/k)$ disjoint sets. By decreasing $c_1$ and $c$,
-(153) also permits $w=c_1\log(n/k)$. This gives
-$\lfloor w/(D(k-1))\rfloor+1$ disjoint sets on one common
-interval. At $k=2$ every pair can be isolated by a prepend
-of the initial budget, while the whole set cannot be
-isolated even with $\Omega(n\log n)$ more letters.
-
-The scope extends to $B=\Theta(n^2)$ and
-$b=o(n\log n/\log\log n)$. Here
+There are at least $\lfloor w/(D(k-1))\rfloor+1$ disjoint
+sets on this common interval. For instance, if
+$B=\Theta(n^2)$ and $b=o(n\log n/\log\log n)$, then
 $(n/J)\log(1+4n/J)=o(\log n)$, so every fixed
 $0<\eta<1$ permits $k\le n^{1-\eta}$ and $s\to\infty$.
-The general selector supplied by (AA13) can cost much
-more. Even for a linear selector, the argument gives
-necessary obstructions to simultaneous isolation. Excluding
-them by the action of the letters remains open.
+At $k=2$ this gives sets on which every pair passes the
+initial test of feasibility but the full set fails even
+after allowing $(s-1)b$ further letters. These estimates
+are conditional on the parameters. In particular
+[Su, Corollary 2](https://hexagonmath.org/pdf/2612.08622v1#page=2)
+already excludes $b=O(n)$ with quadratic protection,
+even without cubic delay. The selector in (32) can cost
+too much for (150).
+
+### 52. One row for all short words and all changes of weights
+
+Here we return to the general case. We need an output on
+some $Qv$ with $|v|=o(n^2)$ isolated there through
+$\lfloor\beta n^2\rfloor$, for fixed $\beta>0$. On a cubic
+sequence use (32). We do not need that output to be required.
+
+We use the clique inequalities of
+[L-FRACTIONAL-CLIQUES](../research/lem-fractional-cliques.md)
+and the lifting argument of Section 37. The operations on
+sets are related to the transfers in
+[Su, Sections 3–4](https://hexagonmath.org/pdf/2612.08622v1#page=3).
+The change of weights below need only pass a test on the
+current row. It can decrease its mass and can depend on
+everything done so far.
+
+Fix $0<\delta<\beta/12$, $M=\lfloor\delta n^2\rfloor$.
+Take either real weights in $[0,1]$ or weights in
+$\{0,1/r,\ldots,1\}$ for some positive integer $r$. The
+choice, including $r$, may depend on $n$. A row is admissible
+at time $l$ if its mass on every clique of the graph of
+pairs mergeable through $l$ is at most one. Write $a(l)$
+for the maximum total mass with the chosen weights.
+
+There is a row $z$ admissible at $M$, of mass at least
+$a(3M)$, and a number $\varepsilon_n\to0$ such that the
+following holds for **every** finite sequence starting at
+$z$ and using at most $M/2$ letters in total.
+
+* A word moves the current weights by the ordinary action.
+* At no letter cost one can change a row $y$ to $y'$ with
+  weights in the chosen range. For each point $x$ with
+  $y'_x>y_x$, every clique through $x$ at time $4M$ must
+  have $y'$-mass at most one.
+
+If $z'$ is the final row and $l$ the number of letters,
+then
+$$
+                        z'(Q)-z(Q)\le\varepsilon_n l/n .           \tag{154}
+$$
+All rows in the sequence remain admissible at
+$\lfloor M/2\rfloor$. For fixed denominator and bounded
+$l/n$ even one unit of net increase is impossible for
+large $n$. No bound is needed on the number of changes.
+
+**A sparse initial image.** Put $b=n+|v|$ and minimize
+$|d|+\lceil\sqrt b\rceil |Qd|$. Then $|d|=o(n^2)$.
+On $Y=Qd$ each point has at most $\sqrt b$ neighbours
+through $5M$. Indeed prepend $v$ followed by a route
+taking the isolated output to a preimage of that point
+under $d$. All its neighbours disappear by isolation since
+$n+|d|+5M\le\lfloor\beta n^2\rfloor$. The price comparison
+bounds their number by $b/\lceil\sqrt b\rceil$.
+Consequently every $Yf$ for $|f|\le M$ has $o(n^2)$ edges
+through $4M$, uniformly, by lifting one point per output.
+
+**Bounding the total possible gain.** First work on a
+subsequence where $a(\lfloor t n^2\rfloor)/n$ has a
+monotone limit $A(t)$ at continuity points. Fix a continuity
+point $2\delta<t<3\delta$ and $T=\lfloor t n^2\rfloor$.
+Push an optimizer at $T+|d|$ through $d$ to obtain $z_0$
+supported on $Y$ and admissible at $T$. Every clique pulls
+back to a clique on the longer budget. In particular
+$z_0(Q)/n\to A(t)$ and $z_0(Q)\ge a(3M)$ eventually.
+
+Consider all sequences from $z_0$ of length in letters
+at most $M$. After paying $l$ letters the row is admissible
+at $T-l$. For a change of weights, any violated inequality
+would have to involve an increased coordinate. For a word,
+use the pullback rule. These observations also ensure
+that no coordinate leaves the chosen range on a word step.
+
+Fix any continuity point $s$ with $0<s<t$. Let $w$ be
+the concatenation of the actual words in such a sequence.
+Apply (106) to $Y,w,s,t$. For the resulting $D\subseteq Yw$
+of size $o(n)$, **the entire final row** after deleting $D$
+is admissible at $\lfloor s n^2\rfloor$, even though new
+mass may now occur outside $Yw$.
+
+To check this take a final clique $C$ avoiding $D$.
+At each step use its preimage under the remaining word.
+Every pair in a preimage can merge within
+$\lfloor s n^2\rfloor+M\le4M$ letters, by first applying
+the remaining word. Moving a row by a word
+preserves its reading on the corresponding preimages.
+If any change increases a coordinate in the then current
+preimage, the last such change bounds the reading by one,
+and it can only decrease afterwards. Otherwise the final
+reading is bounded by $z_0(w^{-1}C)$. The set $C\cap Yw$
+is a clique disjoint from $D$ and (106) says that its
+preimage on $Y$ is a clique at $T$. This gives the bound
+in the remaining case.
+
+Thus the largest final mass is at most
+$a(\lfloor s n^2\rfloor)+o(n)$, uniformly over all such
+sequences, since each deleted coordinate costs at most
+one. Let $s$ increase to $t$ through continuity points.
+The supremum $g$ of the gain over $z_0$ satisfies $g=o(n)$.
+
+**Choosing the starting row.** Maximize final mass minus
+$\lambda$ times total letter length on the same domain,
+where $\lambda=4(g+1)/M$. A maximum exists also with real
+weights. Consecutive changes can be combined into one.
+If a coordinate finishes higher than it started, use the
+last increase of any coordinate in each clique containing
+it. Thus there is at most one change per cut. The conditions
+on two consecutive rows are closed, since for each clique
+and point either the coordinate did not increase or the
+new clique mass is at most one. There are finitely many
+words after identifying letters with equal actions.
+
+Comparison with the starting row shows that the maximizing
+sequence costs at most $M/4$ letters. Denote its final row
+by $z$. It is admissible at $M$ and has the asserted mass.
+Appending any sequence of cost $l\le M/2$ gives (154) with
+$\varepsilon_n=n\lambda=o(1)$. This proves the conclusion
+on the extracted subsequence. An infinite subsequence on
+which the least possible coefficient stayed bounded away
+from zero would permit the same extraction and contradiction.
+Thus the assertion holds on the full sequence.
+
+### 53. A matching into every short translate
+
+Use Section 52 with $r=1$, writing $S$ for the support of
+$z$. Then $S$ is independent through $M$ and
+$|S|\ge a(3M)$, now the integral independence number.
+In particular $|S|\ge R$ in (6) if $3M\le H$.
+Write $N[A]$ for the closed neighbourhood of $A$ through
+$4M$. For every word $w$ of length $l\le M/2$ and every
+$A\subseteq Q$ independent through $4M$,
+$$
+                  |A|-|Sw\cap N[A]|\le\varepsilon_n l/n .         \tag{155}
+$$
+Indeed $w$ is injective on $S$. Delete $Sw\cap N[A]$
+and add $A$. This is a valid change of weights. Applying
+the inequality to all subsets of $A$, Hall's theorem
+matches all but at most $\lfloor\varepsilon_n l/n\rfloor$
+points of $A$ to different points of $Sw$ at merger
+distance at most $4M$. The **same** $S$ works for every
+word and every set $A$. For $l=O(n)$ there is no deficit.
+The statement also holds with $Sw$ replaced by the result
+of any sequence of the same total cost **and no net loss**
+from $S$, by appending the same change in (154).
+
+In particular if $I$ consists of points isolated on $Qw$
+through $4M$, then
+$$
+                          |I\setminus Sw|\le\varepsilon_n l/n .    \tag{156}
+$$
+This compares a fixed set with all the isolated outputs
+at once. If $w$ has length bounded by a fixed multiple
+of $n$, (156) and the incidence lemma also recover the
+exclusion of an isolated output when $|Qw|\ge2$.
+Indeed take any such point $p$ and apply (155) to $A=\{p\}$
+and each word $uw$, $|u|\le n$. All $Suw$ must hit $p$,
+and $uw$ is injective on $S$. The indicator of $S$ reads
+one on all inverses of $w^{-1}\{p\}$ through $n$,
+a contradiction. The exclusion itself already follows
+from [Su, Corollary 2](https://hexagonmath.org/pdf/2612.08622v1#page=2).
+
+There is a bound for an entire list of cuts of one word.
+Move $S$ along a word of length $l\le M/2$. At any cuts
+ending in a suffix $v_i$, add any missing outputs isolated
+on $Qv_i$ through $5M$. The total number of additions is
+at most $\lfloor\varepsilon_n l/n\rfloor$. At the current
+cut all previous trajectories belong to $Qv_i$ if each
+chosen suffix starts at or after the previous insertion
+cut. More generally they may lie outside $Qv_i$. To see
+that an addition is still valid, let $x$ be a former
+addition at a cut ending in $v_j$, followed by segment
+$f$ to the current cut. If $v_i$ is a suffix of $v_j f$,
+then $xf\in Qv_i$. Otherwise $v_j f$ is a suffix of $v_i$,
+and any new point in $Qv_i$ has a preimage in $Qv_j$
+under $f$. Isolation through $5M$ at the earlier cut
+gives at least $4M$ remaining separation from a different
+output. This is the suffix comparison in Section 3.
+Thus each insertion is a valid change and no moving
+step loses a point. Now use (154). Under the first
+ordering $4M$ suffices throughout.
+
+For a local expansion statement let $A\ne\varnothing$
+be independent through $4M$. If $l=|v|+n\le M/2$,
+$\varepsilon_n l<n$ and $v^{-1}N[A]$ is nonempty and
+proper, then for some $|u|\le n$ we have
+$$
+                       |Suv\cap N[A]|\ \ge\ |A|+1 .               \tag{157}
+$$
+Otherwise the counts through $n$ would all be $|A|$ by
+(155). The row $\mathbf1_S/|A|$ would contradict the
+incidence lemma. These representatives are independent through
+$\lfloor M/2\rfloor$ because they lie in $Suv$.
+
+The factor $l/n$ in (154) still allows an unbounded
+number of misses at the selector lengths in (32).
+To rule out a cubic sequence by (156) it would suffice
+to get a deficit strictly below one just for the words
+$uv$ with $|u|\le n$ and one such $v$.
 
 ## Computations
 

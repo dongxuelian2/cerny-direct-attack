@@ -216,11 +216,18 @@ losses after protection expires.
     counts single additions to a set whose subsets through
     size $k$ can be isolated separately. The multiplicity
     in (152) is at most $k$ for a newly admitted set.
-    Under a linear selector, obstructions (151) occur
-    throughout $2\le k\le c n$. Compare the different
-    prepends witnessing the proper subsets of a minimal
-    obstruction. The common interval in (153) has a
-    separate packing bound.
+    Use the finite hypothesis (150). Linear selectors
+    with quadratic protection are already excluded by
+    [Su, Corollary 2](https://hexagonmath.org/pdf/2612.08622v1#page=2).
+29. [Sections 52–53](drafts/pr-persistent-images.md#52-one-row-for-all-short-words-and-all-changes-of-weights)
+    charge all net gains from changes of weights along
+    a single word at price $o(1/n)$ per letter. Check
+    the last increase on the preimage of each final
+    clique, then (106) for the untouched cliques.
+    Equation (155) gives simultaneous matchings into
+    translates of one set. A deficit below one in
+    (156) for all $uv$, $|u|\le n$, at the selector
+    of (32) would suffice.
 
 <a id="resume-here--27-december-2026"></a>
 
