@@ -118,8 +118,11 @@ length at most $a$ can be extended on the left to $d$
 such that $Qd$ has maximum merger degree at most
 $n\exp(-c\sqrt{\log(H/a)})$ through a time $T$ with
 $a+|d|\le T(a/H)^\delta$ and $4T\le H$. This selects
-the time $T$. It leaves open how to bound the cost of
-pair paths outside the selected image.
+the time $T$. For $H=\Omega(n^2)$ a [second choice of
+intervals](../drafts/pr-persistent-images.md#48-comparing-the-number-of-pairs-with-the-selected-time)
+makes the number of fast pairs $o(T)$. This forces
+long excursions even for a growing number of images.
+The cost outside those images remains open.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each

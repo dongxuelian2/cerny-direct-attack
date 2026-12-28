@@ -229,6 +229,11 @@ separated intervals all but a bounded number admit nested
 images of small maximum merger degree. Equation (138)
 gives a quantitative version with an arbitrary prescribed
 suffix, independent of the diameter.
+[Section 48](#48-comparing-the-number-of-pairs-with-the-selected-time)
+selects the intervals backwards to make the number of
+fast pairs negligible relative to the selected time.
+This forces long gaps between visits to any prescribed
+list of a growing number of images.
 
 ## Proof in progress
 
@@ -4500,6 +4505,87 @@ in the chosen image. It allows the witnesses for those
 neighbours to be different words. The time $T$ is selected
 inside the range. The estimate does not assert sparsity
 on the full state set or at a prescribed fraction of $H$.
+
+### 48. Comparing the number of pairs with the selected time
+
+In (138) the degree saving may be much smaller than $H/T$.
+Choosing the intervals in reverse order addresses this.
+Retain the hypotheses of Section 47 with $H\ge\gamma n^2$
+for fixed $\gamma>0$, $n\le a=o(H)$, $|d_0|\le a$.
+Let $L=\log(H/a)$ and fix any $p>1$. For some $c>0$
+depending only on $\rho,p$, one can choose $d$ ending in
+$d_0$ and $T$ with $f=H/T$ such that
+$$
+ \begin{gathered}
+        L^c\le\log f\le 2\sqrt L,\qquad Y=Qd,\qquad
+        D=\max_{x\in Y}|Y\cap N_T(x)|,\\
+        \frac{a+|d|}{T}+\frac{D}{n}
+                        \le \exp\big(-(\log f)^p/2\big).          \tag{139}
+ \end{gathered}
+$$
+In particular $nD=o(T)$, with room for any fixed power
+of $f$. This compares with the qualitative sparse interval
+in [L-STABLE-OBSTRUCTION](../research/lem-stable-obstruction.md).
+Here we obtain rates in $H/a$ and may prescribe the suffix.
+
+Indeed take $k=m+1$ from Section 47, $u=2p+1$ and
+$c=1/(2u^k)$. Start with $\lambda_0=L^c$ and set
+$\lambda_{j+1}=\lambda_j^u$ through $\lambda_k=\sqrt L$.
+Take $b^{(j)}=\lfloor H\exp(-\lambda_j)\rfloor$.
+Use the $k$ intervals $[b^{(j+1)},b^{(j)}]$ in increasing
+time order, with
+$$
+                        M_j=g_j=\exp(\lambda_j^p).
+$$
+They start above $a$, and (133) holds since the logarithm
+of its right side is $O(\lambda_j^{2p})$ whereas the
+logarithm of the ratio of the two endpoints is asymptotic to
+$\lambda_j^u$. At a successful index take $T=\lfloor
+b^{(j)}/4\rfloor$. Then $\log f=\lambda_j+\log 4+o(1)$
+and (134) gives (139). Also $n^2/T\le f/\gamma$.
+
+**Paths through several images.** Put
+$K=\lfloor\exp((\log f)^p/10)\rfloor$. Fix at most $K$
+words $r_i$ of length at most $T/4$, including the empty
+word. Count a visit when either condition holds.
+
+* both states in one $Yr_i$,
+* at least one state in an arbitrary fixed set $U$ of size
+  at most $n/K^3$.
+
+As in [T-SHORT-RETURNS](../research/thm-short-returns.md)
+allow an arc of cost at most $K$ between such positions
+and a last arc to coincidence anywhere. For large $n$
+**no pair in $Z d$ can reach coincidence** by this rule.
+The choices of $r_i$ and $U$ are unrestricted within the
+bounds and can depend on the automaton and the path.
+
+Indeed the number of allowed pairs with merger time at
+most $T/2$ is at most
+$$
+                     N=K nD/2+n|U|.
+$$
+For $Yr_i$ choose one lift per state in $Y$. Each pair
+lifts to a distinct pair mergeable through $T$.
+By (139), $K(N+1)=o(T)$, using also $f/K\to0$.
+For the additive term use $\log K=O(\lambda_{k-1}^p)
+=O(L^{p/(2u)})=o(L)$ and $\log T\ge L-2\sqrt L$.
+A shortest path in number of arcs has distinct starting
+pairs. If it uses more than $\lfloor N\rfloor$ arcs,
+its last $\lfloor N\rfloor+1$ starting pairs all have
+merger time at most $K(N+1)<T/2$, impossible. A shorter
+path also costs less than $T/2$, contradicting independence
+through $H$ after including $d$.
+
+Consequently on **every** word merging a pair of $Z d$
+there is a stretch of at least $K$ consecutive cuts before
+the first merger at which both states avoid $U$ and no
+one $Yr_i$ contains the pair. Otherwise consecutive visits,
+including the initial cut and the terminal arc to coincidence,
+would give the forbidden path. For $a\le n^{2-\xi}$,
+$0<\xi\le1$, we can take $K\ge\exp((\log n)^{c'})$
+for some fixed $c'>0$. The argument gives no bound yet on
+the number of pairs in such stretches outside the images.
 
 ## Computations
 

@@ -195,6 +195,12 @@ losses after protection expires.
     In (138) both the time and the cost of the image have
     a power separation from the relevant endpoints when
     the prescribed length is a power below the horizon.
+25. [Section 48](drafts/pr-persistent-images.md#48-comparing-the-number-of-pairs-with-the-selected-time)
+    uses unequal intervals to give $nD=o(T)$ in (139).
+    Every path merging a pair from $Z d$ has to leave
+    the pairs covered by any $K$ short images and the
+    pairs touching a small prescribed set, for at least
+    $K$ consecutive cuts.
 
 <a id="resume-here--27-december-2026"></a>
 
