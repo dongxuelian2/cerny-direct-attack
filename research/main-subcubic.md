@@ -123,6 +123,16 @@ intervals](../drafts/pr-persistent-images.md#48-comparing-the-number-of-pairs-wi
 makes the number of fast pairs $o(T)$. This forces
 long excursions even for a growing number of images.
 The cost outside those images remains open.
+On a hypothetical cubic sequence the [polynomial
+version](../drafts/pr-persistent-images.md#49-a-common-exceptional-set-for-all-cuts-and-all-neighbours)
+also preserves entire neighbour lists through all cuts
+of an extension, with one exceptional set. Separately,
+[the entropy estimate](../drafts/pr-persistent-images.md#50-a-fractional-matching-that-survives-lists-of-words)
+gives $\Omega(n/\log n)$ disjoint triples that work
+at every cut on any prescribed list of extensions of
+total length at most $c n^2/(\log n)^2$. The initial
+image and fractional matching precede the list, and
+the integral packing can depend on it.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each

@@ -234,6 +234,15 @@ selects the intervals backwards to make the number of
 fast pairs negligible relative to the selected time.
 This forces long gaps between visits to any prescribed
 list of a growing number of images.
+[Section 49](#49-a-common-exceptional-set-for-all-cuts-and-all-neighbours)
+obtains a polynomial list size on a cubic sequence.
+After a common deletion for all cuts of a word, each
+surviving point retains its whole neighbour list and
+the span of the original inverse sets containing it.
+[Section 50](#50-a-fractional-matching-that-survives-lists-of-words)
+uses entropy to keep disjoint triples on a list of
+extensions with a bound on the total length. The list
+may be chosen after the fractional matching.
 
 ## Proof in progress
 
@@ -4586,6 +4595,329 @@ would give the forbidden path. For $a\le n^{2-\xi}$,
 $0<\xi\le1$, we can take $K\ge\exp((\log n)^{c'})$
 for some fixed $c'>0$. The argument gives no bound yet on
 the number of pairs in such stretches outside the images.
+
+### 49. A common exceptional set for all cuts and all neighbours
+
+On a sequence with positive cubic delay the separation of
+powers in [T-POLYNOMIAL-RELATION](../research/thm-polynomial-relation.md)
+gives a stronger version of the path conclusion of Section 48.
+We can also preserve labels of **edges** along all the cuts
+of one word. The argument uses two minimizations as in
+[P-PRICED-INCIDENCE](../research/prop-priced-incidence.md)
+and [T-PERSISTENT-TESTS](../research/thm-persistent-tests.md).
+Here the cost of the protected word can be superlinear.
+
+Use (32) on the polynomial scale, so for some
+$0<\xi\le1$ on a subsequence
+$$
+     |v|\le n^{2-\xi},\qquad B=n^{2-o(1)},\qquad B\le H .
+$$
+Put $\theta=\xi/8$ and $T=\lfloor B/8\rfloor$. Any word
+$q$ of length at most $n^{2-\theta}$ may be prescribed.
+There is a word $d$ **containing** $q$ with
+$$
+ \begin{aligned}
+        |d|&\le 6 n^{2-\theta},\qquad Y=Qd,\\
+        \max_{x\in Y}|Y\cap N_{2T}(x)|&\le 2n^{1-7\theta}.
+ \end{aligned}                                                     \tag{140}
+$$
+Here and below $\theta$ is local to this section.
+The path conclusion of Section 48 holds with this $Y,T$,
+$K=\lfloor n^{2\theta}\rfloor$ and even $|U|\le n^{1-3\theta}$.
+Indeed with the degree bound in (140),
+$K^2nD+Kn|U|+K=O(n^{2-\theta})=o(T)$ and
+$|d|+T/2\le H$. The path argument is unchanged.
+
+For any word $z$ of length at most $B/2$ put
+$h(z)=\lfloor B/2\rfloor-|z|$. Write $G(z)$ for the
+graph on $Qz$ with edges mergeable through $h(z)$ and
+$e(z)$ for its edge count. For **any** $u,w$ of total
+length $l=|u|+|w|\le T$, the same $d$ satisfies
+$$
+ \begin{gathered}
+    0\le |Y|-|Qudw|\le n^{-1+\theta} l,\\
+    0\le e(d)-e(udw)\le n^{-5\theta} l .                          \tag{141}
+ \end{gathered}
+$$
+There is a set $E\subseteq Y$, common to **all prefixes**
+$s$ of $w$, with
+$$
+                  |E|\le 3 n^{-5\theta} l                         \tag{142}
+$$
+such that each $x\in Y\setminus E$ belongs to $Qud$ and
+has a singleton fibre on $Y$ under $s$. Moreover
+$$
+        N_{G(uds)}(xs)= N_{G(d)}(x)s,                               \tag{143}
+$$
+and the right side uses distinct neighbours all present
+in $Qud$. Thus the whole neighbour list is preserved at
+the indicated moving times. For $l\le n^{1+4\theta}$ the
+exceptional set has size $O(n^{1-\theta})$. For
+$l<n^{5\theta}$ no exceptions are needed.
+
+**First minimization.** Among words ending in $q$ minimize
+$$
+                  |Qz|+n^{-1+\theta}|z|,
+$$
+obtaining $d_0$ of length at most $2n^{2-\theta}$. For
+each $x\in Qd_0$ prepend $vr$ with $|r|\le n$ routing
+$p$ to a preimage of $x$ under $d_0$. Every other point
+in the resulting image comes from a different member of
+$Qv$, so no neighbour of $x$ through $B/2$ survives, by
+$|rd_0|+\lfloor B/2\rfloor\le B$. Thus the maximum degree
+through $B/2$ on $Qd_0$ is at most
+$$
+                    n^{-1+\theta}(|v|+n)\le2n^{1-7\theta}.
+$$
+
+**Keeping local incidence spaces.** For $z$ containing
+$d_0$ with $|z|\le B/2$, form the following spaces over
+any one field, fixed before choosing $d$. For $x\in Qz$
+let $V(z,x)$ be the span of indicators on $Qz$ of sets
+$$
+              Qz\cap (t v)^{-1}\{p\}\ \ni x,
+                         \qquad |tv|\le h(z).
+$$
+Use the zero space for an empty list. Write
+$r(z,x)=\dim V(z,x)$. Each vector is supported on $x$
+and its neighbours. Thus
+$$
+                    \sum_{x\in Qz} r(z,x)\le |Qz|+2e(z).
+$$
+The same exceptional set in (142) can be chosen to ensure
+that at every retained $x$ and every prefix $s$ the
+following original indicators span **all** of $V(d,x)$.
+$$
+     \mathbf1_{Y\cap(st v)^{-1}\{p\}},
+                  \qquad xst v=p,\quad |tv|\le h(uds).             \tag{144}
+$$
+In particular any member of the original list outside the
+span of all other distinct members is realized as an
+individual test in (144).
+This asserts preservation of a space. It allows a change
+of generating sets.
+
+**Second minimization.** For $z$ containing $d_0$ and
+$|z|\le B/2$ use the nonnegative quantity
+$$
+                P(z)=n^{1-6\theta}|Qz|+e(z)+\sum_{x\in Qz} r(z,x).
+$$
+An extension $uzw$ within the horizon only decreases
+each term. Indeed lift one input per output of $Quzw$
+through $w$ to $Quz\subseteq Qz$. Each edge on the
+outputs lifts to an edge of $G(z)$ since
+$h(uzw)+|w|\le h(z)$. Any vertex chosen as the lift
+of its image inherits this maximum degree bound on its
+new neighbours. This also transfers the degree bound
+at $d_0$ to $G(z)$ by choosing one lift per output.
+
+For each chosen lift $x\in Quz$ we also have
+$r(uzw,xw)\le r(z,x)$. Pull the terminal indicators back
+first to $Quz$ through $w$. This preserves their rank by
+surjectivity. They are restrictions of the original tests
+with $w$ prepended to the testing word. These belong to
+$V(z,x)$ on the full $Qz$. Hence the rank inequality and
+the monotonicity of the sum.
+
+Minimize $P(z)+n^{-5\theta}|z|$ in this domain.
+Since $P(d_0)\le2n^{2-6\theta}$, the minimizer $d$
+has $|d|\le4n^{2-\theta}$, and $h(d)\ge2T$ for large $n$.
+This proves (140), with slack, and comparison with $udw$
+gives (141).
+
+**One deletion for the whole path.** Choose a set
+$A\subseteq Qud$ lifting $Qudw$ bijectively via $w$.
+Pull the final edges back to pairs in $A$. Exclude
+$Y\setminus A$ and both endpoints of every original edge
+not in this list. Also exclude
+$x\in A$ whenever $r(udw,xw)<r(d,x)$. Each such strict
+drop costs at least one. Thus (142) follows by the same
+price comparison, since the rank deficit of $A$, the edge
+loss and the sum of the local dimension losses together
+cost at most $n^{-5\theta}l$ before the factor of two for
+edge endpoints.
+
+At any prefix $s$ of $w$, the points of $A$ still have
+distinct images. Any collision of a retained $x$ with
+a different member of $Y$ by $s$ would be an original
+edge excluded from the list. Each original edge at $x$
+survives through every prefix by pulling its final merger
+back through the remaining suffix. Conversely every
+neighbour at $xs$ lifts to an original neighbour at $x$
+since $h(uds)+|s|\le h(d)$. This proves (143).
+
+Finally for a retained $x$ the terminal tests pulled back
+to $Y$ have rank at least $r(udw,xw)=r(d,x)$ even after
+restriction to $Qud$. On $Y$ they all belong to $V(d,x)$.
+Writing $w=sw'$ and including $w'$ in the remaining test
+shows that all of them occur in (144), proving the claim.
+The excluded set can depend on both $u$ and $w$.
+
+**Many retained triples.** For $l\le n^{1+4\theta}$,
+all but $O(n^{1-\theta})$ vertices are retained. There are
+$n^{1-o(1)}$ disjoint triples among them, each lying in one
+test through $h(d)$. Indeed in (42)–(45) take the initial
+word $d$, $\lceil\log n\rceil$ iterations and
+$\lfloor B/(64 n\log n)\rfloor$ routes per iteration.
+The length in (42) is at most $B/16$ for large $n$ by
+(140), and $n+|v|=o(B)$. The factor $R d_T$ there is
+$n^{1-o(1)}$ and the factor raised to the reciprocal of
+the iteration count is bounded away from zero. Discard
+triples meeting $E$.
+
+Each of the three pairs in a retained triple still lies
+in a test at every cut. For a pair $x,y$ use the nonzero
+$y$ coordinate on $V(d,x)$ and (144). The three tests
+could now differ. An original triple inside a test
+satisfying the independence condition after (144) stays
+together in one test. These conclusions concern the
+remaining continuations from each cut.
+
+### 50. A fractional matching that survives lists of words
+
+Here is a different way to keep the three inputs in
+**one** test. It applies without a polynomial separation
+of lengths. One can prescribe a whole list of left and
+right extensions after choosing the fractional matching.
+The estimates use the total number of added letters over
+the list.
+
+We start with a finite observation for $n\ge2$. Fix
+$1\le j\le n$, an integer $L>0$ and $|q|\le L/4$.
+For each word $z$ containing $q$ with $|z|\le L$, let
+$\mathcal U_z$ be a family of $j$-subsets of $Qz$.
+Require the following lifting rule within this domain.
+For $uzw$, choose any one preimage in $Quz$ per output of
+$Q u z w$ under $w$. Then every member of $\mathcal U_{uzw}$
+lifts to a member of $\mathcal U_z$. Assume each family admits
+a fractional matching of mass $m>0$. Thus there are weights
+of sum $m$ with load at each point at most one.
+
+There exist $d$ containing $q$, $|d|\le L/2$, and one
+fractional matching $\omega$ of mass $m$ on $\mathcal U_d$
+with the following property. For each $u,w$ of total length
+$l\le L/2$, call $U\in\mathcal U_d$ successful when
+
+* $U\subseteq Qud$,
+* every point of $U$ is alone in its fibre on $Qud$ under $w$,
+* $Uw\in\mathcal U_{udw}$.
+
+Then
+$$
+     \sum_{U\ \text{unsuccessful}}\omega_U
+                        \le \frac{8 j m\log n}{L}\,l .             \tag{145}
+$$
+These conditions imply the same success for every prefix
+of $w$ with $u$ fixed. For the last condition lift the
+terminal set through the remaining suffix, choosing the
+actual positions of the $j$ points. There is no extra
+factor for the number of cuts.
+
+**Proof by maximum entropy.** For each family take
+$$
+               S(z)=\max_\lambda\sum_{U}\lambda_U\log(1/\lambda_U)
+$$
+over the fractional matchings of mass $m$, using zero
+at zero. A maximizer exists by compactness. Each coordinate
+is at most one, so $S(z)\ge0$. We may assume $m\ge1$ by
+taking mass one when $m<1$ and rescaling (145) back down.
+Each family is nonempty and a single member then suffices
+for feasibility at mass one. For $m\ge1$ we have
+$S(z)\le m\log(\binom nj/m)\le jm\log n$.
+Minimize
+$$
+                    S(z)+\lambda_0|z|,\qquad
+                    \lambda_0=4jm\log n/L
+$$
+in the domain. Comparison with $q$ gives $|d|\le L/2$.
+Fix any maximizing $\omega$ at this $d$.
+
+Choose a section as in the lifting rule and lift a maximizing
+matching at $udw$, with its weights, to $\mathcal U_d$.
+This gives a feasible matching $\nu$ at $d$ with unchanged
+entropy $S(udw)$. The same section is used on all sets.
+The support of $\nu$ lies in that of $\omega$, since otherwise
+moving a small distance toward $\nu$ increases the entropy
+with infinite right derivative at zero. The derivative on
+the support is nonpositive at the maximum. Thus
+$$
+  \begin{aligned}
+       \lambda_0 l &\ge S(d)-S(udw)\\
+       &\ge\sum_{U:\omega_U>0}
+                \left(\nu_U\log(\nu_U/\omega_U)-\nu_U+\omega_U\right)
+        \ge\sum_{U:\nu_U=0}\omega_U .                             \tag{146}
+  \end{aligned}
+$$
+Indeed the middle sum is the entropy difference plus
+the directional derivative toward $\nu$. Its terms are
+nonnegative by convexity. A zero coordinate of $\nu$
+contributes the whole original weight.
+
+Choose the preimage of each output uniformly in its fibre
+on $Qud$. A set containing an absent point or having two
+of its points coincide has no lift equal to it. The same
+holds if its image is outside the terminal family. If one
+of its points has another preimage in $Qud$ at that output,
+the section omits that point with probability at least
+$1/2$. Thus every unsuccessful $U$ has $\nu_U=0$ with
+probability at least $1/2$. Taking expectations in (146)
+proves (145).
+
+For any list $(u_i,w_i)$ satisfying
+$$
+                   \sum_i(|u_i|+|w_i|)\le L/(16 j\log n),          \tag{147}
+$$
+at least $m/2$ weight is successful throughout. Greedy
+selection gives at least $m/(2j)$ pairwise disjoint members
+successful on this **same** list. Each selection removes
+at most $j$ weight by the load bound. The final integral
+packing can depend on the list, whereas $d$ and $\omega$
+precede it.
+
+**Triples on a cubic sequence.** Now use (32) at its
+original fixed quadratic scale. Let $k\ge1$ be an integer
+with $k\le\lceil\log n\rceil$ and put
+$$
+        L=\lfloor B/(64(k+1))\rfloor,\qquad
+        j=3,\qquad h(z)=\lfloor B/2\rfloor-|z|.
+$$
+Use all triples sent to $p$ by some one word $tv$ of length
+at most $h(z)$. These families satisfy the lifting rule by
+prepending $w$ to the witnessing word. Uniformly on the
+domain in Section 50 they admit a disjoint packing of size
+at least
+$$
+           m=c_0 \min\{n,B/(k\Delta)\}\,(4(n+1))^{-1/k}           \tag{148}
+$$
+for a fixed $c_0>0$. To see this, take $k$ iterations in
+(42) and $T=\lfloor B/(64k\Delta)\rfloor$. The total length
+in (42) is at most $B/32$. Even after adding $n+|v|=o(B)$
+this fits through $h(z)$. In (45), $R d_T$ is bounded below
+by a fixed positive multiple of $\min\{n,B/(k\Delta)\}$,
+and $B/(4b)\ge1$. Thus (148) follows. We may scale a
+disjoint packing down to that mass.
+
+With $k=\lceil\log n\rceil$, for every sufficiently short
+prescribed factor $q$, $|q|\le L/4$, this gives a word
+$d$ of length $O(n^2/\log n)$ and a fixed fractional
+matching of mass $\Omega(n/\log n)$. For **each list** of
+extensions of total length at most $c_1 n^2/(\log n)^2$
+with a sufficiently small fixed $c_1>0$, there are
+$\Omega(n/\log n)$ disjoint triples in $Qd$ successful
+at every cut of every extension. For example the list
+can contain $\lfloor c_2n/(\log n)^2\rfloor$ independently
+prescribed words of length at most $n$, with a common
+packing chosen after the list is known. At any cut of
+any one word, the three current positions of each triple
+can be sent together to $p$. Different triples and
+different words can require different continuations.
+Taking $k$ fixed instead gives total length of order
+$n^2/\log n$ in (147), with the smaller mass in (148).
+
+One may strengthen the singleton fibre condition to be
+on $Qd$ for the whole list. Include $(\epsilon,w_i)$
+for each $(u_i,w_i)$, where $\epsilon$ denotes the empty
+word, halving the allowed total length.
 
 ## Computations
 

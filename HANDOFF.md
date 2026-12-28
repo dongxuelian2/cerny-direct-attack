@@ -201,6 +201,17 @@ losses after protection expires.
     the pairs covered by any $K$ short images and the
     pairs touching a small prescribed set, for at least
     $K$ consecutive cuts.
+26. [Section 49](drafts/pr-persistent-images.md#49-a-common-exceptional-set-for-all-cuts-and-all-neighbours)
+    takes $K$ polynomial on the scale of T-POLYNOMIAL-RELATION.
+    Equation (143) retains all neighbours of each surviving
+    point along a word. Equation (144) retains the full
+    span of incident tests on the original labels.
+27. [Section 50](drafts/pr-persistent-images.md#50-a-fractional-matching-that-survives-lists-of-words)
+    prices the maximum entropy of a fractional matching.
+    The loss of prescribed labels under each extension
+    is bounded by (145). Thus one integral packing works
+    on an entire list under (147). The packing can depend
+    on the list. Use (148) for disjoint triples.
 
 <a id="resume-here--27-december-2026"></a>
 
