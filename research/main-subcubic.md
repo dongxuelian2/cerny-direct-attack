@@ -86,6 +86,12 @@ In particular, with a positive density of unique representatives
 on a subquadratic image, [every fixed-price fibre](../drafts/pr-persistent-images.md#30-a-compulsory-pair-gives-a-shorter-isolation-time)
 has at least three representatives on each image through
 $n\exp(c\sqrt{\log n})$ letters.
+The [two-word version](../drafts/pr-persistent-images.md#33-two-different-coalescing-words-on-the-longer-interval)
+keeps three representatives distinct under both of two
+prescribed words of this length. Without the density
+hypothesis, [probability transport](../drafts/pr-persistent-images.md#36-transporting-a-set-of-points-with-high-probability)
+gives a rank lower bound $2R+\Omega(n/\log n)$ through the
+same length, where $R$ is the finite fixed-price rank.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each

@@ -182,6 +182,17 @@ $O(n\exp(-c'\sqrt{\log n}))$ members of the two-point
 intersections persist under any one prepend through a
 fixed quadratic budget. The exceptions can depend on
 the prepend.
+[Section 33](#33-two-different-coalescing-words-on-the-longer-interval)
+allows two different short coalescing words in the compulsory
+pair argument. [Sections 34–36](#34-increasing-the-probability-along-a-triple)
+combine (92) with disjoint triples. Without (2) the result is
+$$
+       r(n\exp(c\sqrt{\log n}))\ge 2R+\Omega(n/\log n)
+$$
+for an absolute $c>0$ on the extracted sequence. Here $R$ is the
+finite rank of the fixed-price word. The [probability estimate](#36-transporting-a-set-of-points-with-high-probability)
+also controls disjoint triples within certain proper subsets
+of an image, allowing a different word for each triple.
 
 ## Proof in progress
 
@@ -3100,6 +3111,323 @@ $$
 Each missing member leaves its mate as a singleton in
 $Qwq$ by (6). The bound is per word. It does not bound
 the union of all the exceptional sets as $w$ varies.
+
+### 33. Two different coalescing words on the longer interval
+
+The hypothesis of Sections 29–30 can be weakened. Let
+$E_1,E_2\subseteq Qq$ satisfy
+$$
+   Qrq\cap(E_1\cup E_2)\ne\varnothing\quad(|r|\le\gamma n^2),
+   \qquad |E_i h_i|\le1\quad(i=1,2).                              \tag{94}
+$$
+Then (82) and (85) hold with
+$k=n+|q|+\max_i |h_i|$ in place of $n+|q|$, for $k=o(n^2)$.
+The same $L$ and the same graph on the full state set work.
+Duplicate a nonempty part if the other is empty.
+
+Write $E_i h_i=\{b_i\}$. At time $\tau$ of Section 29 use
+$$
+       V_i=\{x\in Qq:xh_i\in N^\epsilon_\tau(b_i)\}.
+$$
+These sets are disjoint and completely joined in the
+suffix-$q$ graph at time $j=\tau+\max_i|h_i|$. In fact
+every history $g$ ending in $q$ with $|g|+j\le L$ that
+holds $x\in V_1$ must miss $E_1$. Otherwise $gh_1$ holds
+$xh_1$ and hits $b_1$ in its image. Therefore $g$ holds
+$E_2$ as a set, by (94) and $h+L\le\gamma n^2$.
+Now $gh_2$ holds $b_2$ and so has no image point of
+$V_2 h_2$. This excludes $V_2$ from $Qg$. Reversing
+the indices gives the other direction. Disjointness
+uses the existence of a history holding any one point.
+
+In the proof of (83), $|dqh_i|\le S$. Thus each $Yq$
+meets $V_i$ in at least $D$ points, by applying the
+lower bound at time $\tau$ to $Yqh_i$ with external
+root $b_i$ and lifting. On $Y$ we obtain the two sides
+at time $j+|q|\le\tau+k$. The next lift still costs
+at most $n+|d|$, well within the allowance $S/2-k$.
+This proves (82) with the new $k$.
+
+For (85) again take $U=\lfloor I/100\rfloor\ge10k$,
+the other case being immediate. If $Qrq$ misses $E_i$
+for $|r|\le2U$, it holds $E_{3-i}$ as a set. Appending
+$h_{3-i}$ gives a held point, isolated by strict enlargement
+through $\lfloor L/16\rfloor$ at cost less than $I$.
+Consequently $b_1\in Qrqh_1$ for every such $r$.
+Since $|qh_1|<I$, use (20) with the terminal word $qh_1$
+and a neighbour of $b_1$ on that image. This gives the
+same lower bound $\lfloor U/(4k)\rfloor$ as in Section 30,
+proving (85).
+
+Under (2), decrease $c_2$ in (86) if needed. Whenever
+$|q|,|h_1|,|h_2|\le n\exp(c_2\sqrt{\log n})$, for every
+fibre $F_0$ of $u$ there are three points in $Qq\cap F_0$
+on which **both** $h_1,h_2$ are injective. Indeed a cover
+by two fibres from the two words would satisfy (94) with
+$\gamma=1/(2P)$ by (6), contrary to (85). Use the bipartite
+matching argument of Section 19. In particular a
+three-point intersection stays injective under every
+individual word in this range. The same argument gives
+(54)–(55) with these larger length bounds under (2),
+using (32) for the inverse targets instead of (6).
+
+### 34. Increasing the probability along a triple
+
+Return to the original fixed-price word. We give the
+counting argument with its own parameters. Put $X=Qa$,
+$m_0=|X|$, $s=|a|$, and take an integer $T\ge1$.
+For some $j\ge1$ suppose that
+$$
+       2(T\Delta+s)+j\le H,\qquad
+       b=\max_{|w|\le T\Delta}(m_0-|Xwa|).
+$$
+Suppose $X$ has $M\ge1$ disjoint triples mergeable through
+$j$, by possibly different words. Let $W$ be the union
+of its two-point intersections with the fibres of $u$.
+On $W$ write $\bar x$ for the other point of the pair.
+If $T\ge c_0 n$ with $c_0>0$ fixed, there are fixed
+$c,C>0$ such that
+$$
+             |X\setminus W|+b+e+1
+                          \ge c n (M/n)^C .                       \tag{95}
+$$
+
+**One law.** Apply (8) with $Z,X$ and set
+$p_x=\Pr(x\in Zga)$ for $x\in X$. Write
+$d=R d_T/m_0$, bounded below by a positive constant.
+The maps $ga$ are injective on $Z$. The comparison
+suffix $f$ loses at most $b$ points on $X$ after appending
+$a$. Thus
+$$
+           \sum_{x\in X}[d-p_x]_+\le db,\qquad
+           \sum_{\{x,\bar x\}\subseteq W}
+                [1-p_x-p_{\bar x}]_+\le e+1,                     \tag{96}
+$$
+where the second sum counts each designated pair once.
+Indeed in any realization at most $e+1$ fibres are
+missed by $Zga$ by (6). For **any** triple $x,y,z$
+of distinct points in $X$ coalescing within
+$j+T\Delta+s$ we also have
+$$
+                           p_x+p_y+p_z\le1.
+$$
+This follows by independence on each realization,
+using the total length in the hypotheses.
+
+Fix $\theta>0$ with $4\theta\le d$ and $\theta<1/8$,
+independent of $n$. Delete $X\setminus W$ and both
+members of every pair where a probability is below
+$2\theta$ or the sum is below $1-\theta$. The deleted
+set $E_0$ has size $O(|X\setminus W|+b+e+1)$ by (96).
+Among the remaining points, for any such triple,
+$$
+              p_{\bar y}\ge1-\theta-p_y
+                              \ge p_x+p_z-\theta\ge p_x+\theta.   \tag{97}
+$$
+This estimate only uses the triple and the mate of one
+of its vertices.
+
+**Transport of a disjoint family.** For $E\subseteq X$ let
+$V(E)$ consist of points outside $E$ belonging to no
+triple in $X\setminus E$ mergeable within $j+T\Delta+s$.
+If $b\le M$ then
+$$
+                        |V(E)|=O((n/M)(b+|E|)).                  \tag{98}
+$$
+Write $V=V(E)$, assumed nonempty, and let $D$ be the
+union of the $M$ given triples. By (8) with $V,X$
+there is a word $g$ of length at most $T\Delta$ sending
+at least $(|V|d_T/m_0)(3M-b)$ inputs from $V$ into $D$
+after appending $a$. This uses $|Xfa\cap D|\ge3M-b$
+for every comparison suffix $f$.
+
+At most $b+|E|$ of the triples in $D$ fail to lie in
+$(X\setminus E)ga$. No point of $V$ can reach a member
+of a fully covered triple. Otherwise, choosing that point
+as one lift and two more lifts outside $E$ gives a
+forbidden triple through $j+T\Delta+s$. At most
+$3(b+|E|)+b$ inputs of $X$ can hit the remaining triples,
+since the total excess multiplicity in $Xga$ is at most
+$b$. This proves (98).
+
+Set $E_{i+1}=E_i\cup V(E_i)$ together with the mates
+of all the new points. If the points outside $E_i$
+have probability at most $1-i\theta$, then those left
+outside $E_{i+1}$ have probability at most
+$1-(i+1)\theta$ by (97). The mate used there lies
+outside $E_i$ since each $E_i$ is closed under taking
+mates in $W$. After $\lfloor1/\theta\rfloor+1$ steps
+we must have deleted all of $X$. As $m_0\ge R=\Omega(n)$,
+iterating (98) proves (95). The case $b>M$ is immediate
+after taking $C\ge1$.
+
+### 35. A finite gap above twice the reference rank
+
+On the cubic sequence, for an absolute $c_2>0$ as in (86)
+and some fixed $C_0>0$, we have eventually
+$$
+              r(n\exp(c_2\sqrt{\log n}))
+                          \ge 2R+\frac{n}{(\log n)^{C_0}} .        \tag{99}
+$$
+No singleton-density assumption is used. For the proof
+only the case of (91) with $\epsilon=\alpha/2$ needs work.
+Take a minimizer $q$ in that range. If it has higher rank
+the gap from $2R$ is already linear.
+
+In fact in case (91) we prove the gap on a larger interval.
+Use (88), (92) and write $E_*=n\exp(-c_3\sqrt{\log n})$.
+Take any $|a|\le n^2/\log n$. Fix $T=\lceil c_0 n\rceil$
+and $j=\lfloor c_0 n^2\rfloor$ for $c_0>0$ sufficiently
+small in terms of $\beta',P$. Then Section 34 applies,
+with $2|a|+T\Delta\le\beta'n^2$, and (46) gives
+$M=\Omega(n/\log n)$. Write $g=|Qa|-2R$, allowing negative
+values. By (92) the return loss is at most $g+E_*$.
+The sum of the excesses above two over fibres meeting
+$Qa$ at least three times is $g+|C(a)|$. Each such fibre
+contributes at most three times its excess to $|X\setminus W|$,
+so
+$$
+            |X\setminus W|\le 3g+4E_*,\qquad b\le g+E_*.
+$$
+Apply (95). Since $E_*+e+1=o(n/(\log n)^A)$ for every
+fixed $A>0$, we obtain $g\ge n/(\log n)^{C_0}$ after
+increasing the exponent. All the estimates are uniform
+on this longer interval in case (91). This proves (99).
+
+For this argument a fixed positive lower bound on the
+probability in (96) matters. A smaller merger budget
+reduces the allowed $T$, which can increase the number
+of iterations before (97) exhausts the probabilities.
+The conclusion still allows rank density $2\alpha$.
+
+### 36. Transporting a set of points with high probability
+
+There is a stronger argument for the logarithm in (99).
+It also works when $W$ is much smaller than the ambient
+image. Take $L_1=\lfloor\lambda n^2\rfloor\le H/4$ for
+fixed $\lambda>0$, $1\le E\le n$, and $W\subseteq Qa$.
+Suppose
+$$
+          |W\setminus Qra|\le E\qquad (|r|\le L_1).               \tag{100}
+$$
+There exist fixed $c,\delta>0$, depending only on the
+sequence and $\lambda$, for which $|a|\le\delta n^2$
+implies
+$$
+     |W|-|Wf|=O\big(n(E/n)^c\big)\qquad (|f|\le\delta n^2).        \tag{101}
+$$
+Suppose further that $W$ is partitioned into pairs, with
+$$
+   \#\{\text{pairs missed by }Zra\}\le E\qquad (|r|\le L_1).       \tag{102}
+$$
+Then every collection of disjoint triples in $W$ mergeable
+through $\delta n^2$ has size
+$$
+                             O\big(n(E/n)^c\big).                  \tag{103}
+$$
+The merging words in (103) may all differ. In (101) the
+same word must incur the whole loss.
+
+**Probabilities measured after a variable word.** Use (8)
+with $Z,Q$ and $T_0=\lfloor L_1/(4n)\rfloor$, fixing the
+law of $g$ and its comparison suffix. For any $|w|\le L_1/2$
+write $p_w(x)=\Pr(x\in Zgw)$ on $Q$. For $w$ ending in
+$a$ we have
+$$
+          \sum_{x\in W}[d-p_w(x)]_+\le dE,\qquad
+                              d=R d_{T_0}/n .
+$$
+Indeed use (100) with the comparison suffix and the part
+of $w$ preceding its last $a$. The count on $Z$ is a hit
+indicator by (6). Under (102) the second sum of (96), with
+these probabilities and the designated pairs, is at most
+$E$ by the length of $gw$.
+
+Choose a fixed $\theta>0$ with $4\theta\le d$ and
+$\theta<1/8$. Except at $O(E)$ points of $W$ we have
+$p_w(x)\ge2\theta$ and in the paired case also
+$p_w(x)+p_w(\bar x)\ge1-\theta$. Delete both endpoints
+of a failing pair. These exceptions can depend on $w$.
+Put $J=\lfloor1/\theta\rfloor+1$ and now choose
+$\delta>0$ with $(3J+2)\delta<\lambda/2$.
+
+**Moving many points at once.** Suppose we have a
+deterministic word $w$ and a set $U\subseteq Q$ on which
+$p_w\ge i\theta$ for some $i\ge1$. Start with $w$ empty
+and $U=\{x:p_w(x)\ge\theta\}$. Its size is $\Omega(n)$
+since $\sum_x p_w(x)=R$ and $\theta\le R/(4n)$.
+Take $M$ disjoint groups of two or three points each in
+$W$, with union $D$, and assume $M\ge E$.
+
+Choose one realization with $V=U\cap Zgw$ of size at
+least $\theta|U|$. Use (8) with $V,Q$ and
+$T=\lfloor\delta n\rfloor$. There is a word $r$ of
+length at most $\delta n^2$ such that
+$$
+              |Vra\cap D|\ge
+                  (|V|/n)d_T(|D|-E)
+                   \ge c_0 |U| M/n
+$$
+for a fixed $c_0>0$. The lower bound on the comparison
+side is (100). The map $ra$ is injective on $V$ by
+the remaining price budget. Fix this $r$ before
+computing the new probabilities. At $w'=wra$ each hit
+has probability at least $i\theta$, since every sample
+containing its chosen supplier at $w$ makes that hit.
+In particular there is no conditioning of the original
+law on the event used to choose $V$.
+
+At least $c_0 |U| M/(3n)-O(E)$ distinct groups have a
+hit and no exceptional points for $p_{w'}$. We now give
+two ways to obtain points of probability at least
+$(i+1)\theta$.
+
+* For (103), use the given triples as groups. Each triple
+  $x,y,z$ has $p_{w'}(x)+p_{w'}(y)+p_{w'}(z)\le1$ by its
+  merger and (6). With $x$ a hit, take $\bar y$ at $w'$.
+  Equation (97) gives the increase. The new points are
+  distinct by disjointness and the matching of mates.
+* For (101), use pairs with the same image under $f$,
+  chosen disjointly within the fibres on $W$. There are
+  at least $(|W|-|Wf|)/2$ such pairs. In a successful
+  pair $x,y$ the two events at $w'$ are disjoint by
+  injectivity of $gw'f$ on $Z$. Hence
+  $p_{w'f}(xf)\ge p_{w'}(x)+p_{w'}(y)\ge(i+2)\theta$.
+  At most $1/\theta$ successful pairs give any one
+  output, since all their input events are disjoint
+  and each pair contributes at least $\theta$.
+
+Each operation adds at most $3\delta n^2$ letters.
+This verifies all length conditions through $J$ steps.
+The set sizes satisfy $u_1=\Omega(n)$ and
+$$
+              u_{i+1}\ge c_1(M/n)u_i-C_1 E ,
+$$
+with fixed $c_1\le1,C_1>0$. As $J\theta>1$ we have
+$u_J=0$, whence $n(M/n)^{J-1}=O(E)$. This proves both
+bounds with $c=1/(J-1)$, including $M<E$ directly.
+
+**Application to the rank.** The conclusion of (99)
+improves to
+$$
+           r(n\exp(c_2\sqrt{\log n}))
+                         \ge 2R+\Omega(n/\log n).                 \tag{104}
+$$
+As in Section 35, assume (91) with $\epsilon=\alpha/2$
+and take any $|a|\le n^2/\log n$. Let $W$ consist of
+the paired intersections of $Qa$ with the fibres of $u$.
+By (92) we have (100) for $L_1$ a sufficiently small
+fixed multiple of $n^2$. Every lost point leaves a
+singleton in $Qra$. Equation (102) follows from (6)
+with allowance $e+1$. Thus $E/n\le\exp(-c_5\sqrt{\log n})$
+for some $c_5>0$ by (88) and (92).
+
+By (46) there are $\Omega(n/\log n)$ disjoint triples
+on $Qa$ mergeable through $\delta n^2$. By (103) only
+$o(n/\log n)$ of these can lie in $W$. Thus
+$|Qa\setminus W|=\Omega(n/\log n)$, and the count in
+Section 35 gives $|Qa|\ge2R+\Omega(n/\log n)$ throughout
+this larger interval under (91). This proves (104).
 
 ## Computations
 

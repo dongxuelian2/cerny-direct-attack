@@ -44,8 +44,12 @@ If the rank falls a fixed fraction of $n$ below $3\alpha n$
 by $n\exp(c\sqrt{\log n})$, then $A_*=\alpha$ and
 [almost every endpoint](../drafts/pr-persistent-images.md#32-counting-exceptions-on-a-fixed-quadratic-interval)
 of the two-point intersections survives each prepend of a
-small fixed quadratic length. Control of the union of the
-exceptional sets would strengthen this conclusion.
+small fixed quadratic length. The [probability argument](../drafts/pr-persistent-images.md#36-transporting-a-set-of-points-with-high-probability)
+then bounds the number of disjoint triples on those
+intersections. In particular the minimum rank through
+$n\exp(c\sqrt{\log n})$ is at least $2R+\Omega(n/\log n)$
+for the finite fixed-price rank $R$, with no restriction
+on the rank density. This still permits density $2\alpha$.
 
 If $m<2\alpha$, the [new comparison for compulsory pairs](../drafts/pr-persistent-images.md#30-a-compulsory-pair-gives-a-shorter-isolation-time)
 gives $r(n\exp(c\sqrt{\log n}))\ge3R$ for some absolute

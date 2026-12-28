@@ -141,6 +141,18 @@ losses after protection expires.
     strictly below one. The contraction in (90) has a
     variable singleton count. The resulting exceptional
     set in (93) can depend on the entire prepend.
+17. [Section 33](drafts/pr-persistent-images.md#33-two-different-coalescing-words-on-the-longer-interval)
+    permits two distinct coalescing words on the two
+    parts of a compulsory set. Under (2), inputs can be
+    kept distinct through two prescribed words as in (55)
+    up to the length in (86).
+18. [Sections 34–36](drafts/pr-persistent-images.md#34-increasing-the-probability-along-a-triple)
+    give $r(n\exp(c\sqrt{\log n}))\ge2R+\Omega(n/\log n)$
+    at arbitrary diameter, without (2). Start with (100)–(103).
+    One law is followed by a deterministic word chosen anew
+    at each step. A triple raises the probability at the
+    mate of a second endpoint. This controls a disjoint
+    family even when its triples have different merging words.
 
 <a id="resume-here--27-december-2026"></a>
 
