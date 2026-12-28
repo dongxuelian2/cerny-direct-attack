@@ -32,4 +32,11 @@ of the two-prefix argument drops the separation assumption
 on all inputs. It gives $h$ disjoint inverse sets at successive
 cuts with cost at most $h^2(2n+|v|)$.
 
+With a moving root and separate suffixes,
+[disjoint inverse sets](../drafts/pr-persistent-images.md#11-linear-cost-for-disjoint-sets)
+cost $(2h-1)(2n+|v|)$. For a protected required point,
+[independent predecessors](../drafts/pr-persistent-images.md#12-independent-predecessors-of-a-prescribed-pair)
+give polynomially many incoming partners under cubic delay.
+The forward and backward lists may differ.
+
 See [the first remaining rank profile](note-orbit-gap.md). At four outputs a pair of other signatures can supply a prescribed sum. Control those pairs while retaining the common first image and a bound on the total word length.

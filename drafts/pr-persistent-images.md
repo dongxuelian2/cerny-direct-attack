@@ -107,6 +107,9 @@ a finite alternative to the disjoint-set construction in
 [Part 15](pr-41.md#repeated-visits-to-one-point-while-fixing-another).
 For degree alone the cost per candidate is linear in $n+|v|$.
 The argument needs no separation at the selected output.
+[Section 11](#11-linear-cost-for-disjoint-sets) attains the
+same order of cost for disjoint required sets by allowing
+the root to move inside the prescribed neighbourhood.
 
 ## Proof in progress
 
@@ -806,7 +809,7 @@ $$
           \qquad (6h)^{k-1}(s+n)<L(\lfloor H/2\rfloor).             \tag{23}
 $$
 This improves the exponent of $h$ for degree in Part 15.
-It does not assert the existence of $h$ disjoint required sets.
+Section 11 obtains disjoint required sets as well.
 
 **Consequence under (2).** Return to the cubic sequence and
 the fixed price, writing $H_0=\lceil n^2/P\rceil-1$ for its
@@ -953,6 +956,227 @@ At the stopping level $i$ we have $D\le3h^2 T_{i-1}\le3T_i/4$.
 The inverse sets in (27) are required through at least
 $T_i-D\ge s$ by using $T=T_i-|v|$. Also $d+D\le H$.
 
+### 11. Linear cost for disjoint sets
+
+The radius in (27) is all that matters for the neighbourhood
+application. By allowing the root to have different images at
+the checkpoints we can produce disjoint inverse sets at
+essentially the cost of (20). There is also a version with
+one prescribed final image if the words are allowed to
+branch after their checkpoints.
+
+**Relations at successive cuts.** Keep the finite setting,
+$p\in Qv$, $\ell=2n+|v|$, and fix a positive integer $h$.
+Set $m=2h-1$. Let $E_0,\ldots,E_m$ be loopless directed
+relations on $Q$ with the following two properties for
+$0\le i<m$.
+
+* If $|s|\le\ell$ and $(bs,cs)\in E_{i+1}$, then $(b,c)\in E_i$.
+* For every $b$ there is an $s$ ending in $v$, of length at
+  most $\ell$, such that $(bs,p)\in E_{i+1}$.
+
+For any $x\in Q$ one word of length at most $m\ell$ has
+$h$ selected prefixes $w_j$, all ending in $v$, at step
+indices $1\le i_1<\cdots<i_h\le m$ such that
+$$
+ \begin{gathered}
+       |w_j|\le i_j\ell,\qquad (xw_j,p)\in E_{i_j},\\
+       w_k=w_j r,\ j<k\quad\Longrightarrow\quad pr\ne p,\\
+       D_j=w_j^{-1}\{p\}\subseteq\{y:(x,y)\in E_0\}.
+ \end{gathered}                                                     \tag{28}
+$$
+In particular the $D_j$ are pairwise disjoint. If $p\in Qyv$
+for all $|y|\le T$ with $T\ge m\ell-|v|$, all $D_j$ are
+required through $T-m\ell+|v|$.
+
+After $i$ steps let $b$ be the current image of $x$. From the
+positions of all earlier marks, each started at $p$ at its
+selected cut, keep the set $S$ of those $c$ with $(b,c)\in E_i$.
+By pullback none of the discarded positions can ever qualify
+again. A step will either add a mark or strictly decrease
+$|S|$.
+
+If $S$ is empty, use the second property and mark $p$.
+Otherwise, if a
+pair in $S\cup\{b\}$ merges within $\ell$, use such a merger.
+Equality with the root removes a position since the relations
+have no loops. Otherwise use the two prefixes $s_1,s_0$ of
+Section 9 with common root image $z$.
+
+* If $(z,p)\in E_{i+1}$, choose $s_0$ and mark $p$. No earlier
+  trajectory is there. A previously discarded one cannot be
+  there by pullback, and $p\notin Ss_0$.
+* If $(z,p)\notin E_{i+1}$, choose $s_1$. At least one
+  position from $S$ goes to $p$ and is discarded.
+
+Each mark increases $|S|$ by at most one and the other steps
+decrease it by at least one. Starting at zero, $2h-1$ steps
+therefore suffice. The first property pulled back through
+the steps gives the last inclusion of (28). Disjointness
+and requiredness follow as for (27).
+
+The proof only needs the merger or the two prefixes for
+$1\le |S|\le h-1$, since it stops at the $h$-th mark.
+Verifying this alternative directly at a step allowance
+$l$ permits replacing $\ell$ by $l$ throughout (28) and
+(30), with the relation hypotheses at that allowance.
+This form does not require synchronization.
+
+**The neighbourhood application.** For any $q\in Qv\setminus\{p\}$
+put $d=\mu(p,q)$. Take $E_i$ to consist of the distinct
+ordered pairs with merger time at most $d+(m-i)\ell$.
+Routing to a preimage of $q$ and appending $v$ verifies the
+second property. Thus all $h$ sets in (28) lie in
+$$
+                         N_{d+(2h-1)\ell}(x).                       \tag{29}
+$$
+This needs no protection. In (23) one can now require
+**disjoint sets** at the same cost. Indeed at the stopping
+level $i$ of that descent, $(2h-1)\ell\le 6hT_{i-1}-3T_{i-1}$
+since $\ell\le3T_{i-1}$. Apply (28) with $T=T_i-|v|$.
+The disjoint sets are required through at least
+$T_i-(2h-1)\ell\ge s$, and (29) lies in $N_H(x)$.
+This also upgrades (24) to a packing with its stated exponent.
+
+**Branching to a prescribed output.** Suppose $p$ is protected
+on $Qv$ through $B\ge(m-1)\ell$. For $q\in Qv\setminus\{p\}$
+and every $x$ there are $h$ words $u_j$ satisfying
+$$
+          |u_j|\le m\ell,\qquad xu_j=q,\qquad
+          u_j^{-1}\{p\}=w_j^{-1}\{p\}\quad\text{pairwise disjoint},
+                                                                    \tag{30}
+$$
+where the $w_j$ are prefixes of a single word as in (28).
+The words $u_j$ need not be prefixes of that same word.
+In particular, choosing a uniform index gives probability
+at most $1/h$ of sending **any** specified input to $p$.
+There is no restriction on its merger time with $x$.
+
+To prove this, put $(a,c)\in E_i$ when some word $r$ of length
+at most $(m-i)\ell$ sends $(a,c)$ to $(q,p)$. These relations
+are loopless and satisfy pullback. A route to a preimage of
+$q$ followed by $v$ gives the second property with empty $r$.
+Apply (28). For the witness $r_j$ of $(xw_j,p)\in E_{i_j}$
+take $u_j=w_j r_j$. We have $pr_j=p$. No other member of
+$Qv$ can go to $p$ by this word $r_j$ since $|r_j|\le B$.
+This gives the inverse equality.
+
+If $p$ is also required after $v$ as in (28), we have thus
+packed $h$ disjoint required subsets in
+$$
+       \{c:\exists |w|\le m\ell,\ (xw,cw)=(q,p)\}.
+$$
+In particular all those sets meet every $Qa$ with
+$|a|\le T-m\ell+|v|$, simultaneously for every choice of $a$.
+When $B\ge m\ell$, the marks also have distinct final positions
+on the common word. For any two, use protection from the later
+cut, where the earlier position lies in $Qv\setminus\{p\}$.
+The same argument against other points of the common image
+gives protection through $B-m\ell$ there.
+
+**An arbitrary single fibre.** A variant of (30) dispenses
+with the special form of $q,p$ in the target. Let $F$ be
+nonempty and $y\notin F$. Suppose $|Ft|=1$.
+Put $l=\max\{\ell,\Delta+|t|\}$ and assume protection of
+$p$ on $Qv$ through $B\ge(m-1)l+\Delta+|t|$.
+For every $x$ there are $h$ words of length at most
+$ml+\Delta$ sending $x$ to $y$ with their inverse sets of
+$F$ pairwise disjoint. They may include empty inverse sets.
+
+Use $(a,c)\in E_i$ when some $|r|\le(m-i)l+\Delta$ sends
+$a$ to $y$ and $c$ into $F$. Keep the common word as before.
+At each selected step record a test word $u$. The inputs
+in $u^{-1}F$ must be disjoint from those of earlier tests,
+and they all have the same position on the common word at
+that step. Track this position as the mark. Discard it as
+before when its pair with the root fails the relation test.
+
+If $S$ is empty, route the current root to $y$ and take the
+word so far including the route as $u$. Old marks cannot hit
+$F$ under this route by the definition of $E_i$. Append $t$
+to the common word and mark the unique point of $Ft$. The
+whole step costs at most $l$. This works even if that point
+also equals $yt$, in which case it is discarded immediately.
+
+For a nonempty $S$ keep the merger step and the two-prefix
+rule, charging $l$ for either. In the case $(z,p)\in E_{i+1}$
+write $w$ for the common word through $s_0$, and choose a
+witness $r$ sending $z$ to $y$ and $p$ into $F$.
+Record $u=wr$ and mark $p$ on the common word $w$ without
+appending $r$ to it. No other member of $Qv$ goes into
+$F$ under $r$, by protection through $|r|+|t|$. Thus
+$u^{-1}F=w^{-1}\{p\}$ and no old mark contributes. The
+step count and disjointness follow as in (28).
+
+### 12. Independent predecessors of a prescribed pair
+
+Suppose $p\in Qv$ is present in $Qwv$ for every $|w|\le B$,
+and protected on $Qv$ through $B$. Let $q\in Qv\setminus\{p\}$
+and $x\in Q$. Fix any word $a$ with $x\in Qa$. Put
+$b=\Delta+|v|$, $\ell=2n+|v|$, $m=2h-1$, where $h\ge1$,
+and suppose
+$$
+                  L=|a|+(h+1)b+m\ell\le B .
+$$
+There are words $z,W$ and distinct $c_1,\ldots,c_h$ different
+from $x$, all in $Qza$, satisfying
+$$
+ \begin{gathered}
+    |z|\le(h+1)b,\qquad |W|\le m\ell,\\
+    (xu_j,c_j u_j)=(q,p)\qquad (1\le j\le h,\quad |u_j|\le m\ell),\\
+    Qza\cap u_j^{-1}\{p\}=\{c_j\},\\
+    x,c_1,\ldots,c_h\text{ are present in }Qrza
+                 \text{ for every }|r|\le B-L .
+ \end{gathered}                                                    \tag{31}
+$$
+Each of $x,c_1,\ldots,c_h$ is protected on $Qza$ through $B-L$.
+The single word $W$ carries these points to distinct positions
+protected on $QzaW$ through the same horizon. More specifically
+each $c_j$ goes to $p$ at a prefix $w_j$ of $W$ as in (30).
+
+To prove this, first choose $u_j,w_j,W$ by (30), with $W$
+the common word containing all checkpoints. If $y\in Qd$,
+prepend to $d$ a word $vt$ of length at most $b$ with $ptd=y$.
+This is possible by routing $p$ to a preimage of $y$ under $d$.
+Such a choice persists under further prepends of total length
+through $B$. At the end of $v$ the selected input passes through
+$p\in Qv$ and is protected against all other positions there.
+
+Start with $d=a$ and make this choice for $x$. For each $j$
+in turn take any $c_j\in Qd\cap w_j^{-1}\{p\}$ and do the
+same, updating $d$ after each prepend. The intersections are
+nonempty since $|dw_j|\le L$ and $w_j$ ends in $v$.
+The inverse sets are disjoint and miss $x$ by (30).
+At the end $d=za$. For each chosen point, its remaining
+suffix after the selecting $v$, even including $W$ or any
+one $u_j$, costs at most $L$. All other output positions
+have an origin different from $p$ at that cut. Protection
+there proves all separation assertions, including uniqueness
+in (31). Further prepends of length at most $B-L$ still
+leave $p$ at the selecting cut. This proves (31).
+
+[T-PAIR-FANS](../research/thm-pair-fans.md) gives many
+independent **outputs** for a prescribed initial pair.
+Equation (31) goes in the reverse direction for a prescribed
+terminal pair with one required protected output. For example
+put $a=v$ and $x=p$. On $Qv\setminus\{p\}$ draw $c\to q$
+if $(p,c)$ can be taken to $(q,p)$ in at most $2h\ell$ letters.
+Every vertex has at least $h$ in-neighbours independent through
+$B-L$, and also at least $h$ out-neighbours independent through
+$B-L$. Loops are allowed and count once in each direction.
+For the second claim apply the forward theorem to $(c,p)$
+with $i=h-1$ and route its common first coordinate to $p$
+via $v$, costing at most $b$ more letters. The second
+coordinates remain distinct and different from $p$.
+
+By [T-POLYNOMIAL-RELATION](../research/thm-polynomial-relation.md)
+on a subsequence under cubic delay $|v|\le n^{2-\xi}$ and
+$B=n^{2-o(1)}$ for some fixed $\xi>0$ (decrease $\xi$ below
+one if needed). Thus $h=\lfloor B/(10\ell)\rfloor=n^{\Omega(1)}$
+works eventually with $L\le B/2$ when $a=v$. This gives
+polynomially many partners in both directions. The argument
+does not assert that the two lists intersect.
+
 ## Computations
 
 Run the [neighbourhood check](../scripts/direct_attack/check_neighbour_deletion.py)
@@ -989,6 +1213,37 @@ The expected counts are
 No larger $h$ or $j$ meets the premises here. In particular
 these orders do not test routing with several companions.
 The checks do not verify (27) or the asymptotic claims.
+
+Run the [pair predecessor check](../scripts/direct_attack/check_pair_predecessors.py)
+separately.
+
+~~~text
+python run.py script scripts/direct_attack/check_pair_predecessors.py
+~~~
+
+Use the same alphabet and state symmetries on three and
+four states. Require strong connectivity, allow nonsynchronizing
+actions, and take $v$ empty. For each $2\le h<n$ and $p$
+compute the least step allowance for the local alternative
+above, enlarged to at least $\Delta$. Skip an infinite allowance.
+For every $x$ and terminal first state different from $p$,
+use the relations of (30). Search for (28) by trying step maps,
+with or without a checkpoint, keeping all old mark positions
+and forbidding every return. Future choices depend only on
+these positions, the current map, step index and mark count.
+At $h$ marks check the inverse sets directly. When protection
+holds through $(2h-2)l$, also test for the suffixes preserving
+the inverse sets in (30). The expected counts are
+
+| $n$ | $h$ | (28) alone | (28) and (30) |
+|---:|---:|---:|---:|
+| 3 | 2 | 414 | 36 |
+| 4 | 2 | 20,436 | 552 |
+| 4 | 3 | 20,436 | 384 |
+
+The two counts in a row are disjoint. These checks do not
+require the inverse sets to be nonempty, or test the additional
+prepend in (31).
 
 Run the [trajectory check](../scripts/direct_attack/check_trajectory_cover.py)
 from the repository root.

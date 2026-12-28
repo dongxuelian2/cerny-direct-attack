@@ -45,9 +45,16 @@ losses after protection expires.
    improve Part 15 of PR 41. To force $h$ fast neighbours,
    charge $2n+|v|$ per candidate. Use the same distance
    threshold after two prefixes with the same root image.
-   For $h$ disjoint required inverse sets the new cost
-   is $h^2(2n+|v|)$. The finite check covers $h\le2$ for
+   Repeated returns to one specified state cost at most
+   $h^2(2n+|v|)$. The finite check covers $h\le2$ for
    the degree argument and one companion for routing.
+5. [Sections 11–12](drafts/pr-persistent-images.md#11-linear-cost-for-disjoint-sets)
+   give $h$ disjoint sets in the prescribed neighbourhood
+   at cost $(2h-1)(2n+|v|)$. For a prescribed terminal pair,
+   branch after the checkpoints and use protection to retain
+   the inverse sets. In (31) all the chosen predecessors are
+   independent on one further image. Compare these incoming
+   partners with the outgoing ones of the pair fan theorem.
 
 <a id="resume-here--27-december-2026"></a>
 
