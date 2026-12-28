@@ -156,6 +156,12 @@ Section 20, giving a length factor $O_\zeta(h^{5/3+\zeta})$.
 [Section 24](#24-successive-output-losses-on-power-intervals)
 applies the two estimates in the rank profile argument.
 
+[Section 25](#25-a-pair-and-a-set-of-persistent-points-on-different-images)
+returns to arbitrary diameter. A linear number of persistent
+points can rule out even one compulsory pair on a different
+image. The three suffixes used for the pair, the large set
+and an individual mark can have different lengths.
+
 ## Proof in progress
 
 ### 1. A comparison valid after a long prefix
@@ -2311,6 +2317,249 @@ The two costs are respectively at most $n^{z+d+o(1)}$
 and $n^{z+d-a+o(1)}$, using $a<d/2$ for the second.
 They fit in $o(H_1)$ and $o(n^b)$, which is impossible.
 This proves (66).
+
+### 25. A pair and a set of persistent points on different images
+
+Return to the sequence with positive cubic delay. For a
+word $d$ let
+$$
+             W(d,T)=\bigcap_{|r|\le T} Qrd .
+$$
+Fix $\rho,\gamma>0$. Let $a,d,q$ be words, $|a|=O(n)$,
+and set $M=n+|a|+|d|+|q|$. Suppose
+$$
+   M=o(n^2),\qquad M=o(T),\qquad
+   W(a,T)\ne\varnothing,\qquad |W(d,T)|\ge\rho n .                 \tag{67}
+$$
+Then eventually for **each** pair $b_1,b_2\in Qq$ there
+is a word $r$ with
+$$
+         |r|\le\gamma n^2,\qquad
+                     Qrq\cap\{b_1,b_2\}=\varnothing .              \tag{68}
+$$
+The two points may coincide. In particular, when $d$ has
+linear length we can use $a=d$. The set $W(d,T)$ need not
+have any intersection with the pair or even with $Qq$.
+
+We use the marked neighbourhood argument of
+[Su, Sections 6–7](https://hexagonmath.org/pdf/2612.08625v1#page=5)
+as developed for [a common suffix in PR 41](pr-41.md#3-testing-histories-with-a-prescribed-suffix).
+The additional point is that the suffix defining an edge
+can change during transport. The linear cost of $a$ in (67)
+is used at the initial triangle and to start the degree
+comparison far enough above one.
+
+**Three graphs.** Suppose a pair violates (68). Use the
+fixed-price independent set and (32) with the same $v,p,F$
+as in Section 18. Choose fixed positive quadratic budgets
+$h,L$ from [Part 9, Section 1](pr-41.md#1-short-coalescence-of-a-required-set)
+so that $h+L\le\min(B,\gamma n^2)$. No strict enlargement
+of a set required through $h$ coalesces in $L$ letters.
+For $c$ in the list $\{\epsilon,d,q\}$, with $\epsilon$
+the empty word, use the graph $G^c_t$ on $Qc$ for
+$0\le t\le3L/4$. The histories for this graph are words
+$b$ **ending in $c$**, $|b|+t\le L$. Say $b$ holds $x$
+if $x\in W(b,h)$. Join two vertices when every history
+holding one misses the other in its full image, in both
+directions. Write $N^c_t(x)$ for the open neighbourhood.
+
+Each vertex can be held at cost at most $|v|+n+|c|=o(n^2)$
+by routing $p$ to a preimage under $c$. Thus there are
+no loops. Distinct points merging within $t$ are joined,
+by strict enlargement applied to the inverse of the held
+point under the history. If $f$ ends in $c'$ then, for
+distinct $x,y\in Qc$,
+$$
+        xf=yf\quad\text{or}\quad yf\in N^{c'}_t(xf)
+                    \quad\Longrightarrow\quad
+                         y\in N^c_{t+|f|}(x)                     \tag{69}
+$$
+within the range of times. In the edge case append $f$
+to a history ending in $c$. It now ends in $c'$ and
+holds the image of any point it held.
+
+In the graph on $Qq$ the two neighbourhoods of $b_1,b_2$
+are disjoint and completely joined at each time. Indeed
+holding a neighbour of $b_1$ excludes $b_1$, so the same
+history holds $b_2$ by the assumed failure of (68) and
+$h+L\le\gamma n^2$. It therefore excludes every neighbour
+of $b_2$. Reverse the roles and use the absence of loops.
+
+**Marks.** Choose $p_0\in W(a,T)$. Mark $p_0$ after any
+occurrence of $a$, and all of $W(d,T)$ after any occurrence
+of $d$, transporting each mark to the end of the word.
+For an empty factor use every cut. Denote the set by
+$S(z)$ on a word $z$. For costs $O(M)$, including any
+fixed number of operations below, we have
+$$
+      S(z)\subseteq Qrz,\qquad S(z)\subseteq S(rz),
+                         \qquad S(z)f\subseteq S(zf).              \tag{70}
+$$
+The first inclusion uses $M=o(T)$ at the marking cut.
+Any $x\in Qz$ can be marked by prepending $a$ followed
+by a route from $p_0$ to a preimage of $x$ under $z$.
+
+Start with the empty word and mark three distinct members
+of $F$, one at a time. By (49) there are at least three
+in the current full image at each choice, since the first
+two prepends have total length $O(n)$. Earlier marks
+persist. This gives a triangle of marks in the graph
+with empty suffix at time $|v|$, by coalescence. No
+occurrence of the possibly longer $d,q$ is needed here.
+
+**Comparing degrees.** For fixed positive integer $k$ set
+$$
+ D_k(t)=\max_{\substack{c\in\{\epsilon,d,q\},\ z\ {\rm ends\ in}\ c\\
+                     |z|\le kM,\ x\in S(z)}}
+                             |S(z)\cap N^c_t(x)|.
+$$
+For each $x\in Qd$ mark it by prepending to $d$, thus
+retaining $W(d,T)$. Counting edges from this set gives
+$$
+             \sum_{y\in W(d,T)} |N^d_t(y)|\le nD_4(t).
+$$
+There is a $y$ in this set with degree at most $D_4(t)/\rho$.
+For any $x\in Qz$ with $z$ ending in $c$, prepend $d$ and
+a route from $y$ to a preimage of $x$ under $z$, obtaining
+$d z'$ with $yz'=x$. By (69),
+$$
+              |Qd z'\cap N^c_j(x)|\le D_4(t)/\rho
+                            \qquad (j+|z'|\le t).                 \tag{71}
+$$
+In particular this bounds the marked degree by (70).
+
+Here one needs more than positivity of $D_4$. Route
+$p_0$ into $F$ by a word $r$ of length at most $\Delta$.
+By (49) the set $Qar$ has at least three points in $F$.
+Thus some $y_0\in Qa$ different from $p_0$ merges with
+it in at most $|rv|=o(n^2)$ letters. Put $T'=\min(T,L/8)$.
+Apply (20) with initial image $Qd$, terminal word $a$,
+points $p_0,y_0$ and
+$l=\lfloor T'/(4(2n+|a|))\rfloor$ candidates. Its
+presence hypothesis follows from $|d|=o(T')$ and (67).
+Every vertex of $W(d,T)$ has at least $l$ neighbours
+in $Qd$ at time $L/4$, by actual mergers. Thus the
+double count above gives
+$$
+                  D_4(L/4)\ge \rho l=\Omega(T'/n).
+$$
+Choose $s$ in $[L/4,L/2]$ such that
+$D_4(s+kM)=(1+o(1))D_4(s)$ for every fixed $k$.
+Indeed the total logarithmic increase there is
+$O(1+\log(n^2/T'))=o(n^2/M)$ since $M=o(T')$.
+Subdivide into pieces of length $m_n M$, where
+$m_n\to\infty$ slowly enough that the number of pieces
+dominates this increase. Use the left endpoint of a
+piece of least increase. Write $D=D_4(s)$. Pass
+to a subsequence where $D_k(s+kM)/D$ converges for
+each fixed $k\ge4$. The supremum $A$ of these limits
+lies in $[1,1/\rho]$ by (71). Thus all marked degrees
+at length $O(M)$ and time $s+O(M)$ are at most
+$(A+o(1))D$ for fixed implied constants. For fixed
+$\delta>0$ some such choice realizes at least
+$(A-\delta)D$.
+
+**Transport.** If $x\in S(z)$, $U\subseteq S(z)\cap N^c_j(x)$,
+$z$ ends in $c$, $f$ ends in $c'$, $|z|+|f|=O(M)$ and
+$j\le s+O(M)$, then
+$$
+          |Uf\cap N^{c'}_{j+KM}(xf)|\ge |U|-\delta D             \tag{72}
+$$
+for a fixed $K$ large enough in terms of $\delta,\rho$
+and the length bounds. Take a route $r$ back from $xf$
+to a preimage of $x$ under $z$. Set $g=frz$ and take
+an integer $m>2/(\rho\delta)$. By (71) prepend to $z$
+to obtain $z_0$ with at most $2D/\rho$ neighbours of $x$
+in its image at time $j+m|g|$. Compare the sets
+$$
+       Qz_0g^i\cap\big(\{x\}\cup N^c_{j+(m-i)|g|}(x)\big)
+                                  \qquad(0\le i\le m).
+$$
+Each contains $\{x\}\cup U$ by (70) since every word
+ends in $z$. By (69) every point in the next set lifts
+to the current one and passes the closed neighbourhood
+test at $xf$ in graph $c'$ after $f$, at time at most
+$j+m|g|$. The centre accounts for $xf$. Thus each
+size drops by at least $|U|-|Uf\cap N^{c'}_{j+m|g|}(xf)|$.
+Sum and take $KM\ge m|g|$ to obtain (72).
+
+**Two extensions.** Start from the nearly maximal marked
+degree and send its centre to $b_2$ by a route followed
+by $q$. By (72) this gives a word $z_b$ ending in $q$
+and $U\subseteq S(z_b)\cap N^q_{s+O(M)}(b_2)$ of size
+at least $(A-2\delta)D$.
+
+Let $z$ carry the marked triangle, using the empty
+suffix graph. At a vertex $x$ take $f=rz$ sending
+$b_1$ to $x$ by first routing to a preimage. Replace
+$z$ by $z_b f$. The added marks $Uf$ avoid
+$N^\epsilon_{s+KM}(x)$ for every fixed $K$ by (69)
+and disjointness of the two neighbourhoods on $Qq$.
+For each of the other vertices $y$, lift $y$ to
+$y'\in Qz_b$ under $f$ by (70). Pullback puts $y'$
+in $N^q_{s+O(M)}(b_1)$, so $U$ lies in the neighbourhood
+of $y'$ by complete joining. Mark $y'$ in $z_b$ by an
+auxiliary prepend, and apply (72) to $f$. The same
+$Uf$ has at least $(A-3\delta)D$ neighbours of $y$
+in the empty suffix graph at time $s+O(M)$. Only the
+auxiliary prepend depends on $y$.
+
+Perform this extension at two triangle vertices $x,y$.
+Both new sets and all three vertices are marked in the
+final word. At a common time $s+KM$ for the estimates,
+at least $(A-6\delta-o(1))D$ members of the first set
+are neighbours of both $y$ and the third vertex,
+since the initial $|U|$ was at most $(A+o(1))D$.
+At least $(A-3\delta)D$ members of the second set are
+neighbours of the third vertex and avoid the neighbourhood
+of $y$. This exceeds the marked degree bound for
+$\delta=1/100$. This contradiction proves (68).
+
+### 26. Comparing omission times for triples
+
+For $x\in Qz$ let $b_z(x)$ be the least length of a word
+$r$ such that $x\notin Qrz$, with value $+\infty$ if no
+such word exists. For $0<\rho\le1$ put
+$$
+      T_\rho(d)=\max\big(\{0\}\cup
+         \{t\in\mathbb Z:0\le t\le n^2,\ |W(d,t)|\ge\rho n\}\big).
+$$
+Fix $\gamma>0$. For $|d|=O(n)$ and **any** word $z$,
+suppose $E\subseteq Qz$ has at most three elements and
+meets $Qrz$ for every $|r|\le\gamma n^2$. Then uniformly
+for every $x\in E$,
+$$
+                    n+|z|+b_z(x)=\Omega(T_\rho(d)).               \tag{73}
+$$
+Indeed on a violating subsequence $T_\rho(d)/n\to\infty$.
+Take $r$ attaining $b_z(x)$ and put $q=rz$. At least one
+point of $E$ survives in $Qq$. The at most two surviving
+points meet every $Qwq$ through $|w|\le\gamma n^2/2$ by
+nesting and $|r|=o(n^2)$. Apply (67)–(68) with $a=d$ and
+$T=T_\rho(d)$, repeating a single survivor if necessary.
+
+In particular take $z=d$ and let $V$ be the union of all
+such sets $E$ of size at most three. If $|V|\ge2\rho n$,
+write $b_*'=\min_{x\in V} b_d(x)$. Then
+$$
+         n+T_\rho(d)=\Theta\big(n+\min(n^2,b_*')\big).            \tag{74}
+$$
+For the lower bound all of $V$ survives through each
+integer time below $b_*'$. The upper bound follows from
+(73) and the cap on $T_\rho$. Thus, up to the linear
+term, the first omission time on $V$ controls a fixed
+upper quantile even over the entire image.
+
+For the fixed-price word, this comparison applies if
+$b_*<4\alpha$ in [D-RESET-SCALES](../research/def-reset-scales.md).
+Take a linear word $d$ with $|Qd|\le(4\alpha-\delta)n$
+for a fixed $\delta>0$. At least $(4R-|Qd|)/3$ fibres
+of $u$ have at most three representatives on $Qd$, and
+all are nonempty by (6). These disjoint intersections
+meet every $Qrd$ for $|r|\le n^2/(2P)$ eventually.
+Hence one can take fixed $\rho>0$ in (74). This leaves
+open the possibility that the first omission and the
+quantile have the same order.
 
 ## Computations
 

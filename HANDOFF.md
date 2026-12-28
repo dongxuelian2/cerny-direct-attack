@@ -106,6 +106,14 @@ losses after protection expires.
     output bound of PR 41, (66) gives the new multipliers
     $5/2$ through ratio eleven and $25/6$ through fourteen.
     The first potential ratios above eight remain open.
+13. [Sections 25–26](drafts/pr-persistent-images.md#25-a-pair-and-a-set-of-persistent-points-on-different-images)
+    exclude one compulsory pair on a separate image when
+    a positive density of points persists under sufficiently
+    long prepends. In (69) the graph changes with the suffix.
+    The degree bound (20) avoids a logarithmic restriction on
+    the suffix length. At $b_*<4\alpha$, (74) compares the
+    first omission in a family of triples with a fixed upper
+    quantile of omission times.
 
 <a id="resume-here--27-december-2026"></a>
 

@@ -68,6 +68,12 @@ On a linear image, [the stronger packing](../drafts/pr-persistent-images.md#19-p
 keeps each triple injective under two further words of
 linear length prescribed in advance.
 
+In the reverse direction, [a single compulsory pair](../drafts/pr-persistent-images.md#25-a-pair-and-a-set-of-persistent-points-on-different-images)
+restricts the number of points persisting under prepends
+on another image. The [omission time comparison](../drafts/pr-persistent-images.md#26-comparing-omission-times-for-triples)
+applies to the first remaining case of a linear supply
+of compulsory triples.
+
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
 product of short fibres. Under cubic delay, any list of
