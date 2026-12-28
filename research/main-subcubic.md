@@ -144,6 +144,10 @@ through a small fixed quadratic budget. In particular
 this bounds the number of isolated points of $Qw$
 missed by $Sw$. The error can still exceed one at the
 selector length in (32).
+For real weights the [fractional partition](../drafts/pr-persistent-images.md#54-a-fractional-partition-controlling-all-short-words)
+controls the sum of positive deficits at the same price.
+One partition works for every short word. The estimate
+allows excess on the later cliques.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each

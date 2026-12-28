@@ -252,6 +252,11 @@ Every word $w$ through a fixed small quadratic budget
 leaves at most $o(|w|/n)$ isolated points of $Qw$ outside
 $Sw$, uniformly. Equation (155) matches arbitrary
 independent sets into the same translates.
+[Section 54](#54-a-fractional-partition-controlling-all-short-words)
+gives a real row admissible at $M$ and a fractional
+partition of $Q$ by cliques at $4M$. The same partition
+bounds the total positive deficit under every short word
+by $o(|w|/n)$.
 
 ## Proof in progress
 
@@ -5273,6 +5278,209 @@ number of misses at the selector lengths in (32).
 To rule out a cubic sequence by (156) it would suffice
 to get a deficit strictly below one just for the words
 $uv$ with $|u|\le n$ and one such $v$.
+
+### 54. A fractional partition controlling all short words
+
+Keep the assumptions and $M$ of Section 52. Use real
+weights in $a(l)$, and write $\mathcal C$ for the nonempty
+cliques at time $4M$. There is a row $y$ admissible at
+$M$, a fractional partition $\lambda$ of $Q$ by members
+of $\mathcal C$ and $\eta_n\to0$ such that
+$$
+ \begin{aligned}
+    y(Q)&\ge a(3M),&
+    \lambda_C&\ge0,\qquad
+    \sum_{C\ni x}\lambda_C=1\quad(x\in Q),\\
+    D_\lambda(yM_w)&\le \eta_n |w|/n
+                         &&(|w|\le M/2),\\
+    D_\lambda(x)&=\sum_{C\in\mathcal C}\lambda_C[1-x(C)]_+ .
+ \end{aligned}                                                   \tag{158}
+$$
+We take the deficit below one before summing, so excess
+on a different clique cannot pay for it. **Both** the row
+and the partition precede the choice of the word. Write
+$xM_w(C)$ for $(xM_w)(C)$.
+
+**Initial row.** Use the extraction, $Y,T,t,z_0$ of
+Section 52 with real weights. Write $m_0=z_0(Q)$.
+Choose $s_n<t$ tending to $t$ so slowly that for
+$L=\lfloor s_n n^2\rfloor$ we have
+$$
+   L\ge M,\qquad a(L)-m_0=o(n),\qquad
+   z_0 M_w(C)\le 1+e_w(C)
+       \quad(C\text{ a clique at }L,\ |w|\le M),                  \tag{159}
+$$
+where $e_w\ge0$ and $\max_w e_w(Q)=o(n)$.
+Indeed use (106) on $Y$ at any fixed continuity point
+$s<t$ near $t$, and take $e_w$ to be the restriction
+of $z_0M_w$ to the deleted set. Each entry is at most
+one by admissibility of $z_0$ at $T$. Now take a diagonal
+sequence of these continuity points. Set
+$$
+         g=a(L)-m_0+\max_{|w|\le M}e_w(Q)=o(n).
+$$
+
+**Operations on rows.** For a nonempty set $C$ let
+$r(C)$ be the least time at which it is a clique, zero
+for a singleton. Use
+$$
+ \begin{aligned}
+    h(r)&=\min(1,4[r-M]_+/M),&
+    b_l(r)&=\begin{cases}
+           h(r)/h(r+l)&r>M,\\
+           0&r\le M,
+            \end{cases}\\
+    \theta_l&=\exp(-Kl/M)
+ \end{aligned}                                                   \tag{160}
+$$
+for $K>0$ to be chosen. The ratio $b_l$ is nondecreasing
+in $r$. On the linear portion of both arguments this
+follows from monotonicity of $(r-M)/(r+l-M)$, and once
+the denominator reaches one it is immediate.
+
+Build rows by finite rooted trees. Every leaf carries
+$z_0$. At an internal vertex choose probabilities $p_i$
+on its children, with rows $x_i$, and words $w_i$ of
+lengths $l_i\le M/2$. The vertex can carry any nonnegative
+row $z$ satisfying, for every $C\in\mathcal C$,
+$$
+ z(C)\le 1+\sum_i p_i\left(
+    \theta_{l_i} b_{l_i}(r(C)) [x_i M_{w_i}(C)-1]_+
+       +(1-\theta_{l_i}) [z_0(C)-1]_+\right).                    \tag{161}
+$$
+Every row is admissible at $M$ by (160) and the choice
+of $z_0$. In particular every row has mass at most $n$.
+A restart at $z_0$ occurs without using the edge word.
+The ratio in (160) will let us enforce the short-time
+inequalities while paying very little for this restriction.
+
+**The total gain.** From the root follow a path downwards
+independently of the tested clique. Sample $i$ with
+probability $p_i$, then with probability $1-\theta_{l_i}$
+stop and use $z_0$. Otherwise prepend $w_i$ to the word
+accumulated so far. Stop on reaching a leaf, or as soon
+as the accumulated length exceeds $M$. In the latter case
+use the row at that child. A crossing at a leaf counts
+as an overrun too.
+
+For a root clique $C$ at time $L$, its preimage under
+any accumulated word of length at most $M$ is a clique
+at $L+M\le4M$ when nonempty. Taking the positive part
+of the excess on the left in (161), and bounding $b_l$
+by one on the right, gives
+$$
+                 [z(C)-1]_+\le\mathbb E[x M_w(C)-1]_+,            \tag{162}
+$$
+where $x,w$ are the stopping row and accumulated word.
+An empty preimage contributes zero excess.
+
+The probability of overrun is at most $e^{-K}$. First
+sample a full path using just the $p_i$. If it passes
+length $M$, the product of continuation probabilities
+through the first crossing is at most $e^{-K}$. With
+no overrun use (159) in (162). On overrun bound the
+positive part by $x M_w(C)$. Averaging the corresponding
+error rows gives **one** nonnegative row $e$ satisfying
+$$
+   z(C)\le1+e(C)\quad(C\text{ a clique at }L),
+   \qquad e(Q)\le\max_w e_w(Q)+ne^{-K}.                           \tag{163}
+$$
+The row $(z-e)_+$ is admissible at $L$. For a given
+clique apply (163) just to the part where $z>e$.
+Adding back at most $e(Q)$ shows that
+$z(Q)\le m_0+g+ne^{-K}$.
+
+**The cost of the ratios.** For any obtainable row $x$
+and $|w|=l\le M/2$ there is a single nonnegative row
+$f$ with
+$$
+ \begin{aligned}
+   [x M_w(C)-1]_+&\le h(r(C)+l) f(C)
+                      &&(r(C)<5M/4),\\
+            f(Q)&\le ne^{-K/4}.
+ \end{aligned}                                                   \tag{164}
+$$
+Start at $x$ with the word $w$ already accumulated.
+Stop as in (162), now on crossing $M/4$ **additional**
+letters. Before crossing, every relevant preimage is
+a clique at time at most $5M/4+M/2+M/4=2M\le T$.
+Thus all leaves and restarts before crossing contribute
+zero excess. The probability of a crossing is at most
+$e^{-K/4}$.
+
+For $r=r(C)$ the preimage after $j$ additional letters
+has clique time at most $r+l+j$. On an edge of length
+$k$ the factor in (161) is at most $b_k(r+l+j)$ by
+monotonicity. Their product through a crossing after
+$J>M/4$ additional letters is at most
+$$
+                         h(r+l)/h(r+l+J)=h(r+l)
+$$
+if $r+l>M$, by cancellation. If $r+l\le M$ the starting
+preimage has zero excess by admissibility. This proves
+(164) by taking $f$ to be the expectation, restricted
+to crossings, of the stopping row moved by the entire
+accumulated word. The crossing rule was independent
+of $C$. In particular, for every fractional partition
+$\lambda$,
+$$
+  \sum_C \lambda_C (1-b_l(r(C))) [xM_w(C)-1]_+
+                 \le (4l/M)\,ne^{-K/4}.                           \tag{165}
+$$
+Indeed terms with $r(C)\ge5M/4$ vanish, and
+$(1-b_l(r))h(r+l)=h(r+l)-h(r)\le4l/M$.
+
+**One dual choice.** The closure $\mathcal R$ of the set
+of obtainable rows is compact, contains $z_0$, and the
+bounds just proved extend to it. It is closed under
+(161) by approximation. For example, shrink any proposed
+parent by a factor tending to one to compensate for the
+approximation of its children, since the right sides are
+at least one. Choose a row $y$ of largest mass $m$ in
+$\mathcal R$.
+
+For any finite law on pairs $(x,w)$ with $x\in\mathcal R$,
+$|w|\le M/2$, maximizing parent mass under (161) gives
+at most $m$. By linear programming duality the minimum
+cost of a fractional cover of $Q$ by the cliques, with
+costs the right sides of (161), is at most $m$. An exact
+fractional partition suffices. For any vertex with load
+above one, remove the vertex from enough weighted cliques
+to bring its load to one, splitting the weights as needed
+and discarding empty cliques. Costs are monotone under
+inclusion by (160). All other loads are unchanged.
+
+Fractional partitions form a compact convex set. For any
+finite list of pairs the cost is bilinear in the law on
+the list and the partition. Finite minimax gives a single
+partition of cost at most $m$ for every pair on the list.
+By compactness **one** partition works for all pairs.
+
+The weighted sum of $\max(1,x(C))$ under this partition
+is $x(Q)+D_\lambda(x)$. Applying (165), the bound on the
+cost of (161) gives for each pair
+$$
+ \begin{aligned}
+   \theta_l\left(x(Q)+D_\lambda(xM_w)
+                     -(4l/M)ne^{-K/4}\right)
+       +(1-\theta_l)m_0&\le m,\\
+   D_\lambda(xM_w)&\le m-x(Q)+(4l/M)ne^{-K/4}\\
+       &\quad +(e^{Kl/M}-1)(g+ne^{-K}).                           \tag{166}
+ \end{aligned}
+$$
+Take $K\to\infty$ slowly enough that $K e^{K/2}g=o(n)$.
+Since $e^{Kl/M}-1\le (Kl/M)e^{K/2}$ on this interval,
+the two error terms together are $o(1)l/n$, uniformly.
+Use $x=y$ in (166) for (158). As in Section 52, extraction
+from an arbitrary subsequence gives the assertion on the
+full sequence.
+
+In particular every clique of positive weight has reading
+at least one at $y$. For words of length $O(n)$ each
+clique of nonvanishing weight still has reading at least
+$1-o(1)$. The partition may spread its weight over many
+cliques. The proof also leaves open the control of readings
+above one on cliques whose time exceeds $M$.
 
 ## Computations
 

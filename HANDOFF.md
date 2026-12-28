@@ -228,6 +228,14 @@ losses after protection expires.
     translates of one set. A deficit below one in
     (156) for all $uv$, $|u|\le n$, at the selector
     of (32) would suffice.
+30. [Section 54](drafts/pr-persistent-images.md#54-a-fractional-partition-controlling-all-short-words)
+    gives one row admissible at $M$ and one fractional
+    partition by cliques at $4M$ with weighted positive
+    deficit at most $o(|w|/n)$ simultaneously for every
+    $|w|\le M/2$. Check the common stopping rule in (164)
+    and cancellation through the crossing edge. Equation
+    (166) also covers all rows in the same closed family
+    at a cost equal to the loss of mass.
 
 <a id="resume-here--27-december-2026"></a>
 
