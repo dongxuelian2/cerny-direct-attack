@@ -97,6 +97,9 @@ a fixed positive quadratic horizon, [lifting cliques](../drafts/pr-persistent-im
 gives a rank bound $2R-o(n)$ for longer words satisfying
 the edge condition (105). The words in (109) may traverse
 any fixed number of these quadratic intervals.
+With a linear number of persistent points and a compulsory
+pair, [a common neighbour after a merger](../drafts/pr-persistent-images.md#40-a-merger-creates-a-triangle-of-persistent-points)
+gives the separation bound (113) on the persistence scale.
 
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each

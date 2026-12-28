@@ -199,6 +199,11 @@ of each remaining clique. If (107) holds, this gives a rank
 lower bound of $2R-o(n)$ across any fixed number of quadratic
 intervals with the intervening words of Section 39. Under
 (91) the intermediate density of Part 12 is exactly $2\alpha$.
+[Section 40](#40-a-merger-creates-a-triangle-of-persistent-points)
+compares individual persistence and merger times. With one
+compulsory pair and a linear number of points present after
+every prepend through $T$, (112)–(113) give separation on
+the same scale $T$.
 
 ## Proof in progress
 
@@ -3612,6 +3617,86 @@ $\mathbf1_Z$ in $\ell^1$. Apply $M_{zu}$ to the approximation
 and use contraction to obtain (111). The law and $Y$ do
 not depend on $z$. Multiplicities in (111) are counted on
 the inputs, so the two inputs can have the same image.
+
+### 40. A merger creates a triangle of persistent points
+
+Return to the notation of Sections 25 and 27. Suppose one
+pair on $Qq$ violates (68). Let $d$ be another word and take
+an integer $T$ such that
+$$
+   T\log n=o(n^2),\qquad n+|q|+|d|=o(T),\qquad
+                            |W(d,T)|\ge\rho n                      \tag{112}
+$$
+for fixed $\rho>0$. Then for every $x\in W(d,T)$ and
+$y\in Qd\setminus\{x\}$,
+$$
+                             \mu(x,y)=\Omega(T).                   \tag{113}
+$$
+The conclusion is uniform. In particular the larger word
+length $|d|$ here need not be linear. A more general comparison
+allows $x\in W(a,T)$ and $y\in Qa\setminus\{x\}$ for any
+$|a|=o(T)$.
+
+Suppose such $x,y$ merge under $f$ of length $o(T)$ and
+put $M=n+|q|+|d|+|a|+|f|$. Prepend $d$ and a route to
+$a$ to mark $y$ from a member of $W=W(d,T)$. Call the word
+$z$. The original $x$ survives. Both points belong to every
+$Qrz$ for $|r|\le KM$ for every fixed $K$ eventually.
+They are adjacent in the graph with empty suffix at time
+$|f|$.
+
+Use marks as in Section 27. We have
+$e_K(W)=0$ for fixed $K$. Also $D_*\ge1$ in (75). Indeed
+prepend another $d$ and a route to $z$ sending a member
+of $W$ to $x$. The point $y$ survives, so lifting its
+preimage gives a neighbour of that member of $W$ in $Qd$
+by a merger of cost $O(M)$. Thus the comparison of marked
+degrees and the transport estimate (72) in Section 27 apply.
+They do not use the triangle hypothesis.
+
+For clarity, take $s,D,A$ there, with $D\ge1$ and $A\ge1$.
+At cost $O(M)$ some word $w$ has a centre with at least
+$(A-1/8)D$ marked neighbours at time $s+O(M)$. Send this
+centre to $x$ by a route followed by $z$. Apply (72) with
+error $D/8$. On the resulting word $w'$ the point $x$
+has a set $U$ of at least $(A-1/4)D$ marked neighbours
+in the empty suffix graph at time $s+O(M)$. The point $y$
+still survives. Apply (72) again at $x$ with the word $f$.
+There is a $u_0\in U$ with $u_0 f$ adjacent to $xf=yf$
+at time $s+O(M)$, since $(A-3/8)D>0$. By (69) this
+$u_0$ is distinct from and adjacent to both $x$ and $y$
+at time $s+O(M)$.
+
+In this last application it matters that the graph time can
+be kept below $L/4$ for the triangle hypothesis in Section 27.
+Run the interval selection there on $[L/8,3L/16]$ instead,
+starting the degree comparison at $\lfloor L/8\rfloor$.
+The lower bound one above holds there too, $M\log n=o(n^2)$
+still suffices, and the finitely many $O(M)$ increments
+stay below $L/4$. Thus $x,y,u_0$ on $w'$ satisfy the triangle
+hypothesis. Their persistence follows from their marking
+cuts or the final $a$, since all costs including any fixed
+$KM$ are $o(T)$. Section 27 now contradicts the assumed
+failure of (68). This proves (113).
+
+For example, under (91) take $I$ as in Section 30 for
+$\gamma=1/(2P)$. If $n+|q|=o(I)$, all points of the
+two-point intersections on $Qq$ persist through
+$T=\lfloor I/2\rfloor$. Indeed a missing endpoint would
+isolate its mate at a smaller cost, as in Section 30.
+These points number $\Omega(n)$ by (92), and (85) gives
+$I\log n=o(n^2)$. Hence they are simultaneously isolated
+on $Qq$ through $c I$ for a fixed $c>0$. Each also has
+a neighbour through $I+\Delta$. It has one through
+$\lfloor L/16\rfloor$ by minimality of $I$, so can be
+removed by a prepend consisting of an isolating word of
+length $I$ and a route to that neighbour. Routing the
+removed point to a preimage of the isolated output of
+the same word and appending that word gives a partner
+by requiredness. Here requiredness follows from (35) for
+the isolating word, using the longer budget of (32).
+Thus the minimum merger time at each of these points
+is of order $I$.
 
 ## Computations
 

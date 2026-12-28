@@ -161,6 +161,12 @@ losses after protection expires.
     (91), the intermediate integer $\rho/\alpha$ is two.
     Equation (111) controls input counts before arbitrary
     subcubic words. Two inputs may coalesce.
+20. [Section 40](drafts/pr-persistent-images.md#40-a-merger-creates-a-triangle-of-persistent-points)
+    derives a persistent triangle from a single early merger.
+    Under (91) with $n+|q|=o(I)$ every paired endpoint on
+    $Qq$ has minimum merger time of order $I$ there. The
+    lower bound uses the whole family, and holds for all
+    individual endpoints without a changing exception set.
 
 <a id="resume-here--27-december-2026"></a>
 
