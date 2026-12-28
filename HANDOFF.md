@@ -242,6 +242,12 @@ losses after protection expires.
     mass there. In (167) total contributions add through
     mergers. For (169) pull the test back before counting
     distinct points.
+32. [Section 56](drafts/pr-persistent-images.md#56-charging-the-excess-over-one-at-the-fixed-rank-price)
+    obtains simultaneous bounds at price $O(1/n^2)$ per
+    letter. In (176) the terms are separately nonnegative.
+    The unselected fibres in (173) control the excess
+    at the individual points in (172). The mean length
+    in (177) still depends on the reference cost.
 
 <a id="resume-here--27-december-2026"></a>
 

@@ -155,6 +155,14 @@ each short merger clique in $O(\log n)$ points. This
 bound holds for all short preimages of those cliques
 on the same image.
 
+For a row of mass at least $R$, the [linear program at the
+rank price](../drafts/pr-persistent-images.md#56-charging-the-excess-over-one-at-the-fixed-rank-price)
+charges only $O(|w|/n^2)$ for **all** output excesses
+over one after $w$. The expected sum of deficits on
+selected fibres has the same bound for a common law.
+The words defining those fibres can be longer than
+the protection interval in (32).
+
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
 product of short fibres. Under cubic delay, any list of

@@ -261,6 +261,12 @@ by $o(|w|/n)$.
 improves (AA4) to $O(\log n)$ by reweighting each
 trajectory at every cut. Equation (167) keeps track
 of multiplicities through arbitrary further words.
+[Section 56](#56-charging-the-excess-over-one-at-the-fixed-rank-price)
+gives a single row of mass at least $R$ with the sum
+of all output excesses above one bounded by $O(|w|/n^2)$.
+The same price controls positive deficits for a common
+law of selected fibres, with no quadratic cutoff on
+the words defining them.
 
 ## Proof in progress
 
@@ -5588,6 +5594,143 @@ size at least $R$. Each clique and every one of its
 inverse sets through $\lfloor H/4\rfloor$ meets this
 image in $O(\log n)$ points. Here $H$ again denotes
 the fixed-price horizon of (6).
+
+### 56. Charging the excess over one at the fixed rank price
+
+Here the error for a word $w$ is $O(|w|/n^2)$, even for
+the **sum** of the excesses at its outputs. A common law
+on tests has a bound at this rate for positive deficits as
+well. Its tests come from words of unrestricted length.
+We prove a finite statement. The maximization is related to
+the gradient method in
+[L-FIBRE-PRICE](../research/lem-fibre-price.md).
+We allow the initial mass to vary and choose a linear
+penalty on each side of the threshold one.
+
+Let a strongly connected action on $n\ge2$ states have
+a set $Z$ of size $R>0$ and a number $p\ge0$ satisfying
+$$
+        R-|Zw|\le p|w|\qquad\text{for every word }w.              \tag{171}
+$$
+Choose $a>p$ and $0<\rho<1$ with
+$\sigma=1-\rho-an\Delta/R>0$.
+For a nonnegative row $z$ put
+$$
+       E(z)=\sum_i[z_i-1]_+,\qquad
+       b(z)=\max_s\{E(zM_s)-a|s|\}.
+$$
+There exist a row $x\ge0$ of mass $m\ge R$ and a law on
+pairs $(s,A)$ with $A\subseteq Qs$. Write $F_j=s^{-1}\{j\}$
+for $j\in Qs$, and $\ell_i=\Pr(is\in A)$. Then
+$$
+ \begin{aligned}
+      \rho\le\ell_i&\le\rho+an\Delta/R,&
+      \ell_i&=\rho\quad(x_i>0),\\
+       E(xM_w)&\le a|w|/\sigma
+                    &&\text{for every }w.                         \tag{172}
+ \end{aligned}
+$$
+In particular $x_i\le1$. For the very same law and every
+$w$, with $z=xM_w$,
+$$
+ \begin{aligned}
+    \sum_i z_i(\ell_i-\rho)
+      &+\mathbb E\left(\sum_{j\in A}[1-z(F_j)]_+
+                 +\sum_{j\in Qs\setminus A}[z(F_j)-1]_+\right)\\
+      &\hspace{35mm}\le a|w| .                                    \tag{173}
+ \end{aligned}
+$$
+Both sums in the expectation are nonnegative separately.
+
+**Choice of the law.** Maximize
+$$
+ V(z)=\rho z(Q)-b(z)
+       =\min_{s,\,A\subseteq Qs}
+          \{\rho z(Q)-z(s^{-1}A)+|A|+a|s|\}
+                       \quad(z\ge0).                              \tag{174}
+$$
+Only a shortest word for each transformation is needed.
+The empty word gives $V(z)\le n-(1-\rho)z(Q)$, so a
+maximizer $x$ exists. By (171), $b(\mathbf1_Z)=0$,
+hence $V(x)\ge\rho R$ and $m=x(Q)\ge R$.
+
+The dual of (174) minimizes $\mathbb E(|A|+a|s|)$
+over laws with all loads $\ell_i\ge\rho$. Indeed put
+one upper bound on the value variable for each term
+of the minimum, keeping all $z_i$ nonnegative with no
+upper bounds. By finite linear programming duality take
+an optimal law. Complementary slackness gives
+$\ell_i=\rho$ on the support of $x$ and
+$$
+       x(s^{-1}A)-|A|=E(xM_s)=b(x)+a|s|                            \tag{175}
+$$
+on each pair of positive probability. In particular,
+$A$ includes every output of mass above one and no
+output of mass below one.
+
+**Cost of a change.** For any $z\ge0$, let $D(z)$ be
+the expectation in (173). Expanding both positive parts
+gives
+$$
+        V(x)-V(z)
+          =\sum_i z_i(\ell_i-\rho)+D(z)
+             +\mathbb E\big[b(z)+a|s|-E(zM_s)\big].              \tag{176}
+$$
+Indeed $D(z)=\mathbb E[E(zM_s)-z(s^{-1}A)+|A|]$
+and $V(x)=\mathbb E(|A|+a|s|)$. The three terms on the
+right of (176) are nonnegative. For $z=xM_w$ the
+difference on the left is $b(xM_w)-b(x)\le a|w|$
+by concatenation. This proves (173).
+
+A largest atom of $x$ has mass at least $R/n$.
+Route it to $i$ in at most $\Delta$ letters. The first
+term in (173) implies the upper bound on $\ell_i$.
+On an unselected fibre we have
+$$
+           [z(F_j)-1]_+\ge\sum_{i\in F_j}[z_i-1]_+ .
+$$
+Thus $D(z)\ge\sum_i(1-\ell_i)[z_i-1]_+\ge\sigma E(z)$.
+This proves (172), including the exact bound for the
+empty word.
+
+**Lengths and mass.** If a word $u$ has rank $R$,
+put $e_a=a|u|$. Since $b(x)\ge m-R-e_a$ and
+$V(x)\ge\rho R$,
+$$
+  \begin{aligned}
+      (1-\rho)(m-R)&\le e_a,&
+                   b(x)&\le \rho(m-R),\\
+      (a-p)\mathbb E|s|&\le V(x)-\rho R\le \rho e_a .
+  \end{aligned}                                                   \tag{177}
+$$
+For the last line compare any dual pair against
+$\mathbf1_Z$ using (171), then take expectations and
+use $\ell_i\ge\rho$. For the upper bound combine
+$V(x)\le\rho m$ with $V(x)\le \rho m-(m-R-e_a)$,
+using the first up to $m=R+e_a$ and the second above
+it. For every word $w$ there is also a two-sided
+estimate on the selected fibres,
+$$
+ \mathbb E\sum_{j\in A}\big|xM_w(F_j)-1\big|
+             \le b(x)+a\mathbb E|s|+2a|w|.                        \tag{178}
+$$
+The deficits have (173), and the excesses are bounded
+by $E(xM_{ws})\le b(x)+a|ws|$.
+
+Use (6) with $p=P/n^2$, $a=2p$ and $\rho=1/2$.
+Then $\sigma=1/2-O(1/n)$, $m=R+O(e)$,
+$b(x)=O(e)$, $\mathbb E|s|=O(|u|)$ and
+$\mathbb E|A|=R/2+O(e)$. Every $|w|=o(n^2)$ has
+both $E(xM_w)=o(1)$ and $D(xM_w)=o(1)$. In particular
+with probability $1-o(1)$ **all** selected fibres meet
+$Qw$, for each such choice of $w$. A union bound allows
+any list of words of total length $o(n^2)$. The law
+precedes the list.
+
+The time scales differ from Section 54. The mean length
+in (177) can be much larger than a quadratic protection
+interval. Also the term $O(e)$ in (178) may be large
+even when (173) is $o(1)$.
 
 ## Computations
 
