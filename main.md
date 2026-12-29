@@ -52,6 +52,10 @@ can occur.
 keeps linearly many outputs present after all prepends
 of prescribed linear length, with any fixed positive
 quadratic budget for the suffix.
+The [parity argument](drafts/pr-43.md#27-revealing-a-random-insertion-by-counting-odd-blocks)
+splits linearly many pairs across small blocks in one
+word when all endpoints remain distinct through a
+quadratic horizon.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

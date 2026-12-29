@@ -90,6 +90,17 @@ of outputs in every $Qvd$ with $|v|\le An$. These
 outputs stay separate under every further word of
 length at most $An$.
 
+[Theorem 43 of PR 43](../drafts/pr-43.md#27-revealing-a-random-insertion-by-counting-odd-blocks)
+uses the information in a random insertion. For any
+partition into sets of bounded size, Corollary 44
+sends the two endpoints to different blocks for a
+positive fraction of a matching of linear size in
+one word. The union of the pairs must stay independent
+for a quadratic time. Section 27.3 gives a reduction
+to quotients in which a bounded list of words can
+distinguish almost all inputs of a near-minimum image
+by their block labels.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and

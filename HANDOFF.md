@@ -100,6 +100,20 @@ positive density of outputs for every prepend. The
 density may depend on both length budgets. For the
 total mass in (113) one fixes a list of prepends first.
 
+[Theorem 43](drafts/pr-43.md#27-revealing-a-random-insertion-by-counting-odd-blocks)
+chooses a law on words before the binary tests. The
+index of a random insertion can be located on a short
+list if few tests give incorrect answers. For a graph
+one tests parities by colouring edges independently.
+[Corollary 44](drafts/pr-43.md#272-what-a-graph-can-hide-inside-blocks)
+splits linearly many pairs simultaneously across a
+partition into sets of bounded size. The endpoints
+must stay distinct through a quadratic horizon.
+[Corollary 45](drafts/pr-43.md#273-a-bounded-list-that-distinguishes-almost-all-inputs)
+passes to a quotient preserving cubic delay and uses
+a bounded list of words to distinguish almost all
+inputs of a near-minimum image.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -167,7 +181,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(114)](drafts/pr-43.md#27-where-an-upper-bound-is-still-needed)
+[(118)](drafts/pr-43.md#28-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
