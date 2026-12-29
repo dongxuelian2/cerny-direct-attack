@@ -17,9 +17,9 @@ and alphabet minimality at cubic scale.
   [the general bound](thm-minimal-strict.md) is $n\le M(n)\le2n-3$.
   [Full counts](calc-minimal-alphabets.md) and the
   [six-state search](calc-six-minimal-alphabet.md) give $1,3,4,5,6$
-  at orders $2$ through $6$. With [transitive permutation letters](thm-transitive-alphabet.md)
-  the upper bound is $n$ except possibly for a binary translation
-  basis, where it is $n-1+\log_2 n$.
+  at orders $2$ through $6$. With
+  [transitive permutation letters](thm-transitive-alphabet.md)
+  the sharp maximum is $n$ for every $n\ge3$.
 * **Partition actions.** If all deletion graphs are complete multipartite,
   [the sharp maximum](thm-deletion-forest.md) is $n-1$ and every
   generator has rank at least the alphabet size. For $n\ge4$,
@@ -58,9 +58,11 @@ and alphabet minimality at cubic scale.
    and tests partial alphabets during the six-state search. A
    [tree argument](thm-minimal-strict.md) excludes its last equality.
    For a [transitive permutation subalphabet](thm-transitive-alphabet.md)
-   compare the numbers of letters and irreducible summands. In the
-   exception use [binary directions](thm-translation-directions.md)
-   and [exhaustion through dimension three](calc-translation-alphabets.md).
+   compare the numbers of letters and irreducible summands. The
+   remaining regular action uses [binary directions](thm-translation-directions.md),
+   [period subgroups](lem-translation-periods.md) and
+   [dimension descent](thm-binary-alphabet.md). The
+   [small counts](calc-translation-alphabets.md) are independent checks.
 2. [Distance layers](thm-pair-return-cover.md) charge the cost of
    routing pairs within parts. [An incidence graph](thm-pair-incidence.md)
    bounds that cost across parts. Use either
@@ -97,10 +99,9 @@ of distinct pair distances and a quadratic reset.
 ## Next Steps
 
 Determine whether $M(n)>n$ is possible. A first such example must be
-of order at least seven, be strongly connected, have at least two letters in every rooted
-subalphabet and have no rank-two letter. With transitive permutation
-letters only a binary basis in dimension at least four remains.
-For reset time, the first
+of order at least seven, be strongly connected, have at least two
+letters in every rooted subalphabet, have no rank-two letter and
+have intransitive permutation letters. For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous
 deletion constraints. The [draft](../drafts/pr-44.md)

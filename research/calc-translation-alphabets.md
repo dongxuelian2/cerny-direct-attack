@@ -1,23 +1,22 @@
 ---
 id: C-TRANSLATION-ALPHABETS
 status: computer-assisted
-statement: "With all translations of the binary vector space on n=4 or 8 points always present, the largest inclusion-minimal set of additional singular transformations needed for synchronization has size 2 or 4 respectively. In particular every eight-state minimal alphabet with transitive permutation letters has size at most eight."
-requires: [D-DELETION-KERNELS, T-TRANSITIVE-ALPHABET, T-TRANSLATION-DIRECTIONS]
+statement: "With all translations of the binary vector space on n=4 or 8 points always present, the largest inclusion-minimal set of additional singular transformations needed for synchronization has size 2 or 4 respectively."
+requires: [D-DELETION-KERNELS, T-TRANSLATION-DIRECTIONS]
 ---
 
-# Exhausting the binary translation exception through dimension three
+# Additional singular transformations through dimension three
 
-[Map](main-deletion.md) · Uses [D-DELETION-KERNELS](def-deletion-kernels.md),
-[T-TRANSITIVE-ALPHABET](thm-transitive-alphabet.md) and
+[Map](main-deletion.md) · Uses [D-DELETION-KERNELS](def-deletion-kernels.md) and
 [T-TRANSLATION-DIRECTIONS](thm-translation-directions.md)
 
 Fix all binary translations. Minimality here tests deletion of each
 additional map, with the translations still present. This enlarges
-the domain of the exceptional case in the transitive theorem. In
+the domain of the [binary theorem](thm-binary-alphabet.md). In
 particular, at order eight, a minimal alphabet whose permutation
 letters are exactly the three basis translations has at most seven
-letters. Other transitive permutation actions are covered analytically
-by the bound eight.
+letters. The [analytic transitive bound](thm-transitive-alphabet.md)
+covers every dimension without using this search.
 
 ## Reproduction
 
@@ -31,8 +30,8 @@ python run.py script scripts/direct_attack/count_translation_alphabets.cpp
 The expected output gives the following counts.
 
 ~~~text
-n=4 normalized=64 eligible=18 signatures=9 k2=24 k3=0
-n=8 normalized=2097152 eligible=9240 signatures=511 k4=6720 k5=0 k6=0 k7=0
+n=4 normalized=64 eligible=18 signatures=9 k2=24 k3=0 strict=47 half=6 boundary=0
+n=8 normalized=2097152 eligible=9240 signatures=511 k4=6720 k5=0 k6=0 k7=0 strict=1978237 half=112 boundary=84
 ~~~
 
 The columns $k_i$ count sets of **signatures**, with no multiplicities
@@ -88,3 +87,22 @@ After choosing $k$ signatures at least $g-k$ distinct witnesses for
 future signatures must survive in the common intersection. Stop at
 synchronization or at $n-1$ choices by the direction bound. These
 reductions cover every size relevant to the claimed maxima.
+
+## Single-map controls for the period lemma
+
+Before filtering for singularity or number of witnesses, the program
+also checks the [period lemma](lem-translation-periods.md) on every
+normalized map with all translations available. It uses transitive
+closure of the difference digraph to recompute the mergeable set
+$K$ and the component sum $s$. The rank divides $n$ and is the
+clique number. Thus for a nonempty proper set of unmergeable
+differences the rank is four if a triangle exists and two otherwise.
+A triangle through the origin is detected by $u,v,u+v$ all
+unmergeable for some distinct nonzero $u,v$.
+
+The column `strict` counts $r>4s$, checking the period group has
+order $r$. The column `half` counts $r=n/2$ with
+$|K|+s\le1+r/4$, testing additivity on every pair. Output
+normalization makes this equivalent to affinity. The column
+`boundary` counts the latter tests with $r=4s$, including
+84 normalized examples at order eight.

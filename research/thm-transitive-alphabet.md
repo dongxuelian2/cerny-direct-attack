@@ -1,15 +1,16 @@
 ---
 id: T-TRANSITIVE-ALPHABET
 status: proved
-statement: "For a minimal synchronizing alphabet on n≥2 states whose permutation letters act transitively, |Σ|≤n unless n=2^d, d≥2, and after relabelling Q as the binary vector space of dimension d the entire permutation subalphabet consists of the d translations by a basis. In that case |Σ|≤n−1+d."
-requires: [D-DELETION-KERNELS, L-ROOTED-CLIQUES, T-MINIMAL-ALPHABET]
+statement: "A minimal synchronizing alphabet on n≥2 states whose permutation letters act transitively has at most n letters. This bound is attained at every n≥3."
+requires: [D-DELETION-KERNELS, L-ROOTED-CLIQUES, T-MINIMAL-ALPHABET, T-BINARY-ALPHABET]
 ---
 
 # Counting the letters needed for a transitive action
 
 [Map](main-deletion.md) · Uses [D-DELETION-KERNELS](def-deletion-kernels.md),
-[L-ROOTED-CLIQUES](lem-rooted-cliques.md) and
-[T-MINIMAL-ALPHABET](thm-minimal-alphabet.md)
+[L-ROOTED-CLIQUES](lem-rooted-cliques.md),
+[T-MINIMAL-ALPHABET](thm-minimal-alphabet.md) and
+[T-BINARY-ALPHABET](thm-binary-alphabet.md)
 
 Choose any inclusion-minimal **transitive** subset $B$ of the
 permutation letters. Its group $G$ acts by orthogonal maps on the
@@ -124,35 +125,17 @@ $$
 
 using $D\ge2^s$. Again $|\Sigma|\le n$.
 
-## Identifying every permutation letter in the exception
+## The remaining regular action
 
 If $|\Sigma|>n$, every minimal transitive choice of $B$ therefore acts
 entirely by real characters. Its faithful matrices are diagonal with
 entries $\pm1$. A transitive abelian permutation group is regular,
 since a point stabilizer then fixes every point. Identifying the
 states with the group gives the translations of a binary vector
-space of order $n=2^d$. Minimal transitivity makes $B$ a basis,
-and (1) gives the asserted $n-1+d$ bound.
+space of order $n=2^d$. Minimal transitivity makes $B$ a basis.
+The [binary alphabet theorem](thm-binary-alphabet.md) applies to
+all the other letters together, including any additional permutations.
+It gives $|\Sigma\setminus B|\le n-d$, a contradiction.
 
-Suppose another permutation letter $c$ is present. It moves some
-point across some coordinate $i$ of the basis, since the identity
-is dispensable. The other $d-1$ basis translations together with
-$c$ are transitive. A minimal transitive subchoice must again be
-a binary regular basis by the same argument, so it uses all $d$
-letters. In particular $c$ is an involution commuting with every
-translation along the hyperplane of the other $d-1$ directions.
-It maps one coset onto the other by a fixed displacement and maps
-back by the inverse displacement, equal to it in characteristic two.
-Thus $c$ is a translation in the original coordinates, already a word
-over $B$. This contradicts minimal synchronization.
-
-The general $n$ bound here is sharp when it applies, by the
-[transposition example](thm-minimal-alphabet.md). The remaining binary
-case concerns arbitrary additional **singular** transformations.
-If they are all affine, translations can be erased from a reset.
-The linear part of the product is unchanged and zero, so the product
-is still constant. Thus the exception would require a nonlinear map.
-The [direction and support bounds](thm-translation-directions.md)
-further restrict every subalphabet in this case. The
-[finite test](calc-translation-alphabets.md) excludes a violation
-through dimension three.
+The [transposition example](thm-minimal-alphabet.md) attains $n$
+for every $n\ge3$. The argument uses no finite enumeration.

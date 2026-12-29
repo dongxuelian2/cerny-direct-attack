@@ -87,8 +87,8 @@ brings it to zero. This proves the logarithmic bound.
 
 ## Consequences for the alphabet extremum
 
-In the [remaining transitive case](thm-transitive-alphabet.md), a
-violation of $|\Sigma|\le n$ would have $|A|\ge n+1-d$. Thus for
+In the [binary case of the transitive bound](thm-transitive-alphabet.md),
+a violation of $|\Sigma|\le n$ would have $|A|\ge n+1-d$. Thus for
 every $C\subseteq A$,
 
 $$
@@ -98,6 +98,9 @@ $$
 In particular each individual singular letter has rank at least $n/d$,
 defect at least $n/(2(d-1))$ and at most $d-1$ mergeable directions
 even after adjoining all translations. A rank-two restriction can
-have at most $d$ missing letters. The
-[finite reduction](calc-translation-alphabets.md) counts compatible
-sets of directions at orders four and eight.
+have at most $d$ missing letters. Counting strong components on
+unmergeable differences gives the [period lemma](lem-translation-periods.md)
+and [excludes the violation](thm-binary-alphabet.md).
+The [finite reduction](calc-translation-alphabets.md) counts compatible
+sets of directions at orders four and eight when the translations
+themselves may be dispensable.

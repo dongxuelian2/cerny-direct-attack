@@ -107,8 +107,8 @@ on $Q$, every missing letter's deletion rank divides $n$.
 For prime $n$ each such deletion consists
 entirely of permutations, so there can be at most one letter outside
 $B$. The [transitive case](thm-transitive-alphabet.md) gives a
-bound of $n$ except for a specified binary regular
-action. More generally one can apply (1) with any rooted complement.
+sharp bound of $n$ for $n\ge3$ with no primality assumption.
+More generally one can apply (1) with any rooted complement.
 
 For a proper congruence class of size $s\ge2$ in a strongly connected
 synchronizing DFA, the

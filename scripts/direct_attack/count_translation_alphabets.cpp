@@ -29,8 +29,51 @@ template<int N, int Goal> struct TranslationSearch {
     std::array<std::array<Mask, N>, N> witnesses{};
     std::array<std::uint64_t, N> leaves{};
     int tested = 0, eligible = 0;
+    int strict = 0, half = 0, boundary = 0;
 
-    static Mask graphs(const Map& a) {
+    // Recover the minimum rank from cliques in the Cayley graph.
+    // At orders 4 and 8 the only intermediate ranks are 2 and 4.
+    void check_periods(const Map& a, const int (&R)[N], int live) {
+        int r = !live ? 1 : live == all-1 ? N : 2;
+        if (r == 2)
+            for (int i = 1; i < N; ++i) if (live & (1 << i))
+                for (int j = 1; j < i; ++j)
+                    if ((live & (1 << j)) && (live & (1 << (i ^ j)))) r = 4;
+        int reach[N], periods = 0;
+        for (int i = 0; i < N; ++i) {
+            reach[i] = R[i] | (1 << i);
+            if (!i || R[i] == (1 << i)) ++periods;
+        }
+        for (int j = 0; j < N; ++j)
+            for (int i = 0; i < N; ++i)
+                if (reach[i] & (1 << j)) reach[i] |= reach[j];
+        int s = 0, killed = 0;
+        for (int i = 1; i < N; ++i) {
+            assert(bool(live & (1 << i)) == !(reach[i] & 1));
+            if (reach[i] & 1) {
+                ++killed;
+                continue;
+            }
+            for (int j = 1; j < i; ++j)
+                if ((reach[i] & (1 << j)) && (reach[j] & (1 << i))) {
+                    ++s;
+                    break;
+                }
+        }
+        if (r > 4*s) {
+            ++strict;
+            assert(periods == r);
+        }
+        if (r == N/2 && 4*killed+4*s <= 4+r) {
+            ++half;
+            boundary += r == 4*s;
+            for (int x = 0; x < N; ++x)
+                for (int y = 0; y < N; ++y)
+                    assert(a[x ^ y] == (a[x] ^ a[y]));
+        }
+    }
+
+    Mask graphs(const Map& a) {
         // R[h] marks every difference that a can produce from difference h.
         int R[N]{};
         for (int x = 0; x < N; ++x)
@@ -43,8 +86,9 @@ template<int N, int Goal> struct TranslationSearch {
                 if (R[h] & merged) merged |= 1 << h;
             if (old == merged) break;
         }
-        if (merged == 1) return {};  // a permutation
         int live = all ^ merged;
+        check_periods(a, R, live);
+        if (merged == 1) return {};  // a permutation
         Mask result{};
         for (int U = live; U; U = (U-1) & live) {
             int outputs = 0;
@@ -109,7 +153,8 @@ template<int N, int Goal> struct TranslationSearch {
         std::cout << "n=" << N << " normalized=" << tested << " eligible=" << eligible
                   << " signatures=" << candidates.size();
         for (int k = Goal; k < N; ++k) std::cout << " k" << k << "=" << leaves[k];
-        std::cout << '\n';
+        std::cout << " strict=" << strict << " half=" << half
+                  << " boundary=" << boundary << '\n';
         assert(leaves[Goal] > 0);
         for (int k = Goal+1; k < N; ++k) assert(!leaves[k]);
     }
