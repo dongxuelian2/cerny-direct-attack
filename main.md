@@ -8,6 +8,8 @@ A node's four-line interface records its ID, status, statement and direct prereq
 
 For the latest work in review, start with the [research handoff](HANDOFF.md)
 and the [state space formulation](drafts/pr-43.md).
+Its [cycle prediction argument](drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
+gives a subcubic bound when every letter has rank at least $n-1$.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

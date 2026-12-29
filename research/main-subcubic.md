@@ -8,6 +8,12 @@ Prove $R_n=o(n^3)$ without restricting the alphabet. By [sink reduction](def-res
 
 ## Current Result
 
+Pending review, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
+proves uniform $o(n^3)$ when all letters have rank at least
+$n-1$. The proof works at arbitrary alphabet size and
+diameter. It predicts the cyclic part of a reading and uses
+the last rank interval below exponent three.
+
 The general target is open. [T-SMALL-CORANK](thm-small-corank.md) proves it if $D(L)=o(n)$ for every $L=o(n^2)$. Otherwise [L-STABLE-OBSTRUCTION](lem-stable-obstruction.md) confines a quadratic compression obstruction to a stable image of density $1-a$ with $0<a<1$ and an initial interval of vanishing fast degree. [T-RELAXED-TRANSIT](thm-relaxed-transit.md) gives a separate sufficient condition on low-corank routes and a supply of cheap edges. The general coefficient is below $1/9$ by [kernel averaging](thm-one-ninth.md), with a [draft improvement](thm-five-doublings.md) to $<0.111$. Under cubic delay [a protected point](thm-polynomial-relation.md) and [integer rank ratios](thm-integer-ratios.md) coexist on a suitable subsequence.
 
 At arbitrary diameter the [product of two rank differences](lem-rank-product.md) gives a [finite rank estimate](thm-finite-rank-loss.md) and a [necessary loss near quadratic length](thm-quadratic-rank-gap.md). At cubic length the [initial slope is finite](thm-cubic-slope.md). A [fixed price](cor-cubic-price.md) then gives a strict gap between the [linear and subcubic minimum densities](cor-separated-densities.md) under positive cubic delay.
