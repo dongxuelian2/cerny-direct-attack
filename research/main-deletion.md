@@ -23,7 +23,9 @@ and alphabet minimality at cubic scale.
   holds for [permutations and semiconstants](thm-semiconstant-alphabet.md)
   with any number of orbits. At that maximum
   [the Černý bound holds](cor-semiconstant-square.md), including
-  after loss of strong connectivity. For
+  after loss of strong connectivity. A
+  [rank-two word using at most two letters](thm-rank-two-support.md)
+  also forces $|\Sigma|\le n$, with arbitrary generator ranks. For
   [letter ranks at most three](thm-rank-three-alphabet.md),
   $|\Sigma|\le n$ and $\operatorname{rt}\le n+3$.
 * **Partition actions.** If all deletion graphs are complete multipartite,
@@ -100,6 +102,13 @@ and alphabet minimality at cubic scale.
    With a disconnected restriction one can use
    [equal deletion ranks](lem-deletion-rank-ties.md), in particular
    for the [three-point action](thm-rank-three-alphabet.md).
+   A sharp [rank-two test](thm-rank-two-anchor.md) would order the
+   omitted deletions along [a spanning tree](lem-rank-two-tree.md).
+   From each extra letter extract [a cut](lem-rank-two-switches.md).
+   The [last two components](lem-rank-two-components.md) exclude
+   [two such cuts](thm-rank-two-support.md).
+   The [finite tests](calc-rank-two-tree.md) check the order and
+   the individual letter conditions through seven states.
    For a [transitive permutation subalphabet](thm-transitive-alphabet.md)
    compare the numbers of letters and irreducible summands. The
    remaining regular action uses [binary directions](thm-translation-directions.md),
@@ -226,7 +235,8 @@ deletion. The full reset threshold is $\binom m2+2m-1$.
 
 Determine whether $M(n)>n$ is possible. A first such example must be
 of order at least seven, be strongly connected, have at least two
-letters in every rooted subalphabet, have no rank-two letter, have
+letters in every rooted subalphabet, have no rank-two word over
+any two letters, have
 some letter of rank at least four, have intransitive permutation
 letters and contain a singular letter other than a semiconstant.
 For reset time, the first

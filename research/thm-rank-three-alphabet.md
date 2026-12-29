@@ -18,6 +18,11 @@ is the entire image of the last letter. A constant letter or a
 constant product of two letters settles the threshold at once.
 Otherwise the rank-two word bound gives $n+3$.
 
+The [two-cut theorem](thm-rank-two-support.md) also gives the
+alphabet bound immediately from the same short rank-two word.
+The independent argument below works directly with three-point
+maps.
+
 For the alphabet assertion suppose a minimal example has $m>n$.
 The distinct witness edges handle $n\le3$. A constant or a word of
 rank two using a single letter is impossible by the rank-two bound.

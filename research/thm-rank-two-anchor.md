@@ -30,10 +30,11 @@ the allowed letters. Until the first successful test these spaces lie
 in $z^\perp$ of dimension $n-1$, starting with dimension one. Thus the
 first success occurs at length at most $n-1$, including the possibility
 of an immediate success. Every indispensable letter outside the
-support of $b$ occurs in $v$. This yields the two bounds. For an
-alphabet of ranks at most three the
-[three-point argument](thm-rank-three-alphabet.md) removes one more
-letter from the resulting general size estimate.
+support of $b$ occurs in $v$. This yields the two bounds.
+The [ordered tree argument](thm-rank-two-support.md) removes
+one more letter whenever $b$ uses at least two distinct letters.
+For an alphabet of ranks at most three there is a separate
+[three-point argument](thm-rank-three-alphabet.md).
 
 ## An unbounded failure of the generator-rank inequality
 

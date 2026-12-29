@@ -36,3 +36,5 @@ Thus if two letters together have rank two and $|\Sigma|=n+1$,
 the span for those two letters is a line and at least one other
 letter has a complete bipartite deletion graph. This is used for
 [alphabets of ranks at most three](thm-rank-three-alphabet.md).
+The [two-cut argument](thm-rank-two-support.md) now rules out
+that equality for arbitrary generator ranks.
