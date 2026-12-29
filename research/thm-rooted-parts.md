@@ -95,3 +95,6 @@ handles multiple kernel partitions with a logarithmic loss.
 Independently of $Z$, [short returns](cor-rooted-returns.md)
 give a subcubic bound whenever $|w|=o(n^{5/4}/\sqrt{\log n})$.
 They use merging distances in a weighted automaton on the parts.
+When every part has at most two points the
+[pairwise choice argument](thm-rooted-double.md) removes the
+length condition entirely.

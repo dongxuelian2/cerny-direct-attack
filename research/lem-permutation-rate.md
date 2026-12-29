@@ -1,7 +1,7 @@
 ---
 id: L-PERMUTATION-RATE
 status: proved
-statement: "Let permutation letters act transitively on X of size n≥2 with directed diameter h. Given a symmetric integer array μ on X with μ(xa,ya)≥μ(x,y)−1 for each letter a, take K≥1 values with gaps at least 8h and put q=⌈8712n/K⌉. Every centered real row y on X has a permutation word g with 1≤|g|≤h and ‖yM_g−y‖²≥|g|‖y‖²/(64n q²√h)."
+statement: "Let permutation letters act transitively on X of size n≥2 with directed diameter h. Given a symmetric integer array μ on X with μ(xa,ya)≥μ(x,y)−1 for each letter a, take K≥1 values with gaps at least 8h and put q=⌈8712n/K⌉. Every real row y on X has a permutation word g with 1≤|g|≤h and ‖yM_g−y‖²≥|g|(max y−min y)²/(64 q²√h), hence at least |g|‖y‖²/(64n q²√h) for centered y."
 requires: [D-ACTIONS, L-PERMUTATION-BANDS, L-ROW-INTERVALS]
 ---
 
@@ -16,7 +16,7 @@ norms in this proof are restricted to $X$. In a synchronizing DFA
 the merging length array satisfies the hypothesis by appending a
 merger after the given letter. The merger may leave $X$.
 
-For a centered real row $y$ of Euclidean norm one set
+For a real row $y$ with range $\max y-\min y=1/\sqrt n$ set
 
 $$
  A=\max_{g:\,1\le |g|\le h}
@@ -39,7 +39,7 @@ $$
 $$
 
 The range from the least to the greatest entry of $y$ has length
-at least $1/\sqrt n$ by centering and normalization. Divide this
+$1/\sqrt n$ by normalization. Divide this
 range into $2q$ equal intervals of length $\ell$. At least $q$ have
 no entry of $z$ in their interiors. In each of these take the open
 middle half. An entry of $y$ in any such half contributes at least
@@ -63,9 +63,12 @@ $$
 
 Writing $v=n q^2 A$, we get $v(1+64hv)\ge1/16$.
 At $v=1/(64\sqrt h)$ the left side is at most $1/32$. This
-proves (1) uniformly in $y$. All paths in this step are directed
-words over the given letters. By homogeneity it suffices to use unit
-rows. At the zero row take any one subalphabet letter.
+proves (1) uniformly under the range normalization. All paths in
+this step are directed words over the given letters. Rescaling gives
+the stated bound for arbitrary nonconstant rows. For a constant row
+take any one subalphabet letter. For a centered row the range is
+at least $\|y\|/\sqrt n$. The stronger range form also applies to
+[rows left after removing coordinates](lem-permutation-sweep.md).
 
 This argument applies to the [whole state set](thm-transitive-subcubic.md)
 and to [one large orbit](thm-permutation-orbit.md).

@@ -44,6 +44,13 @@ and alphabet minimality at cubic scale.
   $O(n^{17/6}(\log n)^{1/3})$. In particular this holds for a
   [rooted subalphabet](cor-rooted-returns.md) whose letters all have
   its minimum rank, with no restriction on that rank.
+* **Two points per part.** For a rooted $B$ with complete multipartite
+  kernel graph and parts of size at most two, the
+  [pairwise choice theorem](thm-rooted-double.md) gives
+  $O(n^{17/6}(\log n)^{1/3})$ with no length assumption on a
+  minimum word. If only the parts inside its sink have size at
+  most two, $s=o(n)$ states outside the sink still permit
+  subcubic reset.
 * **Reset time.** At each $p$ count strong components $c_p$ on the
   other states using letters fixing $p$. The
   [stabilizer bound](thm-pair-stabilizers.md) is
@@ -157,6 +164,14 @@ and alphabet minimality at cubic scale.
    the distance to the sink points from one minimum clique or the
    permutation action on the kernel classes. The
    [two lift checks](calc-kernel-returns.md) expand actual reset words.
+8. [Propagate binary implications](lem-part-implications.md)
+   using one fixed suffix to choose representatives realizable
+   in pairs. Short pair steps need only respect the two relevant
+   input fibres. Apply the range estimate to
+   [remove all marks](lem-permutation-sweep.md) at one designated
+   position and use it again for [strict extension](thm-rooted-double.md).
+   The [finite controls](calc-rooted-double.md) expand the
+   pair paths and the removal sequences.
 
 ## Obstructions
 
@@ -188,6 +203,9 @@ The full range of that example admits short transitive returns.
 An [extra edge](fail-kernel-returns.md) outside every maximum
 clique can survive a linear increase of the prefix length even
 for a return word of defect one.
+For the [adjacent exchanges](ex-rooted-sweep.md) with $m$ parts
+of size two, a minimum word needs $\binom m2+m$ letters after
+deletion. The full reset threshold is $\binom m2+2m-1$.
 
 ## Next Steps
 
@@ -203,7 +221,9 @@ deletion constraints. Under cubic delay each rooted subalphabet
 must lose $\Omega_\varepsilon(n/\log n)$ states at minimum rank,
 or $\Omega_\varepsilon(n)$ for a multipartite kernel graph.
 In the latter case each minimum word must have length
-$\Omega_\varepsilon(n^{5/4}/\sqrt{\log n})$.
+$\Omega_\varepsilon(n^{5/4}/\sqrt{\log n})$, and if the sink
+omits $o(n)$ states then some part contains at least three
+sink points.
 Every permutation orbit
 omits at least $\Omega_\varepsilon((n/\log n)^{1/3})$ states.
 The [draft](../drafts/pr-44.md) records the cost of handling these

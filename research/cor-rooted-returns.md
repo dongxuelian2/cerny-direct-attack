@@ -61,3 +61,5 @@ rank. This is complementary to the [linear rank deficit](thm-rooted-parts.md)
 for multipartite graphs, which holds for every minimum word length.
 The [two-copy family](ex-rooted-copies.md) illustrates short returns
 in the presence of different minimum kernels.
+For [parts of size at most two](thm-rooted-double.md), short words
+realizing representatives in pairs suffice even when $L$ is quadratic.
