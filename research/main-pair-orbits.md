@@ -26,4 +26,34 @@ With two available companion outputs a hit from the alternate prefix can coexist
 
 ## Next Steps
 
+The [two-fibre test](../drafts/pr-42.md#20-testing-two-fibres-through-one-protected-point)
+in the new draft needs only one protected point for the
+$O(h^{5/3}\ell)$ selection bound. Each of the two possible
+parts can be sent to that point with a different word.
+The two inverse tests are added with multiplicity.
+
+For [three outputs with a common reading](../drafts/pr-42.md#22-three-outputs-with-an-arbitrary-common-reading)
+the draft gives $O(h\log(2h)\ell)$ at error
+$o(1/\log(2h))$ and $O_\zeta(h^{1+\zeta}\ell)$ for
+any fixed $\zeta>0$ at error $o(1)$. It suffices that
+no four target points stay mutually separate through
+the reserved terminal budget.
+At [four outputs](../drafts/pr-42.md#23-keeping-two-of-the-three-other-parts)
+the factor becomes $O_\zeta(h^{5/3+\zeta})$ for error
+$o(1)$. Use two of the three other parts after forcing
+two companion hits.
+
+For a forbidden set of bounded pairwise merger time and
+a prescribed output outside it, a [draft extension](../drafts/pr-42.md#10-disjoint-inverse-sets-on-a-single-word)
+of the two-prefix argument drops the separation assumption
+on all inputs. It gives $h$ disjoint inverse sets at successive
+cuts with cost at most $h^2(2n+|v|)$.
+
+With a moving root and separate suffixes,
+[disjoint inverse sets](../drafts/pr-42.md#11-linear-cost-for-disjoint-sets)
+cost $(2h-1)(2n+|v|)$. For a protected required point,
+[independent predecessors](../drafts/pr-42.md#12-independent-predecessors-of-a-prescribed-pair)
+give polynomially many incoming partners under cubic delay.
+The forward and backward lists may differ.
+
 See [the first remaining rank profile](note-orbit-gap.md). At four outputs a pair of other signatures can supply a prescribed sum. Control those pairs while retaining the common first image and a bound on the total word length.

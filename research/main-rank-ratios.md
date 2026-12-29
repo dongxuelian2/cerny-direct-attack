@@ -36,6 +36,57 @@ Values exactly at a discontinuity are left free. For linear diameter the uniform
 
 ## Next Steps
 
+At arbitrary diameter the draft
+[change of price](../drafts/pr-42.md#31-changing-the-price-on-the-last-power-interval)
+gives $R(s)\ge2A_*$ at every fixed $1\le s<2$, where
+$A_*$ is the last open-interval value of $R(p)$ below three.
+If the rank falls a fixed fraction of $n$ below $3\alpha n$
+by $n\exp(c\sqrt{\log n})$, then $A_*=\alpha$ and
+[almost every endpoint](../drafts/pr-42.md#32-counting-exceptions-on-a-fixed-quadratic-interval)
+of the two-point intersections survives each prepend of a
+small fixed quadratic length. The [probability argument](../drafts/pr-42.md#36-transporting-a-set-of-points-with-high-probability)
+then bounds the number of disjoint triples on those
+intersections. In particular the minimum rank through
+$n\exp(c\sqrt{\log n})$ is at least $2R+\Omega(n/\log n)$
+for the finite fixed-price rank $R$, with no restriction
+on the rank density. This still permits density $2\alpha$.
+Under the same short-rank hypothesis (91), [the intermediate
+density](../drafts/pr-42.md#39-the-intermediate-integer-when-a-short-rank-is-below-three)
+of Part 12 of PR 41 equals $2\alpha$. The two input counts
+in (111) hold up to a total error of $o(n)$ for any one
+subcubic word, with a common initial image.
+
+For $\gamma<1$ the [two-map comparison](../drafts/pr-42.md#43-allowing-a-long-word-after-the-two-tests)
+gives $r(n^s)\ge3R'-O(n^{1-\kappa})$ for $1\le s<2$ and
+a suitable moving price with $R'/n\to A_*$. The additional
+conclusion specifies a triple in almost every shifted
+fibre that survives both prescribed maps.
+[The weighted argument](../drafts/pr-42.md#46-three-representatives-in-a-minimum-fractional-cover)
+also applies to any minimum fractional cover by short
+fibres. Under a small change of capacity, (130) gives
+three representatives of almost every set by weight
+after removing the points of high cover load.
+
+If $m<2\alpha$, the [new comparison for compulsory pairs](../drafts/pr-42.md#30-a-compulsory-pair-gives-a-shorter-isolation-time)
+gives $r(n\exp(c\sqrt{\log n}))\ge3R$ for some absolute
+$c>0$ and the finite fixed-price rank $R$. It uses the
+lower bound of order $n^2/\log n$ on the cost to isolate
+a point, which needs a positive density of unique
+representatives on a subquadratic image.
+
+For a calibrated nonnegative row with $h$ exceptions, the
+[new three-output argument](../drafts/pr-42.md#22-three-outputs-with-an-arbitrary-common-reading)
+gives four mutually separated positions on $Qu\cap F$
+when $h^{1+\zeta}(n+|v|)+|u|+d=o(B)$, for any fixed
+$\zeta>0$. Here $d$ is their separation time. The common
+reading need only stay bounded and bounded away from zero.
+At four outputs [the same preparation](../drafts/pr-42.md#23-keeping-two-of-the-three-other-parts)
+gives cost $O_\zeta(h^{5/3+\zeta}(n+|v|))$ with two
+actual coalescing words. The [resulting power comparison](../drafts/pr-42.md#24-successive-output-losses-on-power-intervals)
+uses the additional-output inequality of PR 41. In (66)
+the multiplier of $1+s-r$ is at most $5/2$ through ratio
+eleven and $25/6$ through fourteen.
+
 The [tuple law](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 bounds every prescribed input marginal on every short fibre
 under one law. When the normalized fibre capacity is constant
@@ -59,6 +110,13 @@ gives a consequence of $m<2\alpha$ under cubic delay. At any
 fixed positive quadratic merger horizon, the minimum number
 of neighbours of a state in an image of length $o(n^2/\log n)$
 tends to infinity. The root need not be in the image.
+Under the same hypothesis and for $s\le n^{2-\gamma}$,
+$\gamma>0$ fixed, [candidate deletion](../drafts/pr-42.md#9-counting-neighbours-by-deleting-candidates)
+improves the lower bound to order $(n^2/(s+n))^{1/k}$
+for images of length through $s$. Here $k$ bounds the smallest
+fibre size of the fixed-price word. For a common distribution
+of large independent subsets the exponent in expectation
+is $1/(2^k-1)$.
 
 The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
 assumes a linear supply of unique representatives after a
@@ -87,8 +145,22 @@ The [common suffix argument](../drafts/pr-41.md#required-pairs-after-a-common-su
 proposes $b_*\ge3\alpha$ for every state diameter. The separate
 [matching argument](../drafts/pr-41.md#multiplying-vertex-weights-along-one-word)
 proposes a gap of $n^{1-o(1)}$ between every subquadratic rank
-and the finite fixed-price rank. This still permits equality of
-the two limiting densities.
+and the finite fixed-price rank. The [new draft](../drafts/pr-42.md#5-varying-the-weight-of-a-missed-visit)
+raises the lower bound to $n/(\log n)^{o(1)}$. Under a linear
+supply of unique representatives it also compares [matching size
+and rank surplus](../drafts/pr-42.md#6-from-the-rank-gap-to-disjoint-pairs).
+The lower bound still permits equality of the two limiting densities.
+Without the representative hypothesis the [vertex comparison](../drafts/pr-42.md#14-which-vertices-have-a-partner)
+gives a matching of size $\Omega(n/\log n)$ on each image through
+$O(n^2/\log n)$ at any fixed positive quadratic merger budget.
+The [triple packing](../drafts/pr-42.md#17-triple-packings-for-each-prescribed-target)
+also applies to each of a linear number of prescribed inverse
+targets under a common mass bound. It allows different words
+for the different triples.
+At linear starting lengths [the comparison with fibre capacity](../drafts/pr-42.md#18-charging-the-loss-before-a-triple-packing)
+gives $b_*\ge3\lim_{t\downarrow0}\limsup_n C(\lfloor tn^2\rfloor)/n$
+when $\Delta=o(n)$. Its general-diameter form (52) retains
+the geometric factor for the available number of routes.
 
 The draft [comparison of two images](../drafts/pr-41.md#comparing-two-images-by-cancelling-their-common-points)
 uses a short common continuation, then tests only the symmetric

@@ -31,6 +31,154 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+Start with the [new draft](../drafts/pr-42.md).
+[Equal-length blocks](../drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
+give a counting problem without a long initial prefix. Restart
+the same set of $\lfloor n^{1-\eta}\rfloor$ inputs on each block
+and add all missing outputs that are both required and protected.
+Cubic delay forces $n^{1+\eta-o(1)}$ or more additions on
+$O(n^{1-\eta})$ blocks for some fixed $\eta>0$. Bound the
+total by $n^{1+o(1)}$ on the scales of (18)–(19) to exclude this.
+
+On any hypothetical cubic sequence a short word $v$ has a
+protected point $p$. Along one longer word there must be many
+cuts ending in $v$ where $p$ is absent and no segment between
+selected cuts sends $p$ back to itself.
+[Section 7](../drafts/pr-42.md#7-repeated-absence-of-one-point)
+specifies the length and the required number of cuts. An upper
+bound linear in the number of quadratic intervals for those
+products would suffice. Even with linearly many unique
+representatives the present estimate is quadratic in that number.
+When one can insert [connecting words](../drafts/pr-42.md#44-replacing-the-reference-image-between-blocks)
+under (2), (126) bounds the loss on $m$ blocks by
+$O(m\log n)$ from an empty start. The stronger estimate
+(128) also uses how many consecutive checks occur within
+one protection interval.
+
+For shorter images [the nonisolated vertices](../drafts/pr-42.md#14-which-vertices-have-a-partner)
+are exactly those that can be removed with a short prepend.
+On every image reached in $O(n^2/\log n)$ letters the
+[resulting product](../drafts/pr-42.md#15-a-product-for-the-number-of-nonisolated-vertices)
+forces $\Omega_\gamma(n/\log n)$ disjoint pairs mergeable
+within $\gamma n^2$ letters for every fixed $\gamma>0$.
+[Restricting one relation](../drafts/pr-42.md#16-keeping-only-columns-with-at-least-three-entries)
+gives as many disjoint triples. Each triple maps to the
+prescribed protected point under a single word. These words
+can differ between triples.
+[Charging the rank loss](../drafts/pr-42.md#18-charging-the-loss-before-a-triple-packing)
+gives a linear packing through any fixed multiple of $n$
+letters and after further subquadratic words losing $o(n)$
+points. The proof uses the two-representative argument of Su.
+On a linear image, [the stronger packing](../drafts/pr-42.md#19-preserving-the-three-inputs-under-two-other-words)
+keeps each triple injective under two further words of
+linear length prescribed in advance.
+
+In the reverse direction, [a single compulsory pair](../drafts/pr-42.md#25-a-pair-and-a-set-of-persistent-points-on-different-images)
+restricts the number of points persisting under prepends
+on another image. The [omission time comparison](../drafts/pr-42.md#26-comparing-omission-times-for-triples)
+applies to the first remaining case of a linear supply
+of compulsory triples.
+For a full word image $Y=Qd$ the
+[transversal argument](../drafts/pr-42.md#28-a-complete-bipartite-graph-and-a-transversal)
+gives an explicit upper bound on maximum degree from a
+compulsory pair on $Qq$. It costs one return to $Y$ with
+an intervening word of length at most $\max(n,|q|)$.
+At lengths $|d|+|q|=o(n^2/\log n)$ the upper bound is at
+most 100 times the worst rank loss on these returns.
+By [reducing the largest degree with prepends](../drafts/pr-42.md#29-controlling-the-largest-degree-by-prepending)
+one can use the loss in a single neighbourhood at a time.
+In particular, with a positive density of unique representatives
+on a subquadratic image, [every fixed-price fibre](../drafts/pr-42.md#30-a-compulsory-pair-gives-a-shorter-isolation-time)
+has at least three representatives on each image through
+$n\exp(c\sqrt{\log n})$ letters.
+The [two-word version](../drafts/pr-42.md#33-two-different-coalescing-words-on-the-longer-interval)
+keeps three representatives distinct under both of two
+prescribed words of this length. Without the density
+hypothesis, [probability transport](../drafts/pr-42.md#36-transporting-a-set-of-points-with-high-probability)
+gives a rank lower bound $2R+\Omega(n/\log n)$ through the
+same length, where $R$ is the finite fixed-price rank.
+When isolation is possible in $o(n^2/\log n)$ letters for
+a fixed positive quadratic horizon, [lifting cliques](../drafts/pr-42.md#38-a-rank-bound-across-several-quadratic-intervals)
+gives a rank bound $2R-o(n)$ for longer words satisfying
+the edge condition (105). The words in (109) may traverse
+any fixed number of these quadratic intervals.
+With a linear number of persistent points and a compulsory
+pair, [a common neighbour after a merger](../drafts/pr-42.md#40-a-merger-creates-a-triangle-of-persistent-points)
+gives the separation bound (113) on the persistence scale.
+For $D=|q|+\max_i|h_i|+n\Delta=o(n^2/\log n)$,
+[switching between two words](../drafts/pr-42.md#42-three-representatives-for-two-prescribed-maps)
+gives three representatives of almost every shifted
+fixed-price fibre on $Qq$. They stay distinct under each
+of $h_1,h_2$. The shift may have arbitrary subcubic length.
+
+[The nested matching argument](../drafts/pr-42.md#47-sparse-merger-graphs-on-nested-images)
+works at arbitrary diameter. If a linear set is independent
+through $H$ and $n\le a=o(H)$, any prescribed word of
+length at most $a$ can be extended on the left to $d$
+such that $Qd$ has maximum merger degree at most
+$n\exp(-c\sqrt{\log(H/a)})$ through a time $T$ with
+$a+|d|\le T(a/H)^\delta$ and $4T\le H$. This selects
+the time $T$. For $H=\Omega(n^2)$ a [second choice of
+intervals](../drafts/pr-42.md#48-comparing-the-number-of-pairs-with-the-selected-time)
+makes the number of fast pairs $o(T)$. This forces
+long excursions even for a growing number of images.
+The cost outside those images remains open.
+On a hypothetical cubic sequence the [polynomial
+version](../drafts/pr-42.md#49-a-common-exceptional-set-for-all-cuts-and-all-neighbours)
+also preserves entire neighbour lists through all cuts
+of an extension, with one exceptional set. Separately,
+[the entropy estimate](../drafts/pr-42.md#50-a-fractional-matching-that-survives-lists-of-words)
+gives $\Omega(n/\log n)$ disjoint triples that work
+at every cut on any prescribed list of extensions of
+total length at most $c n^2/(\log n)^2$. The initial
+image and fractional matching precede the list, and
+the integral packing can depend on it.
+
+The [simultaneous isolation count](../drafts/pr-42.md#51-simultaneous-isolation-needs-constraints-of-growing-size)
+uses the finite budget condition (150). For the general
+cubic sequence the [bound on changes of weights](../drafts/pr-42.md#52-one-row-for-all-short-words-and-all-changes-of-weights)
+gives a single independent set $S$ whose translates
+[admit matchings](../drafts/pr-42.md#53-a-matching-into-every-short-translate)
+with at most $o(|w|/n)$ unmatched points, uniformly
+through a small fixed quadratic budget. In particular
+this bounds the number of isolated points of $Qw$
+missed by $Sw$. The error can still exceed one at the
+selector length in (32).
+For real weights the [fractional partition](../drafts/pr-42.md#54-a-fractional-partition-controlling-all-short-words)
+controls the sum of positive deficits at the same price.
+One partition works for every short word. The estimate
+allows excess on the later cliques.
+
+The [inverse moment estimate](../drafts/pr-42.md#55-one-inverse-moment-on-an-actual-image)
+gives a linear image at a small quadratic cost meeting
+each short merger clique in $O(\log n)$ points. This
+bound holds for all short preimages of those cliques
+on the same image.
+
+For a row of mass at least $R$, the [linear program at the
+rank price](../drafts/pr-42.md#56-charging-the-excess-over-one-at-the-fixed-rank-price)
+charges only $O(|w|/n^2)$ for **all** output excesses
+over one after $w$. The expected sum of deficits on
+selected fibres has the same bound for a common law.
+The words defining those fibres can be longer than
+the protection interval in (32).
+The [integral version](../drafts/pr-42.md#57-a-law-on-sets-and-a-law-on-terminal-words)
+compares additions and deletions after shifting a random
+initial set. In (185) the bound for missed isolated points
+depends on the probability of exceeding that interval.
+For a subcubic $v$ with $|Qv|\le(2-\epsilon)R$, the
+[integer count estimate](../drafts/pr-42.md#58-simultaneous-integer-readings-at-a-rank-below-twice-the-reference)
+gives $\Omega(n)$ prescribed outputs of $v$ with expected
+total absolute error $O(|wv|/n^2)$ about one under $wv$.
+Equation (190) bounds the probability carried by any
+fixed affine space over any field.
+With [two nested sets](../drafts/pr-42.md#59-two-nested-sets-with-a-common-set-of-exceptional-inputs)
+the exceptional inputs can be kept fixed across a list.
+The [weighted pair estimate](../drafts/pr-42.md#60-complementary-readings-with-many-possible-partners)
+limits the number of signatures when many different
+partners are possible. The list is prescribed before
+sampling the sets.
+
 The draft on [one law for a tuple](../drafts/pr-41.md#one-law-for-many-prescribed-inputs)
 uses weights on reachable tuples with a unit bound on each
 product of short fibres. Under cubic delay, any list of
@@ -57,19 +205,31 @@ uses returns fixing one state to place disjoint required sets
 in the fast neighbourhood of every prescribed root.
 A bounded neighbourhood at a short image instead gives an
 isolated output on another image with a constant factor in cost.
+[Deleting candidates](../drafts/pr-42.md#9-counting-neighbours-by-deleting-candidates)
+gives degree $h$ with a factor $(6h)^k$ from a required
+$k$-set, using (23). The same bound holds for
+[disjoint required sets](../drafts/pr-42.md#11-linear-cost-for-disjoint-sets)
+by moving the root at the cuts. For repeated returns to one
+specified state on the same word, the
+[routing argument](../drafts/pr-42.md#10-disjoint-inverse-sets-on-a-single-word)
+gives a factor $(4h^2)^k$.
 
 The draft on [joint hits](../drafts/pr-41.md#hitting-several-required-sets-with-one-image)
 uses a law chosen before the targets. Given a linear supply
 of unique representatives after a subquadratic word, the loss
 of persistent outputs along any word $t$ is $O(|t|/n^2)$.
-It remains to control mergers across different times of entry.
+[Charging at the time of insertion](../drafts/pr-42.md#3-charging-at-the-time-of-insertion)
+now bounds losses across $K$ quadratic intervals by $O(K^2)$
+for protected insertions starting from no labels.
 
 The draft on [successive protected visits](../drafts/pr-41.md#renewing-protection-at-successive-cuts)
 keeps the old image and records the last time each extra
 label visited a protected point. It gives a necessary rank
 gap of order $n/\log\log n$ through $c n^2/\log\log n$.
-The gap is measured from the finite fixed-price rank and is
-still sublinear.
+[Varying the weight](../drafts/pr-42.md#5-varying-the-weight-of-a-missed-visit)
+gives a gap of at least $n/(\log n)^{o(1)}$ from the finite
+fixed-price rank through every subquadratic time. This still
+allows equality of the limiting densities.
 
 The draft on [clique weights at quadratic length](../drafts/pr-41.md#transporting-clique-weights-through-quadratic-time)
 uses periodic returns to a sparse image. It transports clique
