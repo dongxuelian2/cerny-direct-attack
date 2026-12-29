@@ -129,6 +129,20 @@ together have only $\exp(o(n))$ different membership
 patterns, even when $|Y|/|Z|$ tends to an integer
 greater than one. The terminal word is fixed.
 
+[Theorem 50](drafts/pr-43.md#30-different-requests-at-different-inputs)
+counts successes and losses in (126). Lists and
+companions can vary with the input. For the order
+of choices, the row in Lemma 49 is the conditional
+mean given a hit at a specified point. It is chosen
+before the destination and the suffix, so the bound
+must hold at every other output at once.
+[Corollary 51](drafts/pr-43.md#303-a-common-lower-bound-for-most-entries)
+uses minimax to get (132) over almost the entire
+rectangle of inputs and output labels. Individual
+rows may still be exceptional. Corollary 52 gives
+local recovery on any set losing only $o(n)$ points
+in a fixed quadratic window.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -196,7 +210,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(125)](drafts/pr-43.md#30-where-an-upper-bound-is-still-needed)
+[(133)](drafts/pr-43.md#31-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

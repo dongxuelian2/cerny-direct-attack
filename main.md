@@ -62,6 +62,9 @@ allows a word to move almost all of a matching off
 any sparse graph. [Local recovery](drafts/pr-43.md#29-counting-the-possible-images-by-local-recovery)
 then bounds the number of possible images after a
 common return.
+For [different requests at different inputs](drafts/pr-43.md#30-different-requests-at-different-inputs)
+one word gives many successes or a large rank loss.
+The bound applies within a fixed quadratic window.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies
