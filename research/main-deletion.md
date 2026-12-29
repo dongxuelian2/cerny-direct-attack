@@ -1,6 +1,6 @@
 # Minimal synchronizing alphabets and deletion kernel graphs
 
-[All topics](../main.md) · [Research draft and literature](../drafts/pr-deletion-kernels.md)
+[All topics](../main.md) · [Research draft and literature](../drafts/pr-44.md)
 · [Finite checks](calc-minimal-alphabets.md)
 
 ## Target
@@ -73,5 +73,5 @@ strongly connected, have at least two letters in every rooted
 subalphabet and have no rank-two letter. For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous
-deletion constraints. The [draft](../drafts/pr-deletion-kernels.md)
+deletion constraints. The [draft](../drafts/pr-44.md)
 specifies the parameters and the tests that survive padding.
