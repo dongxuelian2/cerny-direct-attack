@@ -1,8 +1,8 @@
 ---
 id: T-LOCAL-RETURNS
 status: proved
-statement: "In a synchronizing n-state DFA let w have rank m≥2 and length L, with words through b≥1 permuting its image or its kernel classes transitively on one chosen side. Put a=n−1+L. Then rt=O(ma+m² b^(1/4)(a+bm)^(3/4)(log m)^(5/4)). Under the separate hypotheses and notation of T-ROOTED-DOUBLE, rt=O(m(s²+n+mg log m)+m² a^(3/4)(log m)^(5/4)). In particular transitive permutation letters or a rooted complete multipartite restriction with parts of size ≤2 give rt=O(n^(11/4)(log n)^(5/4))."
-requires: [D-DELETION-KERNELS, L-LOCAL-RATE, L-PERMUTATION-EXTENSION, L-PERMUTATION-SWEEP, T-TRANSITIVE-RETURNS, T-ROOTED-DOUBLE, C-ROOTED-RETURNS]
+statement: "In a synchronizing n-state DFA let w have rank m≥2 and length L, with words through b≥1 permuting its image or kernel classes transitively on one chosen side. For a=n−1+L, rt=O(ma+m² b^(1/4)(a+bm)^(3/4)(log m)^(5/4)). Separately let rooted B permute m≥2 parts transitively, with a section of cost L as in L-PART-IMPLICATIONS. If a nonempty B-closed set T omits s states and one T-fibre collapses under a B-word through g≥1, then rt=O(m(s²+n+mg log m)+m²(n+L)^(3/4)(log m)^(5/4)). Transitive permutation letters or a rooted complete multipartite restriction with parts of size ≤2 give rt=O(n^(11/4)(log n)^(5/4))."
+requires: [D-DELETION-KERNELS, L-LOCAL-RATE, L-PERMUTATION-EXTENSION, L-PERMUTATION-SWEEP, T-TRANSITIVE-RETURNS, L-PART-IMPLICATIONS, T-ROOTED-DOUBLE, C-ROOTED-RETURNS]
 ---
 
 # Subcubic reset using displacements at several scales
@@ -12,6 +12,7 @@ requires: [D-DELETION-KERNELS, L-LOCAL-RATE, L-PERMUTATION-EXTENSION, L-PERMUTAT
 [L-PERMUTATION-EXTENSION](lem-permutation-extension.md),
 [L-PERMUTATION-SWEEP](lem-permutation-sweep.md),
 [T-TRANSITIVE-RETURNS](thm-transitive-returns.md),
+[L-PART-IMPLICATIONS](lem-part-implications.md),
 [T-ROOTED-DOUBLE](thm-rooted-double.md) and
 [C-ROOTED-RETURNS](cor-rooted-returns.md)
 
@@ -29,9 +30,13 @@ the returns with prefixes through length $n-1$ cost $a=n-1+L$.
 Set $E=ma$.
 
 In the second case take the weighted paths of the two-point
-theorem. Use $b=1$, $a=5n+2g+\ell$ and
-$E=m(s^2+n+mg\log m)$. The implication argument ensures all
-pair costs are finite.
+theorem with $b=1$, $a=L+3(n-1)$ and $E=m(s^2+n+mg\log m)$.
+The [section argument](lem-part-implications.md#from-a-section-to-paths-on-pairs)
+ensures all pair costs are finite at this price. Once the
+paths exist, the routing and single-fibre collapse in that
+theorem apply unchanged. Its size restriction was used only
+to construct the section. The set $T$ contains the sink of
+$B$ by closure and rootedness.
 
 Write $\mu$ for the minimum cost to equality, $D=\max\mu$ and
 $C=a+bm$. In both cases the first reset construction gives
@@ -106,7 +111,7 @@ This proves both bounds.
   arbitrary singular letters. The
   [diameter estimate](thm-transitive-subcubic.md) is also available.
 * A rooted $B$ with complete multipartite kernel graph and parts
-  of size at most two has $g=1$, $s=\ell=0$ in the second case.
+  of size at most two has $g=1$, $s=0$ and $L\le2n$ in the second case.
   The same bound follows even when the shortest minimum word has
   [quadratic length](ex-rooted-sweep.md). If only the parts inside
   its sink have size at most two, add $O(m(n-|K|)^2)$ as in the
@@ -115,7 +120,9 @@ This proves both bounds.
   $L=o(n^{4/3}/(\log n)^{5/3})$. For $L=O(n)$ it suffices
   that $b=o(n^{1/4}/(\log n)^{5/4})$. The second case is
   subcubic for $s=o(n)$, $g=o(n/\log n)$ and
-  $\ell=o(n^{4/3}/(\log n)^{5/3})$.
+  $L=o(n^{4/3}/(\log n)^{5/3})$. This covers the two-point
+  criterion with $L=2(g+n-1)+\ell$ and also the
+  [conflict graph criterion](thm-part-conflicts.md) for larger parts.
 * In particular, under $\operatorname{rt}\ge\varepsilon n^3$,
   every minimum word of every rooted multipartite restriction
   of minimum rank at least two has length

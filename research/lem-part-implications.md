@@ -1,7 +1,7 @@
 ---
 id: L-PART-IMPLICATIONS
 status: proved
-statement: "Let rooted B permute m≥2 parts transitively on n states with sink K. Suppose some B-word through g≥1 collapses one K-fibre, and Ku meets each part in at most two points for a B-word u of length ℓ. One can choose a representative per part in Ku such that every two are simultaneously the sole points of their parts in Kt for some B-word t through 2(g+n−1)+ℓ. In a synchronizing extension, on pairs of parts allow B-letters and all words through 5n+2g+ℓ sending the two K-fibres into single K-fibres separately. Every pair can then reach equality."
+statement: "Let rooted B permute m≥2 parts transitively on n states with sink K. A section of cost L chooses one point per part so every two are simultaneously the sole points of their parts in Kt for some B-word t through L. If some B-word through g≥1 collapses one K-fibre and Ku meets each part in ≤2 points for a B-word u of length ℓ then there is a section in Ku of cost 2(g+n−1)+ℓ. Given any section of cost L in a synchronizing extension, allow B-letters and all words through L+3(n−1) sending the two input K-fibres into single K-fibres separately. Every pair of labels can then reach equality."
 requires: [D-DELETION-KERNELS, T-KERNEL-RETURNS]
 ---
 
@@ -84,9 +84,14 @@ singleton is already impossible by the forcing argument. Combining
 the two closed assignments is therefore consistent and closed.
 Continue to get one representative $x_i$ for every label.
 
-## The section gives a contradiction
+## From a section to paths on pairs
 
-Now use synchronization of the full alphabet. Suppose the graph
+Use any section $x_i\in K_i$ of cost $L$. This means that
+every two of its choices can be forced together by a $B$-word
+through $L$. The next argument only needs this property and
+synchronization of the full alphabet. Allow steps through
+$L+3(n-1)$. For the section just constructed this is at most
+$5n+2g+\ell$. Suppose the graph
 $H$ of pairs unable to reach equality has an edge. Each permutation
 of $X$ induced by a letter of $B$ takes its edges to edges, so
 is an automorphism by finiteness. Thus every $B$-word preserves
@@ -98,10 +103,8 @@ two entire $K$-fibres to these points. Their input labels also
 form an edge of $H$. Append **any** full-alphabet word $f$ through
 length $n-1$. Route the resulting two points into $K$ by a
 $B$-suffix of length at most $2(n-1)$, one at a time using
-closure. This is an allowed step since
-$$
- 2T+\ell+3(n-1)\le5n+2g+\ell .
-$$
+closure. This is an allowed step since its length is at most
+$L+(n-1)+2(n-1)$.
 The final labels form an edge. Hence already
 $\{\pi(x_i f),\pi(x_j f)\}\in E(H)$ by the automorphism property.
 

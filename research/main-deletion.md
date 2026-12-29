@@ -66,6 +66,13 @@ and alphabet minimality at cubic scale.
   [coverage bound](thm-part-coverage.md) is
   $O(n^2(s+d+g\log n)+n^{20/7}(\log n)^{5/7})$.
   A version for unbounded sizes uses the largest fibres.
+* **Conflicting representatives.** After a short suffix,
+  [eliminate binary choices](lem-part-conflicts.md). On the
+  remaining larger domains join labels admitting incompatible
+  choices. [Bounded tree-depth](thm-part-conflicts.md) at a
+  sufficient linear budget gives the two-point exponent when
+  one whole part collapses in bounded length. This permits
+  arbitrarily large parts and linear coverage losses.
 * **Reset time.** At each $p$ count strong components $c_p$ on the
   other states using letters fixing $p$. The
   [stabilizer bound](thm-pair-stabilizers.md) is
@@ -215,6 +222,11 @@ and alphabet minimality at cubic scale.
    position and use it again for [strict extension](thm-rooted-double.md).
    The [finite controls](calc-rooted-double.md) expand the
    pair paths and the removal sequences.
+   With larger domains, retain [incompatibility through binary
+   paths](lem-part-conflicts.md). Force one choice per vertex on
+   [each branch](thm-part-conflicts.md) separately. The
+   [selection checks](calc-part-conflicts.md) compare projected
+   solutions before and after elimination.
 9. [Link intersecting cycles](lem-local-transports.md) and
    average across [short threshold intervals](lem-local-bands.md).
    The number of transported targets may vary with the starting
@@ -271,6 +283,10 @@ With [rotating layers](ex-part-layers.md) of size $k\ge3$
 all letters are singular. The threshold is $\binom m2+3m-4$.
 No word shorter than $\binom m2$ admits transitive permutation
 actions on either its image or its kernel classes.
+In the [common-layer examples](ex-part-conflicts.md) half
+the blocks always receive a common layer. Coverage misses a
+linear number of points even with unlimited lists. The
+conflict graph is a disjoint union of cliques.
 
 ## Next Steps
 
@@ -299,6 +315,10 @@ If all sink fibres have bounded size and one collapses in
 $o(n/\log n)$ letters, the coverage test forces $\Omega(n)$
 missed points on average for every bounded number of
 linear-length choices when the sink omits $o(n)$ states.
+In the same regime [the conflict graph](thm-part-conflicts.md)
+at a suitable larger budget must also have an induced subgraph
+requiring a polynomial number of vertices in any balanced
+separator, even after the allowed domain removals.
 Every permutation orbit
 omits at least $\Omega_\varepsilon(n^{2/3}/(\log n)^{20/3})$ states.
 The [draft](../drafts/pr-44.md) records the cost of handling these
