@@ -362,6 +362,9 @@ def controls():
     assert check_one(4, example, {})
     assert data(4, example[1:])[3] == {(0, 1), (2, 3)}
     assert data(3, ())[0] % data(3, ((0, 1, 1),))[0] != 0
+    small_tree = ((2, 2, 1), (2, 0, 0))
+    assert check_one(3, small_tree, {}) and len(sink(3, small_tree)) == 3
+    assert distance(3, small_tree) == 2
     for n in range(3, 10):
         # Labels x_0,...,x_{n-2},y.
         chain = tuple(tuple(j+1 if j == i else j for j in range(n)) for i in range(n-2))
@@ -373,6 +376,16 @@ def controls():
         cycle = (tuple(range(1, n))+(0,), tuple(range(n-1))+(0,))
         assert sorted(merging(n, cycle).values()) == list(range(1, comb(n, 2)+1))
         assert distance(n, cycle) == (n-1)**2
+        if n >= 4:
+            rows = ((0, 0) + tuple(range(2, n)),) + tuple(
+                (1, i) + tuple(1 if j == i else j for j in range(2, n))
+                for i in range(2, n))
+            assert family(rows) <= 2*n-4 and distance(n, rows) == 2*n-4
+            assert all(len(set(a)) == n-1 for a in rows)
+            X = set(pairs(n))
+            assert X - merging(n, rows[1:]).keys() == {e for e in X if 0 not in e or e == (0, 1)}
+            for i in range(1, len(rows)):
+                assert X - merging(n, remove(rows, i)).keys() == {e for e in X if i+1 in e}
     for k, b in ((3, 8), (5, 9), (7, 10)):
         A = block_rows(k, b)
         D = family(A)

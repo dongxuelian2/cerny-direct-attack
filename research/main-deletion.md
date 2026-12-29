@@ -18,7 +18,9 @@ and alphabet minimality at cubic scale.
   [Exhaustion](calc-minimal-alphabets.md) gives $1,3,4,5$ at orders
   $2,3,4,5$. If all deletion graphs are complete multipartite,
   [the sharp maximum](thm-deletion-forest.md) is $n-1$ and every
-  generator has rank at least the alphabet size.
+  generator has rank at least the alphabet size. For $n\ge4$,
+  [equality under strong connectivity](thm-deletion-rigidity.md)
+  requires at least $\lceil(n-2)/2\rceil$ permutation letters.
 * **Reset time.** At each $p$ count strong components $c_p$ on the
   other states using letters fixing $p$. The
   [stabilizer bound](thm-pair-stabilizers.md) is
@@ -44,7 +46,8 @@ and alphabet minimality at cubic scale.
 
 1. [Kernel graphs and changing colourings](lem-deletion-graphs.md)
    give the family preserved by each letter. Use
-   [ordered witnesses](thm-deletion-forest.md) for partition actions,
+   [ordered witnesses](thm-deletion-forest.md) and
+   [the equality case](thm-deletion-rigidity.md) for partition actions,
    or [transitive actions on minimum cliques](lem-rooted-cliques.md)
    for the general [linear bound](thm-minimal-alphabet.md).
 2. [Distance layers](thm-pair-return-cover.md) charge the cost of
@@ -67,7 +70,9 @@ and alphabet minimality at cubic scale.
 ## Obstructions
 
 The [two-edge matching](fail-deletion-partitions.md) requires changes of
-colouring even in a strongly connected deletion. The
+colouring even in a strongly connected deletion.
+[One exceptional graph](ex-deletion-one-exception.md) suffices to
+remove the permutation lower bound at equality. The
 [rank-two chain](thm-rank-two-anchor.md) has $n-1$ indispensable letters
 including one of rank two. [Transient padding](fail-deletion-partitions.md)
 can account for every letter lost in the sink reduction. The

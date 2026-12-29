@@ -1,7 +1,7 @@
 ---
 id: C-MINIMAL-ALPHABETS
 status: computer-assisted
-statement: "Over all sets of transformations on n labelled states, M(2),M(3),M(4),M(5) are 1,3,4,5 respectively. The numbers of inclusion-minimal synchronizing alphabets of those maximum sizes are 2,12,492,60980."
+statement: "Over all sets of transformations on n labelled states, M(2),M(3),M(4),M(5) are 1,3,4,5 respectively. The numbers of inclusion-minimal synchronizing alphabets of those maximum sizes are 2,12,492,60980. At orders 3,4,5 the least permutation counts among strongly connected minimal alphabets of size n−1 with all deletions complete multipartite are 0,1,2 respectively."
 requires: [D-DELETION-KERNELS, L-DELETION-GRAPHS, T-DELETION-FOREST]
 ---
 
@@ -31,6 +31,21 @@ alphabet size $k$. Subsequent columns are zero.
 | 3 | 7 | 9 | 72 | 12 | 0 | 0 |
 | 4 | 19 | 64 | 11424 | 21024 | 492 | 0 |
 | 5 | 47 | 625 | 2273880 | 34076880 | 10369925 | 60980 |
+
+For the subclass with $k=n-1$ and all deletion graphs complete
+multipartite the same run reports counts by number $p$ of permutation
+letters, first unrestricted and then strongly connected.
+
+| $n$ | $p=0$ | $p=1$ | $p=2$ | $p=3$ |
+|---:|---:|---:|---:|---:|
+| 2 | 2 / 0 | | | |
+| 3 | 36 / 15 | 36 / 30 | | |
+| 4 | 64 / 0 | 240 / 120 | 660 / 624 | |
+| 5 | 625 / 0 | 540 / 0 | 780 / 180 | 8100 / 7780 |
+
+Thus the [permutation lower bound](thm-deletion-rigidity.md) is
+attained at orders four and five. Its proof is independent of the
+enumeration.
 
 ## Why the recursion is exhaustive
 
@@ -67,6 +82,15 @@ of any conjugate. Multiply by the number of distinct conjugates and
 divide the sum for size $k$ by $k$ to forget the mark. The code checks
 class coverage, arithmetic bounds and divisibility.
 
+At a synchronizing leaf $W_x(A)=F(A\setminus\{x\})$. Its largest
+graph in numeric mask order is the kernel graph, since every
+preserved graph is contained in that graph and the kernel graph
+itself is preserved. Checking that nonadjacent points have identical
+neighbourhoods tests complete multipartiteness. The program reads
+ranks from the output rows and computes state reachability by
+transitive closure. These tests only subdivide leaves. The same
+marking factor $n-1$ applies in every column of the second table.
+
 ## Direct controls
 
 Run the independent [Python checks](../scripts/direct_attack/check_deletion_kernels.py)
@@ -102,7 +126,9 @@ $h\in\{0,1,n-1\}$. It tests the spanning implication under strong
 connectivity and both escape estimates with $L=1$, $d=0,1,2$ and
 $s=1,\dots,n$, including the entire clique containment in each test.
 
-Additional controls use the four-state $2K_2$ example, a nonrooted
+Additional controls use the four-state $2K_2$ example, the three-state
+exception to tree rigidity, the [single exceptional graph](ex-deletion-one-exception.md)
+for $4\le n\le9$ including all its deletion graphs, a nonrooted
 failure of divisibility, the rank-two chain, transposition star and
 Černý automaton for $3\le n\le9$, the block examples at
 $(k,b)=(3,8),(5,9),(7,10)$ and translations at

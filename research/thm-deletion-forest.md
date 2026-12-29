@@ -68,3 +68,8 @@ states, one for each $i>0$. The product resets, and deleting $i$ leaves
 parts $\{i\}$ and $Q\setminus\{i\}$. Each letter has rank $n-1$.
 In the general case taking $T$ to be the qualifying letters absent
 from $w$ gives the stated word bound.
+
+At equality the [rigidity theorem](thm-deletion-rigidity.md) classifies
+the all-singular case and counts necessary permutation letters under
+strong connectivity. [One exceptional graph](ex-deletion-one-exception.md)
+already invalidates that count.

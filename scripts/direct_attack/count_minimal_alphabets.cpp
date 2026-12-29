@@ -20,7 +20,9 @@ template<int N> struct Count {
     static constexpr int words = ((1 << pairs) + 63) / 64;
     using Mask = std::array<Bits, words>;
     using Map = std::array<int, N>;
-    using Counts = std::array<Bits, pairs + 1>;
+    static constexpr int multi = pairs + 1;
+    static constexpr int strong = multi + N;
+    using Counts = std::array<Bits, strong + N>;
 
     std::vector<Map> maps;
     std::vector<Mask> fixed;
@@ -89,6 +91,22 @@ template<int N> struct Count {
         return false;
     }
 
+    bool multipartite(const Mask& family) const {
+        // The largest preserved graph contains every other one.
+        int j = words-1;
+        while (j >= 0 && !family[j]) --j;
+        assert(j >= 0);
+        int g = 64*j;
+        for (Bits x = family[j]; x > 1; x >>= 1) ++g;
+        assert(g > 0 && g < (1 << pairs));
+        for (int x = 0; x < N; ++x)
+            for (int y = x+1; y < N; ++y)
+                if (!(g & edge[x][y]))
+                    for (int z = 0; z < N; ++z)
+                        if (bool(g & edge[x][z]) != bool(g & edge[y][z])) return false;
+        return true;
+    }
+
     // Each witness set consists of graphs preserved by every chosen letter
     // except its owner and violated by that owner.
     struct Search {
@@ -97,9 +115,41 @@ template<int N> struct Count {
         std::array<Mask, pairs + 1> common{};
         std::array<std::array<Mask, pairs + 1>, pairs + 1> witness{};
         std::array<std::vector<int>, pairs + 1> choices{};
+        std::array<int, pairs + 1> chosen{};
+
+        void equality_case() {
+            for (int u = 0; u < N-1; ++u)
+                if (!c.multipartite(witness[N-1][u])) return;
+            int p = 0;
+            std::array<int, N> reach{};
+            for (int x = 0; x < N; ++x) reach[x] = 1 << x;
+            int max_moved = 0;
+            for (int u = 0; u < N-1; ++u) {
+                const Map& a = c.maps[chosen[u]];
+                int image = 0, moved = 0;
+                for (int x = 0; x < N; ++x) {
+                    image |= 1 << a[x];
+                    reach[x] |= 1 << a[x];
+                    moved += x != a[x];
+                }
+                max_moved = std::max(max_moved, moved);
+                p += image == (1 << N)-1;
+            }
+            for (int z = 0; z < N; ++z)
+                for (int x = 0; x < N; ++x)
+                    if (reach[x] & (1 << z)) reach[x] |= reach[z];
+            bool sc = std::all_of(reach.begin(), reach.end(),
+                                  [](int v) { return v == (1 << N)-1; });
+            if (N >= 4 && p == 0) assert(max_moved == 1);
+            if (N >= 4 && sc) assert(2*p >= N-2);
+            assert(counts[multi+p] < limit && counts[strong+p] < limit);
+            ++counts[multi+p];
+            if (sc) ++counts[strong+p];
+        }
 
         void append(int k, int i) {
             const int a = choices[k][i];
+            chosen[k] = a;
             const Mask& m = c.fixed[a];
             const Mask& old = common[k];
             Mask& now = common[k+1];
@@ -120,6 +170,7 @@ template<int N> struct Count {
             if (!live) {
                 assert(counts[k+1] < limit);
                 ++counts[k+1];
+                if (k+1 == N-1) equality_case();
                 return;
             }
             // The witness-edge injection bounds the final size by 'pairs'.
@@ -154,7 +205,7 @@ template<int N> struct Count {
                 auto [a, weight] = marked[j];
                 Search s{*this};
                 auto partial = s.run(a);
-                for (int k = 1; k <= pairs; ++k) {
+                for (int k = 1; k < int(partial.size()); ++k) {
                     assert(partial[k] <= limit / weight);
                     totals[j][k] = partial[k] * weight;
                 }
@@ -163,20 +214,29 @@ template<int N> struct Count {
         for (auto& t : pool) t.join();
         std::cout << "n=" << N << " marked_classes=" << marked.size();
         int max_k = 0;
-        for (int k = 1; k <= pairs; ++k) {
+        auto total = [&](int k, int marks) {
             Bits sum = 0;
             for (const auto& row : totals) {
                 assert(row[k] <= limit - sum);
                 sum += row[k];
             }
-            assert(sum % k == 0);
+            assert(sum % marks == 0);
+            return sum / marks;
+        };
+        for (int k = 1; k <= pairs; ++k) {
+            Bits sum = total(k, k);
             if (sum) {
-                std::cout << " k" << k << "=" << sum / k;
+                std::cout << " k" << k << "=" << sum;
                 max_k = k;
             }
         }
         assert(max_k == (N == 2 ? 1 : N));
         std::cout << " M=" << max_k << std::endl;
+        for (int p = 0; p <= N-2; ++p) {
+            Bits all = total(multi+p, N-1), sc = total(strong+p, N-1);
+            assert(sc <= all);
+            std::cout << "  p=" << p << " multipartite=" << all << " strong=" << sc << '\n';
+        }
     }
 };
 
