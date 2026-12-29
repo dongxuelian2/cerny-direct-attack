@@ -48,6 +48,15 @@ $D\le n^{2-\xi}$ letters, for fixed $\xi>0$ and $D\ge n$,
 the word has length $O(n\sqrt D)$. The three collapsing
 words may differ.
 
+[Theorem 31 of PR 43](../drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row)
+carries a prescribed point with probability one in a
+random independent set. A family of disjoint tests
+outside the destination's merger neighbourhood works for
+all incoming words and all origins. The squared errors
+sum to $o(1)$ along any path of length at most $n^{1+\eta}$
+for some fixed $\eta>0$, allowing the row to change at
+the cuts as in (83).
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and

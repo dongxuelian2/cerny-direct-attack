@@ -37,6 +37,8 @@ distant pair. The [law on words](drafts/pr-43.md#208-several-forbidden-fibres-wi
 allows simultaneous exclusions at any fixed number of inputs.
 The [binary tree argument](drafts/pr-43.md#21-splitting-a-reading-and-counting-only-surviving-paths)
 turns a one-sided mass estimate into an omission bound.
+The [rows carrying a prescribed point](drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row)
+give simultaneous estimates for all words arriving at one state.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

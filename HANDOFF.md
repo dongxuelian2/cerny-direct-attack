@@ -50,6 +50,16 @@ $\xi>0$. Corollary 30 omits all but one of a fixed number
 of pieces by a common word. The argument need not keep
 the other side of a signed difference present.
 
+[Theorem 31](drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row)
+selects a random translate of the priced image containing
+any prescribed point. In (84) a single choice of the law
+for each origin works for all short words. The tests are
+chosen for each destination. They avoid its whole closed
+merger neighbourhood through $H$. The sum in (83) even
+allows a comparison at every letter, with the row replaced
+at each cut. Corollary 32 gives exact readings on a list
+when the tests there are cliques.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -117,7 +127,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(83)](drafts/pr-43.md#22-where-an-upper-bound-is-still-needed)
+[(91)](drafts/pr-43.md#23-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
