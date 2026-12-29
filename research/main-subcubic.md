@@ -30,6 +30,13 @@ forces a linear family of disjoint persistent triples.
 They also stay distinct within each triple under every
 linear continuation.
 
+The [component argument of PR 43](../drafts/pr-43.md#18-prescribing-one-coordinate-using-connected-components)
+prescribes the first output of a pair and gives two alternatives
+for the second in linear time when the pair takes superlinear
+time to merge. The two alternatives can be required to stay
+distinct under all continuations with any given linear bound.
+This uses (3) and a finite graph argument.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
@@ -66,6 +73,11 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 [Frankl–Pin](thm-corank-floor.md) limits uniform corank assumptions. [Simplicity](fail-simple-returns.md) and even [binary irreducibility](fail-irreducible-returns.md) fail to ensure cheap returns. [Transversals](fail-transversal-shortcut.md), [a leaky band graph](thm-band-barrier.md) and [small fibres](thm-small-fiber-stability.md) block three further shortcuts. [A cocycle cover](thm-cocycle-cover.md) and [a reset-preserving lift](thm-layer-lift.md) test whether a proposed restriction really simplifies the problem.
 
 ## Next Steps
+
+For [the law in (63)](../drafts/pr-43.md#183-one-law-for-all-the-other-inputs),
+can the probability be brought strictly below half at linear
+cost? The two alternatives give half for each portion already
+treated. The present proof does not give a third alternative.
 
 For a test from [Section 17.4](../drafts/pr-43.md#174-a-consequence-for-the-rank-problem)
 there is always a trace of size at least four. If only
