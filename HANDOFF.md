@@ -18,6 +18,12 @@ their input labels along a prescribed list of total length
 $n^{2-\eta}$ for any fixed $\eta>0$, with probability $1-o(1)$.
 The list has to be fixed before choosing the trace.
 
+[Theorem 16](drafts/pr-43.md#13-inserting-a-word-between-two-random-words)
+controls the conditional distribution of any observation of
+a product when a word is inserted in the middle. The list
+in Corollary 17 can be used after seeing either factor.
+Choosing the insertion after seeing both factors is open.
+
 For an explicit rate see [Theorem 10](drafts/pr-43.md#10-a-rate-from-finite-rank-intervals).
 The finite rank comparison gives $O(n^3\log\log n/\log n)$
 if every letter misses at most one state. For the qualitative
@@ -49,7 +55,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(45)](drafts/pr-43.md#13-where-an-upper-bound-is-still-needed)
+[(49)](drafts/pr-43.md#14-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

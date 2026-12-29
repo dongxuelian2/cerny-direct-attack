@@ -58,6 +58,13 @@ of Section 11 to the probability that a trace loses one
 of its input labels. A collapsing word chosen after the
 trace is drawn is outside the bound in (44).
 
+[Theorem 16](../drafts/pr-43.md#13-inserting-a-word-between-two-random-words)
+compares the laws of two products conditionally on one
+of the two random words. In Corollary 17, use a list of
+insertions selected before sampling, then choose a member
+after observing one word. Can a rank decrease be forced
+without seeing the other word?
+
 The [state space draft](../drafts/pr-43.md) gives a
 test using the smallest eigenvalues of the second moment of
 the displacement of a probability row. Under cubic delay
