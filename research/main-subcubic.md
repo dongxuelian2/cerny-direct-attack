@@ -14,6 +14,14 @@ $n-2$. Counting short inverse sets forces two of them to
 coincide after one inverse letter. Their difference lies
 on the missing states of that letter.
 
+For unrestricted letters [Theorem 20 of PR 43](../drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
+shows that under cubic delay a single pair on a linear
+image meeting every image with a given quadratic prepend
+budget forces every point on every linear image to admit
+an $O(n\log n)$ omitting prepend. Either member of the
+pair then gives a selector of length $O(n\log n)$ with
+protection through a fixed quadratic interval.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
@@ -50,6 +58,13 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 [Frankl–Pin](thm-corank-floor.md) limits uniform corank assumptions. [Simplicity](fail-simple-returns.md) and even [binary irreducibility](fail-irreducible-returns.md) fail to ensure cheap returns. [Transversals](fail-transversal-shortcut.md), [a leaky band graph](thm-band-barrier.md) and [small fibres](thm-small-fiber-stability.md) block three further shortcuts. [A cocycle cover](thm-cocycle-cover.md) and [a reset-preserving lift](thm-layer-lift.md) test whether a proposed restriction really simplifies the problem.
 
 ## Next Steps
+
+In [the disjoint union (55)](../drafts/pr-43.md#162-a-triangle-with-two-compulsory-pairs)
+an excluded member of a compulsory pair forces the
+other one. For a compulsory triple, excluding two members
+would suffice. The two relevant neighbourhoods can have
+empty intersection. Can one get a recurrence like (56)
+on another family of sets?
 
 In [Section 12](../drafts/pr-43.md#12-transporting-the-actual-inverse-sets)
 of PR 43 a single law keeps maximum traces intact along

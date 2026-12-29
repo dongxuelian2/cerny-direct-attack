@@ -11,6 +11,18 @@ The resulting collision (40) is available for arbitrary
 letters. The unresolved step is to separate the two sides
 of its difference when one letter can miss many states.
 
+[Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
+compares the first and last omissions on linear images
+under cubic delay. A single compulsory pair on one such
+image gives a uniform $O(n\log n)$ bound for omitting
+any one point on every linear image. This gives a
+selector of length $O(n\log n)$ with a fixed quadratic
+protection interval. In (55) the two disjoint sets are
+neighbourhoods in the graph for the entire new suffix.
+The minimum degree doubles for an additive length cost
+in (56). A triple instead of a pair still leaves a choice
+between two points after one is excluded.
+
 For arbitrary letters, [Section 12](drafts/pr-43.md#12-transporting-the-actual-inverse-sets)
 prices the log of the number of maximum traces on a moving
 image. A single uniform law preserves exact traces and all
@@ -66,7 +78,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(53)](drafts/pr-43.md#16-where-an-upper-bound-is-still-needed)
+[(58)](drafts/pr-43.md#17-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

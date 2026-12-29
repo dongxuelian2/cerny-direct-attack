@@ -22,6 +22,10 @@ For [one bit](drafts/pr-43.md#14-one-binary-observation-along-all-the-cuts)
 the cost is linear in the length of the insertion.
 The [moving set comparison](drafts/pr-43.md#15-charging-additions-along-a-moving-set)
 also counts additions that survive a terminal word.
+Under cubic delay, [doubling the minimum degree](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
+turns one compulsory pair on a linear image into a
+uniform $O(n\log n)$ single-point omission bound on
+all linear images.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies
