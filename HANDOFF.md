@@ -69,6 +69,18 @@ $n^{1/2+2\eta}$ members on the stated length scale,
 all counts can be made exactly one. The rounding lemma
 places errors on auxiliary edges before the integer choice.
 
+[Theorem 35](drafts/pr-43.md#24-recovering-all-state-readings-from-one-test)
+uses Corollary 26 after stopping when the weighted
+variance can drop only slightly. All state readings
+are then approximated by combinations in (94). For
+two rows test (97) on their original mass scale.
+Proposition 37 chooses a common word from the masses
+alone, for a prescribed list of inputs.
+[Theorem 38](drafts/pr-43.md#244-an-identity-submatrix-over-every-field)
+gives an identity minor on most of an independent set.
+For each input make several inverse tests disjoint
+away from it, then delete a common small set.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -136,7 +148,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(94)](drafts/pr-43.md#24-where-an-upper-bound-is-still-needed)
+[(102)](drafts/pr-43.md#25-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

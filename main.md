@@ -41,6 +41,10 @@ The [rows carrying a prescribed point](drafts/pr-43.md#22-carrying-a-prescribed-
 give simultaneous estimates for all words arriving at one state.
 The [circulation argument](drafts/pr-43.md#23-exact-counts-on-two-lists-by-rounding-a-circulation)
 gives exact integer counts on two lists of inverse sets.
+The [recovery argument](drafts/pr-43.md#24-recovering-all-state-readings-from-one-test)
+uses a weighted sum of squares to compare individual states.
+An [identity submatrix](drafts/pr-43.md#244-an-identity-submatrix-over-every-field)
+gives exact recovery on most of an independent set.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

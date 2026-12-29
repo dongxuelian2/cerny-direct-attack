@@ -64,6 +64,16 @@ a directed cycle, even on a short word image. One can
 select a balanced subset containing any given edge and
 visiting all but $o(n)$ nonzero labels exactly once.
 
+[Theorem 35 of PR 43](../drafts/pr-43.md#24-recovering-all-state-readings-from-one-test)
+uses the variance lost on merging to recover all state
+readings after one common word. Two rows agreeing on
+short inverses of one bounded test satisfy (98) when
+their readings are bounded and (97) holds.
+[Theorem 38](../drafts/pr-43.md#244-an-identity-submatrix-over-every-field)
+gives a single identity minor over every field after
+discarding an arbitrarily small fraction of an
+independent set. The words have linear length.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
