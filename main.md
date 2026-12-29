@@ -30,8 +30,8 @@ The [mass version of the conflict argument](drafts/pr-43.md#17-excluding-two-cov
 forces at least three representatives of each calibrated
 test on every linear image, even after counting by the
 fibres of another linear word.
-The [pair orbit argument](drafts/pr-43.md#18-prescribing-one-coordinate-using-connected-components)
-gives two separated alternatives in linear length after
+The [pair orbit argument](drafts/pr-43.md#19-three-alternatives-by-reading-the-orbit-in-both-directions)
+gives three separated alternatives in linear length after
 prescribing the first output of a sufficiently distant pair.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
