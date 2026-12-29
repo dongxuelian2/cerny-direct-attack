@@ -146,6 +146,14 @@ defining words of length up to a fixed positive multiple
 of $n^2$. Neither fibre need be chosen before the law
 of the word.
 
+[Section 34 of PR 43](../drafts/pr-43.md#34-the-cost-of-resetting-a-random-subset)
+selects a random subset using its own reset time.
+Theorem 57 obtains a positive definite matrix from the
+extra times for single inputs and pairs. Theorem 59
+bounds its total variation in Frobenius norm by
+$O(|w|\log(2n)/n^2)$ along any prescribed word of length
+at most $n^2$, using the same random subset at every cut.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and

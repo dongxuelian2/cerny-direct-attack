@@ -177,6 +177,20 @@ number of exclusions above one. Thus two inputs can avoid
 their respective quadratic length fibres in one word of
 length $O(n\log n)$ with a prescribed output.
 
+[Section 34](drafts/pr-43.md#34-the-cost-of-resetting-a-random-subset)
+starts afresh from the reset time of a subset. Independent
+inclusion with probability $1-e^{-x_i}$ transports exactly
+by adding the parameters on fibres. In (148) the linear
+cost controls the largest probability, the support cost
+the smallest positive one, and the remaining term gives
+the lower eigenvalue bound. Use (149) for extra inputs
+chosen after the draw. The word itself must be prescribed.
+For (152) the vector and off-diagonal changes are the
+first and second order coefficients of the same nonnegative
+function of the sample. Outside the chosen support (151)
+only bounds the number of fast neighbours when the
+expected extra time is bounded below.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -244,7 +258,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(145)](drafts/pr-43.md#34-where-an-upper-bound-is-still-needed)
+[(155)](drafts/pr-43.md#35-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

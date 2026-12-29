@@ -77,6 +77,10 @@ second with success probability tending to zero.
 can each avoid a different forbidden fibre in a single
 word of length $O(n\log n)$ with one prescribed output,
 even for fibres defined by words of quadratic length.
+[The reset time of a random subset](drafts/pr-43.md#34-the-cost-of-resetting-a-random-subset)
+gives a separate approach. One sample controls extra reset
+times along the entire path, with a positive definite matrix
+of interactions among the inputs.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies
