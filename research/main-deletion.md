@@ -55,6 +55,16 @@ and alphabet minimality at cubic scale.
   minimum word. If only the parts inside its sink have size at
   most two, $s=o(n)$ states outside the sink still permit
   subcubic reset.
+* **Larger parts.** Let a rooted restriction permute parts of
+  bounded size transitively. Suppose one fibre in its sink
+  collapses in $g$ letters. For each fibre and destination
+  in the sink list a bounded number of linear-length words
+  sending that fibre to that point. If $d$ is the mean
+  number of sink points missed by their combined images of
+  the sink and $s$ states lie outside, the
+  [coverage bound](thm-part-coverage.md) is
+  $O(n^2(s+d+g\log n)+n^{20/7}(\log n)^{5/7})$.
+  A version for unbounded sizes uses the largest fibres.
 * **Reset time.** At each $p$ count strong components $c_p$ on the
   other states using letters fixing $p$. The
   [stabilizer bound](thm-pair-stabilizers.md) is
@@ -202,6 +212,13 @@ and alphabet minimality at cubic scale.
    improves [both return bounds](thm-local-returns.md) at large
    diameter. [The checks](calc-local-transports.md) use unequal
    cycle lengths, level multiplicities and interval counts.
+10. [Fix the two points separately](lem-fibre-gaps.md) to
+    compare their merging length to the maximum in their two
+    fibres. Signed row differences cancel after summation
+    over labels. [Separated levels](lem-part-levels.md) and
+    the sweep lemma then give [the reset bound](thm-part-coverage.md).
+    [Two list choices](calc-part-coverage.md) test the effect
+    of covering more points.
 
 ## Obstructions
 
@@ -240,6 +257,10 @@ for a return word of defect one.
 For the [adjacent exchanges](ex-rooted-sweep.md) with $m$ parts
 of size two, a minimum word needs $\binom m2+m$ letters after
 deletion. The full reset threshold is $\binom m2+2m-1$.
+With [rotating layers](ex-part-layers.md) of size $k\ge3$
+all letters are singular. The threshold is $\binom m2+3m-4$.
+No word shorter than $\binom m2$ admits transitive permutation
+actions on either its image or its kernel classes.
 
 ## Next Steps
 
@@ -259,6 +280,10 @@ In the latter case each minimum word must have length
 $\Omega_\varepsilon(n^{4/3}/(\log n)^{5/3})$, and if the sink
 omits $o(n)$ states then some part contains at least three
 sink points.
+If all sink fibres have bounded size and one collapses in
+$o(n/\log n)$ letters, the coverage test forces $\Omega(n)$
+missed points on average for every bounded number of
+linear-length choices when the sink omits $o(n)$ states.
 Every permutation orbit
 omits at least $\Omega_\varepsilon(n^{2/3}/(\log n)^{20/3})$ states.
 The [draft](../drafts/pr-44.md) records the cost of handling these
