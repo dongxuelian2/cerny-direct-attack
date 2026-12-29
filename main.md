@@ -48,6 +48,10 @@ gives exact recovery on most of an independent set.
 The [conditional mean bound](drafts/pr-43.md#25-how-much-information-protected-readings-can-carry)
 limits how many separated patterns of protected readings
 can occur.
+[One common continuation](drafts/pr-43.md#26-one-continuation-before-the-prepend-is-known)
+keeps linearly many outputs present after all prepends
+of prescribed linear length, with any fixed positive
+quadratic budget for the suffix.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

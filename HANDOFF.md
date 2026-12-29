@@ -91,6 +91,15 @@ factor for the number of stages.
 rules out binary trees of linear depth with a fixed
 separation of conditional means.
 
+[Theorem 41](drafts/pr-43.md#26-one-continuation-before-the-prepend-is-known)
+prices the minimum of $\sum y_i\log y_i$ on the rows
+attainable with a prescribed suffix. The relative
+entropy in (109) transfers one stopping rule to all
+linear prepends. In (112) a common suffix keeps a
+positive density of outputs for every prepend. The
+density may depend on both length budgets. For the
+total mass in (113) one fixes a list of prepends first.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -158,7 +167,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(106)](drafts/pr-43.md#26-where-an-upper-bound-is-still-needed)
+[(114)](drafts/pr-43.md#27-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

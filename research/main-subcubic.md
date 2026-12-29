@@ -82,6 +82,14 @@ separated reading patterns in any weighted Euclidean
 distance (105) is $\exp(o(n))$, even on a sufficiently
 small fixed quadratic window.
 
+[Theorem 41 of PR 43](../drafts/pr-43.md#26-one-continuation-before-the-prepend-is-known)
+chooses one continuation for a prescribed set of
+trajectories before the prepend is known. For fixed
+$A,\eta>0$ some $|d|\le\eta n^2$ keeps a linear set
+of outputs in every $Qvd$ with $|v|\le An$. These
+outputs stay separate under every further word of
+length at most $An$.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
