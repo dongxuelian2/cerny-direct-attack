@@ -30,13 +30,16 @@ forces a linear family of disjoint persistent triples.
 They also stay distinct within each triple under every
 linear continuation.
 
-The [pair orbit argument of PR 43](../drafts/pr-43.md#19-three-alternatives-by-reading-the-orbit-in-both-directions)
-prescribes the first output of a pair and gives three alternatives
-for the second in linear time when the pair takes superlinear
-time to merge. The three alternatives can be required to stay
-distinct under all continuations with any given linear bound.
-The resulting [law on words](../drafts/pr-43.md#195-a-third-instead-of-a-half)
-can keep two prescribed inputs out of one forbidden fibre.
+The [two-token walk in Theorem 25 of PR 43](../drafts/pr-43.md#20-any-fixed-number-of-alternatives-by-moving-either-of-two-tokens)
+prescribes the first output of a pair and gives any fixed
+number of alternatives for the second in linear time when
+the pair takes superlinear time to merge. They stay distinct
+under all continuations with any given linear bound.
+The [law on words in Corollary 26](../drafts/pr-43.md#208-several-forbidden-fibres-with-one-prescribed-output)
+can keep any fixed number of inputs out of any fixed number
+of forbidden fibres while prescribing one output, with no
+merge time assumptions. The length is linear if the words
+defining the fibres have linear length.
 
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least

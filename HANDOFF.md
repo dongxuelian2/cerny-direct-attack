@@ -20,19 +20,22 @@ produces linearly many disjoint triples on a linear image.
 Every linear prepend retains every member and every
 linear continuation is injective on each triple.
 
-[Theorem 24](drafts/pr-43.md#19-three-alternatives-by-reading-the-orbit-in-both-directions)
-gives three choices for the second coordinate of a pair in
-linear time, with the first output prescribed. It needs
-only an independent set of positive density and a sufficiently
-long merge time for the pair. [Theorem 22](drafts/pr-43.md#18-prescribing-one-coordinate-using-connected-components)
-gives the initial two choices. In (65) a row triples in
-mass but the largest allowed entry only doubles. After
-bounding both degrees, the proof uses two different words
-to count points in balls and to make fibres reach the
-boundary. [Section 19.5](drafts/pr-43.md#195-a-third-instead-of-a-half)
-gives a single law bounding the probability of reaching one
-forbidden fibre by a third plus an arbitrarily small constant
-at every input. The fibre may have unbounded size.
+[Theorem 25](drafts/pr-43.md#20-any-fixed-number-of-alternatives-by-moving-either-of-two-tokens)
+gives any fixed number of choices for the second coordinate of
+a pair in linear time, with the first output prescribed. It
+needs only an independent set of positive density and a
+sufficiently long merge time for the pair. [Theorem 22](drafts/pr-43.md#18-prescribing-one-coordinate-using-connected-components)
+gives the initial two choices. Read Sections 19.1 and 19.3 for
+the degree comparison and the identity (68). In Section 20 the
+two tokens can move in either order. After identifying vertices,
+both moves give the same matrix power. This gives a bound in
+both directions in (71). The factor in (77) counts copies of
+one distribution regardless of how fast balls grow.
+[Corollary 26](drafts/pr-43.md#208-several-forbidden-fibres-with-one-prescribed-output)
+prescribes an output while any fixed number of other inputs
+avoid any fixed number of forbidden fibres. The fibres may
+have unbounded size. The proof has no useful rate so far
+for a growing number of exclusions.
 
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
@@ -101,7 +104,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(69)](drafts/pr-43.md#20-where-an-upper-bound-is-still-needed)
+[(79)](drafts/pr-43.md#21-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
