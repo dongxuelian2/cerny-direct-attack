@@ -21,7 +21,9 @@ $p^a/n$ comes from either avoiding the losses of at most $r$ paths
 or charging only the final loss after each first entry. The other
 term pays for moving the exceptional states into $P$ and converting
 weighted growth to growth inside $P$.
-When $P=Q$ the [transitive theorem](thm-transitive-subcubic.md)
+For the strongest range in $r$ see [two partial entries](thm-orbit-residual.md).
+The single-word construction here gives a separate bound in terms
+of $q$. When $P=Q$ the [local theorem](thm-local-returns.md)
 has a better exponent.
 
 ## Consequences of a long reset

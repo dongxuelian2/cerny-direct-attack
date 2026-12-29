@@ -28,7 +28,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 - **Rooted subalphabets.** [Moving minimum cliques](thm-rooted-subcubic.md) give subcubic reset from a rooted subalphabet of minimum rank $n-o(n/\log n)$. With a [complete multipartite kernel graph](thm-rooted-parts.md), $n-o(n)$ suffices. This allows all-singular alphabets.
 - **Short returns.** [Transitive actions](thm-local-returns.md) on an image or on kernel classes give $O(n^{11/4}(\log n)^{5/4})$ for bounded generator lengths and a return word of length $O(n)$. This covers [rooted restrictions](cor-rooted-returns.md) in which all letters attain the minimum rank, whatever its size. For [parts of size at most two](thm-rooted-double.md) pairwise choices also allow a quadratic return length.
 - **Transitive permutation letters.** [Local transports](lem-local-bands.md) give [uniform subcubic reset](thm-local-returns.md) in $O(n^{11/4}(\log n)^{5/4})$ with arbitrary singular letters. A permutation word of bounded length with boundedly many cycles also gives the [cut bound](thm-permutation-cuts.md) of $O(n^2\log^3 n)$.
-- **Outside one orbit.** [Weighted extension](lem-permutation-clearing.md) gives [subcubic reset](thm-permutation-orbit.md) for $o((n/\log n)^{1/3})$ exceptional states, or $o(\sqrt n/(\log n)^2)$ with polynomial lcm of the exceptional orbit sizes.
+- **Outside one orbit.** [Stationary weights](lem-orbit-weights.md) and [amplification](lem-orbit-amplification.md) give [subcubic reset](thm-orbit-residual.md) for $o(n^{2/3}/(\log n)^{20/3})$ exceptional states with arbitrary other orbit sizes.
 
 ## Obstructions
 

@@ -65,10 +65,9 @@ and alphabet minimality at cubic scale.
   is $O(n^{11/4}(\log n)^{5/4})$. For directed state diameter
   $h$ in the permutation letters, the [diameter bound](thm-transitive-subcubic.md)
   is $O(n^2h^{5/6}(\log n)^{1/3})$. All singular letters are allowed.
-  [One large orbit](thm-permutation-orbit.md) already suffices for
-  subcubic reset if it omits $o((n/\log n)^{1/3})$ states, or
-  $o(\sqrt n/(\log n)^2)$ when the other orbit sizes have polynomial
-  least common multiple.
+  [One large orbit](thm-orbit-residual.md) omitting $r$ states gives
+  $O(n^{14/5}(r+1)^{3/10}(\log n)^2)$, subcubic for
+  $r=o(n^{2/3}/(\log n)^{20/3})$.
   For any permutation word of length $b\ge1$ with $k$ cycles, the
   [partition bound](thm-permutation-partitions.md) is
   $O((bn^2+\sqrt b\,k^{3/2}n^{5/2})\log n)$. Thus
@@ -142,12 +141,16 @@ and alphabet minimality at cubic scale.
    For few parts use [repeated crossings](lem-permutation-cuts.md)
    and [short word lists](thm-permutation-cuts.md). The
    [integer checks](calc-permutation-cuts.md) recover actual words.
-5. For [one large orbit](thm-permutation-orbit.md) use
+5. For [one large orbit](thm-orbit-residual.md) use
    [simultaneous averaging](lem-permutation-averages.md) and the
    clique bound to limit each short fibre inside that orbit.
-   [Moving the exceptional states](lem-permutation-entry.md)
-   then gives a word permitting [weighted extension](lem-permutation-clearing.md)
-   and a strict gain in the orbit itself.
+   [Two partial entries](lem-orbit-residual.md) produce a small
+   system for [stationary weights](lem-orbit-weights.md).
+   [Perturb the average](lem-orbit-gain.md) to get a strict surplus
+   and [double it](lem-orbit-amplification.md) until the orbit
+   itself gains a point. A [separate estimate](thm-permutation-orbit.md)
+   uses [one clearing word](lem-permutation-entry.md) for
+   [weighted extension](lem-permutation-clearing.md).
 6. For [rooted subalphabets](thm-rooted-subcubic.md), maximize
    [counts above a threshold](lem-rooted-bands.md) over the
    minimum images. [Displacement on common points](lem-rooted-rate.md)
@@ -200,6 +203,10 @@ The [four-layer family](ex-deletion-four-layers.md) has no permutation
 word acting as a single cycle, a growing defect and a quadratic
 threshold. Its one-letter stabilizers have quadratically many
 components in total.
+For a complement of size $r$ the
+[outside chain](calc-orbit-residual.md) gives a surplus of
+$2^{-r}$ with no immediate gain in orbit cardinality. A one-state
+complement already defeats a direct sign reversal for two words.
 
 The [five-state test](fail-rooted-counts.md) refutes equal counts
 for the two transport directions on the intersection of minimum
@@ -233,6 +240,6 @@ $\Omega_\varepsilon(n^{4/3}/(\log n)^{5/3})$, and if the sink
 omits $o(n)$ states then some part contains at least three
 sink points.
 Every permutation orbit
-omits at least $\Omega_\varepsilon((n/\log n)^{1/3})$ states.
+omits at least $\Omega_\varepsilon(n^{2/3}/(\log n)^{20/3})$ states.
 The [draft](../drafts/pr-44.md) records the cost of handling these
 exceptions and the obstruction when they are numerous.
