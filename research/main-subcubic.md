@@ -57,6 +57,13 @@ sum to $o(1)$ along any path of length at most $n^{1+\eta}$
 for some fixed $\eta>0$, allowing the row to change at
 the cuts as in (83).
 
+[Theorem 34 of PR 43](../drafts/pr-43.md#23-exact-counts-on-two-lists-by-rounding-a-circulation)
+gives a family of labels of linear size. For two short
+words, every edge from a first label to a second lies on
+a directed cycle, even on a short word image. One can
+select a balanced subset containing any given edge and
+visiting all but $o(n)$ nonzero labels exactly once.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and

@@ -39,6 +39,8 @@ The [binary tree argument](drafts/pr-43.md#21-splitting-a-reading-and-counting-o
 turns a one-sided mass estimate into an omission bound.
 The [rows carrying a prescribed point](drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row)
 give simultaneous estimates for all words arriving at one state.
+The [circulation argument](drafts/pr-43.md#23-exact-counts-on-two-lists-by-rounding-a-circulation)
+gives exact integer counts on two lists of inverse sets.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

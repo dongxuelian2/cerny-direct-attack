@@ -60,6 +60,15 @@ allows a comparison at every letter, with the row replaced
 at each cut. Corollary 32 gives exact readings on a list
 when the tests there are cliques.
 
+[Theorem 34](drafts/pr-43.md#23-exact-counts-on-two-lists-by-rounding-a-circulation)
+compares two lists of traces, disjoint within each list.
+It gives a subset containing any one prescribed input
+and having the same count on each pair of traces. For
+two packings of inverses of one test, each with at most
+$n^{1/2+2\eta}$ members on the stated length scale,
+all counts can be made exactly one. The rounding lemma
+places errors on auxiliary edges before the integer choice.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -127,7 +136,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(91)](drafts/pr-43.md#23-where-an-upper-bound-is-still-needed)
+[(94)](drafts/pr-43.md#24-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
