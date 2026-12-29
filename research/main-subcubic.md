@@ -13,6 +13,11 @@ proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
 diameter. It predicts the cyclic part of a reading and uses
 the last rank interval below exponent three.
+The [linear action on observations](../drafts/pr-43.md#9-a-representation-for-several-tails)
+gives the same bound for maximum letter defect $d\ge1$ and
+maximum height $H\ge1$ with $d!\,H^{d-1}=n^{o(1)}$.
+On a strongly connected automaton one can instead require
+each letter to merge all its missing states by iteration.
 
 The general target is open. [T-SMALL-CORANK](thm-small-corank.md) proves it if $D(L)=o(n)$ for every $L=o(n^2)$. Otherwise [L-STABLE-OBSTRUCTION](lem-stable-obstruction.md) confines a quadratic compression obstruction to a stable image of density $1-a$ with $0<a<1$ and an initial interval of vanishing fast degree. [T-RELAXED-TRANSIT](thm-relaxed-transit.md) gives a separate sufficient condition on low-corank routes and a supply of cheap edges. The general coefficient is below $1/9$ by [kernel averaging](thm-one-ninth.md), with a [draft improvement](thm-five-doublings.md) to $<0.111$. Under cubic delay [a protected point](thm-polynomial-relation.md) and [integer rank ratios](thm-integer-ratios.md) coexist on a suitable subsequence.
 

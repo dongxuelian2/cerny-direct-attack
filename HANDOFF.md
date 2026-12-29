@@ -7,7 +7,15 @@ The proof gives uniform $o(n^3)$ if every letter misses at
 most one state. A signed combination of $O(n\log n)$ cyclic
 samples replaces a common multiple of all the periods.
 At a single tail the discrepancy is a nonzero reading of
-one state. With several tails it may be a signed sum.
+one state. For several tails, the
+[kernel argument](drafts/pr-43.md#9-a-representation-for-several-tails)
+recovers a binary column by the leading coefficient of a
+minor. Equation (28) allows bounded letter defects with
+subpolynomial heights. The other proof in
+[Section 9.4](drafts/pr-43.md#94-when-the-missing-states-have-a-common-future)
+allows arbitrary defects when the missing states eventually
+coalesce under the letter itself. The main gap is to recover
+a positive kernel vector at low cost without either bound.
 
 The [state space draft](drafts/pr-43.md) proposes an
 equivalence for the unrestricted subcubic problem. Start at
@@ -23,7 +31,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(27)](drafts/pr-43.md#9-where-an-upper-bound-is-still-needed)
+[(33)](drafts/pr-43.md#10-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
