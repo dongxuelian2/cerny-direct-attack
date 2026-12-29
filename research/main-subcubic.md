@@ -101,6 +101,16 @@ to quotients in which a bounded list of words can
 distinguish almost all inputs of a near-minimum image
 by their block labels.
 
+[Theorem 46 of PR 43](../drafts/pr-43.md#28-moving-almost-every-pair-off-a-sparse-graph)
+moves all but $o(n)$ edges of a matching off any
+graph with $O(n)$ edges on an interval of length
+$T\gg n^2$ with rank loss $o(n)$ on the input set.
+[Theorem 48](../drafts/pr-43.md#29-counting-the-possible-images-by-local-recovery)
+uses several returns to get an identity submatrix
+on almost the whole image. This gives the uniform
+count (123) of images of the fixed-price set $Z$
+after words with a common suffix.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and

@@ -114,6 +114,21 @@ passes to a quotient preserving cubic delay and uses
 a bounded list of words to distinguish almost all
 inputs of a near-minimum image.
 
+[Theorem 46](drafts/pr-43.md#28-moving-almost-every-pair-off-a-sparse-graph)
+uses the alternatives in Theorem 25 to spread a matching
+when the rank loss is sublinear through $T\gg n^2$.
+One can read individual edge probabilities using
+independent signs. Both endpoints get an error symbol
+as soon as either loses its own output. This keeps
+the record to two bits per state.
+[Theorem 48](drafts/pr-43.md#29-counting-the-possible-images-by-local-recovery)
+uses this to give many ways of recovering one entry
+from the other entries in a small cell. On an image
+$Y=Qz$ as in (122), all $Zwz$ with $|w|\le L=o(n^3)$
+together have only $\exp(o(n))$ different membership
+patterns, even when $|Y|/|Z|$ tends to an integer
+greater than one. The terminal word is fixed.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -181,7 +196,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(118)](drafts/pr-43.md#28-where-an-upper-bound-is-still-needed)
+[(125)](drafts/pr-43.md#30-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
