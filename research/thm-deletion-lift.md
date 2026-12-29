@@ -1,7 +1,7 @@
 ---
 id: T-DELETION-LIFT
 status: proved
-statement: "A strongly connected minimal synchronizing n-state alphabet Σ lifts to a strongly connected minimal (|Σ|+1)-letter alphabet on 2n states of idempotents of rank n with twice the reset threshold. Deleting the layer return leaves minimum rank n. Deleting a lifted a leaves rank r_a and two induced copies of G_a. This graph is complete multipartite exactly when G_a is complete multipartite and every remaining base letter fixes each part setwise."
+statement: "A strongly connected minimal synchronizing n-state alphabet Σ lifts to a strongly connected minimal (|Σ|+1)-letter alphabet on 2n states of idempotents of rank n with twice the reset threshold. Deleting the layer return leaves minimum rank n. Deleting a lifted a leaves rank r_a and two induced copies of G_a. This graph is complete multipartite exactly when G_a is complete multipartite and every remaining base letter maps each part into itself."
 requires: [D-DELETION-KERNELS, L-DELETION-GRAPHS]
 ---
 

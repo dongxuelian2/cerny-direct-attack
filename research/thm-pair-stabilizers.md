@@ -72,5 +72,8 @@ pairs may depend on $L$. In the other direction, $b_s=o(n^2)$ and
 $L=o(s)$ suffice for subcubic reset. With $L=1$, mean component count
 $o(n)$ already suffices by the first bound. A
 [minimal family of singular letters](ex-deletion-blocks.md) illustrates
-this case. The [distance layers](thm-pair-return-cover.md) give a separate
-condition with a common set of pairs at every radius.
+this case. The [escape estimate](thm-deletion-escape.md) discards
+components using directed paths. The
+[local overlap lemma](lem-pair-overlap.md) and
+[distance layers](thm-pair-return-cover.md) allow a common set of
+pairs at every radius.

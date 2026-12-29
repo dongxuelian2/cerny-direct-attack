@@ -23,9 +23,11 @@ and alphabet minimality at cubic scale.
   other states using letters fixing $p$. The
   [stabilizer bound](thm-pair-stabilizers.md) is
   $\operatorname{rt}\le3(n-1)\sum_p c_p$. Hence mean $o(n)$ suffices.
+  The [directed escape test](thm-deletion-escape.md) counts only
+  components that survive repeated tests for short mergers.
   The [two-partition theorem](thm-pair-incidence.md) is an independent
   criterion for deletion actions whose strong components on pairs
-  have small intersections. Both allow unbounded defects.
+  have small intersections. These tests allow unbounded defects.
 * **Cubic obstruction.** For $\operatorname{rt}\ge\varepsilon n^3$
   the [common clique theorem](thm-deletion-obstruction.md) forces
   $\Omega_\varepsilon(n^2)$ pairs of distinct merging lengths with
@@ -33,7 +35,10 @@ and alphabet minimality at cubic scale.
   length, simultaneously for all $t$. Every short continuation of
   each selected pair lies in a linear-size clique common to all
   restrictions with short finite mergers. Their clique indicators
-  must span the full space under strong connectivity.
+  must span the full space under strong connectivity. At each retained
+  pair one stabilizer component is small at every word budget, and for
+  most choices of two deletions their pair components overlap in a
+  positive fraction of the smaller component.
 
 ## Proof Routes
 
@@ -49,10 +54,14 @@ and alphabet minimality at cubic scale.
    [local walks](cor-local-moves.md), or
    [two translations](ex-deletion-slopes.md). A
    [minimal block family](ex-deletion-blocks.md) has all letter
-   defects at least $n/8$ and growing alphabet size.
+   defects at least $n/8$ and growing alphabet size. The
+   [directed example](ex-deletion-directed.md) passes the escape test
+   with almost all point components singletons.
 3. [Common cliques](thm-deletion-cliques.md) weight the distance cover
-   by the sizes at which it can be needed. Combining this with the
-   distance layers gives the
+   by the sizes at which it can be needed. Combine the
+   [escape estimate](thm-deletion-escape.md), the
+   [local overlap lemma](lem-pair-overlap.md) and the distance layers
+   for the
    [simultaneous necessary conditions](thm-deletion-obstruction.md).
 
 ## Obstructions

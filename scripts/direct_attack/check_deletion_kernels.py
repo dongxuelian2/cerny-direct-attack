@@ -1,5 +1,6 @@
 """Direct semigroup, pair-distance and subset controls for deletion kernels."""
 from collections import Counter, deque
+from fractions import Fraction
 from itertools import combinations, product
 from math import comb
 
@@ -140,6 +141,63 @@ def lift_control(n, rows, rt, deletions):
     assert distance(2*n, lifted[:-1]) is None
 
 
+def overlap_levels(mu, endpoints, c):
+    """Test every distinct relative multiplicity threshold, with L=1."""
+    degrees = Counter(v for ends in endpoints.values() for v in ends)
+    multi = Counter(endpoints.values())
+    ratios = {e: Fraction(multi[uv], min(degrees[v] for v in uv))
+              for e, uv in endpoints.items()}
+    for alpha in set(ratios.values()):
+        kept = [e for e in mu if ratios[e] <= alpha]
+        S = sum(degrees[v] for v in {v for e in kept for v in endpoints[e]})
+        levels = {mu[e] for e in kept}
+        assert len(levels)**2 <= 4 * c * alpha * S**2
+
+
+def filter_control(n, rows, mu, rt, covers):
+    """Enumerate clique supports and one-point paths directly."""
+    components = stars(n, rows)
+    vertices = [(p, C) for p in range(n) for C in components[p]]
+    index = {(p, x): (p, C) for p, C in vertices for x in C}
+    overlap_levels(mu, {(p, q): (index[p, q], index[q, p]) for p, q in mu}, 3)
+    for A, B in combinations(covers, 2):
+        left = {e: (0, C) for C in A for e in C}
+        right = {e: (1, C) for C in B for e in C}
+        overlap_levels(mu, {e: (left[e], right[e]) for e in mu}, 2)
+    R = [reach(range(n), lambda x: (a[x] for a in rows if a[p] == p)) for p in range(n)]
+    stars_at = [{tuple(sorted((p, q))) for q in C} for p, C in vertices]
+    paths = {(p, q): ({tuple(sorted((p, z))) for z in R[p][q]} |
+                      {tuple(sorted((q, z))) for z in R[q][p]}) for p, q in mu}
+    finite = [merging(n, B) for i in range(len(rows)+1) for B in combinations(rows, i)]
+    connected = len(sink(n, rows)) == n
+    total = 0
+    for k in range(2, n+1):
+        sets = [(S, set(combinations(S, 2))) for S in combinations(range(n), k)]
+        slow = {S: min(mu[e] for e in E) for S, E in sets}
+        t = max(slow.values())
+        total += t
+        assert {mu[e] for S, E in sets for e in E if mu[e] == slow[S]} == set(range(1, t+1))
+        for h in {0, 1, n-1}:
+            H = set(mu)
+            for dist in finite:
+                if max(dist.values(), default=0) <= h:
+                    H.difference_update(dist)
+            cliques = [(S, E) for S, E in sets if E <= H]
+            if connected and t > h+n-1:
+                assert dim([[int(i in S) for i in range(n)] for S, _ in cliques]) == n
+            F = set().union(*(E for _, E in cliques))
+            for d in range(3):
+                A = h + d*(n-1)
+                assert all(E <= F for S, E in sets if slow[S] > A)
+                sizes = [len(U) for U in stars_at if U <= F]
+                assert t <= A + 2*(n-2) + 3*len(sizes)
+                for s in range(1, n+1):
+                    small_sum = sum(x for x in sizes if x < s)
+                    assert s*(t - A - 2*(n-2) - 2*small_sum) <= 18*len(F)
+                F = {e for e in F if paths[e] <= F}
+    assert rt <= total
+
+
 def check_one(n, rows, cache):
     def get(sub):
         if sub not in cache:
@@ -180,6 +238,7 @@ def check_one(n, rows, cache):
         assert D <= 2 * capacity
     if not minimal:
         return False
+    filter_control(n, rows, mu, rt, covers)
     assert len(rows) <= n + h - 2
     lengths = [min(mu[e] for e in d[3]) for d in deleted]
     for i, d in enumerate(deleted):
@@ -245,6 +304,50 @@ def slopes(k, p):
                  for t in (0, 1)) + (d,)
 
 
+def directed_control(k, b):
+    n = k*b
+    rows = []
+    for i in range(k):
+        for t in range(2):
+            a = list(range(n))
+            for z in range(b):
+                if z % 2 == t:
+                    a[i*b+z] = ((i+1) % k)*b + (z+1) % b
+                elif z >= 4:
+                    a[i*b+z] = ((i+1) % k)*b + 4
+            assert n - len(set(a)) == b-2
+            rows.append(tuple(a))
+    assert len(sink(n, rows)) == n
+    mu = merging(n, rows)
+    assert len(mu) == comb(n, 2) and max(mu.values()) <= k+b+2
+    for j in range(len(rows)):
+        assert sum(all(a[p] == p for a in remove(rows, j)) for p in range(n)) >= 2
+    # Reverse search to p, using only letters fixing p.
+    to_anchor = []
+    for p in range(n):
+        rev = [set() for _ in range(n)]
+        for a in rows:
+            if a[p] == p:
+                for x, y in enumerate(a):
+                    if x != y:
+                        rev[y].add(x)
+        if p % b >= 4:
+            # A strict topological order witnesses the singleton components.
+            order = lambda z: (z//b - p//b - 1) % k
+            assert all(order(x) < order(y) for y in range(n) for x in rev[y])
+        dist = {p: 0}
+        queue = deque([p])
+        while queue:
+            y = queue.popleft()
+            for x in rev[y]:
+                if x not in dist:
+                    dist[x] = dist[y]+1
+                    queue.append(x)
+        to_anchor.append(dist)
+    assert all(min(to_anchor[p].get(q, n), to_anchor[q].get(p, n)) < k
+               for p, q in mu if p//b != q//b)
+
+
 def family(A):
     n = len(A[0])
     assert len(sink(n, A)) == n
@@ -279,7 +382,9 @@ def controls():
     for k, p in ((2, 7), (5, 7), (8, 7), (6, 11)):
         D = family(slopes(k, p))
         assert D <= (2*p-1)*comb(k, 2)+k*comb(p, 2)
-    print("Graph, lift, chain, star, cycle, block and translation controls passed.")
+    for k, b in ((24, 6), (33, 8)):
+        directed_control(k, b)
+    print("Graph, lift, chain, star, cycle, block, translation and directed controls passed.")
 
 
 if __name__ == "__main__":

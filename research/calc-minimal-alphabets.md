@@ -92,10 +92,26 @@ the missing-letter dimensions, witness distances and multipartite
 refinements. The lift and its cross-layer graph formula run on all
 listed minimal cases through three states.
 
+For each listed minimal case and the four-state matching example the
+control also tests all relative multiplicity thresholds realized in
+the point incidence graph and in the incidence graph of each two
+distinct deletions. For each clique size $2\le k\le n$ it computes
+$t_k$ directly from subsets and checks the witnesses at every level.
+The intersections use all subalphabets with finite mergers bounded by
+$h\in\{0,1,n-1\}$. It tests the spanning implication under strong
+connectivity and both escape estimates with $L=1$, $d=0,1,2$ and
+$s=1,\dots,n$, including the entire clique containment in each test.
+
 Additional controls use the four-state $2K_2$ example, a nonrooted
 failure of divisibility, the rank-two chain, transposition star and
 Černý automaton for $3\le n\le9$, the block examples at
 $(k,b)=(3,8),(5,9),(7,10)$ and translations at
-$(k,p)=(2,7),(5,7),(8,7),(6,11)$. The last line reports that all
-seven groups of controls passed. These finite comparisons accompany
+$(k,p)=(2,7),(5,7),(8,7),(6,11)$. On the
+[directed family](ex-deletion-directed.md) at $(k,b)=(24,6),(33,8)$
+the control checks all full pair distances, strong connectivity,
+two fixed points per deletion, letter defects and the topological
+order at each unmarked anchor. Reverse searches at every anchor
+check the fixed-endpoint merger bound in at least one direction for
+every cross-block pair. The last line reports that all eight groups
+of controls passed. These finite comparisons accompany
 the proofs on the [topic map](main-deletion.md).

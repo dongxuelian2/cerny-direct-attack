@@ -85,3 +85,6 @@ also allows some large intersections.
 
 The [point stabilizer bound](thm-pair-stabilizers.md) uses a single
 simple incidence graph with a different subalphabet for each state.
+The [local overlap lemma](lem-pair-overlap.md) tests the intersection
+containing each given pair and bounds the number of levels where the
+test can fail.
