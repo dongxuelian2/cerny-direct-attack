@@ -130,16 +130,17 @@ patterns, even when $|Y|/|Z|$ tends to an integer
 greater than one. The terminal word is fixed.
 
 [Theorem 50](drafts/pr-43.md#30-different-requests-at-different-inputs)
-counts successes and losses in (126). Lists and
-companions can vary with the input. For the order
-of choices, the row in Lemma 49 is the conditional
-mean given a hit at a specified point. It is chosen
-before the destination and the suffix, so the bound
-must hold at every other output at once.
-[Corollary 51](drafts/pr-43.md#303-a-common-lower-bound-for-most-entries)
-uses minimax to get (132) over almost the entire
-rectangle of inputs and output labels. Individual
-rows may still be exceptional. Corollary 52 gives
+uses first selection to get (126) and the count in
+(130). The row in Lemma 49 is the conditional mean
+over requests first selected at a specified point.
+It is chosen before the destination and the suffix,
+so the bound must hold at every other output at once.
+[Corollary 51](drafts/pr-43.md#303-a-common-lower-bound-in-every-row)
+gives (131) in every row with one law. A companion
+in the same target fibre must have merged before
+the terminal word on the counted event. With no
+companions (132) handles every unavoidable block
+under one law. Corollary 52 gives
 local recovery on any set losing only $o(n)$ points
 in a fixed quadratic window.
 

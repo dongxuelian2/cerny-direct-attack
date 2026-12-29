@@ -112,13 +112,14 @@ count (123) of images of the fixed-price set $Z$
 after words with a common suffix.
 
 [Theorem 50 of PR 43](../drafts/pr-43.md#30-different-requests-at-different-inputs)
-counts successful requests and rank loss in one word.
-Each marked input may specify its own list of blocks
-and a bounded list of companions to keep out.
-Corollary 51 gives one random word with probability
-at least $\gamma/n$ of success at each specified
-destination outside an arbitrarily small fraction
-of all input and destination pairs.
+uses the first random selection of a moving input.
+Each input may specify its own list of blocks and
+a bounded list of companions to keep out unless
+they have merged. Corollary 51 gives one word law
+with probability at least $\gamma/n$ of success at
+each destination outside an arbitrarily small
+fraction in **each** row. The exceptional destinations
+may depend on the input and companions.
 
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
