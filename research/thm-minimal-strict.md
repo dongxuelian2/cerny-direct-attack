@@ -15,6 +15,10 @@ The lower example is in the linear bound. Suppose $m=2n-2$ for a
 minimal alphabet. Since $m\le n+h-2$ with $h$ the size of its sink,
 the state digraph is strongly connected.
 
+The [rooted subalphabet theorem](thm-rooted-two.md) gives another
+proof by taking at most $n-1$ labels on a tree. The direct proof
+below uses only the original dimension bound and rooted nesting.
+
 ## Every tree and every ordering
 
 Choose any directed spanning tree oriented toward its root and let
