@@ -81,6 +81,16 @@ gives an identity minor on most of an independent set.
 For each input make several inverse tests disjoint
 away from it, then delete a common small set.
 
+[Theorem 39](drafts/pr-43.md#25-how-much-information-protected-readings-can-carry)
+sums the costs of changing a protected reading over any
+sequence of revelations about a short word. The fibre
+can be chosen after each answer. In (103) the energy
+may be large, but the sum in (104) is $O(n)$ with no
+factor for the number of stages.
+[Corollary 40](drafts/pr-43.md#253-two-consequences-for-the-whole-family)
+rules out binary trees of linear depth with a fixed
+separation of conditional means.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -148,7 +158,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(102)](drafts/pr-43.md#25-where-an-upper-bound-is-still-needed)
+[(106)](drafts/pr-43.md#26-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

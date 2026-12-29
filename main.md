@@ -45,6 +45,9 @@ The [recovery argument](drafts/pr-43.md#24-recovering-all-state-readings-from-on
 uses a weighted sum of squares to compare individual states.
 An [identity submatrix](drafts/pr-43.md#244-an-identity-submatrix-over-every-field)
 gives exact recovery on most of an independent set.
+The [conditional mean bound](drafts/pr-43.md#25-how-much-information-protected-readings-can-carry)
+limits how many separated patterns of protected readings
+can occur.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

@@ -74,6 +74,14 @@ gives a single identity minor over every field after
 discarding an arbitrarily small fraction of an
 independent set. The words have linear length.
 
+[Theorem 39 of PR 43](../drafts/pr-43.md#25-how-much-information-protected-readings-can-carry)
+bounds the sum of the squared changes in the most
+affected protected reading as information about a word
+is revealed. For a fixed tolerance the number of
+separated reading patterns in any weighted Euclidean
+distance (105) is $\exp(o(n))$, even on a sufficiently
+small fixed quadratic window.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
