@@ -22,7 +22,10 @@ The list has to be fixed before choosing the trace.
 controls the conditional distribution of any observation of
 a product when a word is inserted in the middle. The list
 in Corollary 17 can be used after seeing either factor.
-Choosing the insertion after seeing both factors is open.
+When testing a single bit, [Theorem 18](drafts/pr-43.md#14-one-binary-observation-along-all-the-cuts)
+gives a linear cost and a coupling at all cuts of a word
+of prescribed subcubic length. The random factors can
+change from cut to cut.
 
 For an explicit rate see [Theorem 10](drafts/pr-43.md#10-a-rate-from-finite-rank-intervals).
 The finite rank comparison gives $O(n^3\log\log n/\log n)$
@@ -55,7 +58,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(49)](drafts/pr-43.md#14-where-an-upper-bound-is-still-needed)
+[(51)](drafts/pr-43.md#15-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

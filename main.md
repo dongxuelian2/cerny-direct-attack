@@ -18,6 +18,8 @@ The [kernel argument](drafts/pr-43.md#9-a-representation-for-several-tails)
 also treats several missing states.
 The [insertion estimate](drafts/pr-43.md#13-inserting-a-word-between-two-random-words)
 controls conditional product laws for unrestricted letters.
+For [one bit](drafts/pr-43.md#14-one-binary-observation-along-all-the-cuts)
+the cost is linear in the length of the insertion.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

@@ -64,6 +64,9 @@ of the two random words. In Corollary 17, use a list of
 insertions selected before sampling, then choose a member
 after observing one word. Can a rank decrease be forced
 without seeing the other word?
+For [one binary test](../drafts/pr-43.md#14-one-binary-observation-along-all-the-cuts)
+the cost adds over all cuts with no dependence on the
+number of cuts. The two words used at a cut can change.
 
 The [state space draft](../drafts/pr-43.md) gives a
 test using the smallest eigenvalues of the second moment of
