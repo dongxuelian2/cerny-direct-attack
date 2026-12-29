@@ -31,10 +31,10 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
-The [state space draft](../drafts/pr-projection.md) gives a
+The [state space draft](../drafts/pr-43.md) gives a
 test using the smallest eigenvalues of the second moment of
 the displacement of a probability row. Under cubic delay
-[one short experiment](../drafts/pr-projection.md#5-one-experiment-that-moves-small-sets)
+[one short experiment](../drafts/pr-43.md#5-one-experiment-that-moves-small-sets)
 also produces linearly many disjoint pairs of small sets.
 It remains to force a quantitative imbalance on those pairs.
 
