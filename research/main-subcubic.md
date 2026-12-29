@@ -22,6 +22,14 @@ an $O(n\log n)$ omitting prepend. Either member of the
 pair then gives a selector of length $O(n\log n)$ with
 protection through a fixed quadratic interval.
 
+[Theorem 21 of PR 43](../drafts/pr-43.md#17-excluding-two-covering-sets-by-a-mass-bound)
+rules out a cover by two linearly collapsible sets for
+every subquadratic inverse of a calibrated test on a
+linear image. Below $4\alpha$ at linear lengths this
+forces a linear family of disjoint persistent triples.
+They also stay distinct within each triple under every
+linear continuation.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
@@ -58,6 +66,12 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 [Frankl–Pin](thm-corank-floor.md) limits uniform corank assumptions. [Simplicity](fail-simple-returns.md) and even [binary irreducibility](fail-irreducible-returns.md) fail to ensure cheap returns. [Transversals](fail-transversal-shortcut.md), [a leaky band graph](thm-band-barrier.md) and [small fibres](thm-small-fiber-stability.md) block three further shortcuts. [A cocycle cover](thm-cocycle-cover.md) and [a reset-preserving lift](thm-layer-lift.md) test whether a proposed restriction really simplifies the problem.
 
 ## Next Steps
+
+For a test from [Section 17.4](../drafts/pr-43.md#174-a-consequence-for-the-rank-problem)
+there is always a trace of size at least four. If only
+three representatives survive a prepend of linear length,
+all three persist under every further linear prepend.
+Can one force four to persist simultaneously?
 
 In [the disjoint union (55)](../drafts/pr-43.md#162-a-triangle-with-two-compulsory-pairs)
 an excluded member of a compulsory pair forces the

@@ -11,6 +11,15 @@ The resulting collision (40) is available for arbitrary
 letters. The unresolved step is to separate the two sides
 of its difference when one letter can miss many states.
 
+For arbitrary letters, [Theorem 21](drafts/pr-43.md#17-excluding-two-covering-sets-by-a-mass-bound)
+rules out covering an inverse of a calibrated test on a
+linear image by two sets each collapsible in linear time.
+The words collapsing them may differ. If the minimum
+linear rank density is below $4\alpha$, Section 17.4
+produces linearly many disjoint triples on a linear image.
+Every linear prepend retains every member and every
+linear continuation is injective on each triple.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -78,7 +87,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(58)](drafts/pr-43.md#17-where-an-upper-bound-is-still-needed)
+[(62)](drafts/pr-43.md#18-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

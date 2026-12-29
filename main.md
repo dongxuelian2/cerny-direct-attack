@@ -26,6 +26,10 @@ Under cubic delay, [doubling the minimum degree](drafts/pr-43.md#16-doubling-the
 turns one compulsory pair on a linear image into a
 uniform $O(n\log n)$ single-point omission bound on
 all linear images.
+The [mass version of the conflict argument](drafts/pr-43.md#17-excluding-two-covering-sets-by-a-mass-bound)
+forces at least three representatives of each calibrated
+test on every linear image, even after counting by the
+fibres of another linear word.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies
