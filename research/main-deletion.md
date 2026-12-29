@@ -14,7 +14,8 @@ and alphabet minimality at cubic scale.
 ## Current Result
 
 * **Alphabet size.** For $n\ge3$,
-  [the general bound](thm-minimal-strict.md) is $n\le M(n)\le2n-3$.
+  [the general bound](thm-cut-alphabet.md) is
+  $n\le M(n)\le\lfloor(11n-13)/6\rfloor$.
   [Full counts](calc-minimal-alphabets.md) and the
   [six-state search](calc-six-minimal-alphabet.md) give $1,3,4,5,6$
   at orders $2$ through $6$. With
@@ -110,6 +111,15 @@ and alphabet minimality at cubic scale.
    [graph span](lem-deletion-graph-span.md) counts pair components
    and tests partial alphabets during the six-state search. A
    [tree argument](thm-minimal-strict.md) excludes its last equality.
+   For the [stronger coefficient](thm-cut-alphabet.md), vary
+   the letter weights at a [fixed stationary row](lem-stationary-cuts.md).
+   [Simultaneous zero coordinates](lem-stationary-faces.md) and
+   [the graph of the cut memberships](lem-cut-cells.md) give
+   a [rooted subalphabet](lem-cut-blocks.md) omitting many
+   letters. Charge all but one to
+   [differences inside cells](lem-cut-budget.md). The
+   [checks](calc-stationary-cuts.md) test the facets, trees
+   and leaf counts separately.
    With a disconnected restriction one can use
    [equal deletion ranks](lem-deletion-rank-ties.md), in particular
    for the [three-point action](thm-rank-three-alphabet.md).
@@ -270,6 +280,11 @@ letters in every rooted subalphabet, have no rank-two word over
 any two letters, have
 some letter of rank at least four, have intransitive permutation
 letters and contain a singular letter other than a semiconstant.
+For every positive mixture of its letters it would also give
+at least two [stationary cuts](lem-stationary-cuts.md) with
+disjoint groups. The current count still allows a positive
+fraction of the states in repeated directions and nonsingleton
+cells.
 For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous

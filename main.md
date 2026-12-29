@@ -18,7 +18,7 @@ The [Černý conjecture](research/conj-cerny.md) asks for $\operatorname{rt}\le(
 |---|---|---|
 | Improve the cubic coefficient | [Stable images and mixing](research/main-reset.md) → [kernel averaging](research/main-kernel.md) | Compare two time budgets after controlling the degrees of word images. |
 | Prove a subcubic bound | [Merge graphs](research/main-subcubic.md) | Force [early positive density](research/goal-fast-onset.md) or supply many cheap edges. |
-| Restrict to indispensable letters | [Deletion kernel graphs](research/main-deletion.md) | [Linear alphabet size](research/thm-minimal-strict.md) and [subcubic reset from point stabilizers](research/thm-pair-stabilizers.md) use separate arguments. |
+| Restrict to indispensable letters | [Deletion kernel graphs](research/main-deletion.md) | [Stationary cuts](research/thm-cut-alphabet.md) give $6M(n)\le11n-13$ for $n\ge3$. [Point stabilizers](research/thm-pair-stabilizers.md) give a separate reset criterion. |
 | Use a rooted deletion of high minimum rank | [Moving minimum cliques](research/thm-rooted-subcubic.md) | Minimum rank $n-o(n/\log n)$ suffices for subcubic reset, or $n-o(n)$ for [complete multipartite graphs](research/thm-rooted-parts.md). |
 | Use short transitive returns | [Images or kernel classes](research/thm-transitive-returns.md) | [Rooted subalphabets](research/cor-rooted-returns.md) with each letter at minimum rank give subcubic reset at every rank. |
 | Use a deletion with small parts | [Pairwise representatives](research/thm-rooted-double.md) | A rooted complete multipartite deletion with parts of size at most two gives subcubic reset even if a minimum word needs quadratic length. |

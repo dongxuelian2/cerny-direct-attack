@@ -18,6 +18,8 @@ the state digraph is strongly connected.
 The [rooted subalphabet theorem](thm-rooted-two.md) gives another
 proof by taking at most $n-1$ labels on a tree. The direct proof
 below uses only the original dimension bound and rooted nesting.
+The [stationary cuts](thm-cut-alphabet.md) improve the coefficient
+and give a strictly smaller integer bound from order six.
 
 ## Every tree and every ordering
 

@@ -78,7 +78,8 @@ a rooted $B$ with $|B|\le n-1$. The resulting estimate
 $|\Sigma|\le n+h-2\le2n-2$ also holds for $B=\Sigma$.
 In particular the growth is linear. The
 [tree argument](thm-minimal-strict.md) further excludes $2n-2$ at
-every order $n\ge3$.
+every order $n\ge3$. The [stationary cuts](thm-cut-alphabet.md)
+give $6M(n)\le11n-13$ in the same range.
 
 For $n\ge3$ take the transpositions $(0\,i)$, $1\le i<n$, and the map
 $1\mapsto0$ fixing every other state. The transpositions generate the
@@ -118,4 +119,6 @@ $n-s+1$. Restricting this alphabet to minimality cuts the required
 number of distinct return transformations to at most $2s-2$ here.
 The [strict bound](thm-minimal-strict.md) gives $2s-3$ for $s\ge3$,
 and for $s=2$ a single return suffices.
+The [stationary bound](thm-cut-alphabet.md) gives at most
+$\lfloor(11s-13)/6\rfloor$ returns for $s\ge3$.
 The original word costs are unchanged.
