@@ -35,6 +35,8 @@ gives any fixed number of separated alternatives in linear
 length after prescribing the first output of a sufficiently
 distant pair. The [law on words](drafts/pr-43.md#208-several-forbidden-fibres-with-one-prescribed-output)
 allows simultaneous exclusions at any fixed number of inputs.
+The [binary tree argument](drafts/pr-43.md#21-splitting-a-reading-and-counting-only-surviving-paths)
+turns a one-sided mass estimate into an omission bound.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

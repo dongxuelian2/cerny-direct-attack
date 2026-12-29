@@ -41,6 +41,13 @@ of forbidden fibres while prescribing one output, with no
 merge time assumptions. The length is linear if the words
 defining the fibres have linear length.
 
+[Theorem 29 of PR 43](../drafts/pr-43.md#212-realizing-the-two-branches)
+turns a one-sided inequality for three readings into a word
+missing one of two sets. If each set collapses within
+$D\le n^{2-\xi}$ letters, for fixed $\xi>0$ and $D\ge n$,
+the word has length $O(n\sqrt D)$. The three collapsing
+words may differ.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
@@ -78,11 +85,14 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
-In [the bound for balls](../drafts/pr-43.md#192-a-bound-for-the-number-of-marked-vertices-in-a-ball)
-maximum degree two gives linear growth. For higher degrees
-the two directions of the pair orbit still admit the same
-degree bound after identifications. Can a different way of
-counting the fibres in those balls handle exponential growth?
+The [walk in Section 20](../drafts/pr-43.md#203-the-controlled-meeting-probability)
+handles exponential growth in the balls by moving either
+of two tokens. How many alternatives can it give when
+the word budget grows faster than the number of states?
+
+In the [binary tree argument](../drafts/pr-43.md#213-leaving-at-most-one-piece-by-a-single-prepend)
+the same word can miss all the pieces on both sides of
+a signed relation. Can one control which pieces survive?
 
 For a test from [Section 17.4](../drafts/pr-43.md#174-a-consequence-for-the-rank-problem)
 there is always a trace of size at least four. If only

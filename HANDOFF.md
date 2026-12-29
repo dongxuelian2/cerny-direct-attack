@@ -37,6 +37,19 @@ avoid any fixed number of forbidden fibres. The fibres may
 have unbounded size. The proof has no useful rate so far
 for a growing number of exclusions.
 
+[Lemma 28](drafts/pr-43.md#211-a-finite-count-with-errors)
+counts binary strings by keeping only paths that take
+one given input into the target. The accumulated error
+per surviving path is at most the depth times the error
+in one comparison. [Theorem 29](drafts/pr-43.md#212-realizing-the-two-branches)
+uses this to omit one of two sets in $O(n\sqrt D)$ letters
+when the sum of their masses is bounded by a third reading
+up to the error in (81). Each of the three sets must be
+collapsible within $D\le n^{2-\xi}$ letters, for fixed
+$\xi>0$. Corollary 30 omits all but one of a fixed number
+of pieces by a common word. The argument need not keep
+the other side of a signed difference present.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -104,7 +117,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(79)](drafts/pr-43.md#21-where-an-upper-bound-is-still-needed)
+[(83)](drafts/pr-43.md#22-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
