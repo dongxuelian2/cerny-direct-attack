@@ -123,3 +123,6 @@ The [rooted applications](cor-rooted-returns.md) give two ways
 to obtain the permutations. On the whole state set the
 [direct argument](thm-transitive-subcubic.md) has a better dependence
 on small diameter, since its distances have unit gaps.
+For larger diameters [the local comparison](thm-local-returns.md)
+replaces the second term by
+$O(m^2 b^{1/4}(a+bm)^{3/4}(\log m)^{5/4})$.

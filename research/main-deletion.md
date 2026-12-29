@@ -40,14 +40,15 @@ and alphabet minimality at cubic scale.
   suffices. Both statements apply to individual deletions.
 * **Short returns.** A word of length $O(n)$ with a transitive
   permutation action by bounded-length words on its image or its
-  kernel classes gives [uniform reset time](thm-transitive-returns.md)
-  $O(n^{17/6}(\log n)^{1/3})$. In particular this holds for a
+  kernel classes gives [uniform reset time](thm-local-returns.md)
+  $O(n^{11/4}(\log n)^{5/4})$. In particular this holds for a
   [rooted subalphabet](cor-rooted-returns.md) whose letters all have
   its minimum rank, with no restriction on that rank.
 * **Two points per part.** For a rooted $B$ with complete multipartite
   kernel graph and parts of size at most two, the
-  [pairwise choice theorem](thm-rooted-double.md) gives
-  $O(n^{17/6}(\log n)^{1/3})$ with no length assumption on a
+  [pairwise choice theorem](thm-rooted-double.md) and
+  [local comparison](thm-local-returns.md) give
+  $O(n^{11/4}(\log n)^{5/4})$ with no length assumption on a
   minimum word. If only the parts inside its sink have size at
   most two, $s=o(n)$ states outside the sink still permit
   subcubic reset.
@@ -60,10 +61,10 @@ and alphabet minimality at cubic scale.
   The [two-partition theorem](thm-pair-incidence.md) is an independent
   criterion for deletion actions whose strong components on pairs
   have small intersections. These tests allow unbounded defects.
-* **Transitive permutation letters.** For directed state diameter
-  $h$ in the permutation letters, the [uniform bound](thm-transitive-subcubic.md)
-  is $O(n^2h^{5/6}(\log n)^{1/3})$, hence
-  $O(n^{17/6}(\log n)^{1/3})$. All singular letters are allowed.
+* **Transitive permutation letters.** The [uniform bound](thm-local-returns.md)
+  is $O(n^{11/4}(\log n)^{5/4})$. For directed state diameter
+  $h$ in the permutation letters, the [diameter bound](thm-transitive-subcubic.md)
+  is $O(n^2h^{5/6}(\log n)^{1/3})$. All singular letters are allowed.
   [One large orbit](thm-permutation-orbit.md) already suffices for
   subcubic reset if it omits $o((n/\log n)^{1/3})$ states, or
   $o(\sqrt n/(\log n)^2)$ when the other orbit sizes have polynomial
@@ -172,6 +173,13 @@ and alphabet minimality at cubic scale.
    position and use it again for [strict extension](thm-rooted-double.md).
    The [finite controls](calc-rooted-double.md) expand the
    pair paths and the removal sequences.
+9. [Link intersecting cycles](lem-local-transports.md) and
+   average across [short threshold intervals](lem-local-bands.md).
+   The number of transported targets may vary with the starting
+   point. Applying the estimate at [every neighbourhood size](lem-local-rate.md)
+   improves [both return bounds](thm-local-returns.md) at large
+   diameter. [The checks](calc-local-transports.md) use unequal
+   cycle lengths, level multiplicities and interval counts.
 
 ## Obstructions
 
@@ -221,7 +229,7 @@ deletion constraints. Under cubic delay each rooted subalphabet
 must lose $\Omega_\varepsilon(n/\log n)$ states at minimum rank,
 or $\Omega_\varepsilon(n)$ for a multipartite kernel graph.
 In the latter case each minimum word must have length
-$\Omega_\varepsilon(n^{5/4}/\sqrt{\log n})$, and if the sink
+$\Omega_\varepsilon(n^{4/3}/(\log n)^{5/3})$, and if the sink
 omits $o(n)$ states then some part contains at least three
 sink points.
 Every permutation orbit

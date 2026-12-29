@@ -15,9 +15,10 @@ Under strong connectivity and $n\ne4$ the extremizers are
 [trees joined by a cycle of units](thm-semiconstant-equality.md).
 
 For all synchronizing DFAs whose permutation letters act transitively,
+[T-LOCAL-RETURNS](thm-local-returns.md) gives
+$O(n^{11/4}(\log n)^{5/4})$ with arbitrary singular ranks. With
+directed state diameter $h$ in those letters
 [T-TRANSITIVE-SUBCUBIC](thm-transitive-subcubic.md) gives
-$O(n^{17/6}(\log n)^{1/3})$ with arbitrary singular ranks. With
-directed state diameter $h$ in those letters it gives
 $O(n^2 h^{5/6}(\log n)^{1/3})$.
 The [large orbit theorem](thm-permutation-orbit.md) permits
 $o((n/\log n)^{1/3})$ states outside one orbit for subcubic reset.
