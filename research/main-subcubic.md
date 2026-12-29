@@ -68,6 +68,13 @@ For [one binary test](../drafts/pr-43.md#14-one-binary-observation-along-all-the
 the cost adds over all cuts with no dependence on the
 number of cuts. The two words used at a cut can change.
 
+[Section 15.2](../drafts/pr-43.md#152-a-test-on-the-actual-missing-trajectories)
+counts additions to a moving set that survive a terminal
+word minimizing rank plus length cost. In one interval
+every nearly optimal word must absorb a growing number of
+protected points into old trajectories. Can this be
+excluded without imposing a bound on the terminal length?
+
 The [state space draft](../drafts/pr-43.md) gives a
 test using the smallest eigenvalues of the second moment of
 the displacement of a probability row. Under cubic delay

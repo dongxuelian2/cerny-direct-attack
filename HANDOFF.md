@@ -27,6 +27,14 @@ gives a linear cost and a coupling at all cuts of a word
 of prescribed subcubic length. The random factors can
 change from cut to cut.
 
+[Section 15](drafts/pr-43.md#15-charging-additions-along-a-moving-set)
+keeps the actual moving set and one marked state in the
+comparison. Equation (52) gives a shorter argument for
+terminal words alone. In one interval many new points
+survive separately for a long time, yet every continuation
+within half a unit of the minimum must eventually send
+all of them into the image of the old points.
+
 For an explicit rate see [Theorem 10](drafts/pr-43.md#10-a-rate-from-finite-rank-intervals).
 The finite rank comparison gives $O(n^3\log\log n/\log n)$
 if every letter misses at most one state. For the qualitative
@@ -58,7 +66,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(51)](drafts/pr-43.md#15-where-an-upper-bound-is-still-needed)
+[(53)](drafts/pr-43.md#16-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
