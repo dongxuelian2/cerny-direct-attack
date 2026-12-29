@@ -1,7 +1,7 @@
 ---
 id: L-ORBIT-WEIGHTS
 status: proved
-statement: "On n states let P be a permutation orbit of size m≥2, O its complement, J the matrix averaging each orbit, q the lcm of orbit sizes in O (1 if empty). Suppose W=(M_u+M_v)/2 for words with disjoint R_w={x∈O:xw∈O}, e=|R_u|+|R_v|. For V=(1−δ)W+δM_f, 0≤δ≤1/2 and any word f, there is a unique nonnegative row πδ equal to one on P with πδ VJ=πδ. It has mass ≤5n and ‖πδ−π₀‖₁≤24δn. The entries of π₀ have a common denominator D≤2q(4n)^e."
+statement: "On n states let P be a permutation orbit of size m≥2, O its complement and J the matrix averaging each orbit. Let W be stochastic, sending at least half of each outside row into P. For V=(1−δ)W+δM_f, 0≤δ≤1/2 and any word f, there is a unique nonnegative row πδ equal to one on P with πδ VJ=πδ. It has mass ≤5n and ‖πδ−π₀‖₁≤24δn. For W=(M_u+M_v)/2 with disjoint R_w={x∈O:xw∈O}, e=|R_u|+|R_v| and q the lcm of orbit sizes in O (1 if empty), the entries of π₀ have a common denominator D≤2q(4n)^e."
 requires: [D-ACTIONS]
 ---
 
@@ -45,6 +45,12 @@ $$
 This proves the perturbation estimate.
 
 ## A small system of integer equations
+
+Now specialize to $W=(M_u+M_v)/2$. Disjointness of the two
+missed sets gives the required lower bound of one half for entry
+from each outside point. For a product of several stages the
+[rank argument](lem-orbit-stages.md) bounds the denominator
+in a different way.
 
 Let the orbits in $O$ be $C_i$ of sizes $s_i$ and write $x_i$
 for the common entry of $\pi_0$ on $C_i$. Let $d_{ij}$ count

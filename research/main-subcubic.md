@@ -30,6 +30,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 - **Transitive permutation letters.** [Local transports](lem-local-bands.md) give [uniform subcubic reset](thm-local-returns.md) in $O(n^{8/3}(\log n)^3)$ with arbitrary singular letters. A permutation word of bounded length with boundedly many cycles also gives the [cut bound](thm-permutation-cuts.md) of $O(n^2\log^3 n)$.
 - **Outside one orbit.** [Stationary weights](lem-orbit-weights.md) and [amplification](lem-orbit-amplification.md) give [subcubic reset](thm-orbit-residual.md) for $o(n^{2/3}/(\log n)^{20/3})$ exceptional states with arbitrary other orbit sizes.
 - **Prescribed fixed points.** If for each fixed $h$ words of bounded length fixing any $h$ or fewer outside points still permute the large set transitively, [integer transfer](thm-orbit-integer.md) allows $o(n/(\log n)^7)$ outside states.
+- **Other orbit sizes.** If those sizes have sum $r$, sum of squares $o(n)$ and lcm $q$ with $r\log(nq)(\log n)^{11}=o(n)$, [successive entries](thm-orbit-stages.md) give subcubic reset without fixing any outside points.
 
 ## Obstructions
 

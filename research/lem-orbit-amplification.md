@@ -29,28 +29,33 @@ $$
  [P]M_h\mathbf1_Y\le t\qquad(|h|\le C),                    \tag{1}
 $$
 where $[U]$ is the indicator row of $U$. Form $k$ successive
-factors $V R_i$, choosing $R_i$ to approximate $J$ on two rows.
+factors $\widetilde V_i R_i$. Replace $W$ inside $V$ by an
+approximation through $T$ on $\pi$ and the current remainder
+defined below. This costs at most $\tau$ in $\ell^1$ on each
+row, with zero error for an explicit average of two words.
+Choose $R_i$ to approximate $J$ on two rows.
 Each factor is a convex combination of actual words through
 $n+T+L$. Denote the product by $Z$.
 
-The first row for each $R_i$ is $\pi V$, of norm at most $5n$.
+The first row for $R_i$ is $\pi\widetilde V_i$, of norm at most $5n$.
 Since $\pi VJ=\pi$,
 $$
- \|\pi V R_i-\pi\|_1\le\sqrt n\,\tau .
+ \|\pi\widetilde V_i R_i-\pi\|_1\le(1+\sqrt n)\tau .
 $$
 Right multiplication by a stochastic matrix contracts the
 $\ell^1$ norm of signed rows. Telescoping yields
-$\|\pi Z-\pi\|_1\le k\sqrt n\,\tau\le\eta/2$.
+$\|\pi Z-\pi\|_1\le k(1+\sqrt n)\tau\le\eta/2$.
 Thus the mean surplus of the preimages of $Y$ over the actual
 terms is at least $e/2$.
 
 The second test starts with the row $[O]$, initially all
-remainder. In each factor apply $V$ and split off the part
+remainder. In each factor apply $\widetilde V_i$ and split off the part
 $v$ of the current remainder that has just entered $P$.
 Use this $v$, of norm at most $r$, as the second row for $R_i$.
 The remainder stays on $O$ under $R_i$. Since each outside
-row of $V$ sends at least a quarter into $P$, its final mass
-is at most $r(3/4)^k\le n^{-3}$.
+row of $V$ sends at least a quarter into $P$, one step leaves
+at most three quarters of the previous remainder mass plus
+$\tau$. Its final mass is at most $r(3/4)^k+4\tau\le n^{-3}+4\tau$.
 
 Each $v R_i$ is acted on by the entire subsequent product.
 Every term of that suffix is a word through $C$, so (1) gives
@@ -62,7 +67,7 @@ This uses $vJ=(\|v\|_1/m)[P]$ and an indicator test for each
 suffix separately. In particular a point may leave $P$ again.
 The split masses sum to at most $r$, whence
 $$
- [O]Z\mathbf1_Y\le n^{-3}+r\cdot t/m+k\sqrt n\,\tau\le1/4 .
+ [O]Z\mathbf1_Y\le n^{-3}+4\tau+r\cdot t/m+k\sqrt n\,\tau\le1/4 .
 $$
 
 ## Choosing a single word

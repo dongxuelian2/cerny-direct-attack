@@ -1,7 +1,7 @@
 ---
 id: L-ORBIT-GAIN
 status: proved
-statement: "In a synchronizing n-state DFA, n≥8, take P,O,J,W,D of L-ORBIT-WEIGHTS with u,v through T. Suppose each pair of real rows of norms ≤5n admits simultaneous approximation of right multiplication by J to Euclidean error τ=(nD)⁻¹² by a convex combination of permutation words through L. For any S⊂P with 1≤t=|S|<m, there are V=(1−δ)W+δM_f with |f|≤n−1 and 0≤δ≤1/2, its normalized stationary row π for VJ, and a word a through 2n+T+L such that πM_a 1_S≥t+(nD)⁻⁶."
+statement: "In a synchronizing n-state DFA, n≥8, take P,O,J,W,π₀ of L-ORBIT-WEIGHTS and a common denominator D of π₀. Put τ=(nD)⁻¹². Suppose each pair of rows of Euclidean norm ≤5n admits simultaneous approximation of multiplication by J to Euclidean error τ by a convex combination of permutation words through L, and each pair of nonnegative rows of mass ≤5n admits simultaneous approximation of multiplication by W to ℓ¹ error τ by a convex combination of words through T. For S⊂P with 1≤t=|S|<m there are V=(1−δ)W+δM_f with |f|≤n−1 and 0≤δ≤1/(128nD), its normalized stationary row π for VJ and a word a through 2n+T+L with πM_a 1_S≥t+(nD)⁻⁶."
 requires: [D-ACTIONS, L-ORBIT-WEIGHTS, L-PERMUTATION-EXTENSION]
 ---
 
@@ -70,9 +70,11 @@ Since $\pi VJ=\pi$ and $V=(1-\delta)W+\delta M_f$, this forces
 $$
  \pi WJ\mathbf1_S\ge t+\delta/(2mD).
 $$
-Approximate $J$ on $\pi W$, of norm at most $5n$, and expand
-the two words in $W$. One term of length at most $T+L$ has
-surplus at least $\delta/(2mD)-\sqrt n\,\tau\ge\eta$, since
+Approximate $W$ on $\pi$ by a combination $\widetilde W$ through
+$T$. Approximate $J$ on $\pi\widetilde W$, of norm at most $5n$.
+The first error costs at most $\tau$ after applying $J$ by
+$\ell^1$ contraction. One term through $T+L$ therefore has
+surplus at least $\delta/(2mD)-(1+\sqrt n)\tau\ge\eta$, since
 $m\le n$ and $n\ge8$. This step needs no denominator estimate
 for the perturbed stationary row. In particular the perturbing
 word may send every point of $O$ back into $O$.

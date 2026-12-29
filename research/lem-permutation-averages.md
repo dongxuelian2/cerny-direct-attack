@@ -1,7 +1,7 @@
 ---
 id: L-PERMUTATION-AVERAGES
 status: proved
-statement: "For permutation letters on n points let P be an orbit of size m≥2, r=n−m and J the projection averaging within each orbit. Suppose for every centered row y on P some permutation word g with 1≤|g|≤n has ‖yM_g−y‖²≥λ|g|‖y‖² on P, λ>0. Put A=1/λ+r². For any two rows u,v on Q of norm ≤B (B≥1) and 0<τ<1, a convex combination R of permutation words through length n+⌈8A ln(2B²/τ²)⌉ satisfies ‖uR−uJ‖,‖vR−vJ‖≤τ."
+statement: "For permutation letters on n points let P be an orbit of size m≥2 and J the projection averaging within each orbit. Suppose for every centered row y on P some permutation word g with 1≤|g|≤n has ‖yM_g−y‖²≥λ|g|‖y‖² on P, λ>0. Put A=1/λ+∑sᵢ²≤1/λ+(n−m)² with sᵢ the other orbit sizes. For any two rows u,v on Q of norm ≤B (B≥1) and 0<τ<1, a convex combination R of permutation words through length n+⌈8A ln(2B²/τ²)⌉ satisfies ‖uR−uJ‖,‖vR−vJ‖≤τ."
 requires: [D-ACTIONS]
 ---
 

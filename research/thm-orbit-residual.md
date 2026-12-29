@@ -128,3 +128,6 @@ $\varepsilon n^3$ for fixed $\varepsilon>0$ must omit at least
 $\Omega_\varepsilon(n^{2/3}/(\log n)^{20/3})$ points from
 **every** permutation orbit. The proof allows arbitrarily many
 other orbits and arbitrary maps outside the permutation group.
+The [successive entry argument](thm-orbit-stages.md) permits
+more outside points when their orbit sizes have small sum of
+squares and least common multiple.

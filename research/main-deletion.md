@@ -93,6 +93,9 @@ and alphabet minimality at cubic scale.
   any bounded number of prescribed outside points,
   $r=o(n/(\log n)^7)$ suffices. This includes a
   [primitive action with bounded other orbit sizes](cor-orbit-stabilizers.md).
+  For [bounded other orbit sizes alone](thm-orbit-stages.md),
+  $r=o(n/(\log n)^{12})$ suffices. More generally use their
+  sum of squares and least common multiple.
   For any permutation word of length $b\ge1$ with $k$ cycles, the
   [partition bound](thm-permutation-partitions.md) is
   $O((bn^2+\sqrt b\,k^{3/2}n^{5/2})\log n)$. Thus
@@ -206,6 +209,12 @@ and alphabet minimality at cubic scale.
    to a failed test. [Short loops](cor-orbit-stabilizers.md)
    check the action fixing their positions. The
    [finite controls](calc-orbit-integer.md) include singular actions.
+   Without fixing points, [charge each remaining orbit in full](lem-orbit-stages.md).
+   At some stage every outside path enters, even under arbitrary
+   inserted permutations. [One passage](lem-orbit-stage-gain.md)
+   then suffices per doubling. The
+   [matrix checks](calc-orbit-stages.md) distinguish the outside
+   row rank from the rank on all states.
 6. For [rooted subalphabets](thm-rooted-subcubic.md), maximize
    [counts above a threshold](lem-rooted-bands.md) over the
    minimum images. [Displacement on common points](lem-rooted-rate.md)
@@ -338,5 +347,8 @@ omits at least $\Omega_\varepsilon(n^{2/3}/(\log n)^{20/3})$ states.
 If it omits $o(n/(\log n)^7)$ and the other orbits have bounded
 sizes, the large orbit must have an invariant partition into
 a bounded number of classes greater than one.
+For outside orbit sizes $s_i$ of lcm $q$ the
+[stage bound](thm-orbit-stages.md) requires
+$\sum_i s_i^2+r\ln(nq)(1+\ln n)^{11}=\Omega_\varepsilon(n)$.
 The [draft](../drafts/pr-44.md) records the cost of handling these
 exceptions and the obstruction when they are numerous.
