@@ -26,6 +26,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 - **Other methods.** [Disjoint inverse sets](main-inverse.md) give an equivalent avoidance target. [Cycle counts](main-cycles.md) give subcubic results for restricted alphabets.
 - **Deletion kernel graphs.** [Minimal alphabets](main-deletion.md) have linear size. Independently [two partitions of pairs](thm-pair-incidence.md) give subcubic reset for small overlaps and [point stabilizers](thm-pair-stabilizers.md) suffice when their mean component count is sublinear. The [common clique obstruction](thm-deletion-obstruction.md) allows arbitrary defects.
 - **Transitive permutation letters.** [Two transports of each distance level](lem-permutation-bands.md) give [uniform subcubic reset](thm-transitive-subcubic.md) in $O(n^{17/6}(\log n)^{1/3})$ with arbitrary singular letters. A permutation word of bounded length with boundedly many cycles also gives the [cut bound](thm-permutation-cuts.md) of $O(n^2\log^3 n)$.
+- **Outside one orbit.** [Weighted extension](lem-permutation-clearing.md) gives [subcubic reset](thm-permutation-orbit.md) for $o((n/\log n)^{1/3})$ exceptional states, or $o(\sqrt n/(\log n)^2)$ with polynomial lcm of the exceptional orbit sizes.
 
 ## Obstructions
 

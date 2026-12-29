@@ -1,17 +1,18 @@
 ---
 id: L-PERMUTATION-BANDS
 status: proved
-statement: "In a synchronizing n-state DFA let permutation letters act transitively with directed state diameter h, and let D be the largest pair merging length. Put K=⌊D/(8h)⌋≥1. For every real row y, write Δ=max ‖yM_g−y‖² over permutation words of length at most h. There are radii r_x≥0 with ∑ r_x²≤64nΔ/K and ∑ 1/|{v:|y(v)−y(x)|≤r_x}|≤132n/K."
-requires: [D-ACTIONS, T-PAIR-RETURN-COVER]
+statement: "In a synchronizing DFA let a subalphabet act by transitive permutations on a set X of n≥2 states with directed diameter h. Take K≥1 distinct full pair merging lengths represented within X, mutually spaced by at least 8h. For every row y on X, write Δ=max ‖yM_g−y‖² over subalphabet words through length h acting on X. There are radii r_x≥0 with ∑ r_x²≤64nΔ/K and ∑ 1/|{v∈X:|y(v)−y(x)|≤r_x}|≤132n/K."
+requires: [D-ACTIONS]
 ---
 
 # Two ways to transport a distance level
 
 [Map](main-deletion.md) · Uses [D-ACTIONS](def-actions.md)
-and [T-PAIR-RETURN-COVER](thm-pair-return-cover.md)
 
-All merging lengths $\mu$ use the full alphabet. Set $\mu(x,x)=0$.
-The directed diameter $h$ uses only the permutation letters and
+All merging lengths $\mu$ use the full alphabet on the original
+state set. Set $\mu(x,x)=0$. All other calculations are on $X$,
+with $n=|X|$. No action outside $X$ is imposed on the subalphabet.
+The directed diameter $h$ uses only its permutation action on $X$ and
 satisfies $1\le h\le n-1$. The conclusion relates two potential
 obstructions to a short reset. Many different merging lengths force
 a row moving very little under the short permutations to have many
@@ -44,14 +45,14 @@ differ by at most $h$. Indeed the first bijection in (1) matches the
 entries with decreases at most $h$, giving the same inequality after
 sorting. Interchange $u,z$ for the other inequality.
 
-For $1\le i\le K$ put $t_i=8hi$ and
+Write $t_1<\dots<t_K$ for the chosen merging lengths and put
 
 $$
  m_i=\max_u|\{x:|\mu(x,u)-t_i|\le h\}|.
 $$
 
-Each $m_i\ge1$ since every integer from $1$ to $D$ occurs on a
-shortest merger. The sorted-row comparison and symmetry of $\mu$
+Each $m_i\ge1$ by the choice of the levels. The sorted-row
+comparison and symmetry of $\mu$
 show that for **each** $x$ there are at least $m_i$ states $u$ with
 $|\mu(x,u)-t_i|\le2h$. Choose a set $U_i(x)$ of exactly $m_i$ of
 them. These sets are disjoint for fixed $x$. In particular $K\le n$.
@@ -130,3 +131,5 @@ Thus $1/|B_x|\le4/K+64a_x/K^2$ in both cases. Sum using (2).
 The reciprocal weights allow arbitrary variation of the $m_i$.
 The [interval lemma](lem-row-intervals.md) turns the two summed
 bounds into an approximation by a row with few distinct values.
+For the full state set one can take $t_i=8hi$ through the maximum
+merging length by [following a shortest merger](thm-pair-return-cover.md).

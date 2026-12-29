@@ -40,6 +40,10 @@ and alphabet minimality at cubic scale.
   $h$ in the permutation letters, the [uniform bound](thm-transitive-subcubic.md)
   is $O(n^2h^{5/6}(\log n)^{1/3})$, hence
   $O(n^{17/6}(\log n)^{1/3})$. All singular letters are allowed.
+  [One large orbit](thm-permutation-orbit.md) already suffices for
+  subcubic reset if it omits $o((n/\log n)^{1/3})$ states, or
+  $o(\sqrt n/(\log n)^2)$ when the other orbit sizes have polynomial
+  least common multiple.
   For any permutation word of length $b\ge1$ with $k$ cycles, the
   [partition bound](thm-permutation-partitions.md) is
   $O((bn^2+\sqrt b\,k^{3/2}n^{5/2})\log n)$. Thus
@@ -97,14 +101,21 @@ and alphabet minimality at cubic scale.
 4. For transitive permutation letters, [two transports](lem-permutation-bands.md)
    of each distance level and [interval selection](lem-row-intervals.md)
    approximate a slowly moving row by a row with few values.
-   A [short path across a gap](thm-transitive-subcubic.md) then forces
+   A [short path across a gap](lem-permutation-rate.md) then forces
    displacement per letter. The [integer extension test](lem-permutation-extension.md)
-   turns this into a reset. The [finite controls](calc-permutation-bands.md)
+   gives [subcubic reset](thm-transitive-subcubic.md). The
+   [finite controls](calc-permutation-bands.md)
    include inverses with no short word. Separately, [paths between levels](lem-permutation-displacement.md)
    give a bound from [one projection](thm-permutation-partitions.md).
    For few parts use [repeated crossings](lem-permutation-cuts.md)
    and [short word lists](thm-permutation-cuts.md). The
    [integer checks](calc-permutation-cuts.md) recover actual words.
+5. For [one large orbit](thm-permutation-orbit.md) use
+   [simultaneous averaging](lem-permutation-averages.md) and the
+   clique bound to limit each short fibre inside that orbit.
+   [Moving the exceptional states](lem-permutation-entry.md)
+   then gives a word permitting [weighted extension](lem-permutation-clearing.md)
+   and a strict gain in the orbit itself.
 
 ## Obstructions
 
@@ -135,7 +146,7 @@ some letter of rank at least four and have intransitive permutation
 letters. For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous
-deletion constraints. The permutation letters must be intransitive
-in any sequence with cubic delay. In a large orbit, only pairs
-internal to that orbit admit both transports. The [draft](../drafts/pr-44.md)
-records where the missing levels and the lost transitivity enter.
+deletion constraints. Under cubic delay every permutation orbit
+omits at least $\Omega_\varepsilon((n/\log n)^{1/3})$ states.
+The [draft](../drafts/pr-44.md) records the cost of handling these
+exceptions and the obstruction when they are numerous.
