@@ -1,7 +1,7 @@
 ---
 id: L-ROW-INTERVALS
 status: proved
-statement: "Given n≥1 real values y(x) and radii r_x≥0, let B_x={v:|y(v)−y(x)|≤r_x}. There is a row z taking at most 66∑_x 1/|B_x| distinct values, all from y, with ∑_x |y(x)−z(x)|²≤64∑_x r_x²."
+statement: "Given n≥1 real values y(x) and radii r_x≥0, let B_x={v:|y(v)−y(x)|≤r_x}. There is a row z taking at most 66∑_x 1/|B_x| distinct values, all from y, with ∑_x |y(x)−z(x)|²≤64∑_x r_x². For every set U of indices and t>0, at most 3|U|+64∑_{x∉U} r_x²/t² entries have |y(x)−z(x)|≥t."
 requires: []
 ---
 
@@ -46,3 +46,14 @@ Then
 $\sum_x d_x^2\le32\sum_x r_x^2+\tfrac12\sum_x d_x^2$,
 as required. The estimate allows repeated coordinates and zero
 radii.
+
+For the tail estimate let $S=\sum_{x\notin U}r_x^2$.
+Use $R(t)\le |U|+S/t^2$ in (1). Iterating
+
+$$
+ F(t)\le 2|U|+32S/t^2+\tfrac18 F(t/2)
+$$
+
+gives $F(t)\le(16/7)|U|+64S/t^2$ by geometric summation.
+Approach $t$ from below to include equality. This form allows
+[incomplete transports](lem-rooted-bands.md) on a few indices.

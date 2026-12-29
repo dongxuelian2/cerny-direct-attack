@@ -1,7 +1,7 @@
 ---
 id: L-PERMUTATION-BANDS
 status: proved
-statement: "In a synchronizing DFA let a subalphabet act by transitive permutations on a set X of n≥2 states with directed diameter h. Take K≥1 distinct full pair merging lengths represented within X, mutually spaced by at least 8h. For every row y on X, write Δ=max ‖yM_g−y‖² over subalphabet words through length h acting on X. There are radii r_x≥0 with ∑ r_x²≤64nΔ/K and ∑ 1/|{v∈X:|y(v)−y(x)|≤r_x}|≤132n/K."
+statement: "Let permutation letters act transitively on X of size n≥2 with directed diameter h. Take a symmetric integer array μ on X with μ(xa,ya)≥μ(x,y)−1 for each letter a, and K≥1 values of μ with gaps ≥8h. For every row y on X, write Δ=max ‖yM_g−y‖² over permutation words through length h. There are radii r_x≥0 with ∑ r_x²≤64nΔ/K and ∑ 1/|{v∈X:|y(v)−y(x)|≤r_x}|≤132n/K."
 requires: [D-ACTIONS]
 ---
 
@@ -9,9 +9,11 @@ requires: [D-ACTIONS]
 
 [Map](main-deletion.md) · Uses [D-ACTIONS](def-actions.md)
 
-All merging lengths $\mu$ use the full alphabet on the original
-state set. Set $\mu(x,x)=0$. All other calculations are on $X$,
-with $n=|X|$. No action outside $X$ is imposed on the subalphabet.
+In a synchronizing DFA one may take the full merging lengths
+$\mu$ with $\mu(x,x)=0$, since appending a merger proves the
+one-step inequality. The [quotient application](thm-rooted-parts.md)
+uses maxima of these lengths over parts. All calculations are on
+$X$, with $n=|X|$. No action outside $X$ is imposed on the subalphabet.
 The directed diameter $h$ uses only its permutation action on $X$ and
 satisfies $1\le h\le n-1$. The conclusion relates two potential
 obstructions to a short reset. Many different merging lengths force
@@ -28,8 +30,8 @@ $$
  P_{uz}=M_{g_{uz}},\qquad N_{uz}=M_{g_{zu}}^{-1}.
 $$
 
-Write $xP_{uz},xN_{uz}$ for the respective images of $x$. Appending a
-shortest merger to a transport gives
+Write $xP_{uz},xN_{uz}$ for the respective images of $x$. Iterating
+the one-step inequality along the selected words gives
 
 $$
  \mu(xP_{uz},z)\ge\mu(x,u)-h,\qquad
@@ -45,7 +47,7 @@ differ by at most $h$. Indeed the first bijection in (1) matches the
 entries with decreases at most $h$, giving the same inequality after
 sorting. Interchange $u,z$ for the other inequality.
 
-Write $t_1<\dots<t_K$ for the chosen merging lengths and put
+Write $t_1<\dots<t_K$ for the chosen levels and put
 
 $$
  m_i=\max_u|\{x:|\mu(x,u)-t_i|\le h\}|.

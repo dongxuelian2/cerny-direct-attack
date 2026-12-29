@@ -27,6 +27,13 @@ and alphabet minimality at cubic scale.
   generator has rank at least the alphabet size. For $n\ge4$,
   [equality under strong connectivity](thm-deletion-rigidity.md)
   requires at least $\lceil(n-2)/2\rceil$ permutation letters.
+* **Rooted subalphabets.** Suppose some $B$ has a state reachable
+  from all others and minimum rank $n-r$. The
+  [moving clique bound](thm-rooted-subcubic.md) is
+  $O(n^3((\sqrt n+r)\log(n)/n)^{1/3})$, even if every letter is
+  singular. Thus $r=o(n/\log n)$ suffices. For
+  [complete multipartite $G(B)$](thm-rooted-parts.md), $r=o(n)$
+  suffices. Both statements apply to individual deletions.
 * **Reset time.** At each $p$ count strong components $c_p$ on the
   other states using letters fixing $p$. The
   [stabilizer bound](thm-pair-stabilizers.md) is
@@ -116,6 +123,15 @@ and alphabet minimality at cubic scale.
    [Moving the exceptional states](lem-permutation-entry.md)
    then gives a word permitting [weighted extension](lem-permutation-clearing.md)
    and a strict gain in the orbit itself.
+6. For [rooted subalphabets](thm-rooted-subcubic.md), maximize
+   [counts above a threshold](lem-rooted-bands.md) over the
+   minimum images. [Displacement on common points](lem-rooted-rate.md)
+   gives [contraction across changing cliques](lem-rooted-contraction.md).
+   [Returning to one clique](lem-rooted-extension.md) converts the
+   norm bound to strict growth. With a single kernel partition
+   use the [maximum merging length between parts](thm-rooted-parts.md)
+   instead. The [finite checks](calc-rooted-cliques.md) compare both
+   orientations of the transport and verify the energy calculation.
 
 ## Obstructions
 
@@ -137,6 +153,13 @@ word acting as a single cycle, a growing defect and a quadratic
 threshold. Its one-letter stabilizers have quadratically many
 components in total.
 
+The [five-state test](fail-rooted-counts.md) refutes equal counts
+for the two transport directions on the intersection of minimum
+images. In the [two-copy family](ex-rooted-copies.md), all three
+letters are singular and indispensable. Deleting one leaves two
+minimum images and two minimum kernels. The full threshold is
+quadratic even with growing defects.
+
 ## Next Steps
 
 Determine whether $M(n)>n$ is possible. A first such example must be
@@ -146,7 +169,10 @@ some letter of rank at least four and have intransitive permutation
 letters. For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous
-deletion constraints. Under cubic delay every permutation orbit
+deletion constraints. Under cubic delay each rooted subalphabet
+must lose $\Omega_\varepsilon(n/\log n)$ states at minimum rank,
+or $\Omega_\varepsilon(n)$ for a multipartite kernel graph.
+Every permutation orbit
 omits at least $\Omega_\varepsilon((n/\log n)^{1/3})$ states.
 The [draft](../drafts/pr-44.md) records the cost of handling these
 exceptions and the obstruction when they are numerous.

@@ -1,7 +1,7 @@
 ---
 id: L-PERMUTATION-RATE
 status: proved
-statement: "In a synchronizing DFA suppose a subalphabet acts by transitive permutations on X of size n≥2 with directed diameter h. If K≥1 distinct full pair merging lengths occur within X with gaps at least 8h, put q=⌈8712n/K⌉. Every centered real row y on X has a subalphabet word g with 1≤|g|≤h and ‖yM_g−y‖²≥|g|‖y‖²/(64n q²√h) on X."
+statement: "Let permutation letters act transitively on X of size n≥2 with directed diameter h. Given a symmetric integer array μ on X with μ(xa,ya)≥μ(x,y)−1 for each letter a, take K≥1 values with gaps at least 8h and put q=⌈8712n/K⌉. Every centered real row y on X has a permutation word g with 1≤|g|≤h and ‖yM_g−y‖²≥|g|‖y‖²/(64n q²√h)."
 requires: [D-ACTIONS, L-PERMUTATION-BANDS, L-ROW-INTERVALS]
 ---
 
@@ -12,8 +12,9 @@ requires: [D-ACTIONS, L-PERMUTATION-BANDS, L-ROW-INTERVALS]
 [L-ROW-INTERVALS](lem-row-intervals.md)
 
 Use $n=|X|$ and $q=\lceil 8712 n/K\rceil$. All permutations and
-norms in this proof are restricted to $X$. A shortest merger that
-certifies one of the given lengths may leave $X$.
+norms in this proof are restricted to $X$. In a synchronizing DFA
+the merging length array satisfies the hypothesis by appending a
+merger after the given letter. The merger may leave $X$.
 
 For a centered real row $y$ of Euclidean norm one set
 
