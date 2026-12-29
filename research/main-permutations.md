@@ -22,6 +22,8 @@ directed state diameter $h$ in those letters
 $O(n^2 h^{5/6}(\log n)^{1/3})$.
 The [large orbit theorem](thm-orbit-residual.md) permits
 $o(n^{2/3}/(\log n)^{20/3})$ states outside one orbit for subcubic reset.
+With [bounded other orbit sizes and a primitive action](cor-orbit-stabilizers.md)
+on the large orbit, $o(n/(\log n)^7)$ suffices.
 
 For strongly connected synchronizing DFAs with one permutation of $c$ cycles and at least one unitary letter, [T-UNITARY-POLICY](thm-unitary-policy.md) proves that every nonempty subset is reachable and both optimal and worst shortest-extension costs equal its exact reaching distance. [T-POSITIVE-POLYNOMIAL](thm-positive-polynomial.md) gives $\operatorname{rt}\le1+(n-2)(n-c+1)$. A separate square theorem [T-TRANSPOSITIONS](thm-transpositions.md) assumes original edge transpositions of a connected graph and any singular letter.
 

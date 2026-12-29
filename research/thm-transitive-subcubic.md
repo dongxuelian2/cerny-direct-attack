@@ -61,5 +61,5 @@ available. The present proof assumes neither a bound on the
 defects nor a small number of cells.
 
 For large $h$ compare the [local transport estimate](thm-local-returns.md)
-$O(n^{11/4}(\log n)^{5/4})$. It uses a different displacement
+$O(n^{8/3}(\log n)^3)$. It uses a different displacement
 bound with separate budgets for different neighbourhood sizes.

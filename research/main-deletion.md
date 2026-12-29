@@ -89,6 +89,10 @@ and alphabet minimality at cubic scale.
   [One large orbit](thm-orbit-residual.md) omitting $r$ states gives
   $O(n^{14/5}(r+1)^{3/10}(\log n)^2)$, subcubic for
   $r=o(n^{2/3}/(\log n)^{20/3})$.
+  With [short transitive actions](thm-orbit-integer.md) fixing
+  any bounded number of prescribed outside points,
+  $r=o(n/(\log n)^7)$ suffices. This includes a
+  [primitive action with bounded other orbit sizes](cor-orbit-stabilizers.md).
   For any permutation word of length $b\ge1$ with $k$ cycles, the
   [partition bound](thm-permutation-partitions.md) is
   $O((bn^2+\sqrt b\,k^{3/2}n^{5/2})\log n)$. Thus
@@ -197,6 +201,11 @@ and alphabet minimality at cubic scale.
    itself gains a point. A [separate estimate](thm-permutation-orbit.md)
    uses [one clearing word](lem-permutation-entry.md) for
    [weighted extension](lem-permutation-clearing.md).
+   Alternatively, [replace the entries on the large set by ones](lem-orbit-integer.md)
+   at each step. Only a bounded number of outside units matter
+   to a failed test. [Short loops](cor-orbit-stabilizers.md)
+   check the action fixing their positions. The
+   [finite controls](calc-orbit-integer.md) include singular actions.
 6. For [rooted subalphabets](thm-rooted-subcubic.md), maximize
    [counts above a threshold](lem-rooted-bands.md) over the
    minimum images. [Displacement on common points](lem-rooted-rate.md)
@@ -266,6 +275,10 @@ For a complement of size $r$ the
 [outside chain](calc-orbit-residual.md) gives a surplus of
 $2^{-r}$ with no immediate gain in orbit cardinality. A one-state
 complement already defeats a direct sign reversal for two words.
+In the [parity example](ex-orbit-integer.md) two outside points
+defeat a direct replacement of the inside weights by ones.
+The [minimal singular family](ex-orbit-integer.md) distinguishes
+fixing a bounded number of points from fixing all of them.
 
 The [five-state test](fail-rooted-counts.md) refutes equal counts
 for the two transport directions on the intersection of minimum
@@ -322,5 +335,8 @@ requiring a polynomial number of vertices in any balanced
 separator, even after the allowed domain removals.
 Every permutation orbit
 omits at least $\Omega_\varepsilon(n^{2/3}/(\log n)^{20/3})$ states.
+If it omits $o(n/(\log n)^7)$ and the other orbits have bounded
+sizes, the large orbit must have an invariant partition into
+a bounded number of classes greater than one.
 The [draft](../drafts/pr-44.md) records the cost of handling these
 exceptions and the obstruction when they are numerous.
