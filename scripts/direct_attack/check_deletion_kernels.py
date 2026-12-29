@@ -365,6 +365,12 @@ def controls():
     small_tree = ((2, 2, 1), (2, 0, 0))
     assert check_one(3, small_tree, {}) and len(sink(3, small_tree)) == 3
     assert distance(3, small_tree) == 2
+    translations = tuple(tuple(x ^ t for x in range(8)) for t in (1, 2, 4))
+    extra = tuple(tuple(map(int, s)) for s in ("01161667", "07434567", "07343407", "04734037"))
+    assert len(merging(8, translations + extra)) == 28
+    for i, expected in enumerate(({1, 2, 3, 4, 7}, {7}, {1, 2, 4, 7}, {1, 7})):
+        graph = set(pairs(8)) - merging(8, translations + remove(extra, i)).keys()
+        assert graph == {(x, y) for x, y in pairs(8) if (x ^ y) in expected}
     for n in range(3, 10):
         # Labels x_0,...,x_{n-2},y.
         chain = tuple(tuple(j+1 if j == i else j for j in range(n)) for i in range(n-2))

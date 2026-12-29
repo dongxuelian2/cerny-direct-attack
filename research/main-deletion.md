@@ -16,7 +16,10 @@ and alphabet minimality at cubic scale.
 * **Alphabet size.** For $n\ge3$,
   [the general bound](thm-minimal-alphabet.md) is $n\le M(n)\le2n-2$.
   [Exhaustion](calc-minimal-alphabets.md) gives $1,3,4,5$ at orders
-  $2,3,4,5$. If all deletion graphs are complete multipartite,
+  $2,3,4,5$. With [transitive permutation letters](thm-transitive-alphabet.md)
+  the upper bound is $n$ except possibly for a binary translation
+  basis, where it is $n-1+\log_2 n$.
+* **Partition actions.** If all deletion graphs are complete multipartite,
   [the sharp maximum](thm-deletion-forest.md) is $n-1$ and every
   generator has rank at least the alphabet size. For $n\ge4$,
   [equality under strong connectivity](thm-deletion-rigidity.md)
@@ -50,6 +53,10 @@ and alphabet minimality at cubic scale.
    [the equality case](thm-deletion-rigidity.md) for partition actions,
    or [transitive actions on minimum cliques](lem-rooted-cliques.md)
    for the general [linear bound](thm-minimal-alphabet.md).
+   For a [transitive permutation subalphabet](thm-transitive-alphabet.md)
+   compare the numbers of letters and irreducible summands. In the
+   exception use [binary directions](thm-translation-directions.md)
+   and [exhaustion through dimension three](calc-translation-alphabets.md).
 2. [Distance layers](thm-pair-return-cover.md) charge the cost of
    routing pairs within parts. [An incidence graph](thm-pair-incidence.md)
    bounds that cost across parts. Use either
@@ -84,7 +91,9 @@ of distinct pair distances and a quadratic reset.
 
 Determine whether $M(n)>n$ is possible. A first such example must be
 strongly connected, have at least two letters in every rooted
-subalphabet and have no rank-two letter. For reset time, the first
+subalphabet and have no rank-two letter. With transitive permutation
+letters only a binary basis in dimension at least four remains.
+For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous
 deletion constraints. The [draft](../drafts/pr-44.md)

@@ -104,7 +104,9 @@ $|\Sigma|\le h$. If $B$ consists of permutations acting transitively
 on $Q$, every missing letter's deletion rank divides $n$.
 For prime $n$ each such deletion consists
 entirely of permutations, so there can be at most one letter outside
-$B$. More generally one can apply (1) with any rooted complement.
+$B$. The [transitive case](thm-transitive-alphabet.md) gives an
+bound of $n$ except for a specified binary regular
+action. More generally one can apply (1) with any rooted complement.
 
 For a proper congruence class of size $s\ge2$ in a strongly connected
 synchronizing DFA, the
