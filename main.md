@@ -73,6 +73,10 @@ extends the separation of the alternatives to a quadratic interval.
 For one random word and all pairs of a linear set, observing the
 first output leaves every bounded list of predictions for the
 second with success probability tending to zero.
+[Two further inputs](drafts/pr-43.md#33-two-other-inputs-and-two-long-forbidden-fibres)
+can each avoid a different forbidden fibre in a single
+word of length $O(n\log n)$ with one prescribed output,
+even for fibres defined by words of quadratic length.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

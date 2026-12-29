@@ -167,6 +167,16 @@ terminal word is fixed, discard inputs of $Z$ with
 appreciable probability of a collision. Apply (137)
 to those left and compare the ordered pair laws.
 
+[Theorem 56](drafts/pr-43.md#33-two-other-inputs-and-two-long-forbidden-fibres)
+uses (138) at each of a sequence of independent choices.
+Set aside one occurrence at a time and keep four copies
+of each other occurrence, with repetitions. The set-aside
+contribution in (144) almost reaches one. Uniform random
+choices for the remaining occurrences bring the expected
+number of exclusions above one. Thus two inputs can avoid
+their respective quadratic length fibres in one word of
+length $O(n\log n)$ with a prescribed output.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -234,7 +244,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(142)](drafts/pr-43.md#33-where-an-upper-bound-is-still-needed)
+[(145)](drafts/pr-43.md#34-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

@@ -138,6 +138,14 @@ first output predicts the second with probability bounded
 away from zero. This allows any prescribed subcubic
 continuation after the random word.
 
+[Theorem 56 of PR 43](../drafts/pr-43.md#33-two-other-inputs-and-two-long-forbidden-fibres)
+prescribes one output and lets two other inputs each
+avoid a separate forbidden fibre. Under cubic delay
+the construction costs $O(n\log n)$ letters even for
+defining words of length up to a fixed positive multiple
+of $n^2$. Neither fibre need be chosen before the law
+of the word.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
