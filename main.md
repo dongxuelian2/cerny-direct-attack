@@ -65,6 +65,9 @@ common return.
 For [different requests at different inputs](drafts/pr-43.md#30-different-requests-at-different-inputs)
 one word law gives a success probability bound in
 every row, allowing companions that have already merged.
+[Counting the inputs that merge](drafts/pr-43.md#31-counting-on-the-whole-state-set-by-keeping-the-merged-inputs)
+gives a record with $o(n)$ bits for the whole family of
+subcubic images of $Z$, with a separate short probe at each state.
 The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies

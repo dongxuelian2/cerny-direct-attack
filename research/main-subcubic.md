@@ -121,6 +121,14 @@ each destination outside an arbitrarily small
 fraction in **each** row. The exceptional destinations
 may depend on the input and companions.
 
+[Theorem 53 of PR 43](../drafts/pr-43.md#31-counting-on-the-whole-state-set-by-keeping-the-merged-inputs)
+assigns a short word to each state and counts the inputs
+arriving together with that state. Only $\exp(o(n))$
+records occur for all subcubic images of $Z$ in a
+prescribed window. This works on $Q$ itself. At fixed
+accuracy a bounded list of words also gives contraction
+in mean for every difference with equal records.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and

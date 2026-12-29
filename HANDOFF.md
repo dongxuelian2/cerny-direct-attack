@@ -144,6 +144,17 @@ under one law. Corollary 52 gives
 local recovery on any set losing only $o(n)$ points
 in a fixed quadratic window.
 
+[Theorem 53](drafts/pr-43.md#31-counting-on-the-whole-state-set-by-keeping-the-merged-inputs)
+allows the union to lose arbitrary rank. Use a bounded
+number of example sets to control the cell sizes. At
+each input sample just the other members of its cell
+that have stayed separate. The result records the
+exact counts on the assigned fibres. It gives a
+common list of possible supports as in Part 16 of
+PR 41 with the full $e=o(n)$ error. Equation (136)
+contracts every difference with equal records. The
+same equality can fail after the first step.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -211,7 +222,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(133)](drafts/pr-43.md#31-where-an-upper-bound-is-still-needed)
+[(137)](drafts/pr-43.md#32-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
