@@ -116,9 +116,12 @@ python run.py script scripts/direct_attack/check_deletion_kernels.py
 For every listed alphabet the checks compare minimum kernels with pair
 mergers and test the [nested span and equal intersection](lem-rooted-cliques.md)
 for every proper rooted subalphabet. On synchronizing cases they test
-the point stabilizer and two-partition bounds. Minimal cases exercise
-the missing-letter dimensions, witness distances and multipartite
-refinements. The lift and its cross-layer graph formula run on all
+the point stabilizer, two-partition and low-rank bounds. Minimal
+cases exercise the missing-letter dimensions, witness distances and
+multipartite refinements, including the
+[equal-rank test](lem-deletion-rank-ties.md) and its equality
+condition on every proper subalphabet, regardless of rootedness.
+The lift and its cross-layer graph formula run on all
 listed minimal cases through three states.
 
 For each listed minimal case and the four-state matching example the

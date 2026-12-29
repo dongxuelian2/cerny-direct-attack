@@ -19,7 +19,9 @@ and alphabet minimality at cubic scale.
   [six-state search](calc-six-minimal-alphabet.md) give $1,3,4,5,6$
   at orders $2$ through $6$. With
   [transitive permutation letters](thm-transitive-alphabet.md)
-  the sharp maximum is $n$ for every $n\ge3$.
+  the sharp maximum is $n$ for every $n\ge3$. For
+  [letter ranks at most three](thm-rank-three-alphabet.md),
+  $|\Sigma|\le n$ and $\operatorname{rt}\le n+3$.
 * **Partition actions.** If all deletion graphs are complete multipartite,
   [the sharp maximum](thm-deletion-forest.md) is $n-1$ and every
   generator has rank at least the alphabet size. For $n\ge4$,
@@ -64,6 +66,9 @@ and alphabet minimality at cubic scale.
    [graph span](lem-deletion-graph-span.md) counts pair components
    and tests partial alphabets during the six-state search. A
    [tree argument](thm-minimal-strict.md) excludes its last equality.
+   With a disconnected restriction one can use
+   [equal deletion ranks](lem-deletion-rank-ties.md), in particular
+   for the [three-point action](thm-rank-three-alphabet.md).
    For a [transitive permutation subalphabet](thm-transitive-alphabet.md)
    compare the numbers of letters and irreducible summands. The
    remaining regular action uses [binary directions](thm-translation-directions.md),
@@ -120,8 +125,9 @@ components in total.
 
 Determine whether $M(n)>n$ is possible. A first such example must be
 of order at least seven, be strongly connected, have at least two
-letters in every rooted subalphabet, have no rank-two letter and
-have intransitive permutation letters. For reset time, the first
+letters in every rooted subalphabet, have no rank-two letter, have
+some letter of rank at least four and have intransitive permutation
+letters. For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous
 deletion constraints. In the transitive permutation class, a

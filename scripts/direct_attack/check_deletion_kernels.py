@@ -213,6 +213,13 @@ def check_one(n, rows, cache):
     for k in range(len(rows)):
         for ids in combinations(range(len(rows)), k):
             B = tuple(rows[j] for j in ids)
+            if minimal:
+                R, _, _, _, U, _ = get(B)
+                tied = [d for j, d in enumerate(deleted) if j not in ids and d[0] == R]
+                if tied:
+                    assert len(tied)+R-2 <= n-dim(U)
+                    if len(tied)+R-2 == n-dim(U):
+                        assert any(len(d[2]) == 1 for d in tied)
             if not sink(n, B):
                 continue
             R, old, _, _, U, _ = get(B)
@@ -230,6 +237,8 @@ def check_one(n, rows, cache):
     assert rt <= (n-1) * D
     if any(len(set(w)) == 2 for w in rows):
         assert rt <= n+1
+    if all(len(set(w)) <= 3 for w in rows):
+        assert rt <= n+3 and (not minimal or len(rows) <= n)
     assert D <= 3 * sum(map(len, stars(n, rows)))
     covers = [pair_parts(n, remove(rows, j)) for j in range(len(rows))]
     for A, B in combinations(covers, 2):
