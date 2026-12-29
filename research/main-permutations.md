@@ -16,7 +16,7 @@ Under strong connectivity and $n\ne4$ the extremizers are
 
 For all synchronizing DFAs whose permutation letters act transitively,
 [T-LOCAL-RETURNS](thm-local-returns.md) gives
-$O(n^{11/4}(\log n)^{5/4})$ with arbitrary singular ranks. With
+$O(n^{8/3}(\log n)^3)$ with arbitrary singular ranks. With
 directed state diameter $h$ in those letters
 [T-TRANSITIVE-SUBCUBIC](thm-transitive-subcubic.md) gives
 $O(n^2 h^{5/6}(\log n)^{1/3})$.

@@ -1,7 +1,7 @@
 ---
 id: T-LOCAL-RETURNS
 status: proved
-statement: "In a synchronizing n-state DFA let w have rank m≥2 and length L, with words through b≥1 permuting its image or kernel classes transitively on one chosen side. For a=n−1+L, rt=O(ma+m² b^(1/4)(a+bm)^(3/4)(log m)^(5/4)). Separately let rooted B permute m≥2 parts transitively, with a section of cost L as in L-PART-IMPLICATIONS. If a nonempty B-closed set T omits s states and one T-fibre collapses under a B-word through g≥1, then rt=O(m(s²+n+mg log m)+m²(n+L)^(3/4)(log m)^(5/4)). Transitive permutation letters or a rooted complete multipartite restriction with parts of size ≤2 give rt=O(n^(11/4)(log n)^(5/4))."
+statement: "In a synchronizing n-state DFA put J=1+⌊log₂ m⌋ and H(b,t)=min(b^(1/3)t^(2/3)J³,b^(1/4)t^(3/4)J^(5/4)). For a rank-m word of length L with words through b≥1 permuting its image or kernel classes transitively on one side, m≥2, rt=O(m(n+L)+m²H(b,n+L+bm)). Separately let rooted B permute m≥2 parts transitively with a section of cost L as in L-PART-IMPLICATIONS. If a nonempty B-closed set omits s states and one of its fibres collapses under a B-word through g≥1, rt=O(m(s²+n+mgJ)+m²H(1,n+L)). Transitive permutation letters or a rooted complete multipartite restriction with parts of size ≤2 give rt=O(n^(8/3)(log n)³)."
 requires: [D-DELETION-KERNELS, L-LOCAL-RATE, L-PERMUTATION-EXTENSION, L-PERMUTATION-SWEEP, T-TRANSITIVE-RETURNS, L-PART-IMPLICATIONS, T-ROOTED-DOUBLE, C-ROOTED-RETURNS]
 ---
 
@@ -53,7 +53,7 @@ chosen permutation generator, and has $K$ values separated by
 at least $64m$. Apply the local rate lemma on $m$ labels with
 $$
  p=m/K=O(mC/D),\quad J=1+\lfloor\log_2 m\rfloor,\quad
- F=p^3J^4+p^2J^6.
+ F=\min(p^2J^8,p^3J^4+p^2J^6).
 $$
 For every row there is a word through $m$ generators giving
 squared displacement per generator at least $c/F$ times the
@@ -84,7 +84,17 @@ proves (2) for this case as well.
 ## Balancing
 
 Take $R$ to be the positive part of $\operatorname{rt}-c_0 E$
-for a sufficiently large absolute constant $c_0$. By (1) and (2),
+for a sufficiently large absolute constant $c_0$.
+For the bound $F\le p^2J^8$, equations (1) and (2) give
+$$
+ R=O(mD),\qquad R=O(bm^4 C^2 J^9/D^2).
+$$
+Here $D>0$ since $m\ge2$. Multiplying the second estimate
+by two copies of the first gives
+$$
+ R=O(m^2 b^{1/3}C^{2/3}J^3).
+$$
+For the alternative $F\le p^3J^4+p^2J^6$ one gets
 $$
  R=O(mD),\qquad
  R=O\!\left(
@@ -107,7 +117,7 @@ This proves both bounds.
 ## Consequences
 
 * For transitive permutation letters take the empty word, $m=n$
-  and $b=1$. The bound is $O(n^{11/4}(\log n)^{5/4})$ with
+  and $b=1$. The bound is $O(n^{8/3}(\log n)^3)$ with
   arbitrary singular letters. The
   [diameter estimate](thm-transitive-subcubic.md) is also available.
 * A rooted $B$ with complete multipartite kernel graph and parts
@@ -117,21 +127,21 @@ This proves both bounds.
   its sink have size at most two, add $O(m(n-|K|)^2)$ as in the
   two-point theorem.
 * For bounded $b$ the first case is subcubic for
-  $L=o(n^{4/3}/(\log n)^{5/3})$. For $L=O(n)$ it suffices
-  that $b=o(n^{1/4}/(\log n)^{5/4})$. The second case is
+  $L=o(n^{3/2}/(\log n)^{9/2})$. For $L=O(n)$ it suffices
+  that $b=o(n^{1/3}/(\log n)^3)$. The second case is
   subcubic for $s=o(n)$, $g=o(n/\log n)$ and
-  $L=o(n^{4/3}/(\log n)^{5/3})$. This covers the two-point
+  $L=o(n^{3/2}/(\log n)^{9/2})$. This covers the two-point
   criterion with $L=2(g+n-1)+\ell$ and also the
   [conflict graph criterion](thm-part-conflicts.md) for larger parts.
 * In particular, under $\operatorname{rt}\ge\varepsilon n^3$,
   every minimum word of every rooted multipartite restriction
   of minimum rank at least two has length
-  $\Omega_\varepsilon(n^{4/3}/(\log n)^{5/3})$ by the first case
+  $\Omega_\varepsilon(n^{3/2}/(\log n)^{9/2})$ by the first case
   on its kernel classes. For a general rooted restriction and a
   minimum word of rank at least two the [sink access argument](cor-rooted-returns.md)
   uses $b=L+d+1$, with $d$ the maximum distance from its image
   to any sink point. Then $a+bm=O(bn)$, so
-  $L+d+1=\Omega_\varepsilon(n^{1/4}/(\log n)^{5/4})$.
+  $L+d+1=\Omega_\varepsilon(n^{1/3}/(\log n)^3)$.
 
 All powers and logarithms in the proof concern the number of
 labels and the costs of original words. Neither the group order

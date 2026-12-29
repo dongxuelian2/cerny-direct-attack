@@ -1,7 +1,8 @@
 """Local cycle transports, integrated thresholds and unequal multiplicities."""
+from bisect import bisect_left, bisect_right
 from fractions import Fraction
 from functools import lru_cache
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 
 from direct_attack.check_deletion_kernels import sink
 from direct_attack.check_permutation_bands import inverse
@@ -169,6 +170,83 @@ def density():
     return total
 
 
+def growth():
+    total = last = 0
+    for n in range(2, 21):
+        J = n.bit_length()
+        for seq in combinations_with_replacement(range(1, n+1), J+1):
+            j = next(i for i in range(J) if seq[i+1] <= 2*seq[i])
+            assert seq[j] >= 2**j and 2*(5+8*j+8) < 64*J
+            last += j == J-1
+            total += 1
+    return total, last
+
+
+def scaled():
+    # Implicit circulant array mu(x,u)=n*row[(u-x) mod n].
+    # Translation by one is transitive and preserves the symmetric array.
+    n = 2**17+1
+    J = n.bit_length()
+    k = 1024
+    anchors = [64*j for j in range(k*J)]
+    half = []
+    for j, t in enumerate(anchors):
+        if j % J:
+            half.append(t)
+            continue
+        i = j//J
+        half.extend([t]*(1 << (i % 5)))
+        if i % 3:
+            half.extend([t+12]*(3 << (i % 5)))
+        if i % 3 == 2:
+            half.extend([t+20]*(9 << (i % 5)))
+    assert len(half) <= n//2
+    half.extend([0]*(n//2-len(half)))
+    row = [0]+half+half[::-1]
+    assert len(row) == n and set(anchors) <= set(row)
+    assert all(row[i] == row[-i] for i in range(n))
+    order = sorted((v, i) for i, v in enumerate(row))
+
+    def locations(t, radius):
+        return [i for _, i in order[bisect_left(order, (t-radius, 0)):
+                                    bisect_right(order, (t+radius, n))]]
+
+    levels = []
+    used = set()
+    for t in anchors[::J]:
+        R = next(R for R in range(5, 5+8*J, 8)
+                 if len(locations(t, R+8)) <= 2*len(locations(t, R)))
+        inputs = locations(t, R)
+        nearby = locations(t, R+8)
+        assert set(inputs) <= set(nearby) and not used.intersection(nearby)
+        used.update(nearby)
+        levels.append((len(inputs), R, nearby))
+    assert len(levels) == k
+    tests = discarded = 0
+    scales = set()
+    for S in (1, 2, 4):
+        assert S <= k//256
+        for s in range(S, 2*S):
+            for B in (list(range(s)), [i*(n//s) for i in range(s)]):
+                loss = Fraction(0)
+                large = 0
+                for m, R, near in levels:
+                    if m*32*S > n:
+                        large += 1
+                        continue
+                    L = 32*S*(1 << (m.bit_length()-1))
+                    assert L <= n and L & (L-1) == 0
+                    scales.add(L)
+                    # Count targets over shifted rows directly.
+                    Z = {(v+i) % n for v in B for i in near}
+                    assert len(Z) <= 2*s*m and 4*len(Z) <= L
+                    loss += Fraction(len(Z), L)
+                    tests += 1
+                assert large <= k//8 and 4*loss <= k
+                discarded += large
+    return sorted({R for _, R, _ in levels}), len(scales), tests, discarded
+
+
 if __name__ == "__main__":
     for size, expected in [(4, (4864, 2803, 7, 11095)), (6, (16758, 10231, 9, 60670)),
                            (8, (40172, 25129, 11, 198936))]:
@@ -181,3 +259,9 @@ if __name__ == "__main__":
     total = density()
     print("density", total)
     assert total == 26333
+    steps = growth()
+    print("growth", steps)
+    assert steps == (579811, 3)
+    ranges = scaled()
+    print("scaled", ranges)
+    assert ranges == ([5, 13, 21], 10, 14322, 14)

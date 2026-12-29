@@ -146,6 +146,6 @@ of the $r$ fibres.
 The [finite controls](calc-rooted-double.md) lift actual pair
 paths and compare pairwise with simultaneous costs.
 With [local transports](thm-local-returns.md) the uniform
-exponent for doubletons improves to $11/4$ with a factor
-$(\log n)^{5/4}$. The last sufficient condition for bounded
-$g$ becomes $r=o(n^{1/3}/(\log n)^{5/3})$.
+exponent for doubletons improves to $8/3$ with a factor
+$(\log n)^3$. The last sufficient condition for bounded
+$g$ becomes $r=o(n^{1/2}/(\log n)^{9/2})$.

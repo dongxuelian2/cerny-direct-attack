@@ -122,3 +122,5 @@ $$
 By (2) the reciprocal sizes in the statement sum to at most
 $256n/K$. The [range bound](lem-local-rate.md)
 uses this estimate with a separate $L$ for each size scale.
+The [scaled version](lem-scaled-bands.md) also changes $L$
+with the distance level and accounts for every scale together.

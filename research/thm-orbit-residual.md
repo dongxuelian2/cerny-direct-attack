@@ -21,7 +21,7 @@ and [T-LOCAL-RETURNS](thm-local-returns.md)
 
 Let $P$ be the given orbit of size $m=n-r$, $O=Q\setminus P$,
 $p=r+1$ and $B=1+\ln n$. With $r=0$ the local returns theorem
-already gives the stronger $O(n^{11/4}(\log n)^{5/4})$ bound.
+already gives the stronger $O(n^{8/3}(\log n)^3)$ bound.
 Suppose the asserted uniform estimate fails. On a sequence with
 $r\ge1$ and $n\to\infty$ put $\varepsilon=\operatorname{rt}/n^3$.
 We may take

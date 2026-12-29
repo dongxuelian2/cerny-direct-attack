@@ -1,7 +1,7 @@
 ---
 id: T-PART-COVERAGE
 status: proved
-statement: "In a synchronizing n-state DFA let rooted B permute m≥2 parts transitively. Use K, R, q, L, d and φ as in L-FIBRE-GAPS with K the sink of B. If s=n−R and a B-word through g≥1 collapses one K-fibre, then for every a≥m, rt=O(n²(s+d+1+g log n+φ(2qR(m+L)/a)+a^(3/4)(log n)^(5/4))). In particular for bounded fibre sizes, q=O(1) and L=O(n), rt=O(n²(s+d+g log n)+n^(20/7)(log n)^(5/7)). No length bound on a minimum word is required."
+statement: "In a synchronizing n-state DFA let rooted B permute m≥2 parts transitively. Use K, R, q, L, d and φ as in L-FIBRE-GAPS with K the sink of B. If s=n−R and a B-word through g≥1 collapses one K-fibre, then for every a≥m, rt=O(n²(s+d+1+g log n+φ(2qR(m+L)/a)+min(a^(2/3)(log n)³,a^(3/4)(log n)^(5/4)))). In particular for bounded fibre sizes, q=O(1) and L=O(n), rt=O(n²(s+d+g log n)+n^(14/5)(log n)^(9/5)). No length bound on a minimum word is required."
 requires: [D-DELETION-KERNELS, L-FIBRE-GAPS, L-PART-LEVELS]
 ---
 
@@ -47,19 +47,19 @@ If $b=\max_i|K_i|$ then $\phi(x)\le bx$. Put
 $P=bqR(m+L)$ and $J=1+\lfloor\log_2 m\rfloor$. The distance
 levels proof uses $J$ in place of $\log n$. Choose
 $$
- a=\max\{m,(P/J^{5/4})^{4/7}\}.
+ a=\max\{m,(P/J^3)^{3/5}\}.
 $$
 Since $P\ge m^2$, the maximum is within an absolute constant
 factor of its second argument. We obtain
 $$
  \operatorname{rt}=
- O\left(n^2\left(s+d+1+gJ+P^{3/7}J^{5/7}\right)\right).    \tag{1}
+ O\left(n^2\left(s+d+1+gJ+P^{2/5}J^{9/5}\right)\right).    \tag{1}
 $$
 For $b,q=O(1)$ and $L=O(n)$ this gives the stated exponent.
 It gives a uniform subcubic estimate under
 $$
  s+d=o(n),\qquad g=o(n/\log n),\qquad
- bq(m+L)=o(n^{4/3}/(\log n)^{5/3}).
+ bq(m+L)=o(n^{3/2}/(\log n)^{9/2}).
 $$
 
 For instance suppose $B$ is strongly connected, the part sizes
@@ -76,11 +76,11 @@ defects can be linear.
 
 One can use the first estimate directly. Suppose $s+d=o(n)$,
 $g=o(n/\log n)$, $q=O(1)$ and $L=O(n)$. For example take
-$a=n^{7/6}$. Then it suffices that every set of
-$O(n^{5/6})$ labels account for $o(n)$ points of $K$.
-More generally if $q(m+L)=o(n^{4/3}/(\log n)^{5/3})$ choose
+$a=n^{4/3}$. Then it suffices that every set of
+$O(n^{2/3})$ labels account for $o(n)$ points of $K$.
+More generally if $q(m+L)=o(n^{3/2}/(\log n)^{9/2})$ choose
 $a$ of strictly larger order than $q(m+L)$ and strictly
-smaller order than $n^{4/3}/(\log n)^{5/3}$. It now suffices
+smaller order than $n^{3/2}/(\log n)^{9/2}$. It now suffices
 that every collection of $o(n)$ labels account for $o(n)$
 points. Neither condition imposes a fixed maximum fibre size.
 

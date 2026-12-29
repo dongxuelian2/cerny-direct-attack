@@ -1,7 +1,7 @@
 ---
 id: T-PART-CONFLICTS
 status: proved
-statement: "In a synchronizing n-state DFA let rooted B permute m≥2 parts transitively, let a nonempty B-closed set omit s states and have a fibre collapsible in g≥1 letters of B. Use the domains and incompatibility of L-PART-CONFLICTS with T=g+n−1, suffix length ℓ and L≥ℓ+2T. On the remaining large domains join labels admitting incompatible choices. If this graph has tree-depth d with ℓ+(d+1)T≤L then rt=O(m(s²+n+mg log m)+m²(n+L)^(3/4)(log m)^(5/4)). With s=o(n), g=o(n/log n), ℓ=o(n^(4/3)/(log n)^(5/3)) and rt≥εn³, for some c_ε>0 the graph at L=⌊c_ε n^(4/3)/(log n)^(5/3)⌋ has an induced subgraph requiring Ω_ε(n^(1/3)/(log n)^(8/3)) vertices in every balanced separator."
+statement: "In a synchronizing n-state DFA let rooted B permute m≥2 parts transitively, let a nonempty B-closed set omit s states and have a fibre collapsible in g≥1 letters of B. Use the domains and incompatibility of L-PART-CONFLICTS with T=g+n−1, suffix length ℓ and L≥ℓ+2T. On the remaining large domains join labels admitting incompatible choices. If this graph has tree-depth d with ℓ+(d+1)T≤L then rt=O(m(s²+n+mg log m)+m²(n+L)^(2/3)(log m)³). With s=o(n), g=o(n/log n), ℓ=o(n^(3/2)/(log n)^(9/2)) and rt≥εn³, for some c_ε>0 the graph at L=⌊c_ε n^(3/2)/(log n)^(9/2)⌋ has an induced subgraph requiring Ω_ε(n^(1/2)/(log n)^(11/2)) vertices in every balanced separator."
 requires: [D-DELETION-KERNELS, L-PART-IMPLICATIONS, L-PART-CONFLICTS, T-LOCAL-RETURNS]
 ---
 
@@ -53,7 +53,7 @@ gives a section of cost $L$. The
 $$
  \operatorname{rt}
  =O\!\left(m(s^2+n+mg\log m)
-       +m^2(n+L)^{3/4}(\log m)^{5/4}\right).
+       +m^2(n+L)^{2/3}(\log m)^3\right).
 $$
 The global selection is used only to rule out an invariant
 graph on pairs of labels. A different short word may realize
@@ -61,7 +61,7 @@ each pair. No step adds the costs of different branches.
 
 For $s=0$, bounded $g$, $\ell=O(n)$ and bounded tree-depth
 at $L=O(n)$ meeting the budget inequality, this gives
-$O(n^{11/4}(\log n)^{5/4})$ independently of the domain
+$O(n^{8/3}(\log n)^3)$ independently of the domain
 sizes. The [block construction](ex-part-conflicts.md) has
 linearly many large domains and fails the small mean loss
 hypothesis of the [coverage theorem](thm-part-coverage.md).
@@ -79,11 +79,11 @@ many vertices.
 
 Take a sequence with fixed $\varepsilon>0$ and
 $\operatorname{rt}\ge\varepsilon n^3$. Suppose $s=o(n)$,
-$g=o(n/\log n)$ and $\ell=o(n^{4/3}/(\log n)^{5/3})$.
+$g=o(n/\log n)$ and $\ell=o(n^{3/2}/(\log n)^{9/2})$.
 Choose
 $$
  L=\left\lfloor c_\varepsilon
-        n^{4/3}/(\log n)^{5/3}\right\rfloor
+        n^{3/2}/(\log n)^{9/2}\right\rfloor
 $$
 with $c_\varepsilon>0$ sufficiently small. The first term
 of the bound would be $o(n^3)$ and the second less than
@@ -91,7 +91,7 @@ $\varepsilon n^3/2$ including its absolute constant.
 Eventually $L\ge\ell+2T$ and therefore
 $$
  d>(L-\ell)/T-1
-    =\Omega_\varepsilon(n^{1/3}/(\log n)^{5/3}).
+    =\Omega_\varepsilon(n^{1/2}/(\log n)^{9/2}).
 $$
 The separator estimate gives the asserted induced subgraph.
 This conclusion holds for every allowed suffix and sequence

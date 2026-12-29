@@ -45,14 +45,14 @@ and alphabet minimality at cubic scale.
 * **Short returns.** A word of length $O(n)$ with a transitive
   permutation action by bounded-length words on its image or its
   kernel classes gives [uniform reset time](thm-local-returns.md)
-  $O(n^{11/4}(\log n)^{5/4})$. In particular this holds for a
+  $O(n^{8/3}(\log n)^3)$. In particular this holds for a
   [rooted subalphabet](cor-rooted-returns.md) whose letters all have
   its minimum rank, with no restriction on that rank.
 * **Two points per part.** For a rooted $B$ with complete multipartite
   kernel graph and parts of size at most two, the
   [pairwise choice theorem](thm-rooted-double.md) and
   [local comparison](thm-local-returns.md) give
-  $O(n^{11/4}(\log n)^{5/4})$ with no length assumption on a
+  $O(n^{8/3}(\log n)^3)$ with no length assumption on a
   minimum word. If only the parts inside its sink have size at
   most two, $s=o(n)$ states outside the sink still permit
   subcubic reset.
@@ -64,7 +64,7 @@ and alphabet minimality at cubic scale.
   number of sink points missed by their combined images of
   the sink and $s$ states lie outside, the
   [coverage bound](thm-part-coverage.md) is
-  $O(n^2(s+d+g\log n)+n^{20/7}(\log n)^{5/7})$.
+  $O(n^2(s+d+g\log n)+n^{14/5}(\log n)^{9/5})$.
   A version for unbounded sizes uses the largest fibres.
 * **Conflicting representatives.** After a short suffix,
   [eliminate binary choices](lem-part-conflicts.md). On the
@@ -83,7 +83,7 @@ and alphabet minimality at cubic scale.
   criterion for deletion actions whose strong components on pairs
   have small intersections. These tests allow unbounded defects.
 * **Transitive permutation letters.** The [uniform bound](thm-local-returns.md)
-  is $O(n^{11/4}(\log n)^{5/4})$. For directed state diameter
+  is $O(n^{8/3}(\log n)^3)$. For directed state diameter
   $h$ in the permutation letters, the [diameter bound](thm-transitive-subcubic.md)
   is $O(n^2h^{5/6}(\log n)^{1/3})$. All singular letters are allowed.
   [One large orbit](thm-orbit-residual.md) omitting $r$ states gives
@@ -230,7 +230,8 @@ and alphabet minimality at cubic scale.
 9. [Link intersecting cycles](lem-local-transports.md) and
    average across [short threshold intervals](lem-local-bands.md).
    The number of transported targets may vary with the starting
-   point. Applying the estimate at [every neighbourhood size](lem-local-rate.md)
+   point. Choose it also by [the multiplicity of the distance](lem-scaled-bands.md).
+   Applying the estimate at [every neighbourhood size](lem-local-rate.md)
    improves [both return bounds](thm-local-returns.md) at large
    diameter. [The checks](calc-local-transports.md) use unequal
    cycle lengths, level multiplicities and interval counts.
@@ -308,7 +309,7 @@ deletion constraints. Under cubic delay each rooted subalphabet
 must lose $\Omega_\varepsilon(n/\log n)$ states at minimum rank,
 or $\Omega_\varepsilon(n)$ for a multipartite kernel graph.
 In the latter case each minimum word must have length
-$\Omega_\varepsilon(n^{4/3}/(\log n)^{5/3})$, and if the sink
+$\Omega_\varepsilon(n^{3/2}/(\log n)^{9/2})$, and if the sink
 omits $o(n)$ states then some part contains at least three
 sink points.
 If all sink fibres have bounded size and one collapses in

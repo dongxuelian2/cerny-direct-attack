@@ -64,6 +64,6 @@ in the presence of different minimum kernels.
 For [parts of size at most two](thm-rooted-double.md), short words
 realizing representatives in pairs suffice even when $L$ is quadratic.
 The [local estimate](thm-local-returns.md) strengthens the necessary
-lower bounds here to $\Omega_\varepsilon(n^{1/4}/(\log n)^{5/4})$
-on $L+d+1$ and $\Omega_\varepsilon(n^{4/3}/(\log n)^{5/3})$
+lower bounds here to $\Omega_\varepsilon(n^{1/3}/(\log n)^3)$
+on $L+d+1$ and $\Omega_\varepsilon(n^{3/2}/(\log n)^{9/2})$
 on $L$ in the multipartite case.

@@ -1,7 +1,7 @@
 ---
 id: L-PART-LEVELS
 status: proved
-statement: "In a synchronizing n-state DFA let B permute m≥2 parts transitively. Let a B-closed set K reachable under B from every state omit s states, and some B-word through g≥1 collapse a whole nonempty fibre of K. On the parts take a symmetric array H with H(ib,jb)≥H(i,j)−1 for b∈B. If all but Z unordered state pairs have full merging distance within a≥m of some entry of H, then rt=O(m(s²+n+mg log m+Z)+m² a^(3/4)(log m)^(5/4))."
+statement: "In a synchronizing n-state DFA let B permute m≥2 parts transitively. Let a B-closed set K reachable under B from every state omit s states, and some B-word through g≥1 collapse a whole nonempty fibre of K. On the parts take a symmetric array H with H(ib,jb)≥H(i,j)−1 for b∈B. If all but Z unordered state pairs have full merging distance within a≥m of some entry of H, then rt=O(m(s²+n+mg log m+Z)+m² min(a^(2/3)(log m)³,a^(3/4)(log m)^(5/4)))."
 requires: [D-DELETION-KERNELS, L-LOCAL-RATE, L-PERMUTATION-SWEEP, L-PERMUTATION-EXTENSION]
 ---
 
@@ -43,7 +43,7 @@ apart, and their number $k$ is at least $cD/a$ for an absolute
 $c>0$, since $a\ge m$. Put
 $$
  p=m/k=O(ma/D),\quad J=1+\lfloor\log_2 m\rfloor,\quad
- F=p^3J^4+p^2J^6 .
+ F=\min(p^2J^8,p^3J^4+p^2J^6) .
 $$
 By the local rate lemma, for every real row on the labels some
 $B$-word through $m$ has squared displacement per letter at
@@ -87,8 +87,11 @@ $$
 
 ## Combining the estimates
 
-The excess above a sufficiently large absolute constant times
-$E$ is bounded by both $O(mD)$ and
+The positive excess over a sufficiently large absolute multiple
+of $E$ is bounded by $O(mD)$ and by $O(m^4a^2J^9/D^2)$ using
+$F\le p^2J^8$. Two copies of the first bound and one of the
+second give $O(m^2 a^{2/3}J^3)$ on taking a cube root.
+Using the other bound for $F$, the same excess is at most
 $$
  O\left(\frac{m^5a^3J^5}{D^3}+\frac{m^4a^2J^7}{D^2}\right).
 $$
