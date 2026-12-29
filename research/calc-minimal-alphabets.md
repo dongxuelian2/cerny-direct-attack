@@ -32,6 +32,11 @@ alphabet size $k$. Subsequent columns are zero.
 | 4 | 19 | 64 | 11424 | 21024 | 492 | 0 |
 | 5 | 47 | 625 | 2273880 | 34076880 | 10369925 | 60980 |
 
+The [second exhaustive search](calc-six-minimal-alphabet.md)
+uses graph dimensions and a different branching rule to reproduce
+the maximum-size counts at orders four and five and to count
+every alphabet of size at least six on six states.
+
 For the subclass with $k=n-1$ and all deletion graphs complete
 multipartite the same run reports counts by number $p$ of permutation
 letters, first unrestricted and then strongly connected.
@@ -138,6 +143,9 @@ the control checks all full pair distances, strong connectivity,
 two fixed points per deletion, letter defects and the topological
 order at each unmarked anchor. Reverse searches at every anchor
 check the fixed-endpoint merger bound in at least one direction for
-every cross-block pair. The last line reports that all eight groups
+every cross-block pair. For the [rank-four family](ex-deletion-rank-four.md)
+at orders five through twelve the checks include all deletion ranks
+and graphs, strong connectivity, a shortest word and the exact
+threshold. The last line reports that all nine groups
 of controls passed. These finite comparisons accompany
 the proofs on the [topic map](main-deletion.md).

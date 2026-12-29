@@ -15,8 +15,9 @@ and alphabet minimality at cubic scale.
 
 * **Alphabet size.** For $n\ge3$,
   [the general bound](thm-minimal-strict.md) is $n\le M(n)\le2n-3$.
-  [Exhaustion](calc-minimal-alphabets.md) gives $1,3,4,5$ at orders
-  $2,3,4,5$. With [transitive permutation letters](thm-transitive-alphabet.md)
+  [Full counts](calc-minimal-alphabets.md) and the
+  [six-state search](calc-six-minimal-alphabet.md) give $1,3,4,5,6$
+  at orders $2$ through $6$. With [transitive permutation letters](thm-transitive-alphabet.md)
   the upper bound is $n$ except possibly for a binary translation
   basis, where it is $n-1+\log_2 n$.
 * **Partition actions.** If all deletion graphs are complete multipartite,
@@ -52,7 +53,9 @@ and alphabet minimality at cubic scale.
    [ordered witnesses](thm-deletion-forest.md) and
    [the equality case](thm-deletion-rigidity.md) for partition actions,
    or [transitive actions on minimum cliques](lem-rooted-cliques.md)
-   for the [dimension count](thm-minimal-alphabet.md). A
+   for the [dimension count](thm-minimal-alphabet.md). The
+   [graph span](lem-deletion-graph-span.md) counts pair components
+   and tests partial alphabets during the six-state search. A
    [tree argument](thm-minimal-strict.md) excludes its last equality.
    For a [transitive permutation subalphabet](thm-transitive-alphabet.md)
    compare the numbers of letters and irreducible summands. In the
@@ -82,7 +85,10 @@ colouring even in a strongly connected deletion.
 [One exceptional graph](ex-deletion-one-exception.md) suffices to
 remove the permutation lower bound at equality. The
 [rank-two chain](thm-rank-two-anchor.md) has $n-1$ indispensable letters
-including one of rank two. [Transient padding](fail-deletion-partitions.md)
+including one of rank two. Even a
+[chain of deletion graphs](ex-deletion-rank-four.md) allows $n$
+indispensable letters all of ranks three and four.
+[Transient padding](fail-deletion-partitions.md)
 can account for every letter lost in the sink reduction. The
 [Higgins lift](thm-deletion-lift.md) retains the general problem at half
 rank. The [Černý family](fail-deletion-partitions.md) has a full sequence
@@ -91,7 +97,7 @@ of distinct pair distances and a quadratic reset.
 ## Next Steps
 
 Determine whether $M(n)>n$ is possible. A first such example must be
-strongly connected, have at least two letters in every rooted
+of order at least seven, be strongly connected, have at least two letters in every rooted
 subalphabet and have no rank-two letter. With transitive permutation
 letters only a binary basis in dimension at least four remains.
 For reset time, the first

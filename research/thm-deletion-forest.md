@@ -22,7 +22,9 @@ Suppose $b\ne a$ and $e_a\in E(G_b)$. Its first step by $a$ preserves
 an edge of $G_b$, so $d_b\le d_a-1$. This strict comparison deals also
 with ties. The $e_a$ are all distinct. In particular
 $|\Sigma|\le\binom n2$, sharpened by the
-[linear bound](thm-minimal-alphabet.md).
+[linear bound](thm-minimal-alphabet.md). Restricting the same
+triangular test to missing labels gives a
+[dimension bound for preserved graphs](lem-deletion-graph-span.md).
 
 ## The partition action
 

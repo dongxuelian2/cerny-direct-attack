@@ -357,6 +357,29 @@ def family(A):
     return max(mu.values())
 
 
+def rank_four_control(n):
+    # Coordinates p, q, x_0, ..., x_{n-3}.
+    a = (1, 0) + (2,)*(n-2)
+    b = (0, 2) + (1,)*(n-2)
+    C = tuple((0, 1) + tuple((j+1 if j < n-1 else 1) if i == j else 2
+                              for j in range(2, n)) for i in range(2, n))
+    rows = (a, b) + C
+    assert len(set(rows)) == n and {len(set(w)) for w in rows} == {3, 4}
+    assert family(rows) <= 2*n-1 and distance(n, rows) == 2*n-1
+    image = set(range(n))
+    for w in (a,) + C + (b, a) + C:
+        image = {w[x] for x in image}
+    assert image == {1}
+    graph = {(0, 1)}
+    for j in [1, 0, *range(2, n)]:
+        if j == 0:
+            graph.update((0, t) for t in range(2, n))
+        elif j >= 2:
+            graph.add((1, j))
+        r, _, _, G, _, _ = data(n, remove(rows, j))
+        assert r == (2 if j < 2 else 3) and G == graph
+
+
 def controls():
     example = tuple(tuple(map(int, s)) for s in ("2103", "2310", "0101"))
     assert check_one(4, example, {})
@@ -403,7 +426,9 @@ def controls():
         assert D <= (2*p-1)*comb(k, 2)+k*comb(p, 2)
     for k, b in ((24, 6), (33, 8)):
         directed_control(k, b)
-    print("Graph, lift, chain, star, cycle, block, translation and directed controls passed.")
+    for n in range(5, 13):
+        rank_four_control(n)
+    print("Graph, lift, chain, star, cycle, block, translation, directed and rank-four controls passed.")
 
 
 if __name__ == "__main__":
