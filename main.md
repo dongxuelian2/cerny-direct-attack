@@ -18,7 +18,8 @@ The [Černý conjecture](research/conj-cerny.md) asks for $\operatorname{rt}\le(
 |---|---|---|
 | Improve the cubic coefficient | [Stable images and mixing](research/main-reset.md) → [kernel averaging](research/main-kernel.md) | Compare two time budgets after controlling the degrees of word images. |
 | Prove a subcubic bound | [Merge graphs](research/main-subcubic.md) | Force [early positive density](research/goal-fast-onset.md) or supply many cheap edges. |
-| Restrict to indispensable letters | [Deletion kernel graphs](research/main-deletion.md) | [Linear alphabet size](research/thm-minimal-alphabet.md) and [subcubic reset from point stabilizers](research/thm-pair-stabilizers.md) use separate arguments. |
+| Restrict to indispensable letters | [Deletion kernel graphs](research/main-deletion.md) | [Linear alphabet size](research/thm-minimal-strict.md) and [subcubic reset from point stabilizers](research/thm-pair-stabilizers.md) use separate arguments. |
+| Use transitive permutation letters | [Distance bands and displacement](research/thm-transitive-subcubic.md) | Uniform $O(n^{17/6}(\log n)^{1/3})$ with arbitrary singular letters. |
 | Compare all state diameters | [Finite rank loss](research/thm-finite-rank-loss.md) and [the cubic slope](research/thm-cubic-slope.md) | Test the [quadratic rank gap](research/thm-quadratic-rank-gap.md) and [separation of densities](research/cor-separated-densities.md). |
 | Treat a target with three outputs | [Separating signatures](research/lem-separate-signature.md) → [residues](research/thm-three-residues.md) | Keep the same first image while changing one label. |
 | Resume the current obstruction | [Pair orbits](research/main-pair-orbits.md) and [rank ratios](research/main-rank-ratios.md) | Compare [fibre capacity](research/thm-output-capacity.md) with the [cost of residues](research/thm-residue-selection.md). |

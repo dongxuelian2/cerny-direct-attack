@@ -8,11 +8,17 @@ Find reset and policy bounds using letters that are actual permutations, transpo
 
 ## Current Result
 
+For all synchronizing DFAs whose permutation letters act transitively,
+[T-TRANSITIVE-SUBCUBIC](thm-transitive-subcubic.md) gives
+$O(n^{17/6}(\log n)^{1/3})$ with arbitrary singular ranks. With
+directed state diameter $h$ in those letters it gives
+$O(n^2 h^{5/6}(\log n)^{1/3})$.
+
 For strongly connected synchronizing DFAs with one permutation of $c$ cycles and at least one unitary letter, [T-UNITARY-POLICY](thm-unitary-policy.md) proves that every nonempty subset is reachable and both optimal and worst shortest-extension costs equal its exact reaching distance. [T-POSITIVE-POLYNOMIAL](thm-positive-polynomial.md) gives $\operatorname{rt}\le1+(n-2)(n-c+1)$. A separate square theorem [T-TRANSPOSITIONS](thm-transpositions.md) assumes original edge transpositions of a connected graph and any singular letter.
 
 ## Proof Routes
 
-- **Transitive permutation letters with arbitrary singular letters.** The [partition bound](thm-permutation-partitions.md) gives subcubic reset when a permutation word of length $b$ has $k$ cycles and $bk^3(\log n)^2=o(n)$. The [cut bound](thm-permutation-cuts.md) gives $O_{b,k}(n^2\log^3 n)$ for fixed $b,k$. Separately, [minimality](thm-transitive-alphabet.md) bounds the alphabet size by $n$.
+- **Transitive permutation letters.** Compare [two transports](lem-permutation-bands.md), [select intervals](lem-row-intervals.md) and use [integer extension](lem-permutation-extension.md) for the uniform result. A word of length $b$ with $k$ cycles also gives the [partition bound](thm-permutation-partitions.md) and the [cut bound](thm-permutation-cuts.md) of $O_{b,k}(n^2\log^3 n)$ for fixed $b,k$. Separately, [minimality](thm-transitive-alphabet.md) bounds the alphabet size by $n$.
 - **One permutation.** [Policy equality](thm-unitary-policy.md) and [positive polynomials](thm-positive-polynomial.md) use different arguments. [T-BINARY-UNIT](thm-binary-unit.md) classifies the larger strongly connected binary class with one unit letter, including a nonpermutation companion.
 - **Several permutations.** [Ordered-pair transport](thm-permutation-unit.md) computes local extension. [T-AVERAGING-COST](thm-averaging-cost.md) gives the exact minimum expected length $(n^2-1)/6$ of a uniformizing law for adjacent transpositions.
 - **Virtual data.** [T-VIRTUAL-COMPLETIONS](thm-virtual-completions.md) says all nearest completions of a synchronizing alphabet generate $S_n$. Test original realizability separately.

@@ -36,13 +36,16 @@ and alphabet minimality at cubic scale.
   The [two-partition theorem](thm-pair-incidence.md) is an independent
   criterion for deletion actions whose strong components on pairs
   have small intersections. These tests allow unbounded defects.
-* **Transitive permutation letters.** For any permutation word of
-  length $b\ge1$ with $k$ cycles, the
+* **Transitive permutation letters.** For directed state diameter
+  $h$ in the permutation letters, the [uniform bound](thm-transitive-subcubic.md)
+  is $O(n^2h^{5/6}(\log n)^{1/3})$, hence
+  $O(n^{17/6}(\log n)^{1/3})$. All singular letters are allowed.
+  For any permutation word of length $b\ge1$ with $k$ cycles, the
   [partition bound](thm-permutation-partitions.md) is
   $O((bn^2+\sqrt b\,k^{3/2}n^{5/2})\log n)$. Thus
-  $bk^3(\log n)^2=o(n)$ suffices for subcubic reset. The
+  a short word with few cycles improves the estimate. The
   [cut bound](thm-permutation-cuts.md) gives $O_{b,k}(n^2\log^3 n)$
-  for fixed $b,k$. Both allow arbitrary singular letters.
+  for fixed $b,k$.
 * **Cubic obstruction.** For $\operatorname{rt}\ge\varepsilon n^3$
   the [common clique theorem](thm-deletion-obstruction.md) forces
   $\Omega_\varepsilon(n^2)$ pairs of distinct merging lengths with
@@ -91,15 +94,17 @@ and alphabet minimality at cubic scale.
    [local overlap lemma](lem-pair-overlap.md) and the distance layers
    for the
    [simultaneous necessary conditions](thm-deletion-obstruction.md).
-4. With transitive permutation letters the
-   [integer extension test](lem-permutation-extension.md)
-   turns displacement of real rows into a reset. For many parts
-   use [paths between levels](lem-permutation-displacement.md)
-   and [one projection](thm-permutation-partitions.md). For few
-   parts use [repeated crossings](lem-permutation-cuts.md) and
-   [short word lists](thm-permutation-cuts.md). The
-   [integer checks](calc-permutation-cuts.md) recover actual
-   words from the matrix computations.
+4. For transitive permutation letters, [two transports](lem-permutation-bands.md)
+   of each distance level and [interval selection](lem-row-intervals.md)
+   approximate a slowly moving row by a row with few values.
+   A [short path across a gap](thm-transitive-subcubic.md) then forces
+   displacement per letter. The [integer extension test](lem-permutation-extension.md)
+   turns this into a reset. The [finite controls](calc-permutation-bands.md)
+   include inverses with no short word. Separately, [paths between levels](lem-permutation-displacement.md)
+   give a bound from [one projection](thm-permutation-partitions.md).
+   For few parts use [repeated crossings](lem-permutation-cuts.md)
+   and [short word lists](thm-permutation-cuts.md). The
+   [integer checks](calc-permutation-cuts.md) recover actual words.
 
 ## Obstructions
 
@@ -130,8 +135,7 @@ some letter of rank at least four and have intransitive permutation
 letters. For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous
-deletion constraints. In the transitive permutation class, a
-specific remaining case has small [displacement](lem-permutation-extension.md)
-at every subquadratic budget and many components of the point
-stabilizers. The [draft](../drafts/pr-44.md)
-specifies the parameters and the tests that survive padding.
+deletion constraints. The permutation letters must be intransitive
+in any sequence with cubic delay. In a large orbit, only pairs
+internal to that orbit admit both transports. The [draft](../drafts/pr-44.md)
+records where the missing levels and the lost transitivity enter.
