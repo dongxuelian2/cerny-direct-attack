@@ -8,7 +8,7 @@ When can a reset bound on a quotient be lifted to the original automaton? Track 
 
 ## Current Result
 
-For a proper congruence class of size $h\ge2$ in a strongly connected synchronizing DFA, [T-SHORT-CLASS-RETURNS](thm-short-class-returns.md) gives synchronizing first returns of length at most $n-h+1$. [T-MINIMAL-ALPHABET](thm-minimal-alphabet.md) reduces their number from $h^2$ to at most $2h-2$. [T-SHARP-CUTOFF](thm-sharp-cutoff.md) gives sharpness of the length cutoff at $h=2$. [L-MINIMAL-COUNTEREXAMPLE](lem-minimal-counterexample.md) collects consequences for a state-minimal counterexample. A nontrivial congruence requires $n\ge23$, minimum class size at least $\max(7,\lceil(3+\sqrt{4n-3})/2\rceil)$ and, for $m$ uniform classes, size at least $6m$.
+For a proper congruence class of size $h\ge2$ in a strongly connected synchronizing DFA, [T-SHORT-CLASS-RETURNS](thm-short-class-returns.md) gives synchronizing first returns of length at most $n-h+1$. [T-MINIMAL-STRICT](thm-minimal-strict.md) and [the two-state case](thm-minimal-alphabet.md) reduce their number from $h^2$ to at most $2h-3$. [T-SHARP-CUTOFF](thm-sharp-cutoff.md) gives sharpness of the length cutoff at $h=2$. [L-MINIMAL-COUNTEREXAMPLE](lem-minimal-counterexample.md) collects consequences for a state-minimal counterexample. A nontrivial congruence requires $n\ge23$, minimum class size at least $\max(7,\lceil(3+\sqrt{4n-3})/2\rceil)$ and, for $m$ uniform classes, size at least $6m$.
 
 ## Proof Routes
 

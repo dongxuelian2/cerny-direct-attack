@@ -14,7 +14,7 @@ and alphabet minimality at cubic scale.
 ## Current Result
 
 * **Alphabet size.** For $n\ge3$,
-  [the general bound](thm-minimal-alphabet.md) is $n\le M(n)\le2n-2$.
+  [the general bound](thm-minimal-strict.md) is $n\le M(n)\le2n-3$.
   [Exhaustion](calc-minimal-alphabets.md) gives $1,3,4,5$ at orders
   $2,3,4,5$. With [transitive permutation letters](thm-transitive-alphabet.md)
   the upper bound is $n$ except possibly for a binary translation
@@ -52,7 +52,8 @@ and alphabet minimality at cubic scale.
    [ordered witnesses](thm-deletion-forest.md) and
    [the equality case](thm-deletion-rigidity.md) for partition actions,
    or [transitive actions on minimum cliques](lem-rooted-cliques.md)
-   for the general [linear bound](thm-minimal-alphabet.md).
+   for the [dimension count](thm-minimal-alphabet.md). A
+   [tree argument](thm-minimal-strict.md) excludes its last equality.
    For a [transitive permutation subalphabet](thm-transitive-alphabet.md)
    compare the numbers of letters and irreducible summands. In the
    exception use [binary directions](thm-translation-directions.md)

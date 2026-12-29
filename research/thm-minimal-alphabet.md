@@ -76,7 +76,9 @@ Choose one target in the sink of the full alphabet and one outgoing
 arc decreasing distance to it at each other state. Their labels form
 a rooted $B$ with $|B|\le n-1$. The resulting estimate
 $|\Sigma|\le n+h-2\le2n-2$ also holds for $B=\Sigma$.
-In particular the growth is linear.
+In particular the growth is linear. The
+[tree argument](thm-minimal-strict.md) further excludes $2n-2$ at
+every order $n\ge3$.
 
 For $n\ge3$ take the transpositions $(0\,i)$, $1\le i<n$, and the map
 $1\mapsto0$ fixing every other state. The transpositions generate the
@@ -113,5 +115,7 @@ synchronizing DFA, the
 [short first-return theorem](thm-short-class-returns.md) supplies a
 synchronizing alphabet of actual first returns, each of length at most
 $n-s+1$. Restricting this alphabet to minimality cuts the required
-number of distinct return transformations to at most $2s-2$.
+number of distinct return transformations to at most $2s-2$ here.
+The [strict bound](thm-minimal-strict.md) gives $2s-3$ for $s\ge3$,
+and for $s=2$ a single return suffices.
 The original word costs are unchanged.
