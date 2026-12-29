@@ -8,6 +8,8 @@ A node's four-line interface records its ID, status, statement and direct prereq
 
 For the latest work in review, start with the [research handoff](HANDOFF.md)
 and the [state space formulation](drafts/pr-43.md).
+The [inverse image count](drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector)
+gives uniform $o(n^3)$ when every letter has rank at least $n-2$.
 Its [cycle prediction argument](drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 gives a subcubic bound when every letter has rank at least $n-1$.
 The [finite proof](drafts/pr-43.md#10-a-rate-from-finite-rank-intervals)

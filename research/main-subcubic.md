@@ -8,7 +8,13 @@ Prove $R_n=o(n^3)$ without restricting the alphabet. By [sink reduction](def-res
 
 ## Current Result
 
-Pending review, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
+Pending review, [Theorem 11 of PR 43](../drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector)
+proves uniform $o(n^3)$ when all letters have rank at least
+$n-2$. Counting short inverse sets forces two of them to
+coincide after one inverse letter. Their difference lies
+on the missing states of that letter.
+
+Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
 diameter. It predicts the cyclic part of a reading and uses
