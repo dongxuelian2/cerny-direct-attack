@@ -12,6 +12,7 @@ For a proper congruence class of size $h\ge2$ in a strongly connected synchroniz
 
 ## Proof Routes
 
+- **Returns through a word.** For $I=Qw$ use all $(vw)|_I$ with $|v|\le n-|I|+1$. [The invariant subspaces](thm-kernel-returns.md) retain minimum rank, maximum cliques and stability. Short transitive permutations on $I$ or on the kernel classes of $w$ give [reset estimates](thm-transitive-returns.md).
 - **Returns.** [Charge the short returns](lem-short-return-lift.md) to get [the growing class floor](lem-growing-class-floor.md). With strongly connected bijective transport [T-RETURN-MONOID](thm-return-monoid.md) generates the full return monoid through $2m-1$. [Generators](lem-first-return-generators.md) and [confined components](lem-confined-monoids.md) distinguish the scopes.
 - **Rank and profile.** [Truncate the lift](lem-truncated-lift.md) → [charge a local word](lem-local-profile.md) → [uniform restriction rank at most $2m+1$](thm-uniform-rank.md) or [rank at most three on any class](thm-rank-three-lift.md). Check the quotient square hypothesis. [T-MINIMUM-CLASS](thm-minimum-class.md) gives a sharper first drop in a minimum class.
 - **Terminal pairs.** [Wedges](lem-terminal-wedge.md) → [kernel dimensions](lem-kernel-wedges.md) → [profile savings](lem-profile-savings.md) → [exclusion at 22 states](thm-no-congruence-twenty-two.md). See [L-WEDGE-AUDIT](lem-wedge-audit.md) and [L-PROFILE-AUDIT](lem-profile-audit.md) for quantifiers.

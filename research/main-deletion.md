@@ -38,6 +38,12 @@ and alphabet minimality at cubic scale.
   singular. Thus $r=o(n/\log n)$ suffices. For
   [complete multipartite $G(B)$](thm-rooted-parts.md), $r=o(n)$
   suffices. Both statements apply to individual deletions.
+* **Short returns.** A word of length $O(n)$ with a transitive
+  permutation action by bounded-length words on its image or its
+  kernel classes gives [uniform reset time](thm-transitive-returns.md)
+  $O(n^{17/6}(\log n)^{1/3})$. In particular this holds for a
+  [rooted subalphabet](cor-rooted-returns.md) whose letters all have
+  its minimum rank, with no restriction on that rank.
 * **Reset time.** At each $p$ count strong components $c_p$ on the
   other states using letters fixing $p$. The
   [stabilizer bound](thm-pair-stabilizers.md) is
@@ -143,6 +149,14 @@ and alphabet minimality at cubic scale.
    use the [maximum merging length between parts](thm-rooted-parts.md)
    instead. The [finite checks](calc-rooted-cliques.md) compare both
    orientations of the transport and verify the energy calculation.
+7. [Restricting returns](thm-kernel-returns.md) to prefixes through
+   $n-\operatorname{rank}(w)+1$ preserves the minimum rank, stability
+   and all maximum cliques. In a [weighted action](thm-transitive-returns.md)
+   the gaps between merging costs are controlled by the price of one
+   return. For [a rooted restriction](cor-rooted-returns.md) use
+   the distance to the sink points from one minimum clique or the
+   permutation action on the kernel classes. The
+   [two lift checks](calc-kernel-returns.md) expand actual reset words.
 
 ## Obstructions
 
@@ -170,6 +184,10 @@ images. In the [two-copy family](ex-rooted-copies.md), all three
 letters are singular and indispensable. Deleting one leaves two
 minimum images and two minimum kernels. The full threshold is
 quadratic even with growing defects.
+The full range of that example admits short transitive returns.
+An [extra edge](fail-kernel-returns.md) outside every maximum
+clique can survive a linear increase of the prefix length even
+for a return word of defect one.
 
 ## Next Steps
 
@@ -184,6 +202,8 @@ quadratic interval of thin distance layers under the simultaneous
 deletion constraints. Under cubic delay each rooted subalphabet
 must lose $\Omega_\varepsilon(n/\log n)$ states at minimum rank,
 or $\Omega_\varepsilon(n)$ for a multipartite kernel graph.
+In the latter case each minimum word must have length
+$\Omega_\varepsilon(n^{5/4}/\sqrt{\log n})$.
 Every permutation orbit
 omits at least $\Omega_\varepsilon((n/\log n)^{1/3})$ states.
 The [draft](../drafts/pr-44.md) records the cost of handling these

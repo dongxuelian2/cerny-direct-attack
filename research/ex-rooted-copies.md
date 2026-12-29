@@ -78,3 +78,5 @@ For $d=\lfloor\sqrt m\rfloor$ every letter has growing defect and
 the [rooted theorem](thm-rooted-subcubic.md) applies. Here $s=2d$
 attains the upper bound on points outside the common set. At
 $d=m$ that set is empty. All three letters are singular throughout.
+The [return bound](cor-rooted-returns.md) applies at **all** $d$,
+since the two letters in $B$ have its minimum rank.

@@ -91,3 +91,7 @@ of parts. If the minimum rank is achieved within $o(n^2)$ letters,
 there must also be quadratically many exceptional pairs in the
 first test. The [moving-clique proof](thm-rooted-subcubic.md)
 handles multiple kernel partitions with a logarithmic loss.
+
+Independently of $Z$, [short returns](cor-rooted-returns.md)
+give a subcubic bound whenever $|w|=o(n^{5/4}/\sqrt{\log n})$.
+They use merging distances in a weighted automaton on the parts.
