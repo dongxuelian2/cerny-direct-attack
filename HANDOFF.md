@@ -8,9 +8,16 @@ Theorem 1 for the quantifiers and at (4) for the main estimate.
 A single family of disjoint sets observes every word.
 [Sections 5 and 6](drafts/pr-43.md#5-one-experiment-that-moves-small-sets)
 convert this to pairs of disjoint sets and a constraint on
-integral rows. A quantitative lower bound such as
-[(18)](drafts/pr-43.md#7-where-an-upper-bound-is-still-needed)
-for real rows would finish the argument. The general problem
+integral rows. [Theorem 6](drafts/pr-43.md#7-separating-two-sets-by-a-word-image)
+separates two sets that each collapse in linear time, allowing
+different collapsing words. Its application to
+[a quotient](drafts/pr-43.md#75-eliminating-the-observations-from-the-conclusion)
+gives a test without weights. On a linear length image two
+subquadratic word maps that agree outside any two fibres of
+a linear length map must agree everywhere on the image.
+Ruling this out, or proving
+[(24)](drafts/pr-43.md#8-where-an-upper-bound-is-still-needed)
+for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
 ## Resume here · 28 December 2026

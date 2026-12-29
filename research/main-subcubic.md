@@ -36,7 +36,11 @@ test using the smallest eigenvalues of the second moment of
 the displacement of a probability row. Under cubic delay
 [one short experiment](../drafts/pr-43.md#5-one-experiment-that-moves-small-sets)
 also produces linearly many disjoint pairs of small sets.
-It remains to force a quantitative imbalance on those pairs.
+[Separating two sets](../drafts/pr-43.md#7-separating-two-sets-by-a-word-image)
+gives a quantitative imbalance if they can each be collapsed
+in linear time. The [quotient argument](../drafts/pr-43.md#75-eliminating-the-observations-from-the-conclusion)
+then reduces the question to breaking an agreement property
+of two word maps. Its general impossibility remains open.
 
 Independently, in the [previous draft](../drafts/pr-42.md),
 [equal-length blocks](../drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
