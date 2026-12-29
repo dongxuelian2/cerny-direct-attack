@@ -129,6 +129,15 @@ prescribed window. This works on $Q$ itself. At fixed
 accuracy a bounded list of words also gives contraction
 in mean for every difference with equal records.
 
+[Corollary 54 of PR 43](../drafts/pr-43.md#32-predicting-a-second-output-after-seeing-the-first)
+gives a quadratic separation interval for the second
+outputs in a linear construction. Theorem 55 chooses
+a single random word and a linear set. For every pair
+of distinct inputs there, no bounded list based on the
+first output predicts the second with probability bounded
+away from zero. This allows any prescribed subcubic
+continuation after the random word.
+
 Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and

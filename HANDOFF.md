@@ -155,6 +155,18 @@ PR 41 with the full $e=o(n)$ error. Equation (136)
 contracts every difference with equal records. The
 same equality can fail after the first step.
 
+[Section 32](drafts/pr-43.md#32-predicting-a-second-output-after-seeing-the-first)
+counts the same orbit edges with the two inputs
+interchanged. In (137) the second outputs can all be
+chosen in a given large set before one common route to
+the desired first output. A linear construction thus
+gives a quadratic separation interval for the alternatives.
+For Theorem 55, use the full transformation in (46).
+Sample five images to choose the input set. After the
+terminal word is fixed, discard inputs of $Z$ with
+appreciable probability of a collision. Apply (137)
+to those left and compare the ordered pair laws.
+
 [Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
 compares the first and last omissions on linear images
 under cubic delay. A single compulsory pair on one such
@@ -222,7 +234,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(137)](drafts/pr-43.md#32-where-an-upper-bound-is-still-needed)
+[(142)](drafts/pr-43.md#33-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
