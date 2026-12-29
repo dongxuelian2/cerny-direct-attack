@@ -1,5 +1,18 @@
 # Subcubic reset time · Research handoff
 
+## Resume here · 29 December 2026
+
+The [state space draft](drafts/pr-projection.md) proposes an
+equivalence for the unrestricted subcubic problem. Start at
+Theorem 1 for the quantifiers and at (4) for the main estimate.
+A single family of disjoint sets observes every word.
+[Sections 5 and 6](drafts/pr-projection.md#5-one-experiment-that-moves-small-sets)
+convert this to pairs of disjoint sets and a constraint on
+integral rows. A quantitative lower bound such as
+[(18)](drafts/pr-projection.md#7-where-an-upper-bound-is-still-needed)
+for real rows would finish the argument. The general problem
+remains open. All new statements are pending review.
+
 ## Resume here · 28 December 2026
 
 The unrestricted $R_n=o(n^3)$ target remains open. The

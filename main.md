@@ -7,7 +7,9 @@ A node's four-line interface records its ID, status, statement and direct prereq
 ## Global reset time
 
 For the latest work in review, start with the [research handoff](HANDOFF.md)
-and [restarting a fixed image](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks).
+and the [state space formulation](drafts/pr-projection.md).
+The [fixed image argument](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
+is a separate counting route.
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies
 the reference cost estimate for the new rank comparison.
 The table below lists the baseline research nodes.

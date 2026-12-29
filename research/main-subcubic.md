@@ -31,8 +31,15 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
-Start with the [new draft](../drafts/pr-42.md).
-[Equal-length blocks](../drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
+The [state space draft](../drafts/pr-projection.md) gives a
+test using the smallest eigenvalues of the second moment of
+the displacement of a probability row. Under cubic delay
+[one short experiment](../drafts/pr-projection.md#5-one-experiment-that-moves-small-sets)
+also produces linearly many disjoint pairs of small sets.
+It remains to force a quantitative imbalance on those pairs.
+
+Independently, in the [previous draft](../drafts/pr-42.md),
+[equal-length blocks](../drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 give a counting problem without a long initial prefix. Restart
 the same set of $\lfloor n^{1-\eta}\rfloor$ inputs on each block
 and add all missing outputs that are both required and protected.
