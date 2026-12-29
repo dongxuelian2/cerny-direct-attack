@@ -25,6 +25,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 - **Capacity and residues.** [Thinning](thm-simultaneous-thinning.md) → [third-capacity bound](thm-third-capacity.md) → [output counts](thm-output-capacity.md). [Two budgets for residues](thm-residue-selection.md) → [improved exponent](thm-residue-windows.md) → [diameter bounds](thm-diameter-coefficients.md).
 - **Other methods.** [Disjoint inverse sets](main-inverse.md) give an equivalent avoidance target. [Cycle counts](main-cycles.md) give subcubic results for restricted alphabets.
 - **Deletion kernel graphs.** [Minimal alphabets](main-deletion.md) have linear size. Independently [two partitions of pairs](thm-pair-incidence.md) give subcubic reset for small overlaps and [point stabilizers](thm-pair-stabilizers.md) suffice when their mean component count is sublinear. The [common clique obstruction](thm-deletion-obstruction.md) allows arbitrary defects.
+- **Transitive permutation letters.** For a permutation word of length $b$ with $k$ cycles, [displacement](thm-permutation-partitions.md) suffices when $bk^3(\log n)^2=o(n)$. The [cut theorem](thm-permutation-cuts.md) gives $O_{b,k}(n^2\log^3 n)$ for fixed $b,k$, with arbitrary singular letters.
 
 ## Obstructions
 

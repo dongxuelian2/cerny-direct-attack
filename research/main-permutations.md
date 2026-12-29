@@ -12,6 +12,7 @@ For strongly connected synchronizing DFAs with one permutation of $c$ cycles and
 
 ## Proof Routes
 
+- **Transitive permutation letters with arbitrary singular letters.** The [partition bound](thm-permutation-partitions.md) gives subcubic reset when a permutation word of length $b$ has $k$ cycles and $bk^3(\log n)^2=o(n)$. The [cut bound](thm-permutation-cuts.md) gives $O_{b,k}(n^2\log^3 n)$ for fixed $b,k$. Separately, [minimality](thm-transitive-alphabet.md) bounds the alphabet size by $n$.
 - **One permutation.** [Policy equality](thm-unitary-policy.md) and [positive polynomials](thm-positive-polynomial.md) use different arguments. [T-BINARY-UNIT](thm-binary-unit.md) classifies the larger strongly connected binary class with one unit letter, including a nonpermutation companion.
 - **Several permutations.** [Ordered-pair transport](thm-permutation-unit.md) computes local extension. [T-AVERAGING-COST](thm-averaging-cost.md) gives the exact minimum expected length $(n^2-1)/6$ of a uniformizing law for adjacent transpositions.
 - **Virtual data.** [T-VIRTUAL-COMPLETIONS](thm-virtual-completions.md) says all nearest completions of a synchronizing alphabet generate $S_n$. Test original realizability separately.

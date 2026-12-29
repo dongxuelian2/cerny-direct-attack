@@ -34,6 +34,13 @@ and alphabet minimality at cubic scale.
   The [two-partition theorem](thm-pair-incidence.md) is an independent
   criterion for deletion actions whose strong components on pairs
   have small intersections. These tests allow unbounded defects.
+* **Transitive permutation letters.** For any permutation word of
+  length $b\ge1$ with $k$ cycles, the
+  [partition bound](thm-permutation-partitions.md) is
+  $O((bn^2+\sqrt b\,k^{3/2}n^{5/2})\log n)$. Thus
+  $bk^3(\log n)^2=o(n)$ suffices for subcubic reset. The
+  [cut bound](thm-permutation-cuts.md) gives $O_{b,k}(n^2\log^3 n)$
+  for fixed $b,k$. Both allow arbitrary singular letters.
 * **Cubic obstruction.** For $\operatorname{rt}\ge\varepsilon n^3$
   the [common clique theorem](thm-deletion-obstruction.md) forces
   $\Omega_\varepsilon(n^2)$ pairs of distinct merging lengths with
@@ -79,6 +86,15 @@ and alphabet minimality at cubic scale.
    [local overlap lemma](lem-pair-overlap.md) and the distance layers
    for the
    [simultaneous necessary conditions](thm-deletion-obstruction.md).
+4. With transitive permutation letters the
+   [integer extension test](lem-permutation-extension.md)
+   turns displacement of real rows into a reset. For many parts
+   use [paths between levels](lem-permutation-displacement.md)
+   and [one projection](thm-permutation-partitions.md). For few
+   parts use [repeated crossings](lem-permutation-cuts.md) and
+   [short word lists](thm-permutation-cuts.md). The
+   [integer checks](calc-permutation-cuts.md) recover actual
+   words from the matrix computations.
 
 ## Obstructions
 
@@ -95,6 +111,10 @@ can account for every letter lost in the sink reduction. The
 [Higgins lift](thm-deletion-lift.md) retains the general problem at half
 rank. The [Černý family](fail-deletion-partitions.md) has a full sequence
 of distinct pair distances and a quadratic reset.
+The [four-layer family](ex-deletion-four-layers.md) has no permutation
+word acting as a single cycle, a growing defect and a quadratic
+threshold. Its one-letter stabilizers have quadratically many
+components in total.
 
 ## Next Steps
 
@@ -104,5 +124,8 @@ letters in every rooted subalphabet, have no rank-two letter and
 have intransitive permutation letters. For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous
-deletion constraints. The [draft](../drafts/pr-44.md)
+deletion constraints. In the transitive permutation class, a
+specific remaining case has small [displacement](lem-permutation-extension.md)
+at every subquadratic budget and many components of the point
+stabilizers. The [draft](../drafts/pr-44.md)
 specifies the parameters and the tests that survive padding.
