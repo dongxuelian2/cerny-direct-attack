@@ -19,7 +19,11 @@ and alphabet minimality at cubic scale.
   [six-state search](calc-six-minimal-alphabet.md) give $1,3,4,5,6$
   at orders $2$ through $6$. With
   [transitive permutation letters](thm-transitive-alphabet.md)
-  the sharp maximum is $n$ for every $n\ge3$. For
+  the sharp maximum is $n$ for every $n\ge3$. The same maximum
+  holds for [permutations and semiconstants](thm-semiconstant-alphabet.md)
+  with any number of orbits. At that maximum
+  [the Černý bound holds](cor-semiconstant-square.md), including
+  after loss of strong connectivity. For
   [letter ranks at most three](thm-rank-three-alphabet.md),
   $|\Sigma|\le n$ and $\operatorname{rt}\le n+3$.
 * **Partition actions.** If all deletion graphs are complete multipartite,
@@ -89,6 +93,13 @@ and alphabet minimality at cubic scale.
    [period subgroups](lem-translation-periods.md) and
    [dimension descent](thm-binary-alphabet.md). The
    [small counts](calc-translation-alphabets.md) are independent checks.
+   For [semiconstants](lem-semiconstant-split.md), splitting into
+   units compares preimages and gives a [large fibre bound](cor-semiconstant-targets.md).
+   Compute the kernel graph from [reachable terminal components](lem-semiconstant-graph.md).
+   [Count permutation generators](thm-semiconstant-alphabet.md) on
+   the common block partition and [test cuts of trees](thm-semiconstant-equality.md)
+   at equality. The [four-state exceptions](calc-semiconstant-alphabets.md)
+   need no enumeration for the [square](cor-semiconstant-square.md).
 2. [Distance layers](thm-pair-return-cover.md) charge the cost of
    routing pairs within parts. [An incidence graph](thm-pair-incidence.md)
    bounds that cost across parts. Use either
@@ -165,8 +176,9 @@ quadratic even with growing defects.
 Determine whether $M(n)>n$ is possible. A first such example must be
 of order at least seven, be strongly connected, have at least two
 letters in every rooted subalphabet, have no rank-two letter, have
-some letter of rank at least four and have intransitive permutation
-letters. For reset time, the first
+some letter of rank at least four, have intransitive permutation
+letters and contain a singular letter other than a semiconstant.
+For reset time, the first
 missing step is to exclude a linear clique persisting through a
 quadratic interval of thin distance layers under the simultaneous
 deletion constraints. Under cubic delay each rooted subalphabet

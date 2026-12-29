@@ -8,6 +8,12 @@ Find reset and policy bounds using letters that are actual permutations, transpo
 
 ## Current Result
 
+For permutations and semiconstants, a
+[minimal synchronizing alphabet](thm-semiconstant-alphabet.md) has
+at most $n$ letters. At equality [the square holds](cor-semiconstant-square.md).
+Under strong connectivity and $n\ne4$ the extremizers are
+[trees joined by a cycle of units](thm-semiconstant-equality.md).
+
 For all synchronizing DFAs whose permutation letters act transitively,
 [T-TRANSITIVE-SUBCUBIC](thm-transitive-subcubic.md) gives
 $O(n^{17/6}(\log n)^{1/3})$ with arbitrary singular ranks. With
@@ -20,6 +26,10 @@ For strongly connected synchronizing DFAs with one permutation of $c$ cycles and
 
 ## Proof Routes
 
+- **Semiconstants.** [Split each letter into units](lem-semiconstant-split.md)
+  to compare times into targets. [Terminal components](lem-semiconstant-graph.md)
+  encode each deletion kernel graph. Count the labels needed to
+  [join them](thm-semiconstant-alphabet.md).
 - **Transitive permutation letters.** Compare [two transports](lem-permutation-bands.md), [select intervals](lem-row-intervals.md) and use [integer extension](lem-permutation-extension.md) for the uniform result. A word of length $b$ with $k$ cycles also gives the [partition bound](thm-permutation-partitions.md) and the [cut bound](thm-permutation-cuts.md) of $O_{b,k}(n^2\log^3 n)$ for fixed $b,k$. Separately, [minimality](thm-transitive-alphabet.md) bounds the alphabet size by $n$.
 - **One permutation.** [Policy equality](thm-unitary-policy.md) and [positive polynomials](thm-positive-polynomial.md) use different arguments. [T-BINARY-UNIT](thm-binary-unit.md) classifies the larger strongly connected binary class with one unit letter, including a nonpermutation companion.
 - **Several permutations.** [Ordered-pair transport](thm-permutation-unit.md) computes local extension. [T-AVERAGING-COST](thm-averaging-cost.md) gives the exact minimum expected length $(n^2-1)/6$ of a uniformizing law for adjacent transpositions.
