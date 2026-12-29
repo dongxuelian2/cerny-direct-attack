@@ -51,6 +51,13 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+In [Section 12](../drafts/pr-43.md#12-transporting-the-actual-inverse-sets)
+of PR 43 a single law keeps maximum traces intact along
+all cuts of prescribed words. Relate the short collision
+of Section 11 to the probability that a trace loses one
+of its input labels. A collapsing word chosen after the
+trace is drawn is outside the bound in (44).
+
 The [state space draft](../drafts/pr-43.md) gives a
 test using the smallest eigenvalues of the second moment of
 the displacement of a probability row. Under cubic delay

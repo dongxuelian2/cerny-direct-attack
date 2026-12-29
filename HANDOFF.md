@@ -11,6 +11,13 @@ The resulting collision (40) is available for arbitrary
 letters. The unresolved step is to separate the two sides
 of its difference when one letter can miss many states.
 
+For arbitrary letters, [Section 12](drafts/pr-43.md#12-transporting-the-actual-inverse-sets)
+prices the log of the number of maximum traces on a moving
+image. A single uniform law preserves exact traces and all
+their input labels along a prescribed list of total length
+$n^{2-\eta}$ for any fixed $\eta>0$, with probability $1-o(1)$.
+The list has to be fixed before choosing the trace.
+
 For an explicit rate see [Theorem 10](drafts/pr-43.md#10-a-rate-from-finite-rank-intervals).
 The finite rank comparison gives $O(n^3\log\log n/\log n)$
 if every letter misses at most one state. For the qualitative
@@ -42,7 +49,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(42)](drafts/pr-43.md#12-where-an-upper-bound-is-still-needed)
+[(45)](drafts/pr-43.md#13-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 
