@@ -2,9 +2,11 @@
 
 ## Resume here · 29 December 2026
 
-Start with [Theorem 7](drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles).
-The proof gives uniform $o(n^3)$ if every letter misses at
-most one state. A signed combination of $O(n\log n)$ cyclic
+Start with [Theorem 10](drafts/pr-43.md#10-a-rate-from-finite-rank-intervals).
+The finite rank comparison gives $O(n^3\log\log n/\log n)$
+if every letter misses at most one state. For the qualitative
+argument see [Theorem 7](drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles).
+A signed combination of $O(n\log n)$ cyclic
 samples replaces a common multiple of all the periods.
 At a single tail the discrepancy is a nonzero reading of
 one state. For several tails, the
@@ -31,7 +33,7 @@ gives a test without weights. On a linear length image two
 subquadratic word maps that agree outside any two fibres of
 a linear length map must agree everywhere on the image.
 Ruling this out, or proving
-[(33)](drafts/pr-43.md#10-where-an-upper-bound-is-still-needed)
+[(38)](drafts/pr-43.md#11-where-an-upper-bound-is-still-needed)
 for real rows, would finish the argument. The general problem
 remains open. All new statements are pending review.
 

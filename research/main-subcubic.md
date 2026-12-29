@@ -13,6 +13,9 @@ proves uniform $o(n^3)$ when all letters have rank at least
 $n-1$. The proof works at arbitrary alphabet size and
 diameter. It predicts the cyclic part of a reading and uses
 the last rank interval below exponent three.
+The [finite proof in Theorem 10](../drafts/pr-43.md#10-a-rate-from-finite-rank-intervals)
+improves this to $O(n^3\log\log n/\log n)$ by iterating
+a rank comparison with a factor tending to two.
 The [linear action on observations](../drafts/pr-43.md#9-a-representation-for-several-tails)
 gives the same bound for maximum letter defect $d\ge1$ and
 maximum height $H\ge1$ with $d!\,H^{d-1}=n^{o(1)}$.
