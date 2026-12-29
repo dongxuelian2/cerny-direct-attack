@@ -1,0 +1,77 @@
+# Minimal synchronizing alphabets and deletion kernel graphs
+
+[All topics](../main.md) · [Research draft and literature](../drafts/pr-deletion-kernels.md)
+· [Finite checks](calc-minimal-alphabets.md)
+
+## Target
+
+Bound the largest size $M(n)$ of an inclusion-minimal synchronizing
+alphabet and test the uniform $o(n^3)$ problem through actions on pairs.
+The [conventions](def-deletion-kernels.md) include the empty deletion.
+The [sink reduction](lem-deletion-sink.md) retains both strong connectivity
+and alphabet minimality at cubic scale.
+
+## Current Result
+
+* **Alphabet size.** For $n\ge3$,
+  [the general bound](thm-minimal-alphabet.md) is $n\le M(n)\le2n-2$.
+  [Exhaustion](calc-minimal-alphabets.md) gives $1,3,4,5$ at orders
+  $2,3,4,5$. If all deletion graphs are complete multipartite,
+  [the sharp maximum](thm-deletion-forest.md) is $n-1$ and every
+  generator has rank at least the alphabet size.
+* **Reset time.** At each $p$ count strong components $c_p$ on the
+  other states using letters fixing $p$. The
+  [stabilizer bound](thm-pair-stabilizers.md) is
+  $\operatorname{rt}\le3(n-1)\sum_p c_p$. Hence mean $o(n)$ suffices.
+  The [two-partition theorem](thm-pair-incidence.md) is an independent
+  criterion for deletion actions whose strong components on pairs
+  have small intersections. Both allow unbounded defects.
+* **Cubic obstruction.** For $\operatorname{rt}\ge\varepsilon n^3$
+  the [common clique theorem](thm-deletion-obstruction.md) forces
+  $\Omega_\varepsilon(n^2)$ pairs of distinct merging lengths with
+  only $O_\varepsilon(t+1)$ pairs at distance within $t$ of each
+  length, simultaneously for all $t$. Every short continuation of
+  each selected pair lies in a linear-size clique common to all
+  restrictions with short finite mergers. Their clique indicators
+  must span the full space under strong connectivity.
+
+## Proof Routes
+
+1. [Kernel graphs and changing colourings](lem-deletion-graphs.md)
+   give the family preserved by each letter. Use
+   [ordered witnesses](thm-deletion-forest.md) for partition actions,
+   or [transitive actions on minimum cliques](lem-rooted-cliques.md)
+   for the general [linear bound](thm-minimal-alphabet.md).
+2. [Distance layers](thm-pair-return-cover.md) charge the cost of
+   routing pairs within parts. [An incidence graph](thm-pair-incidence.md)
+   bounds that cost across parts. Use either
+   [point stabilizers](thm-pair-stabilizers.md) and
+   [local walks](cor-local-moves.md), or
+   [two translations](ex-deletion-slopes.md). A
+   [minimal block family](ex-deletion-blocks.md) has all letter
+   defects at least $n/8$ and growing alphabet size.
+3. [Common cliques](thm-deletion-cliques.md) weight the distance cover
+   by the sizes at which it can be needed. Combining this with the
+   distance layers gives the
+   [simultaneous necessary conditions](thm-deletion-obstruction.md).
+
+## Obstructions
+
+The [two-edge matching](fail-deletion-partitions.md) requires changes of
+colouring even in a strongly connected deletion. The
+[rank-two chain](thm-rank-two-anchor.md) has $n-1$ indispensable letters
+including one of rank two. [Transient padding](fail-deletion-partitions.md)
+can account for every letter lost in the sink reduction. The
+[Higgins lift](thm-deletion-lift.md) retains the general problem at half
+rank. The [Černý family](fail-deletion-partitions.md) has a full sequence
+of distinct pair distances and a quadratic reset.
+
+## Next Steps
+
+Determine whether $M(n)>n$ is possible. A first such example must be
+strongly connected, have at least two letters in every rooted
+subalphabet and have no rank-two letter. For reset time, the first
+missing step is to exclude a linear clique persisting through a
+quadratic interval of thin distance layers under the simultaneous
+deletion constraints. The [draft](../drafts/pr-deletion-kernels.md)
+specifies the parameters and the tests that survive padding.
