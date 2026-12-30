@@ -6,7 +6,12 @@ A node's four-line interface records its ID, status, statement and direct prereq
 
 ## Global reset time
 
-For the latest work in review, start with the [research handoff](HANDOFF.md)
+The [two-scale comparison in PR 45](drafts/pr-45.md#44-one-row-for-two-different-prices)
+uses simultaneous tests on one row to exclude a rank ratio of two
+under the [return hypothesis](drafts/pr-45.md#46-the-comparison-needs-only-returns-to-one-image)
+and a bound on the linear rank density. The unrestricted problem remains open.
+
+For the earlier route, start with the [research handoff](HANDOFF.md)
 and [restarting a fixed image](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks).
 The [earlier draft on cubic obstructions](drafts/pr-41.md) supplies
 the reference cost estimate for the new rank comparison.

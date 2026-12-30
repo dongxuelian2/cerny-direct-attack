@@ -31,7 +31,19 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
-Start with the [new draft](../drafts/pr-42.md).
+Start with the [two-scale research draft](../drafts/pr-45.md#44-one-row-for-two-different-prices).
+On a sequence with positive limiting cubic reset ratio, let $\alpha$
+be the minimum subcubic rank density and $b_*$ the infimum at fixed
+linear multiples. For $b_*<4\alpha$, the
+[return comparison](../drafts/pr-45.md#46-the-comparison-needs-only-returns-to-one-image)
+excludes $2\alpha$ for the intermediate density in
+[PR 42, Section 39](../drafts/pr-42.md#39-the-intermediate-integer-when-a-short-rank-is-below-three).
+The remaining values are $\alpha$ and $3\alpha$. In the latter
+case, determine whether the [transport rule for triples](../drafts/pr-45.md#45-a-three-point-relation-on-the-same-image)
+can persist under all linear continuations. The draft also leaves
+$b_*\ge4\alpha$ open.
+
+For the trajectory argument, see [PR 42](../drafts/pr-42.md).
 [Equal-length blocks](../drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 give a counting problem without a long initial prefix. Restart
 the same set of $\lfloor n^{1-\eta}\rfloor$ inputs on each block
