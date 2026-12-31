@@ -24,6 +24,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ### Drafts under review
 
+- [Graphs of separated states](../drafts/pr-47.md#8-keeping-the-separation-requirements-as-a-graph). Price a finite list of graph invariants together. [Changing the assignments](../drafts/pr-47.md#9-changing-simultaneous-assignments-for-free) costs no letters. [Theorem 15](../drafts/pr-47.md#12-a-gap-on-the-two-sides-of-a-single-cut) bounds the gap between the two optimizations.
 - [Cuts of an odd relation](../drafts/pr-47.md#6-cutting-the-list-and-choosing-states). Combine [polynomial protection](thm-polynomial-relation.md) and [suffix domination](lem-suffix-domination.md) to get a [binary space](../drafts/pr-47.md#7-a-space-that-survives-all-the-deletions) that survives deletions on every short image. [Three lists](../drafts/pr-47.md#5-three-lists-in-a-synchronizing-automaton) show a limit of pairwise matching.
 - [Two-scale comparison](../drafts/pr-45.md#44-one-row-for-two-different-prices). Compare the readings of two families of tests using a common row. Check [returns to a single image](../drafts/pr-45.md#46-the-comparison-needs-only-returns-to-one-image) before using the resulting restriction on density.
 - [Draft index](index-subcubic-drafts.md). Follow the inverse set, pricing and trajectory arguments by topic. The [handoff](../HANDOFF.md) records dependencies and unresolved estimates.

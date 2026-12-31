@@ -16,6 +16,16 @@ image are covered by few cliques of rapidly mergeable pairs.
 The [three-list example](drafts/pr-47.md#5-three-lists-in-a-synchronizing-automaton)
 has a long constant minimum but lacks a short word collapsing its target.
 
+### Keep the graph of required separations
+
+[PR 47, Sections 8–10](drafts/pr-47.md#8-keeping-the-separation-requirements-as-a-graph)
+transport all previously required edges and insert new ones at every cut.
+[Theorem 15](drafts/pr-47.md#12-a-gap-on-the-two-sides-of-a-single-cut)
+gives a finite test for graph invariants. Seek an integer invariant
+with sublinear total variation and vanishing mean gap in (32)
+on a fixed quadratic interval. For the two simplest choices the
+gap is the difference between chromatic number and clique number.
+
 ### Compare two rank scales
 
 Read [PR 45, (2)](drafts/pr-45.md#1-the-finite-comparison) and [Sections 44–46](drafts/pr-45.md#44-one-row-for-two-different-prices) alongside the [rank definitions](research/def-reset-scales.md).

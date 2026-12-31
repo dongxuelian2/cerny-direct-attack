@@ -12,6 +12,13 @@ These arguments are under review. For the independent structural route, use the 
 
 ## Two rank scales
 
+[PR 47, Sections 8–10](../drafts/pr-47.md#8-keeping-the-separation-requirements-as-a-graph)
+use a graph on the original states to keep the history of pair
+requirements. [Section 11](../drafts/pr-47.md#11-choosing-the-domain-and-the-range-by-the-same-rule)
+applies the same price to optimizations over domains and targets.
+The [finite gap](../drafts/pr-47.md#12-a-gap-on-the-two-sides-of-a-single-cut)
+uses a fixed target map for all linear words.
+
 [PR 45](../drafts/pr-45.md) brings together the observations of PR 43 and the merging times of PR 44. Read the [two prefix choices](../drafts/pr-45.md#442-two-independent-word-choices), the [rank ratio restriction](../drafts/pr-45.md#444-a-missing-rank-ratio) and the [return argument](../drafts/pr-45.md#46-the-comparison-needs-only-returns-to-one-image). The [subcubic map](main-subcubic.md#two-rank-scales-under-cubic-delay) lists the remaining cases.
 
 ## Inverse sets and observations

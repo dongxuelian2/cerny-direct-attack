@@ -11,7 +11,7 @@ Start from the [research map](../main.md). Each independent research PR uses one
 | [43](pr-43.md) | Inverse sets and simultaneous observations | [Theorem 11](pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector) · [Missing separation estimate](pr-43.md#35-where-an-upper-bound-is-still-needed) |
 | [44](pr-44.md) | Minimal alphabets, rooted actions and permutation orbits | [Formal results](../research/main-deletion.md) · [Unverified refinement](pr-44.md#unverified-refinement-of-the-stationary-count) · [Literature](pr-44.md#literature-and-scope) |
 | [45](pr-45.md) | Two rank scales under cubic delay | [Theorems 68–69](pr-45.md#44-one-row-for-two-different-prices) · [Triples](pr-45.md#45-a-three-point-relation-on-the-same-image) · [Return hypothesis](pr-45.md#46-the-comparison-needs-only-returns-to-one-image) |
-| [47](pr-47.md) | Shortest odd inverse relations | [Successive cuts](pr-47.md#6-cutting-the-list-and-choosing-states) · [Erasing states](pr-47.md#7-a-space-that-survives-all-the-deletions) · [Three lists](pr-47.md#5-three-lists-in-a-synchronizing-automaton) |
+| [47](pr-47.md) | Odd inverse relations and separation graphs | [Cuts](pr-47.md#6-cutting-the-list-and-choosing-states) · [Three lists](pr-47.md#5-three-lists-in-a-synchronizing-automaton) · [Graph updates](pr-47.md#8-keeping-the-separation-requirements-as-a-graph) · [Finite gap](pr-47.md#12-a-gap-on-the-two-sides-of-a-single-cut) |
 
 Read the [handoff](../HANDOFF.md) for current questions and the [draft index](../research/index-subcubic-drafts.md) for intermediate results. Formal results from PR 44 have individual statements and statuses in the [deletion index](../research/index-deletion.md). The remaining draft arguments are under review.
 
