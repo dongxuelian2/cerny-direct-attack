@@ -42,6 +42,12 @@ Read [PR 45, (2)](drafts/pr-45.md#1-the-finite-comparison) and [Sections 44–46
 The draft combines [simultaneous observations](drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row) with [transport of merging times](research/lem-rooted-bands.md).
 Review the two prefix choices in Section 44.2 and the uniform return condition (282) before applying Theorem 71.
 
+[PR 47, Theorem 27](drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks)
+adds a law of separated sets to the two readings. Check (65) and
+the two optimizers in (69). The [clique tests](drafts/pr-47.md#222-a-whole-partition-of-rapid-cliques)
+in (77) work with one law for all words. A single realization
+need not work for every word.
+
 Under hypothetical cubic delay and $b_*<4\alpha$, [Section 46.1](drafts/pr-45.md#461-the-intermediate-density) excludes $2\alpha$ for the [intermediate density](drafts/pr-42.md#39-the-intermediate-integer-when-a-short-rank-is-below-three).
 At $\rho=\alpha$ a singleton intersection need not be available. At $\rho=3\alpha$ the [transport rule](drafts/pr-45.md#45-a-three-point-relation-on-the-same-image) constrains triples. It remains to exclude persistent triples or find a different obstruction. The regime $b_*\ge4\alpha$ remains open.
 

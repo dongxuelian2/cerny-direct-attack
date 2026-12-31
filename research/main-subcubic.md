@@ -24,6 +24,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ### Drafts under review
 
+- [A common law of separated sets](../drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks). Realize the higher mass readings by actual sets of the lower rank. [Equal marginals](../drafts/pr-47.md#221-one-experiment-for-different-continuations) constrain simultaneous choices across different words.
 - [One majority expression](../drafts/pr-47.md#14-one-majority-expression-for-all-short-fibres). Under cubic delay the same separated set gives a realizable pattern on any two short fibre tests. [Theorem 20](../drafts/pr-47.md#15-the-possible-stopping-points-are-all-attained) applies this simultaneously at every node of a binary tree.
 - [Two fixed words](../drafts/pr-47.md#13-two-fixed-words-and-the-inverse-sets-of-all-their-products). A compulsory pair on a linear image gives a binary tree of inverse sets. On each independent set of the conflict graph the bad prefixes lie on one path.
 - [Graphs of separated states](../drafts/pr-47.md#8-keeping-the-separation-requirements-as-a-graph). Price a finite list of graph invariants together. [Changing the assignments](../drafts/pr-47.md#9-changing-simultaneous-assignments-for-free) costs no letters. [Theorem 15](../drafts/pr-47.md#12-a-gap-on-the-two-sides-of-a-single-cut) bounds the gap between the two optimizations.
@@ -68,8 +69,9 @@ linear multiples. For $b_*<4\alpha$, the
 excludes $2\alpha$ for the intermediate density in
 [PR 42, Section 39](../drafts/pr-42.md#39-the-intermediate-integer-when-a-short-rank-is-below-three).
 The remaining values are $\alpha$ and $3\alpha$. In the latter
-case, determine whether the [transport rule for triples](../drafts/pr-45.md#45-a-three-point-relation-on-the-same-image)
-can persist under all linear continuations. The draft also leaves
+case, the [clique parameter is three](../drafts/pr-47.md#223-the-three-point-case-at-the-intermediate-rank).
+Determine whether the [transport rule for triples](../drafts/pr-45.md#45-a-three-point-relation-on-the-same-image)
+and the common event constraints can persist under all linear continuations. The draft also leaves
 $b_*\ge4\alpha$ open.
 
 ### Other sufficient steps

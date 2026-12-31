@@ -12,6 +12,12 @@ These arguments are under review. For the independent structural route, use the 
 
 ## Two rank scales
 
+[PR 47, Theorem 27](../drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks)
+realizes the intermediate row as a scaled mean of separated sets.
+[Section 22](../drafts/pr-47.md#22-equal-probabilities-turn-implications-into-equalities)
+uses the same experiment at different cuts and compares it with a
+partition into cliques of rapidly mergeable pairs.
+
 [PR 47, Sections 8–10](../drafts/pr-47.md#8-keeping-the-separation-requirements-as-a-graph)
 use a graph on the original states to keep the history of pair
 requirements. [Section 11](../drafts/pr-47.md#11-choosing-the-domain-and-the-range-by-the-same-rule)
