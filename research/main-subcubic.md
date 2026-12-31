@@ -24,6 +24,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ### Drafts under review
 
+- [Matching entire fibres](../drafts/pr-47.md#29-matching-entire-fibres-at-once). An [integer optimum face](../drafts/pr-47.md#28-a-facet-on-every-intermediate-graph) gives a permutation of the outputs of each linear word. All pairs of inputs over neighbouring outputs can merge in subquadratic time. A rank drop of $D$ gives at least $\lceil D/3\rceil$ disjoint triples of pairwise short merger time.
 - [A finite rank comparison](../drafts/pr-47.md#25-a-comparison-of-minimum-ranks-at-two-finite-scales). For strongly connected synchronizing automata, $r(Cn)\ge2r(K)-o(n)$ when $K/(n^{8/3}(\log n)^{1/3})\to\infty$. Under cubic delay with $b_*<4\alpha$, [Corollary 33](../drafts/pr-47.md#254-a-bound-for-the-fixed-price) locates the last rank plateau.
 - [One hit on bounded parts of any size](../drafts/pr-47.md#26-one-hit-on-bounded-parts-of-any-size). The joint entropy of noisy counts controls a common law on word images, uniformly over short words chosen separately for each test. [Triples](../drafts/pr-47.md#24-from-the-mean-to-simultaneous-choices-on-triples) also have a proof by triangle removal.
 - [A common law of separated sets](../drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks). Realize the higher mass readings by actual sets of the lower rank. [Equal marginals](../drafts/pr-47.md#221-one-experiment-for-different-continuations) constrain simultaneous choices across different words.
