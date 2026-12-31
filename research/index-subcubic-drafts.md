@@ -25,6 +25,9 @@ different words on a single image.
 [Theorem 34](../drafts/pr-47.md#26-one-hit-on-bounded-parts-of-any-size)
 uses the joint entropy of noisy counts to obtain this for all
 bounded part sizes.
+[Theorem 35](../drafts/pr-47.md#27-recording-all-future-multiplicity-counts)
+then records the counts at arbitrary depth on a common list
+of subexponential size with high probability.
 
 [PR 47, Theorem 27](../drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks)
 realizes the intermediate row as a scaled mean of separated sets.
@@ -38,6 +41,10 @@ requirements. [Section 11](../drafts/pr-47.md#11-choosing-the-domain-and-the-ran
 applies the same price to optimizations over domains and targets.
 The [finite gap](../drafts/pr-47.md#12-a-gap-on-the-two-sides-of-a-single-cut)
 uses a fixed target map for all linear words.
+[Section 28](../drafts/pr-47.md#28-a-facet-on-every-intermediate-graph)
+keeps the full face of optimal integer weights. It bounds the
+number of components across a separator and excludes bounded
+denominators on both sides of the fractional coloring program.
 
 Under a compulsory pair on a linear image,
 [two fixed words](../drafts/pr-47.md#13-two-fixed-words-and-the-inverse-sets-of-all-their-products)
