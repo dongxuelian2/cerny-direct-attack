@@ -1,0 +1,168 @@
+# Deletion kernel graphs · Node index
+
+[Topic map](main-deletion.md) · [Subcubic bounds](main-subcubic.md) · [Draft and literature](../drafts/pr-44.md#literature-and-scope)
+
+Start with the [alphabet bound](thm-cut-alphabet.md) for the extremal question or [local returns](thm-local-returns.md) for reset time. Each entry links to its statement and prerequisites. The finite checks at the end link to the programs and their exact coverage.
+
+- [Kernel graphs and minimal alphabets](#kernel-graphs-and-minimal-alphabets)
+- [Small ranks and rooted alphabet bounds](#small-ranks-and-rooted-alphabet-bounds)
+- [Semiconstants and transitive alphabets](#semiconstants-and-transitive-alphabets)
+- [Pair actions and common cliques](#pair-actions-and-common-cliques)
+- [Rooted restrictions and representatives](#rooted-restrictions-and-representatives)
+- [Permutation actions and short returns](#permutation-actions-and-short-returns)
+- [Large orbits](#large-orbits)
+- [Examples and obstructions](#examples-and-obstructions)
+- [Finite checks](#finite-checks)
+
+## Kernel graphs and minimal alphabets
+
+- [D-DELETION-KERNELS](def-deletion-kernels.md) · Deleting letters (proved)
+- [T-MINIMAL-ALPHABET](thm-minimal-alphabet.md) · A linear bound for irreducibly synchronizing alphabets (proved)
+- [T-CUT-ALPHABET](thm-cut-alphabet.md) · A linear coefficient strictly below two (proved)
+- [T-DELETION-LIFT](thm-deletion-lift.md) · Deletions in the Higgins construction (proved)
+- [T-MINIMAL-STRICT](thm-minimal-strict.md) · Excluding equality in the general dimension bound (proved)
+- [T-DELETION-RIGIDITY](thm-deletion-rigidity.md) · Rigidity at equality in the forest bound (proved)
+- [T-DELETION-FOREST](thm-deletion-forest.md) · Witness edges and compatible partitions (proved)
+- [L-CUT-CELLS](lem-cut-cells.md) · A tree of cell adjacencies (proved)
+- [L-CUT-BUDGET](lem-cut-budget.md) · Charging omitted letters to differences within cells (proved)
+- [L-CUT-BLOCKS](lem-cut-blocks.md) · Choosing letters while retaining paths to one state (proved)
+- [L-DELETION-RANK-TIES](lem-deletion-rank-ties.md) · Deletions of the same minimum rank (proved)
+- [L-DELETION-SINK](lem-deletion-sink.md) · Keeping connectivity and minimality together (proved)
+- [L-STATIONARY-FACES](lem-stationary-faces.md) · Simultaneous choices of zero coordinates (proved)
+- [L-DELETION-GRAPHS](lem-deletion-graphs.md) · The compatible family of kernel graphs (proved)
+- [L-DELETION-GRAPH-SPAN](lem-deletion-graph-span.md) · The space of all graphs preserved by a restriction (proved)
+- [L-STATIONARY-CUTS](lem-stationary-cuts.md) · Vary the letter weights at a fixed stationary row (proved)
+
+## Small ranks and rooted alphabet bounds
+
+- [T-RANK-TWO-ANCHOR](thm-rank-two-anchor.md) · A rank-two word among arbitrary transformations (proved)
+- [T-RANK-TWO-SUPPORT](thm-rank-two-support.md) · A rank-two word supported on two or more letters (proved)
+- [T-RANK-THREE-ALPHABET](thm-rank-three-alphabet.md) · At most three outputs per letter (proved)
+- [T-ROOTED-TWO](thm-rooted-two.md) · The sharp alphabet bound from two letters with a common reachable state (proved)
+- [L-RANK-TWO-CHAIN](lem-rank-two-chain.md) · A chain from any sharp rank-two restriction (proved)
+- [L-ROOTED-FLAG](lem-rooted-flag.md) · A complete flag at equality (proved)
+- [L-RANK-TWO-SWITCHES](lem-rank-two-switches.md) · A cut for each letter in the support (proved)
+- [L-RANK-TWO-TREE](lem-rank-two-tree.md) · A tree forced by a sharp rank-two test (proved)
+- [L-QUOTIENT-FLAG](lem-quotient-flag.md) · Equality in the alphabet budget of a synchronizing quotient (proved)
+- [L-FOUR-LABELS](lem-four-labels.md) · Four labels and a congruence at the rank drop (proved)
+- [L-FOUR-STAGE](lem-four-stage.md) · Passing through four points at equality (proved)
+- [L-FOUR-QUOTIENT](lem-four-quotient.md) · Synchronizing the quotient on signed components (proved)
+- [L-RANK-TWO-COMPONENTS](lem-rank-two-components.md) · Which components are joined last? (proved)
+
+## Semiconstants and transitive alphabets
+
+- [T-BINARY-ALPHABET](thm-binary-alphabet.md) · Closing the binary translation case (proved)
+- [T-TRANSITIVE-ALPHABET](thm-transitive-alphabet.md) · Counting the letters needed for a transitive action (proved)
+- [T-TRANSLATION-DIRECTIONS](thm-translation-directions.md) · Difference directions and character supports (proved)
+- [T-SEMICONSTANT-ALPHABET](thm-semiconstant-alphabet.md) · The sharp alphabet bound for permutations and semiconstants (proved)
+- [T-SEMICONSTANT-EQUALITY](thm-semiconstant-equality.md) · Trees joined in a directed cycle at equality (proved)
+- [C-SEMICONSTANT-SQUARE](cor-semiconstant-square.md) · The square at the alphabet maximum (proved)
+- [C-SEMICONSTANT-TARGETS](cor-semiconstant-targets.md) · Using a large fibre after a split (proved)
+- [L-TRANSLATION-PERIODS](lem-translation-periods.md) · Few recurrent differences force common translations (proved)
+- [L-SEMICONSTANT-GRAPH](lem-semiconstant-graph.md) · Reachable terminal components describe the whole kernel graph (proved)
+- [L-SEMICONSTANT-SPLIT](lem-semiconstant-split.md) · Splitting a semiconstant in an arbitrary alphabet (proved)
+
+## Pair actions and common cliques
+
+- [T-DELETION-OBSTRUCTION](thm-deletion-obstruction.md) · A common obstruction across all short deletion actions (proved)
+- [T-DELETION-CLIQUES](thm-deletion-cliques.md) · Charging only pairs that belong to large common cliques (proved)
+- [T-PAIR-RETURN-COVER](thm-pair-return-cover.md) · Distance layers and short returns of pairs (proved)
+- [T-DELETION-ESCAPE](thm-deletion-escape.md) · Escaping a family of common cliques (proved)
+- [T-PAIR-STABILIZERS](thm-pair-stabilizers.md) · Moving one point while fixing the other (proved)
+- [T-PAIR-INCIDENCE](thm-pair-incidence.md) · Two partitions of the pair digraph (proved)
+- [L-PAIR-OVERLAP](lem-pair-overlap.md) · How many distances can have small local overlap? (proved)
+
+## Rooted restrictions and representatives
+
+- [T-PART-CONFLICTS](thm-part-conflicts.md) · Choosing representatives along a forest (proved)
+- [T-PART-COVERAGE](thm-part-coverage.md) · Covering states while collapsing one fibre (proved)
+- [T-ROOTED-DOUBLE](thm-rooted-double.md) · Rooted multipartite restrictions with two points per part (proved)
+- [T-ROOTED-SUBCUBIC](thm-rooted-subcubic.md) · Subcubic reset from a rooted subalphabet of high minimum rank (proved)
+- [T-ROOTED-PARTS](thm-rooted-parts.md) · The linear rank gap for a rooted multipartite deletion (proved)
+- [C-ROOTED-RETURNS](cor-rooted-returns.md) · Short access to the sink of a rooted restriction (proved)
+- [L-ROOTED-CLIQUES](lem-rooted-cliques.md) · A transitive action inside every rooted restriction (proved)
+- [L-ROOTED-CONTRACTION](lem-rooted-contraction.md) · Averaging rows when the supporting clique changes (proved)
+- [L-FIBRE-GAPS](lem-fibre-gaps.md) · Comparing a pair with the worst pair in its two fibres (proved)
+- [L-ROOTED-RATE](lem-rooted-rate.md) · Displacing entries that both start and finish in the common set (proved)
+- [L-PART-LEVELS](lem-part-levels.md) · Distance levels and visits to one collapsing fibre (proved)
+- [L-PART-CONFLICTS](lem-part-conflicts.md) · Eliminating two-point domains from pair restrictions (proved)
+- [L-PART-IMPLICATIONS](lem-part-implications.md) · Implications on at most two representatives per part (proved)
+- [L-ROOTED-EXTENSION](lem-rooted-extension.md) · Returning to a minimum clique for a strict extension (proved)
+- [L-ROOTED-BANDS](lem-rooted-bands.md) · Transport on the intersection of minimum images (proved)
+
+## Permutation actions and short returns
+
+- [T-PERMUTATION-ORBIT](thm-permutation-orbit.md) · A large permutation orbit with exceptional states (proved)
+- [T-PERMUTATION-CUTS](thm-permutation-cuts.md) · A near-quadratic bound for a bounded number of cells (proved)
+- [T-TRANSITIVE-RETURNS](thm-transitive-returns.md) · A transitive permutation action on either side of a word (proved)
+- [T-KERNEL-RETURNS](thm-kernel-returns.md) · Short returns preserve minimum rank and the maximum cliques (proved)
+- [T-TRANSITIVE-SUBCUBIC](thm-transitive-subcubic.md) · Subcubic reset for transitive permutation letters (proved)
+- [T-PERMUTATION-PARTITIONS](thm-permutation-partitions.md) · Subcubic reset from a partition of the permutation action (proved)
+- [T-LOCAL-RETURNS](thm-local-returns.md) · Subcubic reset using displacements at several scales (proved)
+- [C-LOCAL-MOVES](cor-local-moves.md) · Local moves in the state digraph (proved)
+- [L-PERMUTATION-RATE](lem-permutation-rate.md) · A displacement rate from separated merging lengths (proved)
+- [L-LOCAL-RATE](lem-local-rate.md) · A displacement rate using all neighbourhood sizes (proved)
+- [L-ROW-INTERVALS](lem-row-intervals.md) · Approximating a row using intervals of unequal radii (proved)
+- [L-PERMUTATION-AVERAGES](lem-permutation-averages.md) · Averaging two rows within permutation orbits (proved)
+- [L-SCALED-BANDS](lem-scaled-bands.md) · Choose the target count using the multiplicity of the distance (proved)
+- [L-LOCAL-BANDS](lem-local-bands.md) · Comparing distances at a local scale (proved)
+- [L-PERMUTATION-CLEARING](lem-permutation-clearing.md) · Extending inside one orbit after moving the exceptional states (proved)
+- [L-PERMUTATION-EXTENSION](lem-permutation-extension.md) · From Euclidean displacement to a strict extension (proved)
+- [L-PERMUTATION-CUTS](lem-permutation-cuts.md) · Increasing the number of crossings of a cut (proved)
+- [L-LOCAL-TRANSPORTS](lem-local-transports.md) · Local transports with a separate charge for one long cycle (proved)
+- [L-PERMUTATION-DISPLACEMENT](lem-permutation-displacement.md) · Moving a vector by short permutation words (proved)
+- [L-PERMUTATION-BANDS](lem-permutation-bands.md) · Two ways to transport a distance level (proved)
+- [L-PERMUTATION-SWEEP](lem-permutation-sweep.md) · Visiting every label at a prescribed operation (proved)
+
+## Large orbits
+
+- [T-ORBIT-STAGES](thm-orbit-stages.md) · A large orbit with coupled actions on the other orbits (proved)
+- [T-ORBIT-RESIDUAL](thm-orbit-residual.md) · One permutation orbit and two words for the remaining states (proved)
+- [T-ORBIT-INTEGER](thm-orbit-integer.md) · Transitivity after fixing a bounded number of points (proved)
+- [C-ORBIT-STABILIZERS](cor-orbit-stabilizers.md) · Short positive generators for a tuple stabilizer (proved)
+- [L-ORBIT-STAGES](lem-orbit-stages.md) · A sequence of entries with a small matrix rank (proved)
+- [L-ORBIT-GAIN](lem-orbit-gain.md) · A strict gain after a small change of the averaging matrix (proved)
+- [L-ORBIT-AMPLIFICATION](lem-orbit-amplification.md) · Enlarging the surplus until the orbit itself gains a point (proved)
+- [L-ORBIT-INTEGER](lem-orbit-integer.md) · Integer weights on states outside a large set (proved)
+- [L-ORBIT-STAGE-GAIN](lem-orbit-stage-gain.md) · One passage through the stages for each doubling (proved)
+- [L-ORBIT-WEIGHTS](lem-orbit-weights.md) · Stationary weights with few residual transitions (proved)
+- [L-PERMUTATION-ENTRY](lem-permutation-entry.md) · Two ways to send the exceptional states into a large orbit (proved)
+- [L-ORBIT-RESIDUAL](lem-orbit-residual.md) · Two words with disjoint sets of missed entries (proved)
+
+## Examples and obstructions
+
+- [E-DELETION-RANK-FOUR](ex-deletion-rank-four.md) · A chain of n deletion graphs with bounded generator ranks (proved)
+- [E-PART-CONFLICTS](ex-part-conflicts.md) · A common layer on half the blocks (proved)
+- [E-ROOTED-SWEEP](ex-rooted-sweep.md) · Adjacent exchanges and a single place to merge (proved)
+- [E-PART-LAYERS](ex-part-layers.md) · Adjacent exchanges with rotating layers (proved)
+- [E-DELETION-DIRECTED](ex-deletion-directed.md) · Directed motion with almost all components singletons (proved)
+- [E-DELETION-FOUR-LAYERS](ex-deletion-four-layers.md) · Four layers and a quadratic threshold (proved)
+- [E-ORBIT-INTEGER](ex-orbit-integer.md) · How many outside points have to stay fixed? (proved)
+- [E-DELETION-BLOCKS](ex-deletion-blocks.md) · Many indispensable singular letters (proved)
+- [E-DELETION-ONE-EXCEPTION](ex-deletion-one-exception.md) · One exceptional graph removes the rigidity (proved)
+- [E-DELETION-SLOPES](ex-deletion-slopes.md) · Two different translations on each pair of blocks (proved)
+- [E-ROOTED-COPIES](ex-rooted-copies.md) · Two moving cliques with quadratic reset time (proved)
+- [F-KERNEL-RETURNS](fail-kernel-returns.md) · A kernel edge outside every maximum clique (proved)
+- [F-ROOTED-COUNTS](fail-rooted-counts.md) · Equal disagreement counts fail on the common domain (proved)
+- [F-DELETION-PARTITIONS](fail-deletion-partitions.md) · Three tests for proposed reductions (proved)
+
+## Finite checks
+
+- [C-TRANSLATION-ALPHABETS](calc-translation-alphabets.md) · Additional singular transformations through dimension three (computer-assisted) · [count_translation_alphabets.cpp](../scripts/direct_attack/count_translation_alphabets.cpp)
+- [C-PART-CONFLICTS](calc-part-conflicts.md) · Checking implication closure and selections on branches (computer-assisted) · [check_part_conflicts.py](../scripts/direct_attack/check_part_conflicts.py)
+- [C-ORBIT-INTEGER](calc-orbit-integer.md) · Checking integer transfer and short loops (computer-assisted) · [check_orbit_integer.py](../scripts/direct_attack/check_orbit_integer.py)
+- [C-ORBIT-STAGES](calc-orbit-stages.md) · Checking the rank after first entry (computer-assisted) · [check_orbit_stages.py](../scripts/direct_attack/check_orbit_stages.py)
+- [C-ROOTED-CLIQUES](calc-rooted-cliques.md) · Checks on moving cliques and weighted extensions (computer-assisted) · [check_rooted_cliques.py](../scripts/direct_attack/check_rooted_cliques.py)
+- [C-PART-COVERAGE](calc-part-coverage.md) · Checks on the two distance comparisons (computer-assisted) · [check_part_coverage.py](../scripts/direct_attack/check_part_coverage.py)
+- [C-KERNEL-RETURNS](calc-kernel-returns.md) · Controls for both return actions (computer-assisted) · [check_kernel_returns.py](../scripts/direct_attack/check_kernel_returns.py)
+- [C-PERMUTATION-BANDS](calc-permutation-bands.md) · Controls for directed transports and unequal radii (computer-assisted) · [check_permutation_bands.py](../scripts/direct_attack/check_permutation_bands.py)
+- [C-FOUR-LABELS](calc-four-labels.md) · Controls on signed components (computer-assisted) · [check_four_labels.py](../scripts/direct_attack/check_four_labels.py)
+- [C-MINIMAL-ALPHABETS](calc-minimal-alphabets.md) · Exhaustion through five states (computer-assisted) · [check_deletion_kernels.py](../scripts/direct_attack/check_deletion_kernels.py) · [count_minimal_alphabets.cpp](../scripts/direct_attack/count_minimal_alphabets.cpp)
+- [C-PERMUTATION-CUTS](calc-permutation-cuts.md) · Finite controls for displacement and cuts (computer-assisted) · [check_permutation_cuts.py](../scripts/direct_attack/check_permutation_cuts.py)
+- [C-LOCAL-TRANSPORTS](calc-local-transports.md) · Finite tests of local transports (computer-assisted) · [check_local_transports.py](../scripts/direct_attack/check_local_transports.py)
+- [C-STATIONARY-CUTS](calc-stationary-cuts.md) · Independent finite tests for the stationary cuts (computer-assisted) · [check_stationary_cuts.py](../scripts/direct_attack/check_stationary_cuts.py)
+- [C-ROOTED-DOUBLE](calc-rooted-double.md) · Pairwise choices and literal sequences of removals (computer-assisted) · [check_rooted_double.py](../scripts/direct_attack/check_rooted_double.py)
+- [C-SIX-MINIMAL-ALPHABET](calc-six-minimal-alphabet.md) · Six states (computer-assisted) · [count_extremal_alphabets.cpp](../scripts/direct_attack/count_extremal_alphabets.cpp)
+- [C-SEMICONSTANT-ALPHABETS](calc-semiconstant-alphabets.md) · Small controls and the four-state exceptions (computer-assisted) · [check_semiconstant_alphabets.py](../scripts/direct_attack/check_semiconstant_alphabets.py)
+- [C-ORBIT-RESIDUAL](calc-orbit-residual.md) · Stationary denominators and actual preimages (computer-assisted) · [check_orbit_residual.py](../scripts/direct_attack/check_orbit_residual.py)
+- [C-RANK-TWO-TREE](calc-rank-two-tree.md) · Testing the two cuts on small ordered trees (computer-assisted) · [check_rank_two_tree.py](../scripts/direct_attack/check_rank_two_tree.py)

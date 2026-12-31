@@ -6,6 +6,14 @@ Start with **[the research map](main.md)**. It links each question to the curren
 - [Avoid or compress](research/main-problem4.md). Both alphabet conventions are settled through codimension five. At codimension six the first unsettled unrestricted case is $q=n-|A|=18$. The [binary strip at $q=18$](research/thm-strugacz-strip.md) has value 17.
 - [Anchors](research/main-anchors.md). The distance for consecutive observed states of the Černý automaton has an analytic formula. [The language of optimal words](research/main-anchor-language.md) has its own threshold.
 
+## Subcubic reset time and minimal alphabets
+
+| Question | Where to start |
+|---|---|
+| Which letter restrictions suffice? | [Subcubic map](research/main-subcubic.md) · [Inverse images for defect at most two](drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector) (draft) · [Transitive permutation letters](research/thm-local-returns.md) |
+| How many letters can be indispensable? | [Deletion graphs](research/main-deletion.md) · [Linear bound](research/thm-cut-alphabet.md) · [Finite checks](research/index-deletion.md#finite-checks) |
+| What remains open for arbitrary alphabets? | [Research handoff](HANDOFF.md) · [Two rank scales](drafts/pr-45.md#461-the-intermediate-density) (draft) · [Earlier arguments](research/index-subcubic-drafts.md) |
+
 ## Manuscripts and verification
 
 | Manuscript | Research companion |

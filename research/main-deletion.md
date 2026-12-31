@@ -1,7 +1,7 @@
 # Minimal synchronizing alphabets and deletion kernel graphs
 
 [All topics](../main.md) · [Research draft and literature](../drafts/pr-44.md)
-· [Finite checks](calc-minimal-alphabets.md)
+· [Node index](index-deletion.md) · [Finite checks](index-deletion.md#finite-checks)
 
 ## Target
 

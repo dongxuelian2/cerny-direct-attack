@@ -1,5 +1,29 @@
 # Subcubic reset time · Research handoff
 
+## Research status · 31 December 2026
+
+The unrestricted bound $R_n=o(n^3)$ remains open. See the [subcubic map](research/main-subcubic.md), [draft directory](drafts/README.md) and [deletion graph index](research/index-deletion.md).
+
+### Compare two rank scales
+
+Read [PR 45, (2)](drafts/pr-45.md#1-the-finite-comparison) and [Sections 44–46](drafts/pr-45.md#44-one-row-for-two-different-prices) alongside the [rank definitions](research/def-reset-scales.md).
+The draft combines [simultaneous observations](drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row) with [transport of merging times](research/lem-rooted-bands.md).
+Review the two prefix choices in Section 44.2 and the uniform return condition (282) before applying Theorem 71.
+
+Under hypothetical cubic delay and $b_*<4\alpha$, [Section 46.1](drafts/pr-45.md#461-the-intermediate-density) excludes $2\alpha$ for the [intermediate density](drafts/pr-42.md#39-the-intermediate-integer-when-a-short-rank-is-below-three).
+At $\rho=\alpha$ a singleton intersection need not be available. At $\rho=3\alpha$ the [transport rule](drafts/pr-45.md#45-a-three-point-relation-on-the-same-image) constrains triples. It remains to exclude persistent triples or find a different obstruction. The regime $b_*\ge4\alpha$ remains open.
+
+### Independent questions
+
+- [Inverse sets](drafts/pr-43.md#35-where-an-upper-bound-is-still-needed). Separate the two signs of a collision with a short word image when the omitted set is unrestricted.
+- [Trajectory counts](drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks). Bound the replacement cost after protection ends.
+- [Minimal alphabets](research/main-deletion.md#next-steps). Determine whether $M(n)>n$ is possible. The [six-state count](research/calc-six-minimal-alphabet.md) settles the last enumerated order.
+- [Rooted actions](research/main-deletion.md#proof-routes). Test whether a linear clique can persist across thin merger layers under all deletion constraints.
+
+### Earlier notes
+
+The dated sections below preserve the review paths for [PR 43](#resume-here--29-december-2026), [PR 42](#resume-here--28-december-2026) and [PR 41](#previous-handoff--27-december-2026).
+
 ## Resume here · 29 December 2026
 
 Start with [Theorem 11](drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector).

@@ -1,6 +1,6 @@
 # Merge graphs and the subcubic problem · Node index
 
-[Proof routes](main-subcubic.md) · [All topics](../main.md)
+[Proof routes](main-subcubic.md) · [All topics](../main.md) · [Draft arguments](index-subcubic-drafts.md) · [Deletion graphs](index-deletion.md)
 
 ## Multiscale matching and short returns
 
