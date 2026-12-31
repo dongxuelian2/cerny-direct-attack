@@ -24,6 +24,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ### Drafts under review
 
+- [A finite rank comparison](../drafts/pr-47.md#25-a-comparison-of-minimum-ranks-at-two-finite-scales). For strongly connected synchronizing automata, $r(Cn)\ge2r(K)-o(n)$ when $K/(n^{8/3}(\log n)^{1/3})\to\infty$. Under cubic delay with $b_*<4\alpha$, [Corollary 33](../drafts/pr-47.md#254-a-bound-for-the-fixed-price) locates the last rank plateau.
 - [Miss probabilities and mean counts](../drafts/pr-47.md#23-charging-a-miss-separately-from-the-mean-count). A common law on word images gives [one hit on triples](../drafts/pr-47.md#24-from-the-mean-to-simultaneous-choices-on-triples) with high probability, uniformly over short words chosen separately for each test.
 - [A common law of separated sets](../drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks). Realize the higher mass readings by actual sets of the lower rank. [Equal marginals](../drafts/pr-47.md#221-one-experiment-for-different-continuations) constrain simultaneous choices across different words.
 - [One majority expression](../drafts/pr-47.md#14-one-majority-expression-for-all-short-fibres). Under cubic delay the same separated set gives a realizable pattern on any two short fibre tests. [Theorem 20](../drafts/pr-47.md#15-the-possible-stopping-points-are-all-attained) applies this simultaneously at every node of a binary tree.

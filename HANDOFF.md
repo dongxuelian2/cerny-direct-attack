@@ -46,6 +46,12 @@ per pair and the triangle removal lemma after this choice.
 
 ### Compare two rank scales
 
+[PR 47, Theorem 32](drafts/pr-47.md#25-a-comparison-of-minimum-ranks-at-two-finite-scales)
+uses the reciprocal of a variable price for both inserting and
+moving points. Check the two factors in (89).
+[Corollary 33](drafts/pr-47.md#254-a-bound-for-the-fixed-price)
+bounds the original fixed price cost when $b_*<4\alpha$.
+
 Read [PR 45, (2)](drafts/pr-45.md#1-the-finite-comparison) and [Sections 44–46](drafts/pr-45.md#44-one-row-for-two-different-prices) alongside the [rank definitions](research/def-reset-scales.md).
 The draft combines [simultaneous observations](drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row) with [transport of merging times](research/lem-rooted-bands.md).
 Review the two prefix choices in Section 44.2 and the uniform return condition (282) before applying Theorem 71.

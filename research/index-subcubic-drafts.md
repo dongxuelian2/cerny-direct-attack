@@ -12,6 +12,11 @@ These arguments are under review. For the independent structural route, use the 
 
 ## Two rank scales
 
+[PR 47, Theorem 32](../drafts/pr-47.md#25-a-comparison-of-minimum-ranks-at-two-finite-scales)
+compares two finite rank cutoffs without a reset threshold
+hypothesis. See [Section 25.4](../drafts/pr-47.md#254-a-bound-for-the-fixed-price)
+for the resulting fixed-price estimate under cubic delay.
+
 [PR 47, Theorem 29](../drafts/pr-47.md#23-charging-a-miss-separately-from-the-mean-count)
 charges miss probabilities and mean counts separately at the lower rank.
 [Theorem 31](../drafts/pr-47.md#24-from-the-mean-to-simultaneous-choices-on-triples)
