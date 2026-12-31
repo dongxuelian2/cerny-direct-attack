@@ -22,6 +22,9 @@ charges miss probabilities and mean counts separately at the lower rank.
 [Theorem 31](../drafts/pr-47.md#24-from-the-mean-to-simultaneous-choices-on-triples)
 uses triangle removal to put any fixed number of three-point tests at
 different words on a single image.
+[Theorem 34](../drafts/pr-47.md#26-one-hit-on-bounded-parts-of-any-size)
+uses the joint entropy of noisy counts to obtain this for all
+bounded part sizes.
 
 [PR 47, Theorem 27](../drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks)
 realizes the intermediate row as a scaled mean of separated sets.
