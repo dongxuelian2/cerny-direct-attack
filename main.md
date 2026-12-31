@@ -6,6 +6,11 @@ A node's four-line interface records its ID, status, statement and direct prereq
 
 ## Global reset time
 
+The [two-scale comparison in PR 45](drafts/pr-45.md#44-one-row-for-two-different-prices)
+uses simultaneous tests on one row to exclude a rank ratio of two
+under the [return hypothesis](drafts/pr-45.md#46-the-comparison-needs-only-returns-to-one-image)
+and a bound on the linear rank density. The unrestricted problem remains open.
+
 For the latest work in review, start with the [research handoff](HANDOFF.md)
 and the [state space formulation](drafts/pr-43.md).
 The [inverse image count](drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector)

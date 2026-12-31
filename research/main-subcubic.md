@@ -198,6 +198,18 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
+Start with the [two-scale research draft](../drafts/pr-45.md#44-one-row-for-two-different-prices).
+On a sequence with positive limiting cubic reset ratio, let $\alpha$
+be the minimum subcubic rank density and $b_*$ the infimum at fixed
+linear multiples. For $b_*<4\alpha$, the
+[return comparison](../drafts/pr-45.md#46-the-comparison-needs-only-returns-to-one-image)
+excludes $2\alpha$ for the intermediate density in
+[PR 42, Section 39](../drafts/pr-42.md#39-the-intermediate-integer-when-a-short-rank-is-below-three).
+The remaining values are $\alpha$ and $3\alpha$. In the latter
+case, determine whether the [transport rule for triples](../drafts/pr-45.md#45-a-three-point-relation-on-the-same-image)
+can persist under all linear continuations. The draft also leaves
+$b_*\ge4\alpha$ open.
+
 The [walk in Section 20](../drafts/pr-43.md#203-the-controlled-meeting-probability)
 handles exponential growth in the balls by moving either
 of two tokens. How many alternatives can it give when
