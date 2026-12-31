@@ -27,6 +27,10 @@ uses short integer relations in lists of functions.
 [Corollary 50](../drafts/pr-47.md#334-the-time-for-three-point-traces)
 gives time $n^{3/2-o(1)}$ for three-point traces, including
 pullbacks on a common image.
+[Corollary 53](../drafts/pr-47.md#344-consequences-for-the-lengths)
+chooses groups by their pair frequencies. For $b_*<4\alpha$
+it gives times $n^{5/3-o(1)},n^{4/3-o(1)},n^{7/6-o(1)}$
+at sizes three, four and five.
 [Theorem 34](../drafts/pr-47.md#26-one-hit-on-bounded-parts-of-any-size)
 uses the joint entropy of noisy counts for all bounded part
 sizes on a possibly shorter superlinear interval.
