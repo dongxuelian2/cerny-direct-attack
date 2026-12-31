@@ -30,6 +30,12 @@ after one initial word within a fixed quadratic budget.
 
 ## Inverse sets and observations
 
+[PR 47, Sections 16–18](../drafts/pr-47.md#16-integer-relations-with-a-small-set-of-coordinates)
+keep the output names as separate coordinates. Two integer
+groups of observations are preserved on one tree of continuations.
+One [list of sublinear size](../drafts/pr-47.md#18-a-single-short-list-for-the-exceptional-equations)
+gives an integral certificate with coefficient sum one.
+
 [PR 47](../drafts/pr-47.md) measures the shortest expression for one
 extra coordinate over the binary field. Its [Theorem 7](../drafts/pr-47.md#6-cutting-the-list-and-choosing-states)
 uses a selector to answer successive cuts with different states.
