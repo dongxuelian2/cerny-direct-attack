@@ -93,6 +93,12 @@ The [Černý conjecture](research/conj-cerny.md) asks for $\operatorname{rt}\le(
 |---|---|---|
 | Improve the cubic coefficient | [Stable images and mixing](research/main-reset.md) → [kernel averaging](research/main-kernel.md) | Compare two time budgets after controlling the degrees of word images. |
 | Prove a subcubic bound | [Merge graphs](research/main-subcubic.md) | Force [early positive density](research/goal-fast-onset.md) or supply many cheap edges. |
+| Restrict to indispensable letters | [Deletion kernel graphs](research/main-deletion.md) | [Stationary cuts](research/thm-cut-alphabet.md) give $6M(n)\le11n-13$ for $n\ge3$. [Point stabilizers](research/thm-pair-stabilizers.md) give a separate reset criterion. |
+| Use a rooted deletion of high minimum rank | [Moving minimum cliques](research/thm-rooted-subcubic.md) | Minimum rank $n-o(n/\log n)$ suffices for subcubic reset, or $n-o(n)$ for [complete multipartite graphs](research/thm-rooted-parts.md). |
+| Use short transitive returns | [Images or kernel classes](research/thm-transitive-returns.md) | [Rooted subalphabets](research/cor-rooted-returns.md) with each letter at minimum rank give subcubic reset at every rank. |
+| Use a deletion with small parts | [Pairwise representatives](research/thm-rooted-double.md) | A rooted complete multipartite deletion with parts of size at most two gives subcubic reset even if a minimum word needs quadratic length. |
+| Use transitive permutation letters | [Local transports and displacement](research/thm-local-returns.md) | Uniform $O(n^{8/3}(\log n)^3)$ with arbitrary singular letters. |
+| Allow exceptions to transitivity | [Two partial entries](research/thm-orbit-residual.md) | One permutation orbit omitting $o(n^{2/3}/(\log n)^{20/3})$ states suffices for subcubic reset. |
 | Compare all state diameters | [Finite rank loss](research/thm-finite-rank-loss.md) and [the cubic slope](research/thm-cubic-slope.md) | Test the [quadratic rank gap](research/thm-quadratic-rank-gap.md) and [separation of densities](research/cor-separated-densities.md). |
 | Treat a target with three outputs | [Separating signatures](research/lem-separate-signature.md) → [residues](research/thm-three-residues.md) | Keep the same first image while changing one label. |
 | Resume the current obstruction | [Pair orbits](research/main-pair-orbits.md) and [rank ratios](research/main-rank-ratios.md) | Compare [fibre capacity](research/thm-output-capacity.md) with the [cost of residues](research/thm-residue-selection.md). |
