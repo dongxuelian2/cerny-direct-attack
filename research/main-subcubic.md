@@ -8,6 +8,166 @@ Prove $R_n=o(n^3)$ without restricting the alphabet. By [sink reduction](def-res
 
 ## Current Result
 
+Pending review, [Theorem 11 of PR 43](../drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector)
+proves uniform $o(n^3)$ when all letters have rank at least
+$n-2$. Counting short inverse sets forces two of them to
+coincide after one inverse letter. Their difference lies
+on the missing states of that letter.
+
+For unrestricted letters [Theorem 20 of PR 43](../drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
+shows that under cubic delay a single pair on a linear
+image meeting every image with a given quadratic prepend
+budget forces every point on every linear image to admit
+an $O(n\log n)$ omitting prepend. Either member of the
+pair then gives a selector of length $O(n\log n)$ with
+protection through a fixed quadratic interval.
+
+[Theorem 21 of PR 43](../drafts/pr-43.md#17-excluding-two-covering-sets-by-a-mass-bound)
+rules out a cover by two linearly collapsible sets for
+every subquadratic inverse of a calibrated test on a
+linear image. Below $4\alpha$ at linear lengths this
+forces a linear family of disjoint persistent triples.
+They also stay distinct within each triple under every
+linear continuation.
+
+The [two-token walk in Theorem 25 of PR 43](../drafts/pr-43.md#20-any-fixed-number-of-alternatives-by-moving-either-of-two-tokens)
+prescribes the first output of a pair and gives any fixed
+number of alternatives for the second in linear time when
+the pair takes superlinear time to merge. They stay distinct
+under all continuations with any given linear bound.
+The [law on words in Corollary 26](../drafts/pr-43.md#208-several-forbidden-fibres-with-one-prescribed-output)
+can keep any fixed number of inputs out of any fixed number
+of forbidden fibres while prescribing one output, with no
+merge time assumptions. The length is linear if the words
+defining the fibres have linear length.
+
+[Theorem 29 of PR 43](../drafts/pr-43.md#212-realizing-the-two-branches)
+turns a one-sided inequality for three readings into a word
+missing one of two sets. If each set collapses within
+$D\le n^{2-\xi}$ letters, for fixed $\xi>0$ and $D\ge n$,
+the word has length $O(n\sqrt D)$. The three collapsing
+words may differ.
+
+[Theorem 31 of PR 43](../drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row)
+carries a prescribed point with probability one in a
+random independent set. A family of disjoint tests
+outside the destination's merger neighbourhood works for
+all incoming words and all origins. The squared errors
+sum to $o(1)$ along any path of length at most $n^{1+\eta}$
+for some fixed $\eta>0$, allowing the row to change at
+the cuts as in (83).
+
+[Theorem 34 of PR 43](../drafts/pr-43.md#23-exact-counts-on-two-lists-by-rounding-a-circulation)
+gives a family of labels of linear size. For two short
+words, every edge from a first label to a second lies on
+a directed cycle, even on a short word image. One can
+select a balanced subset containing any given edge and
+visiting all but $o(n)$ nonzero labels exactly once.
+
+[Theorem 35 of PR 43](../drafts/pr-43.md#24-recovering-all-state-readings-from-one-test)
+uses the variance lost on merging to recover all state
+readings after one common word. Two rows agreeing on
+short inverses of one bounded test satisfy (98) when
+their readings are bounded and (97) holds.
+[Theorem 38](../drafts/pr-43.md#244-an-identity-submatrix-over-every-field)
+gives a single identity minor over every field after
+discarding an arbitrarily small fraction of an
+independent set. The words have linear length.
+
+[Theorem 39 of PR 43](../drafts/pr-43.md#25-how-much-information-protected-readings-can-carry)
+bounds the sum of the squared changes in the most
+affected protected reading as information about a word
+is revealed. For a fixed tolerance the number of
+separated reading patterns in any weighted Euclidean
+distance (105) is $\exp(o(n))$, even on a sufficiently
+small fixed quadratic window.
+
+[Theorem 41 of PR 43](../drafts/pr-43.md#26-one-continuation-before-the-prepend-is-known)
+chooses one continuation for a prescribed set of
+trajectories before the prepend is known. For fixed
+$A,\eta>0$ some $|d|\le\eta n^2$ keeps a linear set
+of outputs in every $Qvd$ with $|v|\le An$. These
+outputs stay separate under every further word of
+length at most $An$.
+
+[Theorem 43 of PR 43](../drafts/pr-43.md#27-revealing-a-random-insertion-by-counting-odd-blocks)
+uses the information in a random insertion. For any
+partition into sets of bounded size, Corollary 44
+sends the two endpoints to different blocks for a
+positive fraction of a matching of linear size in
+one word. The union of the pairs must stay independent
+for a quadratic time. Section 27.3 gives a reduction
+to quotients in which a bounded list of words can
+distinguish almost all inputs of a near-minimum image
+by their block labels.
+
+[Theorem 46 of PR 43](../drafts/pr-43.md#28-moving-almost-every-pair-off-a-sparse-graph)
+moves all but $o(n)$ edges of a matching off any
+graph with $O(n)$ edges on an interval of length
+$T\gg n^2$ with rank loss $o(n)$ on the input set.
+[Theorem 48](../drafts/pr-43.md#29-counting-the-possible-images-by-local-recovery)
+uses several returns to get an identity submatrix
+on almost the whole image. This gives the uniform
+count (123) of images of the fixed-price set $Z$
+after words with a common suffix.
+
+[Theorem 50 of PR 43](../drafts/pr-43.md#30-different-requests-at-different-inputs)
+uses the first random selection of a moving input.
+Each input may specify its own list of blocks and
+a bounded list of companions to keep out unless
+they have merged. Corollary 51 gives one word law
+with probability at least $\gamma/n$ of success at
+each destination outside an arbitrarily small
+fraction in **each** row. The exceptional destinations
+may depend on the input and companions.
+
+[Theorem 53 of PR 43](../drafts/pr-43.md#31-counting-on-the-whole-state-set-by-keeping-the-merged-inputs)
+assigns a short word to each state and counts the inputs
+arriving together with that state. Only $\exp(o(n))$
+records occur for all subcubic images of $Z$ in a
+prescribed window. This works on $Q$ itself. At fixed
+accuracy a bounded list of words also gives contraction
+in mean for every difference with equal records.
+
+[Corollary 54 of PR 43](../drafts/pr-43.md#32-predicting-a-second-output-after-seeing-the-first)
+gives a quadratic separation interval for the second
+outputs in a linear construction. Theorem 55 chooses
+a single random word and a linear set. For every pair
+of distinct inputs there, no bounded list based on the
+first output predicts the second with probability bounded
+away from zero. This allows any prescribed subcubic
+continuation after the random word.
+
+[Theorem 56 of PR 43](../drafts/pr-43.md#33-two-other-inputs-and-two-long-forbidden-fibres)
+prescribes one output and lets two other inputs each
+avoid a separate forbidden fibre. Under cubic delay
+the construction costs $O(n\log n)$ letters even for
+defining words of length up to a fixed positive multiple
+of $n^2$. Neither fibre need be chosen before the law
+of the word.
+
+[Section 34 of PR 43](../drafts/pr-43.md#34-the-cost-of-resetting-a-random-subset)
+selects a random subset using its own reset time.
+Theorem 57 obtains a positive definite matrix from the
+extra times for single inputs and pairs. Theorem 59
+bounds its total variation in Frobenius norm by
+$O(|w|\log(2n)/n^2)$ along any prescribed word of length
+at most $n^2$, using the same random subset at every cut.
+
+Independently, [Theorem 7 of PR 43](../drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles)
+proves uniform $o(n^3)$ when all letters have rank at least
+$n-1$. The proof works at arbitrary alphabet size and
+diameter. It predicts the cyclic part of a reading and uses
+the last rank interval below exponent three.
+The [finite proof in Theorem 10](../drafts/pr-43.md#10-a-rate-from-finite-rank-intervals)
+improves this to $O(n^3\log\log n/\log n)$ by iterating
+a rank comparison with a factor tending to two.
+The [linear action on observations](../drafts/pr-43.md#9-a-representation-for-several-tails)
+gives the same bound for maximum letter defect $d\ge1$ and
+maximum height $H\ge1$ with $d!\,H^{d-1}=n^{o(1)}$.
+On a strongly connected automaton one can instead require
+each letter to merge all its missing states by iteration.
+
 The general target is open. [T-SMALL-CORANK](thm-small-corank.md) proves it if $D(L)=o(n)$ for every $L=o(n^2)$. Otherwise [L-STABLE-OBSTRUCTION](lem-stable-obstruction.md) confines a quadratic compression obstruction to a stable image of density $1-a$ with $0<a<1$ and an initial interval of vanishing fast degree. [T-RELAXED-TRANSIT](thm-relaxed-transit.md) gives a separate sufficient condition on low-corank routes and a supply of cheap edges. The general coefficient is below $1/9$ by [kernel averaging](thm-one-ninth.md), with a [draft improvement](thm-five-doublings.md) to $<0.111$. Under cubic delay [a protected point](thm-polynomial-relation.md) and [integer rank ratios](thm-integer-ratios.md) coexist on a suitable subsequence.
 
 At arbitrary diameter the [product of two rank differences](lem-rank-product.md) gives a [finite rank estimate](thm-finite-rank-loss.md) and a [necessary loss near quadratic length](thm-quadratic-rank-gap.md). At cubic length the [initial slope is finite](thm-cubic-slope.md). A [fixed price](cor-cubic-price.md) then gives a strict gap between the [linear and subcubic minimum densities](cor-separated-densities.md) under positive cubic delay.
@@ -31,8 +191,65 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ## Next Steps
 
-Start with the [new draft](../drafts/pr-42.md).
-[Equal-length blocks](../drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
+The [walk in Section 20](../drafts/pr-43.md#203-the-controlled-meeting-probability)
+handles exponential growth in the balls by moving either
+of two tokens. How many alternatives can it give when
+the word budget grows faster than the number of states?
+
+In the [binary tree argument](../drafts/pr-43.md#213-leaving-at-most-one-piece-by-a-single-prepend)
+the same word can miss all the pieces on both sides of
+a signed relation. Can one control which pieces survive?
+
+For a test from [Section 17.4](../drafts/pr-43.md#174-a-consequence-for-the-rank-problem)
+there is always a trace of size at least four. If only
+three representatives survive a prepend of linear length,
+all three persist under every further linear prepend.
+Can one force four to persist simultaneously?
+
+In [the disjoint union (55)](../drafts/pr-43.md#162-a-triangle-with-two-compulsory-pairs)
+an excluded member of a compulsory pair forces the
+other one. For a compulsory triple, excluding two members
+would suffice. The two relevant neighbourhoods can have
+empty intersection. Can one get a recurrence like (56)
+on another family of sets?
+
+In [Section 12](../drafts/pr-43.md#12-transporting-the-actual-inverse-sets)
+of PR 43 a single law keeps maximum traces intact along
+all cuts of prescribed words. Relate the short collision
+of Section 11 to the probability that a trace loses one
+of its input labels. A collapsing word chosen after the
+trace is drawn is outside the bound in (44).
+
+[Theorem 16](../drafts/pr-43.md#13-inserting-a-word-between-two-random-words)
+compares the laws of two products conditionally on one
+of the two random words. In Corollary 17, use a list of
+insertions selected before sampling, then choose a member
+after observing one word. Can a rank decrease be forced
+without seeing the other word?
+For [one binary test](../drafts/pr-43.md#14-one-binary-observation-along-all-the-cuts)
+the cost adds over all cuts with no dependence on the
+number of cuts. The two words used at a cut can change.
+
+[Section 15.2](../drafts/pr-43.md#152-a-test-on-the-actual-missing-trajectories)
+counts additions to a moving set that survive a terminal
+word minimizing rank plus length cost. In one interval
+every nearly optimal word must absorb a growing number of
+protected points into old trajectories. Can this be
+excluded without imposing a bound on the terminal length?
+
+The [state space draft](../drafts/pr-43.md) gives a
+test using the smallest eigenvalues of the second moment of
+the displacement of a probability row. Under cubic delay
+[one short experiment](../drafts/pr-43.md#5-one-experiment-that-moves-small-sets)
+also produces linearly many disjoint pairs of small sets.
+[Separating two sets](../drafts/pr-43.md#7-separating-two-sets-by-a-word-image)
+gives a quantitative imbalance if they can each be collapsed
+in linear time. The [quotient argument](../drafts/pr-43.md#75-eliminating-the-observations-from-the-conclusion)
+then reduces the question to breaking an agreement property
+of two word maps. Its general impossibility remains open.
+
+Independently, in the [previous draft](../drafts/pr-42.md),
+[equal-length blocks](../drafts/pr-42.md#8-restarting-the-same-image-on-equal-length-blocks)
 give a counting problem without a long initial prefix. Restart
 the same set of $\lfloor n^{1-\eta}\rfloor$ inputs on each block
 and add all missing outputs that are both required and protected.

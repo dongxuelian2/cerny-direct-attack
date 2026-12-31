@@ -1,5 +1,267 @@
 # Subcubic reset time · Research handoff
 
+## Resume here · 29 December 2026
+
+Start with [Theorem 11](drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector).
+It gives uniform $o(n^3)$ when every letter misses at most
+two states. Inverse letters acting injectively on a family
+of short inverse sets force repeated doubling. A sparse
+image gives an upper bound by counting the traces on it.
+The resulting collision (40) is available for arbitrary
+letters. The unresolved step is to separate the two sides
+of its difference when one letter can miss many states.
+
+For arbitrary letters, [Theorem 21](drafts/pr-43.md#17-excluding-two-covering-sets-by-a-mass-bound)
+rules out covering an inverse of a calibrated test on a
+linear image by two sets each collapsible in linear time.
+The words collapsing them may differ. If the minimum
+linear rank density is below $4\alpha$, Section 17.4
+produces linearly many disjoint triples on a linear image.
+Every linear prepend retains every member and every
+linear continuation is injective on each triple.
+
+[Theorem 25](drafts/pr-43.md#20-any-fixed-number-of-alternatives-by-moving-either-of-two-tokens)
+gives any fixed number of choices for the second coordinate of
+a pair in linear time, with the first output prescribed. It
+needs only an independent set of positive density and a
+sufficiently long merge time for the pair. [Theorem 22](drafts/pr-43.md#18-prescribing-one-coordinate-using-connected-components)
+gives the initial two choices. Read Sections 19.1 and 19.3 for
+the degree comparison and the identity (68). In Section 20 the
+two tokens can move in either order. After identifying vertices,
+both moves give the same matrix power. This gives a bound in
+both directions in (71). The factor in (77) counts copies of
+one distribution regardless of how fast balls grow.
+[Corollary 26](drafts/pr-43.md#208-several-forbidden-fibres-with-one-prescribed-output)
+prescribes an output while any fixed number of other inputs
+avoid any fixed number of forbidden fibres. The fibres may
+have unbounded size. The proof has no useful rate so far
+for a growing number of exclusions.
+
+[Lemma 28](drafts/pr-43.md#211-a-finite-count-with-errors)
+counts binary strings by keeping only paths that take
+one given input into the target. The accumulated error
+per surviving path is at most the depth times the error
+in one comparison. [Theorem 29](drafts/pr-43.md#212-realizing-the-two-branches)
+uses this to omit one of two sets in $O(n\sqrt D)$ letters
+when the sum of their masses is bounded by a third reading
+up to the error in (81). Each of the three sets must be
+collapsible within $D\le n^{2-\xi}$ letters, for fixed
+$\xi>0$. Corollary 30 omits all but one of a fixed number
+of pieces by a common word. The argument need not keep
+the other side of a signed difference present.
+
+[Theorem 31](drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row)
+selects a random translate of the priced image containing
+any prescribed point. In (84) a single choice of the law
+for each origin works for all short words. The tests are
+chosen for each destination. They avoid its whole closed
+merger neighbourhood through $H$. The sum in (83) even
+allows a comparison at every letter, with the row replaced
+at each cut. Corollary 32 gives exact readings on a list
+when the tests there are cliques.
+
+[Theorem 34](drafts/pr-43.md#23-exact-counts-on-two-lists-by-rounding-a-circulation)
+compares two lists of traces, disjoint within each list.
+It gives a subset containing any one prescribed input
+and having the same count on each pair of traces. For
+two packings of inverses of one test, each with at most
+$n^{1/2+2\eta}$ members on the stated length scale,
+all counts can be made exactly one. The rounding lemma
+places errors on auxiliary edges before the integer choice.
+
+[Theorem 35](drafts/pr-43.md#24-recovering-all-state-readings-from-one-test)
+uses Corollary 26 after stopping when the weighted
+variance can drop only slightly. All state readings
+are then approximated by combinations in (94). For
+two rows test (97) on their original mass scale.
+Proposition 37 chooses a common word from the masses
+alone, for a prescribed list of inputs.
+[Theorem 38](drafts/pr-43.md#244-an-identity-submatrix-over-every-field)
+gives an identity minor on most of an independent set.
+For each input make several inverse tests disjoint
+away from it, then delete a common small set.
+
+[Theorem 39](drafts/pr-43.md#25-how-much-information-protected-readings-can-carry)
+sums the costs of changing a protected reading over any
+sequence of revelations about a short word. The fibre
+can be chosen after each answer. In (103) the energy
+may be large, but the sum in (104) is $O(n)$ with no
+factor for the number of stages.
+[Corollary 40](drafts/pr-43.md#253-two-consequences-for-the-whole-family)
+rules out binary trees of linear depth with a fixed
+separation of conditional means.
+
+[Theorem 41](drafts/pr-43.md#26-one-continuation-before-the-prepend-is-known)
+prices the minimum of $\sum y_i\log y_i$ on the rows
+attainable with a prescribed suffix. The relative
+entropy in (109) transfers one stopping rule to all
+linear prepends. In (112) a common suffix keeps a
+positive density of outputs for every prepend. The
+density may depend on both length budgets. For the
+total mass in (113) one fixes a list of prepends first.
+
+[Theorem 43](drafts/pr-43.md#27-revealing-a-random-insertion-by-counting-odd-blocks)
+chooses a law on words before the binary tests. The
+index of a random insertion can be located on a short
+list if few tests give incorrect answers. For a graph
+one tests parities by colouring edges independently.
+[Corollary 44](drafts/pr-43.md#272-what-a-graph-can-hide-inside-blocks)
+splits linearly many pairs simultaneously across a
+partition into sets of bounded size. The endpoints
+must stay distinct through a quadratic horizon.
+[Corollary 45](drafts/pr-43.md#273-a-bounded-list-that-distinguishes-almost-all-inputs)
+passes to a quotient preserving cubic delay and uses
+a bounded list of words to distinguish almost all
+inputs of a near-minimum image.
+
+[Theorem 46](drafts/pr-43.md#28-moving-almost-every-pair-off-a-sparse-graph)
+uses the alternatives in Theorem 25 to spread a matching
+when the rank loss is sublinear through $T\gg n^2$.
+One can read individual edge probabilities using
+independent signs. Both endpoints get an error symbol
+as soon as either loses its own output. This keeps
+the record to two bits per state.
+[Theorem 48](drafts/pr-43.md#29-counting-the-possible-images-by-local-recovery)
+uses this to give many ways of recovering one entry
+from the other entries in a small cell. On an image
+$Y=Qz$ as in (122), all $Zwz$ with $|w|\le L=o(n^3)$
+together have only $\exp(o(n))$ different membership
+patterns, even when $|Y|/|Z|$ tends to an integer
+greater than one. The terminal word is fixed.
+
+[Theorem 50](drafts/pr-43.md#30-different-requests-at-different-inputs)
+uses first selection to get (126) and the count in
+(130). The row in Lemma 49 is the conditional mean
+over requests first selected at a specified point.
+It is chosen before the destination and the suffix,
+so the bound must hold at every other output at once.
+[Corollary 51](drafts/pr-43.md#303-a-common-lower-bound-in-every-row)
+gives (131) in every row with one law. A companion
+in the same target fibre must have merged before
+the terminal word on the counted event. With no
+companions (132) handles every unavoidable block
+under one law. Corollary 52 gives
+local recovery on any set losing only $o(n)$ points
+in a fixed quadratic window.
+
+[Theorem 53](drafts/pr-43.md#31-counting-on-the-whole-state-set-by-keeping-the-merged-inputs)
+allows the union to lose arbitrary rank. Use a bounded
+number of example sets to control the cell sizes. At
+each input sample just the other members of its cell
+that have stayed separate. The result records the
+exact counts on the assigned fibres. It gives a
+common list of possible supports as in Part 16 of
+PR 41 with the full $e=o(n)$ error. Equation (136)
+contracts every difference with equal records. The
+same equality can fail after the first step.
+
+[Section 32](drafts/pr-43.md#32-predicting-a-second-output-after-seeing-the-first)
+counts the same orbit edges with the two inputs
+interchanged. In (137) the second outputs can all be
+chosen in a given large set before one common route to
+the desired first output. A linear construction thus
+gives a quadratic separation interval for the alternatives.
+For Theorem 55, use the full transformation in (46).
+Sample five images to choose the input set. After the
+terminal word is fixed, discard inputs of $Z$ with
+appreciable probability of a collision. Apply (137)
+to those left and compare the ordered pair laws.
+
+[Theorem 56](drafts/pr-43.md#33-two-other-inputs-and-two-long-forbidden-fibres)
+uses (138) at each of a sequence of independent choices.
+Set aside one occurrence at a time and keep four copies
+of each other occurrence, with repetitions. The set-aside
+contribution in (144) almost reaches one. Uniform random
+choices for the remaining occurrences bring the expected
+number of exclusions above one. Thus two inputs can avoid
+their respective quadratic length fibres in one word of
+length $O(n\log n)$ with a prescribed output.
+
+[Section 34](drafts/pr-43.md#34-the-cost-of-resetting-a-random-subset)
+starts afresh from the reset time of a subset. Independent
+inclusion with probability $1-e^{-x_i}$ transports exactly
+by adding the parameters on fibres. In (148) the linear
+cost controls the largest probability, the support cost
+the smallest positive one, and the remaining term gives
+the lower eigenvalue bound. Use (149) for extra inputs
+chosen after the draw. The word itself must be prescribed.
+For (152) the vector and off-diagonal changes are the
+first and second order coefficients of the same nonnegative
+function of the sample. Outside the chosen support (151)
+only bounds the number of fast neighbours when the
+expected extra time is bounded below.
+
+[Theorem 20](drafts/pr-43.md#16-doubling-the-minimum-degree-by-fixing-the-whole-suffix)
+compares the first and last omissions on linear images
+under cubic delay. A single compulsory pair on one such
+image gives a uniform $O(n\log n)$ bound for omitting
+any one point on every linear image. This gives a
+selector of length $O(n\log n)$ with a fixed quadratic
+protection interval. In (55) the two disjoint sets are
+neighbourhoods in the graph for the entire new suffix.
+The minimum degree doubles for an additive length cost
+in (56). A triple instead of a pair still leaves a choice
+between two points after one is excluded.
+
+For arbitrary letters, [Section 12](drafts/pr-43.md#12-transporting-the-actual-inverse-sets)
+prices the log of the number of maximum traces on a moving
+image. A single uniform law preserves exact traces and all
+their input labels along a prescribed list of total length
+$n^{2-\eta}$ for any fixed $\eta>0$, with probability $1-o(1)$.
+The list has to be fixed before choosing the trace.
+
+[Theorem 16](drafts/pr-43.md#13-inserting-a-word-between-two-random-words)
+controls the conditional distribution of any observation of
+a product when a word is inserted in the middle. The list
+in Corollary 17 can be used after seeing either factor.
+When testing a single bit, [Theorem 18](drafts/pr-43.md#14-one-binary-observation-along-all-the-cuts)
+gives a linear cost and a coupling at all cuts of a word
+of prescribed subcubic length. The random factors can
+change from cut to cut.
+
+[Section 15](drafts/pr-43.md#15-charging-additions-along-a-moving-set)
+keeps the actual moving set and one marked state in the
+comparison. Equation (52) gives a shorter argument for
+terminal words alone. In one interval many new points
+survive separately for a long time, yet every continuation
+within half a unit of the minimum must eventually send
+all of them into the image of the old points.
+
+For an explicit rate see [Theorem 10](drafts/pr-43.md#10-a-rate-from-finite-rank-intervals).
+The finite rank comparison gives $O(n^3\log\log n/\log n)$
+if every letter misses at most one state. For the qualitative
+argument see [Theorem 7](drafts/pr-43.md#8-a-subcubic-theorem-from-prediction-on-cycles).
+A signed combination of $O(n\log n)$ cyclic
+samples replaces a common multiple of all the periods.
+At a single tail the discrepancy is a nonzero reading of
+one state. For several tails, the
+[kernel argument](drafts/pr-43.md#9-a-representation-for-several-tails)
+recovers a binary column by the leading coefficient of a
+minor. Equation (28) allows bounded letter defects with
+subpolynomial heights. The other proof in
+[Section 9.4](drafts/pr-43.md#94-when-the-missing-states-have-a-common-future)
+allows arbitrary defects when the missing states eventually
+coalesce under the letter itself. The main gap is to recover
+a positive kernel vector at low cost without either bound.
+
+The [state space draft](drafts/pr-43.md) proposes an
+equivalence for the unrestricted subcubic problem. Start at
+Theorem 1 for the quantifiers and at (4) for the main estimate.
+A single family of disjoint sets observes every word.
+[Sections 5 and 6](drafts/pr-43.md#5-one-experiment-that-moves-small-sets)
+convert this to pairs of disjoint sets and a constraint on
+integral rows. [Theorem 6](drafts/pr-43.md#7-separating-two-sets-by-a-word-image)
+separates two sets that each collapse in linear time, allowing
+different collapsing words. Its application to
+[a quotient](drafts/pr-43.md#75-eliminating-the-observations-from-the-conclusion)
+gives a test without weights. On a linear length image two
+subquadratic word maps that agree outside any two fibres of
+a linear length map must agree everywhere on the image.
+Ruling this out, or proving
+[(155)](drafts/pr-43.md#35-where-an-upper-bound-is-still-needed)
+for real rows, would finish the argument. The general problem
+remains open. All new statements are pending review.
+
 ## Resume here · 28 December 2026
 
 The unrestricted $R_n=o(n^3)$ target remains open. The
