@@ -24,6 +24,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ### Drafts under review
 
+- [A function on ordered pairs](../drafts/pr-47.md#45-a-function-on-ordered-pairs). Fixing one input in the [comparison by random signs](../drafts/pr-47.md#442-comparisons-with-a-common-endpoint) gives readings independent of the history of a marked pair. Without the fixed input the comparison now works up to $a<1/2$ in the integer argument.
 - [Detection of signed rows](../drafts/pr-47.md#42-detecting-a-signed-row). The average and the normalized difference of two images give a lower bound on the largest reading. [Sampling at different rates](../drafts/pr-47.md#432-sampling-at-different-rates) improves the exponent in the protection bound to $1+\min(c/2,1/5)-o(1)$.
 - [A power lower bound for protection](../drafts/pr-47.md#41-a-power-interval-with-no-protected-output). Under cubic delay, [every pair on every linear image](../drafts/pr-47.md#411-omitting-any-pair-on-a-linear-image) can be omitted by a subquadratic prepend. Charge for the [joint record of inverse counts](../drafts/pr-47.md#39-charging-for-the-entire-record-of-one-target) and use [one assignment](../drafts/pr-47.md#40-one-solution-outside-a-small-set) for all tests outside a small set.
 - [A common mass at isolated outputs](../drafts/pr-47.md#37-comparing-all-isolated-outputs-by-random-signs). Reveal random choices of tests in reverse order. The [integer obtained from the common reading](../drafts/pr-47.md#38-an-integer-from-the-common-reading) counts surviving representatives.
