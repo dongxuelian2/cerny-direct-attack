@@ -16,6 +16,17 @@ Use the [research map](../main.md) for the mathematical claims. Run these comman
 - [Domain sampling, profiling and independent controls](run-domain-controls.md)
 - [Manuscript verification and historical coverage](run-paper.md)
 
+## Deletion graphs and minimal alphabets
+
+The [finite check index](../research/index-deletion.md#finite-checks) links each program to its scope, command and expected output. The [full count through five states](../research/calc-minimal-alphabets.md) and the [six-state extremal count](../research/calc-six-minimal-alphabet.md) use different search domains. The numeric argument selects the worker count. Run the six-state search in both orders to compare the totals.
+
+~~~sh
+python3 run.py script scripts/direct_attack/check_deletion_kernels.py
+python3 run.py script scripts/direct_attack/count_minimal_alphabets.cpp 6
+python3 run.py script scripts/direct_attack/count_extremal_alphabets.cpp 6
+python3 run.py script scripts/direct_attack/count_extremal_alphabets.cpp 6 reverse
+~~~
+
 ## Reset-time checks
 
 ```sh

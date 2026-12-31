@@ -2,6 +2,12 @@
 
 The base is [main at 1da2d6c](https://github.com/dongxuelian2/cerny-direct-attack/commit/1da2d6c8b19773601ecd50c7feb8c1151a89fda2). The [pre-split merge](https://github.com/dongxuelian2/cerny-direct-attack/commit/c112a7c9405a91143ffc4f37a2e15f24ee83473b) retains the histories of the seven open contributions below. The research nodes own their statements, proofs and evidence. These notes locate the changes and explain which versions to use.
 
+## Subcubic reset time · December 2026
+
+- [PR 43](https://github.com/dongxuelian2/cerny-direct-attack/pull/43) at [daa57fb](https://github.com/dongxuelian2/cerny-direct-attack/commit/daa57fbc47fcd298e484ed195c115c6defb89084) develops the [inverse image argument](../drafts/pr-43.md). [PR 44](https://github.com/dongxuelian2/cerny-direct-attack/pull/44) at [3837409](https://github.com/dongxuelian2/cerny-direct-attack/commit/3837409a21b4c87e7719b506b29c9afba7c62197) supplies the independent [deletion graph results](../research/index-deletion.md) and their finite checks.
+- [PR 45](https://github.com/dongxuelian2/cerny-direct-attack/pull/45) combines the two approaches. The [draft](../drafts/pr-45.md) retains its pinned references. The [handoff](../HANDOFF.md) links the corresponding files on the current branch.
+- The [draft index](../research/index-subcubic-drafts.md) collects the detailed arguments from the topic map. Proof status belongs to each formal node. The uniform subcubic bound remains open.
+
 ## Problem 4
 
 - [PR 17](https://github.com/dongxuelian2/cerny-direct-attack/pull/17) at `2c27557` adds [the alphabet-wide first and last layer budget](../research/lem-global-layers.md), [safe-word ranks](../research/thm-safe-word-rank.md) and [penultimate ranks and matching rigidity](../research/lem-penultimate.md). The last test rules out 22 of 72 marked edge orbits on 17 tight seven-edge cores. One of the two earlier exclusions overlaps, so **23 distinct markings** are ruled out and 49 remain for these tests. The rank script takes the core list as input. The graph enumeration and the full action exclusions have different coverage. [The exact formula](../research/thm-four-exact.md) retains its computer-assisted status.
