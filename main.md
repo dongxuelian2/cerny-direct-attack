@@ -10,7 +10,12 @@ A node's four-line interface records its ID, status, statement and direct prereq
 
 For bounded letter defects, start with the [inverse image count](drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector).
 For the unrestricted question, the [comparison at two rank scales](drafts/pr-45.md#44-one-row-for-two-different-prices)
-uses simultaneous observations and transports of merging times. These draft arguments await review.
+uses simultaneous observations and transports of merging times. An independent
+[argument with odd relations](drafts/pr-47.md#6-cutting-the-list-and-choosing-states)
+finds many mutually separated states witnessing cuts of one list of inverse sets.
+A [graph of separation requirements](drafts/pr-47.md#8-keeping-the-separation-requirements-as-a-graph)
+allows one to change several assignments at the same cut.
+These draft arguments await review.
 
 The [Černý conjecture](research/conj-cerny.md) asks for $\operatorname{rt}\le(n-1)^2$. It remains open. For arbitrary finite alphabets, [Theorem VIII](research/thm-one-ninth.md) gives $\limsup R_n/n^3<1/9$ (computer-assisted). The latest [draft of Theorem XVII](research/thm-five-doublings.md) gives $<111/1000$, with [the arithmetic verified](research/calc-kernel-boxes.md) and the analytic argument awaiting independent review. The uniform $o(n^3)$ problem also remains open.
 

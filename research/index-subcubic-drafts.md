@@ -12,9 +12,98 @@ These arguments are under review. For the independent structural route, use the 
 
 ## Two rank scales
 
+[PR 47, Theorem 32](../drafts/pr-47.md#25-a-comparison-of-minimum-ranks-at-two-finite-scales)
+compares two finite rank cutoffs without a reset threshold
+hypothesis. See [Section 25.4](../drafts/pr-47.md#254-a-bound-for-the-fixed-price)
+for the resulting fixed-price estimate under cubic delay.
+
+[PR 47, Theorem 29](../drafts/pr-47.md#23-charging-a-miss-separately-from-the-mean-count)
+charges miss probabilities and mean counts separately at the lower rank.
+[Theorem 31](../drafts/pr-47.md#24-from-the-mean-to-simultaneous-choices-on-triples)
+uses triangle removal to put any fixed number of three-point tests at
+different words on a single image.
+[Theorem 49](../drafts/pr-47.md#333-uniform-control-with-three-summands)
+uses short integer relations in lists of functions.
+[Corollary 50](../drafts/pr-47.md#334-the-time-for-three-point-traces)
+gives time $n^{3/2-o(1)}$ for three-point traces, including
+pullbacks on a common image.
+[Corollary 53](../drafts/pr-47.md#344-consequences-for-the-lengths)
+chooses groups by their pair frequencies. For $b_*<4\alpha$
+it gives times $n^{5/3-o(1)},n^{4/3-o(1)},n^{7/6-o(1)}$
+at sizes three, four and five.
+[Theorem 34](../drafts/pr-47.md#26-one-hit-on-bounded-parts-of-any-size)
+uses the joint entropy of noisy counts for all bounded part
+sizes on a possibly shorter superlinear interval.
+[Theorem 35](../drafts/pr-47.md#27-recording-all-future-multiplicity-counts)
+then records the counts at arbitrary depth on a common list
+of subexponential size with high probability.
+
+[PR 47, Theorem 27](../drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks)
+realizes the intermediate row as a scaled mean of separated sets.
+[Section 22](../drafts/pr-47.md#22-equal-probabilities-turn-implications-into-equalities)
+uses the same experiment at different cuts and compares it with a
+partition into cliques of rapidly mergeable pairs.
+
+[PR 47, Sections 8–10](../drafts/pr-47.md#8-keeping-the-separation-requirements-as-a-graph)
+use a graph on the original states to keep the history of pair
+requirements. [Section 11](../drafts/pr-47.md#11-choosing-the-domain-and-the-range-by-the-same-rule)
+applies the same price to optimizations over domains and targets.
+The [finite gap](../drafts/pr-47.md#12-a-gap-on-the-two-sides-of-a-single-cut)
+uses a fixed target map for all linear words.
+[Section 28](../drafts/pr-47.md#28-a-facet-on-every-intermediate-graph)
+keeps the full face of optimal integer weights. It bounds the
+number of components across a separator and excludes bounded
+denominators on both sides of the fractional coloring program.
+
+Under a compulsory pair on a linear image,
+[two fixed words](../drafts/pr-47.md#13-two-fixed-words-and-the-inverse-sets-of-all-their-products)
+give disjoint, completely joined inverse sets for incomparable
+strings. [Corollary 18](../drafts/pr-47.md#132-repeated-use-after-an-initial-word)
+gives repeated isolation at cost $O(n\log\log n)$ per use
+after one initial word within a fixed quadratic budget.
+
 [PR 45](../drafts/pr-45.md) brings together the observations of PR 43 and the merging times of PR 44. Read the [two prefix choices](../drafts/pr-45.md#442-two-independent-word-choices), the [rank ratio restriction](../drafts/pr-45.md#444-a-missing-rank-ratio) and the [return argument](../drafts/pr-45.md#46-the-comparison-needs-only-returns-to-one-image). The [subcubic map](main-subcubic.md#two-rank-scales-under-cubic-delay) lists the remaining cases.
 
 ## Inverse sets and observations
+
+[PR 47, Theorem 67](../drafts/pr-47.md#41-a-power-interval-with-no-protected-output)
+excludes a power interval of short words producing a protected
+output. [Lemma 65](../drafts/pr-47.md#392-estimating-a-count-from-a-sample-of-positions)
+bounds the entropy of all inverse counts by sampling input
+positions. [Lemma 66](../drafts/pr-47.md#40-one-solution-outside-a-small-set)
+uses equality of whole lists of counts to construct a single
+zero-one assignment. This gives
+[pair omission without exceptions](../drafts/pr-47.md#411-omitting-any-pair-on-a-linear-image).
+
+[PR 47, Lemma 54](../drafts/pr-47.md#351-counting-all-pairs-at-the-first-drop)
+counts pairs at all cuts of a shortest collision on a signed
+support. [Theorem 56](../drafts/pr-47.md#36-isolating-a-coordinate-on-an-entire-tree)
+allows the target to be chosen separately at each node.
+[Corollary 57](../drafts/pr-47.md#363-linear-observations-with-a-common-set-of-exceptions)
+recovers all but $O(1+b|u|)$ original labels by integer
+combinations of counts.
+
+[PR 47, Lemma 25](../drafts/pr-47.md#19-pricing-simultaneous-occurrences-instead-of-a-complete-record)
+compares requests that must hold together under a common
+suffix. [Theorem 26](../drafts/pr-47.md#20-moving-a-sublinear-set-of-edges-in-subquadratic-time)
+uses a single subquadratic word law to move any prescribed
+sublinear multigraph off a sparse loopless graph. It counts
+every original edge and permits mergers.
+
+[PR 47, Sections 16–18](../drafts/pr-47.md#16-integer-relations-with-a-small-set-of-coordinates)
+keep the output names as separate coordinates. Two integer
+groups of observations are preserved on one tree of continuations.
+One [list of sublinear size](../drafts/pr-47.md#18-a-single-short-list-for-the-exceptional-equations)
+gives an integral certificate with coefficient sum one.
+
+[PR 47](../drafts/pr-47.md) measures the shortest expression for one
+extra coordinate over the binary field. Its [Theorem 7](../drafts/pr-47.md#6-cutting-the-list-and-choosing-states)
+uses a selector to answer successive cuts with different states.
+[Theorem 8](../drafts/pr-47.md#61-a-common-random-matching-rule)
+gives a common law before either the cut or the word is chosen.
+The [example in Section 5](../drafts/pr-47.md#5-three-lists-in-a-synchronizing-automaton)
+rules out deducing simultaneous coordinate recovery from pairwise
+distance preservation alone.
 
 Pending review, [Theorem 11 of PR 43](../drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector)
 proves uniform $o(n^3)$ when all letters have rank at least

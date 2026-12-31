@@ -22,6 +22,7 @@ Under cubic delay the initial ratio is at least eight for $\gamma<1/10$. For str
 
 ## Proof Routes
 
+- **Draft comparison.** [Theorem 32 of PR 47](../drafts/pr-47.md#25-a-comparison-of-minimum-ranks-at-two-finite-scales) gives $r(s)\ge 2r(K)-o(n)$ for $K^3/(n^7(n+s)\log n)\to\infty$, $s\le n^2$, $K\le n^3$. [Corollary 33](../drafts/pr-47.md#254-a-bound-for-the-fixed-price) gives $R(p)=\alpha$ for $8/3<p<3$ under cubic delay with $b_*<4\alpha$.
 - **Finite comparisons.** [Rank product](lem-rank-product.md), [capacity product](lem-capacity-product.md) and [integer intersections](lem-rank-intersections.md) use the two orders of composition. [Finite rank loss](thm-finite-rank-loss.md) gives the same power estimate as the signed argument and a [quadratic obstruction](thm-quadratic-rank-gap.md). See [finite checks](calc-rank-product.md).
 - **Cubic time.** [The slope at zero](thm-cubic-slope.md) → [fixed price](cor-cubic-price.md) → [density gap](cor-separated-densities.md). A [capacity gap](thm-capacity-gap.md) uses a single unavoidable fibre.
 

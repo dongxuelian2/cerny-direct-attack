@@ -4,11 +4,63 @@
 
 The unrestricted bound $R_n=o(n^3)$ remains open. See the [subcubic map](research/main-subcubic.md), [draft directory](drafts/README.md) and [deletion graph index](research/index-deletion.md).
 
+### Cut one odd relation
+
+[PR 47, Sections 6–7](drafts/pr-47.md#6-cutting-the-list-and-choosing-states)
+use [polynomial protection](research/thm-polynomial-relation.md).
+For a fixed list of inverse sets, any sufficiently balanced cut
+must be crossed in odd numbers by many states of every short image.
+The states can be chosen to stay distinct through a long continuation.
+One possible route is to find a cut whose odd crossings on a short
+image are covered by few cliques of rapidly mergeable pairs.
+The [three-list example](drafts/pr-47.md#5-three-lists-in-a-synchronizing-automaton)
+has a long constant minimum but lacks a short word collapsing its target.
+
+### Keep the graph of required separations
+
+[PR 47, Sections 8–10](drafts/pr-47.md#8-keeping-the-separation-requirements-as-a-graph)
+transport all previously required edges and insert new ones at every cut.
+[Theorem 15](drafts/pr-47.md#12-a-gap-on-the-two-sides-of-a-single-cut)
+gives a finite test for graph invariants. Seek an integer invariant
+with sublinear total variation and vanishing mean gap in (32)
+on a fixed quadratic interval. For the two simplest choices the
+gap is the difference between chromatic number and clique number.
+
+### Compare hit patterns on actual images
+
+[Theorem 19](drafts/pr-47.md#14-one-majority-expression-for-all-short-fibres)
+gives a separated set whose hit bits agree with some actual image
+on any two short fibre tests. The image can depend on the pair.
+For a compulsory pair on a linear image,
+[Theorem 20](drafts/pr-47.md#15-the-possible-stopping-points-are-all-attained)
+gives an exact count of disjoint indicators on one orbit.
+The available depth need not exceed the logarithmic bound in (43).
+
+[PR 47, Theorem 29](drafts/pr-47.md#23-charging-a-miss-separately-from-the-mean-count)
+controls the miss probabilities on a law of full word images.
+[Theorem 31](drafts/pr-47.md#24-from-the-mean-to-simultaneous-choices-on-triples)
+gives one hit with high probability on the retained three-point
+traces of any prescribed linear image. Each request can use its
+own short word. The argument uses (87) before choosing one witness
+per pair and the triangle removal lemma after this choice.
+
 ### Compare two rank scales
+
+[PR 47, Theorem 32](drafts/pr-47.md#25-a-comparison-of-minimum-ranks-at-two-finite-scales)
+uses the reciprocal of a variable price for both inserting and
+moving points. Check the two factors in (89).
+[Corollary 33](drafts/pr-47.md#254-a-bound-for-the-fixed-price)
+bounds the original fixed price cost when $b_*<4\alpha$.
 
 Read [PR 45, (2)](drafts/pr-45.md#1-the-finite-comparison) and [Sections 44–46](drafts/pr-45.md#44-one-row-for-two-different-prices) alongside the [rank definitions](research/def-reset-scales.md).
 The draft combines [simultaneous observations](drafts/pr-43.md#22-carrying-a-prescribed-state-in-the-row) with [transport of merging times](research/lem-rooted-bands.md).
 Review the two prefix choices in Section 44.2 and the uniform return condition (282) before applying Theorem 71.
+
+[PR 47, Theorem 27](drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks)
+adds a law of separated sets to the two readings. Check (65) and
+the two optimizers in (69). The [clique tests](drafts/pr-47.md#222-a-whole-partition-of-rapid-cliques)
+in (77) work with one law for all words. A single realization
+need not work for every word.
 
 Under hypothetical cubic delay and $b_*<4\alpha$, [Section 46.1](drafts/pr-45.md#461-the-intermediate-density) excludes $2\alpha$ for the [intermediate density](drafts/pr-42.md#39-the-intermediate-integer-when-a-short-rank-is-below-three).
 At $\rho=\alpha$ a singleton intersection need not be available. At $\rho=3\alpha$ the [transport rule](drafts/pr-45.md#45-a-three-point-relation-on-the-same-image) constrains triples. It remains to exclude persistent triples or find a different obstruction. The regime $b_*\ge4\alpha$ remains open.
