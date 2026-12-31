@@ -24,6 +24,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ### Drafts under review
 
+- [An integer or a signed matrix](../drafts/pr-47.md#482-an-integer-or-a-signed-matrix). A [comparison by entropy](../drafts/pr-47.md#481-a-comparison-independent-of-support-size) keeps positive and negative masses separate under all future words. It supplies a comparison at every fixed power separation, with either a common integer count or signed equations on marked traces.
 - [A matrix recording all the cuts](../drafts/pr-47.md#47-a-matrix-recording-all-the-cuts-of-a-word). At the last rank density, [Theorem 83](../drafts/pr-47.md#473-the-simultaneous-estimate) gives simultaneous one-hit tests for every bounded part size through $n^{1+c-o(1)}$, where $c$ is the width of a final constant interval in the rank profile.
 - [Matching through two word extensions](../drafts/pr-47.md#46-matching-through-two-word-extensions). One set supplies representatives on every linear continuation. [Theorem 80](../drafts/pr-47.md#463-expansion-with-one-forbidden-output) treats overlapping requests and permits one forbidden output after any continuation of positive quadratic length up to the given horizon.
 - [A function on ordered pairs](../drafts/pr-47.md#45-a-function-on-ordered-pairs). Fixing one input in the [comparison by random signs](../drafts/pr-47.md#442-comparisons-with-a-common-endpoint) gives readings independent of the history of a marked pair. Without the fixed input the comparison now works up to $a<1/2$ in the integer argument.
