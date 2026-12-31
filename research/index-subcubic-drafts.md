@@ -22,9 +22,14 @@ charges miss probabilities and mean counts separately at the lower rank.
 [Theorem 31](../drafts/pr-47.md#24-from-the-mean-to-simultaneous-choices-on-triples)
 uses triangle removal to put any fixed number of three-point tests at
 different words on a single image.
+[Theorem 49](../drafts/pr-47.md#333-uniform-control-with-three-summands)
+uses short integer relations in lists of functions.
+[Corollary 50](../drafts/pr-47.md#334-the-time-for-three-point-traces)
+gives time $n^{3/2-o(1)}$ for three-point traces, including
+pullbacks on a common image.
 [Theorem 34](../drafts/pr-47.md#26-one-hit-on-bounded-parts-of-any-size)
-uses the joint entropy of noisy counts to obtain this for all
-bounded part sizes.
+uses the joint entropy of noisy counts for all bounded part
+sizes on a possibly shorter superlinear interval.
 [Theorem 35](../drafts/pr-47.md#27-recording-all-future-multiplicity-counts)
 then records the counts at arbitrary depth on a common list
 of subexponential size with high probability.
