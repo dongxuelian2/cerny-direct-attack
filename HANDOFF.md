@@ -36,6 +36,14 @@ For a compulsory pair on a linear image,
 gives an exact count of disjoint indicators on one orbit.
 The available depth need not exceed the logarithmic bound in (43).
 
+[PR 47, Theorem 29](drafts/pr-47.md#23-charging-a-miss-separately-from-the-mean-count)
+controls the miss probabilities on a law of full word images.
+[Theorem 31](drafts/pr-47.md#24-from-the-mean-to-simultaneous-choices-on-triples)
+gives one hit with high probability on the retained three-point
+traces of any prescribed linear image. Each request can use its
+own short word. The argument uses (87) before choosing one witness
+per pair and the triangle removal lemma after this choice.
+
 ### Compare two rank scales
 
 Read [PR 45, (2)](drafts/pr-45.md#1-the-finite-comparison) and [Sections 44–46](drafts/pr-45.md#44-one-row-for-two-different-prices) alongside the [rank definitions](research/def-reset-scales.md).

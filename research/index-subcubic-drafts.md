@@ -12,6 +12,12 @@ These arguments are under review. For the independent structural route, use the 
 
 ## Two rank scales
 
+[PR 47, Theorem 29](../drafts/pr-47.md#23-charging-a-miss-separately-from-the-mean-count)
+charges miss probabilities and mean counts separately at the lower rank.
+[Theorem 31](../drafts/pr-47.md#24-from-the-mean-to-simultaneous-choices-on-triples)
+uses triangle removal to put any fixed number of three-point tests at
+different words on a single image.
+
 [PR 47, Theorem 27](../drafts/pr-47.md#21-a-common-law-of-separated-sets-for-two-ranks)
 realizes the intermediate row as a scaled mean of separated sets.
 [Section 22](../drafts/pr-47.md#22-equal-probabilities-turn-implications-into-equalities)
