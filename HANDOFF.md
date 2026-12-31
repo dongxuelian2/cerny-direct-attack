@@ -4,6 +4,18 @@
 
 The unrestricted bound $R_n=o(n^3)$ remains open. See the [subcubic map](research/main-subcubic.md), [draft directory](drafts/README.md) and [deletion graph index](research/index-deletion.md).
 
+### Cut one odd relation
+
+[PR 47, Sections 6–7](drafts/pr-47.md#6-cutting-the-list-and-choosing-states)
+use [polynomial protection](research/thm-polynomial-relation.md).
+For a fixed list of inverse sets, any sufficiently balanced cut
+must be crossed in odd numbers by many states of every short image.
+The states can be chosen to stay distinct through a long continuation.
+One possible route is to find a cut whose odd crossings on a short
+image are covered by few cliques of rapidly mergeable pairs.
+The [three-list example](drafts/pr-47.md#5-three-lists-in-a-synchronizing-automaton)
+has a long constant minimum but lacks a short word collapsing its target.
+
 ### Compare two rank scales
 
 Read [PR 45, (2)](drafts/pr-45.md#1-the-finite-comparison) and [Sections 44–46](drafts/pr-45.md#44-one-row-for-two-different-prices) alongside the [rank definitions](research/def-reset-scales.md).

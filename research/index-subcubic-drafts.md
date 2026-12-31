@@ -16,6 +16,15 @@ These arguments are under review. For the independent structural route, use the 
 
 ## Inverse sets and observations
 
+[PR 47](../drafts/pr-47.md) measures the shortest expression for one
+extra coordinate over the binary field. Its [Theorem 7](../drafts/pr-47.md#6-cutting-the-list-and-choosing-states)
+uses a selector to answer successive cuts with different states.
+[Theorem 8](../drafts/pr-47.md#61-a-common-random-matching-rule)
+gives a common law before either the cut or the word is chosen.
+The [example in Section 5](../drafts/pr-47.md#5-three-lists-in-a-synchronizing-automaton)
+rules out deducing simultaneous coordinate recovery from pairwise
+distance preservation alone.
+
 Pending review, [Theorem 11 of PR 43](../drafts/pr-43.md#11-counting-inverse-images-instead-of-recovering-a-vector)
 proves uniform $o(n^3)$ when all letters have rank at least
 $n-2$. Counting short inverse sets forces two of them to
