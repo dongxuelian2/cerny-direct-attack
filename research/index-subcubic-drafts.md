@@ -30,6 +30,12 @@ after one initial word within a fixed quadratic budget.
 
 ## Inverse sets and observations
 
+[PR 47, Lemma 25](../drafts/pr-47.md#19-pricing-simultaneous-occurrences-instead-of-a-complete-record)
+compares requests that must hold together under a common
+suffix. [Theorem 26](../drafts/pr-47.md#20-moving-a-sublinear-set-of-edges-in-subquadratic-time)
+uses a single subquadratic word law to disperse any prescribed
+sublinear set of edges with quadratic merging times.
+
 [PR 47, Sections 16–18](../drafts/pr-47.md#16-integer-relations-with-a-small-set-of-coordinates)
 keep the output names as separate coordinates. Two integer
 groups of observations are preserved on one tree of continuations.
