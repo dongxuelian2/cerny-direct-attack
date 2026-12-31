@@ -26,6 +26,16 @@ with sublinear total variation and vanishing mean gap in (32)
 on a fixed quadratic interval. For the two simplest choices the
 gap is the difference between chromatic number and clique number.
 
+### Compare hit patterns on actual images
+
+[Theorem 19](drafts/pr-47.md#14-one-majority-expression-for-all-short-fibres)
+gives a separated set whose hit bits agree with some actual image
+on any two short fibre tests. The image can depend on the pair.
+For a compulsory pair on a linear image,
+[Theorem 20](drafts/pr-47.md#15-the-possible-stopping-points-are-all-attained)
+gives an exact count of disjoint indicators on one orbit.
+The available depth need not exceed the logarithmic bound in (43).
+
 ### Compare two rank scales
 
 Read [PR 45, (2)](drafts/pr-45.md#1-the-finite-comparison) and [Sections 44–46](drafts/pr-45.md#44-one-row-for-two-different-prices) alongside the [rank definitions](research/def-reset-scales.md).

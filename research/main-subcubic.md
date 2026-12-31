@@ -24,6 +24,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ### Drafts under review
 
+- [One majority expression](../drafts/pr-47.md#14-one-majority-expression-for-all-short-fibres). Under cubic delay the same separated set gives a realizable pattern on any two short fibre tests. [Theorem 20](../drafts/pr-47.md#15-the-possible-stopping-points-are-all-attained) applies this simultaneously at every node of a binary tree.
 - [Two fixed words](../drafts/pr-47.md#13-two-fixed-words-and-the-inverse-sets-of-all-their-products). A compulsory pair on a linear image gives a binary tree of inverse sets. On each independent set of the conflict graph the bad prefixes lie on one path.
 - [Graphs of separated states](../drafts/pr-47.md#8-keeping-the-separation-requirements-as-a-graph). Price a finite list of graph invariants together. [Changing the assignments](../drafts/pr-47.md#9-changing-simultaneous-assignments-for-free) costs no letters. [Theorem 15](../drafts/pr-47.md#12-a-gap-on-the-two-sides-of-a-single-cut) bounds the gap between the two optimizations.
 - [Cuts of an odd relation](../drafts/pr-47.md#6-cutting-the-list-and-choosing-states). Combine [polynomial protection](thm-polynomial-relation.md) and [suffix domination](lem-suffix-domination.md) to get a [binary space](../drafts/pr-47.md#7-a-space-that-survives-all-the-deletions) that survives deletions on every short image. [Three lists](../drafts/pr-47.md#5-three-lists-in-a-synchronizing-automaton) show a limit of pairwise matching.
