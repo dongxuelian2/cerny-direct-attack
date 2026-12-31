@@ -66,6 +66,14 @@ after one initial word within a fixed quadratic budget.
 
 ## Inverse sets and observations
 
+[PR 47, Lemma 54](../drafts/pr-47.md#351-counting-all-pairs-at-the-first-drop)
+counts pairs at all cuts of a shortest collision on a signed
+support. [Theorem 56](../drafts/pr-47.md#36-isolating-a-coordinate-on-an-entire-tree)
+allows the target to be chosen separately at each node.
+[Corollary 57](../drafts/pr-47.md#363-linear-observations-with-a-common-set-of-exceptions)
+recovers all but $O(1+b|u|)$ original labels by integer
+combinations of counts.
+
 [PR 47, Lemma 25](../drafts/pr-47.md#19-pricing-simultaneous-occurrences-instead-of-a-complete-record)
 compares requests that must hold together under a common
 suffix. [Theorem 26](../drafts/pr-47.md#20-moving-a-sublinear-set-of-edges-in-subquadratic-time)

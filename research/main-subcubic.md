@@ -24,6 +24,7 @@ For arbitrary diameter [signed rank loss](thm-rank-loss.md) and [linear discrepa
 
 ### Drafts under review
 
+- [A common set of exceptions](../drafts/pr-47.md#36-isolating-a-coordinate-on-an-entire-tree). On a continuation of the reference image, short observations recover all but $O(1+b|u|)$ original labels over every abelian group. The exceptions are fixed on a tree of depth $\Omega(n^2/(1+b|u|))$ before choosing the target.
 - [Simultaneous injections](../drafts/pr-47.md#31-one-actual-image-for-many-prescribed-injections). Choose one actual image on which every word of a prescribed list is injective. A positive power of the state count is allowed for the list length at linear word lengths. [Strict expansion](../drafts/pr-47.md#313-simultaneous-representatives-and-strict-expansion) compares every subset of a linear image with its minimum count under quadratic prepends.
 - [Pairs with a guaranteed hit](../drafts/pr-47.md#30-a-graph-of-pairs-with-a-guaranteed-hit). A single such pair under a law of separated sets gives larger sets with at most one miss at high probability. One can force the position of the miss by a prepend.
 - [Matching entire fibres](../drafts/pr-47.md#29-matching-entire-fibres-at-once). An [integer optimum face](../drafts/pr-47.md#28-a-facet-on-every-intermediate-graph) gives a permutation of the outputs of each linear word. Each neighbouring pair of fibres merges by one subquadratic word. A rank drop of $D$ gives at least $\lceil D/3\rceil$ disjoint triples, each with a common merging word.
