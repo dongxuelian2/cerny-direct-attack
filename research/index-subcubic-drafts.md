@@ -66,6 +66,15 @@ after one initial word within a fixed quadratic budget.
 
 ## Inverse sets and observations
 
+[PR 47, Theorem 67](../drafts/pr-47.md#41-a-power-interval-with-no-protected-output)
+excludes a power interval of short words producing a protected
+output. [Lemma 65](../drafts/pr-47.md#392-estimating-a-count-from-a-sample-of-positions)
+bounds the entropy of all inverse counts by sampling input
+positions. [Lemma 66](../drafts/pr-47.md#40-one-solution-outside-a-small-set)
+uses equality of whole lists of counts to construct a single
+zero-one assignment. This gives
+[pair omission without exceptions](../drafts/pr-47.md#411-omitting-any-pair-on-a-linear-image).
+
 [PR 47, Lemma 54](../drafts/pr-47.md#351-counting-all-pairs-at-the-first-drop)
 counts pairs at all cuts of a shortest collision on a signed
 support. [Theorem 56](../drafts/pr-47.md#36-isolating-a-coordinate-on-an-entire-tree)
